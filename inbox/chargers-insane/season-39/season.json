@@ -1,0 +1,273 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 39,
+    "label": "2005"
+  },
+  "team": "New York Jets",
+  "result": {
+    "wins": 9,
+    "losses": 7,
+    "ties": 0,
+    "playoffs": "missed"
+  },
+  "title": "AI Had the Top-Rated Team and Missed the Playoffs | Football GM Season 39",
+  "summary": "The Jets had the best rating in the league but got hurt over and over. They won their last five and still missed the playoffs on a tiebreaker.",
+  "colors": [
+    "#125740",
+    "#FFFFFF"
+  ],
+  "script": [
+    {
+      "scene": "lineup",
+      "say": "We had the *best team* in football.",
+      "label": "Rated 96"
+    },
+    {
+      "scene": "injury",
+      "say": "Then he got *hurt*.",
+      "label": "Out for the year"
+    },
+    {
+      "scene": "goodbye",
+      "say": "And *him*.",
+      "label": "Out 9 weeks"
+    },
+    {
+      "scene": "herd",
+      "say": "And *him*, and *him*.",
+      "label": "Out 10 and 13 weeks",
+      "mood": "sad"
+    },
+    {
+      "scene": "talk",
+      "say": "Why does everybody keep getting *hurt*?",
+      "mood": "shocked"
+    },
+    {
+      "scene": "money",
+      "say": "I checked my *health budget*."
+    },
+    {
+      "scene": "broke",
+      "say": "It was on *minimum*.",
+      "label": "The lowest level"
+    },
+    {
+      "scene": "talk",
+      "say": "And I'd made *fifty-four million* dollars.",
+      "label": "By midseason",
+      "mood": "worried"
+    },
+    {
+      "scene": "practice",
+      "say": "So I bought some *doctors*.",
+      "label": "Budget: level 150"
+    },
+    {
+      "scene": "run",
+      "say": "We won our *last five*.",
+      "label": "9-7",
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "But *Buffalo* went 9 and 7 too.",
+      "label": "One spot",
+      "rival": [
+        "#00338D",
+        "#C60C30"
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "They got the *tiebreaker*.",
+      "label": "Beat us twice"
+    },
+    {
+      "scene": "think",
+      "say": "And who sold them their *running back*?"
+    },
+    {
+      "scene": "talk",
+      "say": "*Me*. It was me.",
+      "mood": "sad"
+    },
+    {
+      "scene": "rival",
+      "say": "Dallas made it at *seven and nine*.",
+      "label": "7-9",
+      "mood": "shocked",
+      "rival": [
+        "#003594",
+        "#869397"
+      ]
+    },
+    {
+      "scene": "warning",
+      "say": "The owner hopes I'll win *more* next season.",
+      "label": "Same here"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell the 14-win team for picks",
+      "why": "Seven starters brought at least a first-round pick each, including Warrick Dunn, Troy Vincent and Daylon McCutcheon.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Chris Gamble for four players",
+      "why": "The rookie cornerback brought Casey Wiegmann, Kerry Collins, Brandon Noble and Keyshawn Johnson from Detroit. The team rating went from minus 4 to 50.",
+      "importance": 8
+    },
+    {
+      "type": "trade",
+      "headline": "Send Julius Jones to Buffalo",
+      "why": "The running back was the 60th pick and had jumped from 49 to 67. Buffalo gave quarterback Marc Bulger, rated 65, and cornerback Donovin Darius.",
+      "importance": 9,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.53,
+          0.638,
+          0.026
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Bring back Larry Allen and Rod Smith",
+      "why": "I had sold both from the Jets years before. We opened with a 96 rating, the best in the league, with Arizona next at 74.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Lose by two points in San Diego",
+      "why": "My old team kicked off a stretch of five losses in seven games.",
+      "importance": 7,
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            28
+          ],
+          [
+            "San Diego Chargers",
+            30
+          ]
+        ]
+      }
+    },
+    {
+      "type": "injury",
+      "headline": "Lose starter after starter",
+      "why": "Chris Villarrial was out for the year. Sam Adams, Brandon Noble and Donovin Darius each missed weeks.",
+      "importance": 8,
+      "mood": "sad"
+    },
+    {
+      "type": "plan",
+      "headline": "Raise the health budget at last",
+      "why": "It had been at the minimum. We were 3 and 5 but had already made $54 million, so I raised it to level 150 and coaching to 150 too.",
+      "importance": 10,
+      "mood": "worried"
+    },
+    {
+      "type": "standings",
+      "headline": "Get stuck at the deadline",
+      "why": "The payroll was at the cap, and no offer made us better.",
+      "importance": 6,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.286,
+          0.52,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Win in Pittsburgh in overtime",
+      "why": "It was the second of five straight wins to end the season.",
+      "importance": 7,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            33
+          ],
+          [
+            "Pittsburgh Steelers",
+            27
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Miss the playoffs on a tiebreaker",
+      "why": "Buffalo also went 9 and 7 and won the division. The Bills had beaten us twice.",
+      "importance": 10,
+      "media": {
+        "file": "playoff-bracket.png",
+        "focus": [
+          0.742,
+          0.35,
+          0.102,
+          0.038
+        ]
+      },
+      "mood": "sad"
+    },
+    {
+      "type": "job offers",
+      "headline": "Turn down offers to stay in New York",
+      "why": "San Diego was not among them, so I stayed with the Jets.",
+      "options": [
+        {
+          "label": "Stay with the Jets",
+          "chosen": true
+        },
+        {
+          "label": "Chicago"
+        },
+        {
+          "label": "Cincinnati"
+        },
+        {
+          "label": "Denver"
+        },
+        {
+          "label": "Jacksonville"
+        },
+        {
+          "label": "Seattle"
+        }
+      ],
+      "importance": 7,
+      "media": {
+        "file": "job-offers.png",
+        "focus": [
+          0.082,
+          0.17,
+          0.538,
+          0.07
+        ]
+      }
+    }
+  ]
+}

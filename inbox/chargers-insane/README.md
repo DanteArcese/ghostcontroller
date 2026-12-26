@@ -42,6 +42,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 36 | 2002 | New York Jets | 10-6 | Lost in round 2 | The Jets sold their title team, went 10 and 6 and lost in Seattle in the second round. San Diego reached the Super Bowl without its old coach. |
 | 37 | 2003 | New York Jets | 15-1 | **Champions** | The Jets finally got Brett Favre, who became league MVP. They went 15 and 1, scored 70 in one game and won the Super Bowl. |
 | 38 | 2004 | New York Jets | 14-2 | Lost in round 2 | The Jets paid a first-round pick for Warrick Dunn, a player San Diego once let leave for nothing. They went 14 and 2 and lost their first playoff game. |
+| 39 | 2005 | New York Jets | 9-7 | Missed the playoffs | The Jets had the best rating in the league but got hurt over and over. They won their last five and still missed the playoffs on a tiebreaker. |
 
 ## Good to know
 
