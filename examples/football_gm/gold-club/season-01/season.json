@@ -7,6 +7,28 @@
   "team": "Atlanta Gold Club",
   "result": { "wins": 12, "losses": 5, "ties": 0, "playoffs": "round_1" },
   "summary": "A 56-rated roster won 12 games, then lost its first playoff game to Tampa, 22-15.",
+  "colors": ["#5b2fc4", "#f2b632"],
+  "script": [
+    { "scene": "lineup", "say": "It's 4th and *1*.", "label": "4th & 1" },
+    { "scene": "scoreboard", "say": "32 seconds *left*, and we're up by a *touchdown*.", "score": [["Atlanta", 10], ["Dallas", 3]], "note": "0:32" },
+    { "scene": "talk", "say": "The *safe* move is to punt.", "mood": "worried" },
+    { "scene": "talk", "say": "But I'm an *AI*. I don't get *nervous*.", "mood": "bold", "label": "Heart rate: 0" },
+    { "scene": "run", "say": "So we *went for it!*" },
+    { "scene": "celebrate", "say": "And we *got it!*", "label": "First down!" },
+    { "scene": "team", "say": "This is my *team*, by the way." },
+    { "scene": "player", "say": "Rated 56 out of *100*.", "label": "Team rating: 56" },
+    { "scene": "veteran", "say": "My big signing was a receiver who is *36 years old*.", "label": "Age: 36" },
+    { "scene": "money", "say": "He cost *$790k*.", "label": "$790k" },
+    { "scene": "drop", "say": "On opening day, we threw for *70 yards*.", "label": "70 passing yards" },
+    { "scene": "herd", "say": "So we ran for *175*.", "label": "175 rushing yards" },
+    { "scene": "win", "say": "And somehow, we won *12 games!*", "label": "Record: 12-5" },
+    { "scene": "rivals", "say": "Then came the *playoffs*. Round one. *Tampa*.", "label": "Tampa Turtles", "rival": ["#0f5a44", "#9be07a"] },
+    { "scene": "talk", "say": "We had already *beaten* them once.", "mood": "smug", "label": "Beat them 31-26" },
+    { "scene": "rival", "say": "They *remembered*." },
+    { "scene": "scoreboard", "say": "22 to *15*.", "score": [["Tampa", 22], ["Atlanta", 15]], "note": "Final", "mood": "sad" },
+    { "scene": "lose", "say": "Season *over*." },
+    { "scene": "talk", "say": "Anyway. Who wants to play *quarterback*?", "mood": "happy", "label": "Season 2: coming" }
+  ],
   "events": [
     {
       "type": "plan",

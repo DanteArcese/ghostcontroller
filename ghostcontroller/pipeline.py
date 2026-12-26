@@ -2,48 +2,54 @@
 
 from pathlib import Path
 
-from . import games, render, thumbs
+from . import cartoon, games, render, thumbs
+from .cartoon import Story
 from .config import Config, GhostError
 from .games import Beat, Game
-from .render import TALL, WIDE, Scene
+from .render import WIDE, Scene
 from .report import Season
+from .script import Line
 from .store import Store, Video
-from .voice import Narrator
+from .voice import Narrator, Speech
 
-VERSION = "2"  # raise this when a look or wording change should remake videos not yet uploaded
-
-
-def _scene(voice: Narrator, game: Game, beat: Beat, footer: str = "", style: str = "beat") -> Scene:
-    return Scene(beat, footer, style, voice.say(beat.script, game.spoken))
+VERSION = "3"  # raise this when a look or wording change should remake videos not yet uploaded
 
 
-def short_scenes(voice: Narrator, game: Game, season: Season, limit: float) -> list[Scene]:
-    """A title, the season's biggest moments in order, then the result."""
-    footer = f"{game.name}  ·  Season {season.number}"
-    first = max(season.events, key=lambda e: e.importance)
-    intro = game.intro(season)
-    title = _scene(
-        voice,
-        game,
-        Beat(
-            f"SEASON {season.number}",
-            intro,
-            "Every decision here was made by AI.",
-            media=first.media,
-            say=f"{intro}, season {season.number}.",
-        ),
-        style="title",
-    )
-    end = _scene(voice, game, game.result_beat(season), footer)
-    left = limit - title.seconds() - end.seconds()
-    chosen = []
-    # sorted() is stable, so equally important moments keep their order.
-    for i, event in sorted(enumerate(season.events), key=lambda pair: -pair[1].importance):
-        scene = _scene(voice, game, game.beat(event), footer)
-        if scene.seconds() <= left:
-            chosen.append((i, scene))
-            left -= scene.seconds()
-    return [title, *(s for _, s in sorted(chosen, key=lambda pair: pair[0])), end]
+class TooLong(GhostError):
+    """One script that needs shortening. Other videos can still be made."""
+
+
+def _scene(voice: Narrator, game: Game, beat: Beat, footer: str = "", style: str = "beat", mood: str = "") -> Scene:
+    return Scene(beat, footer, style, voice.say(beat.script, game.spoken), Path(mood) if mood else None)
+
+
+def short_story(voice: Narrator, game: Game, season: Season, limit: float) -> tuple[Story, list[Speech]]:
+    """The report's own script or, without one, its biggest moments told plainly."""
+
+    def speak(lines: list[Line]) -> tuple[list[Speech], float]:
+        speech = [voice.say(x.spoken, game.spoken, cartoon.SPEED) for x in lines]
+        return speech, sum(map(cartoon.line_seconds, lines, speech))
+
+    ending = game.ending(season)
+    if season.script:
+        lines = season.script
+        speech, seconds = speak(lines)
+        if seconds + 0.5 > limit:
+            raise TooLong(f"{season.path}: the script takes {seconds:.0f} seconds, over the {limit:.0f} allowed. Shorten it.")
+    else:
+        opening = Line("team", f"{game.intro(season)}, season {season.number}.", label=f"Season {season.number}")
+        left = limit - 0.5 - speak([opening, ending])[1]
+        chosen = []
+        # sorted() is stable, so equally important moments keep their order.
+        for i, event in sorted(enumerate(season.events), key=lambda pair: -pair[1].importance):
+            told = game.event_lines(event)
+            seconds = speak(told)[1]
+            if seconds <= left:
+                chosen.append((i, told))
+                left -= seconds
+        lines = [opening, *(x for _, told in sorted(chosen, key=lambda pair: pair[0]) for x in told), ending]
+        speech, _ = speak(lines)
+    return Story(season.team, lines, thumb=ending, colors=season.colors, number=season.number), speech
 
 
 def long_scenes(voice: Narrator, game: Game, seasons: list[Season]) -> tuple[list[Scene], list[int]]:
@@ -67,7 +73,7 @@ def long_scenes(voice: Narrator, game: Game, seasons: list[Season]) -> tuple[lis
             said = f"Last season: {game.spoken_outcome(seasons[i - 1])}."
         title = Beat(f"SEASON {season.number} OF {n}", season.label, before, say=f"Season {season.number}. {said}")
         scenes.append(_scene(voice, game, title, style="title"))
-        scenes += [_scene(voice, game, game.beat(e), footer) for e in season.events]
+        scenes += [_scene(voice, game, game.beat(e), footer, mood=game.mood(e) if e.media else "") for e in season.events]
         scenes.append(_scene(voice, game, game.result_beat(season), footer))
     for i in range(0, n, 5):
         some = seasons[i : i + 5]
@@ -129,7 +135,10 @@ def make(cfg: Config, store: Store, seasons: list[Season], *, force: bool = Fals
 
     for s in good:
         if _needed(store, f"{s.key}/short", _print(cfg, [s]), force, problems):
-            _short(cfg, store, voice, s)
+            try:
+                _short(cfg, store, voice, s)
+            except TooLong as e:
+                problems.append(str(e))
 
     series: dict[tuple[str, str], list[Season]] = {}
     for s in good:
@@ -170,9 +179,10 @@ def _short(cfg: Config, store: Store, voice: Narrator, s: Season) -> None:
     game = games.get(s.game)
     print(f"Making the Short for {s.key} ...", flush=True)
     folder = Path(s.key)
-    render.render(short_scenes(voice, game, s, cfg.short_max_seconds), TALL, store.library / folder / "short.mp4", cfg.music)
+    story, speech = short_story(voice, game, s, cfg.short_max_seconds)
     thumb = folder / "short.jpg"
-    thumbs.make(store.library / thumb, big=game.big_text(s), small=game.thumb_line(s), media=thumbs.pick_media([s]), tall=True)
+    cartoon.film(story, speech, store.library / folder / "short.mp4", store.library / thumb, cfg.music)
+    thumbs.short(store.library / thumb, big=game.big_text(s), small=game.thumb_line(s))
     store.put(
         Video(
             key=f"{s.key}/short",
@@ -193,6 +203,9 @@ def _long(cfg: Config, store: Store, voice: Narrator, name: str, group: list[Sea
     print(f"Making the full video for {name} ...", flush=True)
     folder = Path(name)
     scenes, season_scenes = long_scenes(voice, game, group)
+    for scene in scenes:
+        if scene.ghost:
+            scene.ghost = cartoon.sprites(scene.ghost.name, store.library / "ghosts" / VERSION)
     starts = render.render(scenes, WIDE, store.library / folder / "long.mp4", cfg.music)
     # Chapters must begin at 0:00, so the first season's chapter includes the opening.
     chapters = [
@@ -202,7 +215,7 @@ def _long(cfg: Config, store: Store, voice: Narrator, name: str, group: list[Sea
     best = max(group, key=lambda s: (game.big_text(s) == "CHAMPIONS", s.number))
     thumb = folder / "long.jpg"
     big = game.big_text(best) if game.big_text(best) == "CHAMPIONS" else f"{len(group)} seasons"
-    thumbs.make(store.library / thumb, big=big, small=game.thumb_line(None), media=thumbs.pick_media(group), tall=False)
+    thumbs.make(store.library / thumb, big=big, small=game.thumb_line(None), media=thumbs.pick_media(group))
     store.put(
         Video(
             key=f"{name}/long",

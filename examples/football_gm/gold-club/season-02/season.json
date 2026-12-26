@@ -7,6 +7,7 @@
   "team": "Atlanta Gold Club",
   "result": { "wins": 14, "losses": 3, "playoffs": "champion" },
   "summary": "Made-up season with no screenshots, to show what the videos look like from text alone.",
+  "colors": ["#5b2fc4", "#f2b632"],
   "events": [
     {
       "type": "trade",

@@ -5,10 +5,12 @@ docs/REPORT_FORMAT.md is the version to give to a gameplay project. Keep the two
 
 import hashlib
 import json
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from .config import GhostError
+from .script import MOODS, SCENES, Line
 
 IMAGES = {".png", ".jpg", ".jpeg", ".webp"}
 CLIPS = {".mp4", ".mov", ".webm", ".mkv"}
@@ -33,6 +35,7 @@ class Event:
     importance: int = 5
     media: Media | None = None
     data: dict = field(default_factory=dict)
+    mood: str = ""
 
 
 @dataclass
@@ -51,6 +54,8 @@ class Season:
     events: list[Event]
     sample: bool
     fingerprint: str
+    script: list[Line] = field(default_factory=list)
+    colors: tuple[str, str] | None = None
 
     @property
     def key(self) -> str:
@@ -127,6 +132,7 @@ def load(path: Path) -> Season:
                 importance=importance,
                 media=media,
                 data=get(e, "data", dict, where, {}, required=False),
+                mood=_mood(e, where, problems),
             )
         )
 
@@ -145,10 +151,67 @@ def load(path: Path) -> Season:
         events=events,
         sample=raw.get("sample") is True,
         fingerprint=digest.hexdigest()[:16],
+        script=[_line(x, f"script line {i}: ", problems) for i, x in enumerate(get(raw, "script", list, "", [], required=False), 1)],
+        colors=_colors(raw.get("colors"), "colors", problems),
     )
     if problems:
         raise GhostError(f"{path} needs fixing:\n" + "\n".join(f"  - {p}" for p in problems))
     return out
+
+
+def _mood(obj: dict, where: str, problems: list[str]) -> str:
+    mood = obj.get("mood") or ""
+    if mood and mood not in MOODS:
+        problems.append(f"{where}mood should be one of: {', '.join(MOODS)}")
+        return ""
+    return mood
+
+
+def _colors(value, where: str, problems: list[str]) -> tuple[str, str] | None:
+    if value is None:
+        return None
+    if isinstance(value, list) and len(value) == 2 and all(isinstance(c, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", c) for c in value):
+        return (value[0], value[1])
+    problems.append(f'{where} should look like ["#5b2fc4", "#f2b632"]')
+    return None
+
+
+def _line(raw, where: str, problems: list[str]) -> Line:
+    """One line of a Short's script."""
+    if not isinstance(raw, dict):
+        problems.append(f"{where}should be an object")
+        return Line("talk", "")
+    scene, say = raw.get("scene"), raw.get("say")
+    if scene not in SCENES:
+        problems.append(f"{where}scene should be one of: {', '.join(SCENES)}")
+        scene = "talk"
+    if not isinstance(say, str) or not re.search(r"\w", say):
+        problems.append(f"{where}say is missing")
+        say = ""
+    for name in ("label", "note"):
+        if not isinstance(raw.get(name) or "", str):
+            problems.append(f"{where}{name} should be a str")
+    score = raw.get("score")
+    if score is not None:
+        ok = isinstance(score, list) and 1 <= len(score) <= 3
+        ok = ok and all(isinstance(s, list) and len(s) == 2 and isinstance(s[0], str) and isinstance(s[1], int) for s in score)
+        if not ok:
+            problems.append(f'{where}score should look like [["Atlanta", 10], ["Dallas", 3]]')
+            score = None
+    options = raw.get("options") or []
+    if not (isinstance(options, list) and all(isinstance(o, dict) and isinstance(o.get("label"), str) for o in options)):
+        problems.append(f"{where}each option needs a label")
+        options = []
+    return Line(
+        scene=scene,
+        say=say.strip(),
+        label=str(raw.get("label") or ""),
+        mood=_mood(raw, where, problems),
+        score=[(s[0], s[1]) for s in score] if score else None,
+        note=str(raw.get("note") or ""),
+        options=[(o["label"], o.get("chosen") is True) for o in options],
+        rival=_colors(raw.get("rival"), f"{where}rival", problems),
+    )
 
 
 def _media(event: dict, folder: Path, where: str, problems: list[str]) -> Media | None:

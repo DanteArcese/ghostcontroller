@@ -12,7 +12,7 @@ from ghostcontroller.config import load
 def fake_voice(monkeypatch):
     """A tone about as long as real speech, so tests don't need the 350 MB model."""
 
-    def speak(self, text):
+    def speak(self, text, speed):
         n = round(len(text) / 15 * voice.RATE)
         return 0.3 * np.sin(np.arange(n) * 2 * np.pi * 220 / voice.RATE).astype(np.float32)
 

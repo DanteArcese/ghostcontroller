@@ -4,7 +4,7 @@ Give this file to any project that plays a game for the channel. It writes one f
 
 You can paste this into the gameplay project:
 
-> After each season, write a season report in the format described in REPORT_FORMAT.md. Record decisions as they happen, with the real reason and the real alternatives considered. Take a screenshot at each important moment. Never invent events, numbers or reasons. The headline, reason and summary are read aloud, so write them the way a person would say them.
+> After each season, write a season report in the format described in REPORT_FORMAT.md. Record decisions as they happen, with the real reason and the real alternatives considered. Take a screenshot at each important moment. Never invent events, numbers or reasons. The headline, reason and summary are read aloud, so write them the way a person would say them. Then write the season's `script`: a funny 30 to 45 second Short, told in first person by the AI coach.
 
 ## Folder layout
 
@@ -61,6 +61,8 @@ Write `season.json` last, so a half-finished season is never picked up. Media mu
 | `summary` | no | Read aloud at the end of the season and used in the description. |
 | `title` | no | Replaces the generated title of the Short. |
 | `sample` | no | `true` for test data. Videos are made but can never be uploaded. |
+| `colors` | no | Your team's two colours, such as `["#5b2fc4", "#f2b632"]`. Use the same ones every season. |
+| `script` | no | The Short, line by line; see below. Without one, the Short tells the biggest events plainly. |
 | `events` | yes | At least one, in the order they happened. |
 
 Each event:
@@ -71,12 +73,78 @@ Each event:
 | `headline` | yes | What happened, in about 3 to 8 words. |
 | `why` | no | The AI's reason, in one or two sentences (up to about 35 words). Read aloud after the headline. |
 | `options` | no | Up to 4 choices considered, with `"chosen": true` on the one picked. |
-| `importance` | no | 1 to 10, default 5. A Short keeps the highest ones that fit. The full video shows everything. |
+| `importance` | no | 1 to 10, default 5. The full video shows everything. A Short without a script keeps the highest ones that fit. |
 | `media` | no | A screenshot (`png`, `jpg`, `webp`) or clip (`mp4`, `mov`, `webm`, `mkv`; first 15 seconds used). |
 | `media.focus` | no | The part to outline and zoom towards: `[x, y, width, height]` as fractions of the image, from 0 to 1. |
+| `mood` | no | How the coach reacts in the corner of the full video. Same moods as in the script. |
 | `data` | no | Extra facts the game module understands. |
 
 Screenshots work best at 1920x1080 or larger. Events without media get a drawn card instead.
+
+## The Short's script
+
+In a Short, cartoon ghosts act out the season while the coach (the AI) tells the story. Each line of `script` is one thing the coach says plus the scene to show:
+
+```json
+"script": [
+  { "scene": "lineup", "say": "It's 4th and *1*.", "label": "4th & 1" },
+  { "scene": "scoreboard", "say": "32 seconds left, and we're up by a *touchdown*.",
+    "score": [["Atlanta", 10], ["Dallas", 3]], "note": "0:32" },
+  { "scene": "talk", "say": "But I'm an *AI*. I don't get *nervous*.", "mood": "bold", "label": "Heart rate: 0" },
+  { "scene": "run", "say": "So we *went for it!*" }
+]
+```
+
+What makes a good one:
+
+- **Start in the middle of the best moment.** No introductions.
+- **Keep lines short**, 3 to 12 words, one idea each. 12 to 20 lines in total, and under 55 seconds spoken.
+- **Tell a story:** a problem, what the AI did about it, what went wrong or right, then a last line that is a punchline or a tease for next season.
+- **Facts must be true.** Scores, names, ages, prices, decisions and reasons come from the season. Jokes come from how the coach feels about them.
+- **Change the scene almost every line**, and don't use the same one twice in a row.
+
+| Field | Needed | Meaning |
+|---|---|---|
+| `scene` | yes | What to show; see the list below. |
+| `say` | yes | What the coach says. It also appears as captions. Put `*stars*` around a word or two to make them yellow. |
+| `label` | no | A small sign at the top, up to about 20 characters: a number, a name or a joke. |
+| `mood` | no | `smile`, `happy`, `smug`, `worried`, `angry`, `shocked`, `sad`, `bold`. |
+| `score`, `note` | no | For `scoreboard`: up to 3 names with points, and a line under them such as the time left or `Final`. |
+| `options` | no | For `think`: up to 4 choices, with `"chosen": true` on one. |
+| `rival` | no | The opponent's two colours, from this line on. |
+
+| Scene | What it shows |
+|---|---|
+| `talk` | The coach speaks to the viewer. Set `mood`. |
+| `think` | The coach decides. Set `options` to show the choices. |
+| `scoreboard` | The stadium scoreboard. Set `score` and `note`. |
+| `lineup` | Both teams face off before a play. |
+| `run` | A runner escapes with the ball. |
+| `tackle` | A hard hit. |
+| `catch` | A great catch. |
+| `drop` | A pass hits our own player in the head. |
+| `kick` | A field goal. `mood: sad` makes it miss. |
+| `herd` | The whole team charges at the camera. |
+| `celebrate` | A big play worked. |
+| `team` | The squad lines up and one falls over. |
+| `player` | One goofy player up close. Set `mood`. |
+| `veteran` | A very old player with a cane. |
+| `rookie` | A tiny, excited new player. |
+| `signing` | A new player joins and shakes hands. |
+| `trade` | Two players swap teams. |
+| `goodbye` | A player leaves with a suitcase. |
+| `draft` | A draft pick walks on stage. |
+| `money` | It rains cash. |
+| `broke` | The coach has empty pockets and moths. |
+| `practice` | A player loses to a tackling dummy. |
+| `injury` | A player is down, seeing stars. |
+| `flag` | The referee is not happy. |
+| `rivals` | Big opponents walk in, stadium goes dark. |
+| `rival` | One opponent stares you down. |
+| `win` | The coach is carried off in confetti. |
+| `lose` | Rain and sadness. |
+| `trophy` | The coach lifts the trophy. |
+| `fired` | The coach is fired. |
 
 ## Football GM
 

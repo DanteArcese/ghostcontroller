@@ -35,12 +35,12 @@ class Narrator:
         self.cache = cfg.library / "voice"
         self._model = None
 
-    def say(self, text: str, words: dict[str, str] | None = None) -> Speech:
+    def say(self, text: str, words: dict[str, str] | None = None, speed: float = SPEED) -> Speech:
         text = speakable(text, words)
-        name = hashlib.sha256(f"{self.voice}|{SPEED}|{text}".encode()).hexdigest()[:24]
+        name = hashlib.sha256(f"{self.voice}|{speed}|{text}".encode()).hexdigest()[:24]
         path = self.cache / f"{name}.wav"
         if not path.is_file():
-            sound = self._speak(text)
+            sound = self._speak(text, speed)
             path.parent.mkdir(parents=True, exist_ok=True)
             part = path.with_suffix(".part")
             write_wav(part, sound)
@@ -48,7 +48,7 @@ class Narrator:
         with wave.open(str(path)) as f:
             return Speech(path, f.getnframes() / f.getframerate())
 
-    def _speak(self, text: str) -> np.ndarray:
+    def _speak(self, text: str, speed: float) -> np.ndarray:
         if self._model is None:
             for name, digest in FILES.items():
                 _download(self.model_folder / name, digest)
@@ -58,7 +58,7 @@ class Narrator:
         voices = [v for v in self._model.get_voices() if v[0] in "ab"]  # a: American, b: British
         if self.voice not in voices:
             raise GhostError(f'No voice called "{self.voice}". Choose one of: {", ".join(voices)}.')
-        sound, _ = self._model.create(text, voice=self.voice, speed=SPEED, lang="en-gb" if self.voice[0] == "b" else "en-us")
+        sound, _ = self._model.create(text, voice=self.voice, speed=speed, lang="en-gb" if self.voice[0] == "b" else "en-us")
         return sound
 
 

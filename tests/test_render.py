@@ -1,13 +1,13 @@
 import json
-import pickle
 import subprocess
 
 import numpy as np
 import pytest
+from PIL import Image
 
-from ghostcontroller import draw, pipeline, render, report
+from ghostcontroller import cartoon, draw, pipeline, render, report
 from ghostcontroller.games import Beat
-from ghostcontroller.render import TALL, WIDE, Scene
+from ghostcontroller.render import WIDE, Scene
 from ghostcontroller.report import Media
 from ghostcontroller.store import Store
 from ghostcontroller.voice import Narrator
@@ -24,7 +24,21 @@ def probe(path):
 def quick(monkeypatch):
     """Keep scenes to a fraction of a second. Workers get frame counts, so this reaches them."""
     monkeypatch.setattr(Scene, "seconds", lambda self: 0.5)
-    monkeypatch.setattr(Narrator, "_speak", lambda self, text: np.sin(np.arange(2400, dtype=np.float32) / 9))
+
+    def sprites(mood, folder):
+        folder.mkdir(parents=True, exist_ok=True)
+        return folder
+
+    def film(story, speech, out, still, music=None):
+        out.parent.mkdir(parents=True, exist_ok=True)
+        cmd = ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "color=s=1080x1920:d=0.2", "-f", "lavfi", "-i", "sine=d=0.2"]
+        subprocess.check_call([*cmd, "-pix_fmt", "yuv420p", str(out)])
+        Image.new("RGB", (1080, 1920)).save(still)
+
+    # test_cartoon.py covers the real ones, which need Chrome.
+    monkeypatch.setattr(cartoon, "sprites", sprites)
+    monkeypatch.setattr(cartoon, "film", film)
+    monkeypatch.setattr(Narrator, "_speak", lambda self, text, speed: np.sin(np.arange(2400, dtype=np.float32) / 9))
 
 
 def test_season_and_series_make_the_right_videos(cfg, write_season, quick, tmp_path):
@@ -70,19 +84,6 @@ def test_uploaded_video_is_never_remade(cfg, write_season, quick):
     assert store.videos[v.key].video_id == "abc"
 
 
-def test_short_stays_under_the_limit_and_in_order(cfg, write_season):
-    events = [{"type": "trade", "headline": f"Move {i}", "why": "word " * 20, "importance": 1 + i % 10} for i in range(30)]
-    s = report.load(write_season(events=events))
-    scenes = pipeline.short_scenes(Narrator(cfg), pipeline.games.get("football_gm"), s, 55)
-    assert sum(x.seconds() for x in scenes) <= 55
-    order = [int(x.beat.headline.split()[1]) for x in scenes[1:-1]]
-    assert order == sorted(order) and {9, 19, 29} <= set(order)
-
-
-def test_layouts_survive_being_sent_to_a_worker():
-    assert pickle.loads(pickle.dumps(TALL)).tall and not pickle.loads(pickle.dumps(WIDE)).tall
-
-
 def loudness(path, start, length):
     r = subprocess.run(
         ["ffmpeg", "-hide_banner", "-ss", str(start), "-t", str(length), "-i", str(path), "-af", "volumedetect", "-vn", "-f", "null", "-"],
@@ -107,24 +108,12 @@ def test_voice_is_heard_in_its_scene_and_over_music(cfg, tmp_path, with_music):
     assert abs(lengths[0] - lengths[1]) < 0.1
 
 
-def test_captions_follow_the_voice(cfg):
-    beat = Beat("TRADE", "Short headline", "one two three four five six")
-    scene = Scene(beat, speech=Narrator(cfg).say(beat.script))
-    times = render._word_times(scene, beat.why.split(), round(scene.seconds() * render.FPS))
-    spoken_until = (render.LEAD + scene.speech.seconds) * render.FPS
-    assert times == sorted(times) and times[0] > render.LEAD * render.FPS and times[-1] < spoken_until
-
-
-def test_all_text_is_on_screen_by_the_end():
-    layout = TALL
-    beat = Beat("TRADE", "A " + "very long headline " * 6, "Reason word " * 60, [("Option " * 20, i == 0) for i in range(4)])
-    beat.card = ("score", [("A", 1), ("B", 2)])
-    from PIL import Image, ImageDraw
-
-    words = render._text(ImageDraw.Draw(Image.new("RGB", layout.size)), beat, layout)
-    x, y, w, h = layout.text
-    for (wx, wy), word, font in words:
-        assert x <= wx and wx + font.getlength(word) <= x + w + 1 and y <= wy <= y + h
+def test_coach_pops_in_and_leaves(tmp_path):
+    for i in range(48):
+        Image.new("RGBA", (380, 380), "red").save(tmp_path / f"{i:03d}.png")
+    corner = (1700, 1000)
+    seen = [f.getpixel(corner) == (255, 0, 0) for f in render.frames(Scene(Beat("A", "Hi"), ghost=tmp_path), WIDE, 150)]
+    assert not seen[0] and seen[60] and not seen[-1]
 
 
 def test_clip_plays_then_holds(tmp_path):

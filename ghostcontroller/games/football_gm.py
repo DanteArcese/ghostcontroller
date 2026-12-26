@@ -1,6 +1,7 @@
 """Football GM (https://football-gm.com)."""
 
 from ..report import Event, Season
+from ..script import Line
 from . import Beat, Game
 
 # result.playoffs values -> how to say it
@@ -32,6 +33,18 @@ class FootballGM(Game):
         "fired": "FIRED",
     }
 
+    scenes = {
+        "plan": "team",
+        "trade": "trade",
+        "signing": "signing",
+        "release": "goodbye",
+        "draft_pick": "draft",
+        "re_sign": "signing",
+        "game": "lineup",
+        "standings": "scoreboard",
+        "fired": "fired",
+    }
+    moods = {"plan": "bold", "trade": "smug", "signing": "happy", "release": "worried", "draft_pick": "happy", "fired": "sad"}
     spoken = {
         "QB": "quarterback",
         "RB": "running back",
@@ -86,6 +99,29 @@ class FootballGM(Game):
         if event.type == "game" and _score(event):
             return ("score", _score(event))
         return None
+
+    def mood(self, event: Event) -> str:
+        if not event.mood and event.type == "game" and (score := _score(event)):
+            ours, theirs = score[0][1], score[1][1]
+            return "happy" if ours > theirs else "sad" if ours < theirs else "shocked"
+        return super().mood(event)
+
+    def scene(self, event: Event) -> str:
+        if event.type == "game" and _score(event):
+            return {"happy": "celebrate", "sad": "tackle"}.get(self.mood(event), "lineup")
+        return super().scene(event)
+
+    def event_lines(self, event: Event) -> list[Line]:
+        lines = super().event_lines(event)
+        if event.type == "game" and (score := _score(event)):
+            said = f"{score[0][0]} {score[0][1]}, {score[1][0]} {score[1][1]}."
+            lines.insert(1, Line("scoreboard", said, score=score, note="Final", mood=self.mood(event)))
+        return lines
+
+    def ending(self, season: Season) -> Line:
+        end = season.result["playoffs"]
+        scene = "trophy" if end == "champion" else "win" if end == "final" else "lose"
+        return Line(scene, f"{season.team} finished {self.spoken_outcome(season)}.", label=self.record(season))
 
     def result_beat(self, season: Season) -> Beat:
         finish = PLAYOFFS[season.result["playoffs"]]

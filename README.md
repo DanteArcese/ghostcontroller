@@ -4,10 +4,10 @@ Makes and posts videos for [@GhostController](https://www.youtube.com/@GhostCont
 
 The games are played in other projects. Each one writes a small report per season: what happened, why the AI did it, and any screenshots or clips. This project turns those reports into:
 
-- a **Short** for every season
-- a **full video** for every finished series, with chapters
+- a **Short** for every season, where cartoon ghosts act out what happened
+- a **full video** for every finished series, showing the real game, with the ghost popping in to react
 
-An AI voice explains each decision. Shorts also show the words on screen for people watching muted; full videos show the game with a headline and the options. Titles, descriptions and thumbnails are generated too. Videos are uploaded as private and scheduled to go public at the times you choose.
+An AI voice explains each decision. Shorts also show the words on screen for people watching muted. Titles, descriptions and thumbnails are generated too. Videos are uploaded as private and scheduled to go public at the times you choose.
 
 ## 1. Install (Mac)
 
@@ -20,7 +20,7 @@ source .venv/bin/activate
 pip install -e .
 ```
 
-You need an Apple silicon Mac on macOS 14 or newer, because the voice needs it.
+You need an Apple silicon Mac on macOS 14 or newer, which the voice needs, and [Google Chrome](https://www.google.com/chrome), which draws the cartoons in the background.
 
 Run `source .venv/bin/activate` again whenever you open a new terminal. Try it with the sample season:
 
@@ -87,6 +87,7 @@ From then on, `ghost run` does both steps: it makes anything new, then uploads a
 - **Nothing uploads twice.** `library/videos.json` records what's been posted. If an upload is interrupted, the next run checks the channel first. Keep that file.
 - **Uploaded videos aren't remade** if a report changes later. Videos not yet uploaded are.
 - **Shorts thumbnails** can only be set once YouTube finishes processing. If that takes over 10 minutes, the next `ghost upload` sets it.
+- **Funnier Shorts** come from the `script` in each season report. Without one, a Short just tells the biggest events.
 - **Voice:** change `voice` in `ghost.toml`. Videos not yet uploaded are remade with the new voice.
 - **Music:** set `music` in `ghost.toml` to a track you have the rights to, and it plays quietly under the voice.
 - **Limits:** Google allows 100 uploads per day per project. The channel itself may have a lower limit.
@@ -110,6 +111,8 @@ GAME = Chess()
 
 It's picked up automatically and works with any report whose `game` is `chess` and whose `result` has a `text`, such as `{"text": "won in 34 moves"}`. Add methods for better titles, result screens and drawn cards; `football_gm.py` shows how.
 
+Shorts for any game take place in the football stadium for now. A new set or scene goes in `ghostcontroller/assets/cartoon/stage.js` and is described in `ghostcontroller/script.py`.
+
 ## Development
 
 ```sh
@@ -117,4 +120,4 @@ pip install -e '.[dev]'
 pytest
 ```
 
-The voice is [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0), downloaded rather than stored here. The fonts (Anton and Inter) are under the SIL Open Font License; see `ghostcontroller/assets/fonts/`.
+The voice is [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0), downloaded rather than stored here. The fonts (Anton and Inter) are under the SIL Open Font License; see `ghostcontroller/assets/fonts/`. The cartoons use [three.js](https://threejs.org) (MIT).

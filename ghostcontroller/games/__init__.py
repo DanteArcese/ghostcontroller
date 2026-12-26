@@ -6,10 +6,12 @@ event types exist, how to word results, and what the titles should say.
 
 import importlib
 import pkgutil
+import re
 from dataclasses import dataclass, field
 
 from ..config import GhostError
 from ..report import Event, Media, Season
+from ..script import Line
 
 
 @dataclass
@@ -44,6 +46,8 @@ class Game:
     link = ""  # shown in descriptions
     tags: list[str] = []
     event_tags: dict[str, str] = {}  # event type -> on-screen label
+    scenes: dict[str, str] = {}  # event type -> cartoon scene, for reports without a script
+    moods: dict[str, str] = {}  # event type -> how the coach reacts
     spoken: dict[str, str] = {}  # abbreviation -> how the voice says it
 
     def problems(self, season: Season) -> list[str]:
@@ -83,6 +87,29 @@ class Game:
 
     def card(self, event: Event) -> tuple[str, list] | None:
         return None
+
+    def mood(self, event: Event) -> str:
+        return event.mood or self.moods.get(event.type, "smile")
+
+    def scene(self, event: Event) -> str:
+        return self.scenes.get(event.type, "talk")
+
+    def ending(self, season: Season) -> Line:
+        """The last line of a Short. Its scene is also the thumbnail."""
+        beat = self.result_beat(season)
+        return Line("talk", beat.script, label=self.big_text(season), mood="happy")
+
+    def event_lines(self, event: Event) -> list[Line]:
+        """A plain telling of one event, for reports without a script."""
+        tag = self.event_tags.get(event.type, event.type.replace("_", " "))
+        mood = self.mood(event)
+        lines = [Line(self.scene(event), sentence(event.headline), label=tag, mood=mood)]
+        for i, part in enumerate(re.split(r"(?<=[.!?])\s+", event.why) if event.why else []):
+            if i == 0 and event.options:
+                lines.append(Line("think", part, options=event.options))
+            else:
+                lines.append(Line("talk", part, mood=mood))
+        return lines
 
     def result_beat(self, season: Season) -> Beat:
         return Beat("SEASON RESULT", self.outcome(season), season.summary, importance=10)
