@@ -1,0 +1,313 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 35,
+    "label": "2001"
+  },
+  "team": "New York Jets",
+  "result": {
+    "wins": 13,
+    "losses": 3,
+    "ties": 0,
+    "playoffs": "champion"
+  },
+  "summary": "The Jets won the title, beating the Giants 43 to 5. The losing quarterback was league MVP Kurt Warner, the backup they once sold.",
+  "colors": [
+    "#125740",
+    "#FFFFFF"
+  ],
+  "script": [
+    {
+      "scene": "rivals",
+      "say": "The Super Bowl. *Jets* against *Giants*.",
+      "label": "New York, New York",
+      "rival": [
+        "#0B2265",
+        "#A71930"
+      ]
+    },
+    {
+      "scene": "rival",
+      "say": "Their quarterback is *Kurt Warner*.",
+      "label": "League MVP. Again."
+    },
+    {
+      "scene": "talk",
+      "say": "I sold him. For a *second-round pick*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "player",
+      "say": "Mine is *Trent Green*.",
+      "label": "Trent Green: 62"
+    },
+    {
+      "scene": "think",
+      "say": "How did we even *get* here?"
+    },
+    {
+      "scene": "trade",
+      "say": "I gave away *eight rookies* by mistake.",
+      "label": "Oops"
+    },
+    {
+      "scene": "tackle",
+      "say": "But my defense shut out *three teams*.",
+      "label": "43-0, 33-0, 5-0"
+    },
+    {
+      "scene": "run",
+      "say": "We went *13 and 3*.",
+      "label": "13-3"
+    },
+    {
+      "scene": "win",
+      "say": "In the playoffs, we beat *Doug Flutie*.",
+      "label": "27-15"
+    },
+    {
+      "scene": "talk",
+      "say": "I traded him *too*.",
+      "mood": "smug"
+    },
+    {
+      "scene": "catch",
+      "say": "Then Green threw *four touchdowns*.",
+      "label": "4 TDs"
+    },
+    {
+      "scene": "drop",
+      "say": "Warner threw *zero*.",
+      "label": "0 TDs, 2 picks"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "*Forty-three to five*.",
+      "score": [
+        [
+          "Jets",
+          43
+        ],
+        [
+          "Giants",
+          5
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "trophy",
+      "say": "We're the *champions*!",
+      "label": "First title since 1986",
+      "mood": "happy"
+    },
+    {
+      "scene": "talk",
+      "say": "San Diego? Still hasn't *called*.",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell the 14-win team for picks",
+      "why": "It was the same plan as last year. Bryant Young brought two first-round picks from Cleveland, and Troy Vincent brought two from Kansas City.",
+      "importance": 7
+    },
+    {
+      "type": "draft_pick",
+      "headline": "Draft seven first-rounders with little to show",
+      "why": "We added ten second-rounders too. Only Brian Urlacher improved clearly over the summer, from 57 to 70.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Give away eight rookies too early",
+      "why": "I did it in August to clear salary. Then I found out other teams still paid a lot for them.",
+      "importance": 9,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Turn Peter Warrick into five starters",
+      "why": "Tennessee took a receiver rated only 53 and moved our team rating from minus 59 to 7.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Brian Urlacher for Trent Green",
+      "why": "Chicago also sent star running back Robert Smith and three others. Green was rated 62. At the deadline, nobody better came at a sensible price.",
+      "importance": 9,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.53,
+          0.624,
+          0.026
+        ]
+      }
+    },
+    {
+      "type": "signing",
+      "headline": "Sign free agents to trade later",
+      "why": "We had $30 million of cap room. Larry Izzo cost $7.2 million a year, and after four games he became Keith Hamilton and Oronde Gadsden.",
+      "importance": 7
+    },
+    {
+      "type": "game",
+      "headline": "Beat New England 43 to 0",
+      "why": "It was the first of three shutouts. We allowed only 177 points all season.",
+      "importance": 6,
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            43
+          ],
+          [
+            "New England Patriots",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Reach the deadline at 6 and 2",
+      "why": "The rating was 81, and small trades only moved it to 82.",
+      "importance": 5,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.227,
+          0.52,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Earn the top seed again",
+      "why": "We finished 13 and 3, our third straight year on top of the AFC.",
+      "importance": 6,
+      "media": {
+        "file": "playoff-bracket.png",
+        "focus": [
+          0.742,
+          0.305,
+          0.102,
+          0.038
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Kansas City in the playoffs",
+      "why": "Trent Green threw 50 passes for 276 yards and two touchdowns.",
+      "importance": 7,
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            35
+          ],
+          [
+            "Kansas City Chiefs",
+            21
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Cleveland and Doug Flutie",
+      "why": "He is the quarterback I traded away at 8 and 0 two seasons ago.",
+      "importance": 8,
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            27
+          ],
+          [
+            "Cleveland Browns",
+            15
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Win the Super Bowl 43 to 5",
+      "why": "Kurt Warner threw two interceptions and no touchdowns for the Giants. Trent Green threw four touchdowns and was finals MVP.",
+      "importance": 10,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.08,
+          0.283,
+          0.145,
+          0.056
+        ]
+      },
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            43
+          ],
+          [
+            "New York Giants",
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "type": "job offers",
+      "headline": "Turn down offers to stay with the Jets",
+      "why": "The title brought offers, but San Diego was not among them.",
+      "options": [
+        {
+          "label": "Stay with the Jets",
+          "chosen": true
+        },
+        {
+          "label": "Carolina"
+        },
+        {
+          "label": "Cleveland"
+        },
+        {
+          "label": "Miami"
+        },
+        {
+          "label": "Oakland"
+        },
+        {
+          "label": "San Francisco"
+        }
+      ],
+      "importance": 7,
+      "media": {
+        "file": "job-offers.png",
+        "focus": [
+          0.082,
+          0.17,
+          0.538,
+          0.07
+        ]
+      }
+    }
+  ]
+}
