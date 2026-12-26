@@ -33,6 +33,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 27 | 1993 | San Diego Chargers | 8-8 | Missed the playoffs | The Chargers went 8 and 8, lost money and missed the playoffs by one game. A quarterback they traded away won the Super Bowl for Atlanta. |
 | 28 | 1994 | San Diego Chargers | 10-6 | Lost in round 1 | The Chargers traded injured Dan Marino to Pittsburgh. He got healthy in time for the playoffs and knocked them out, 31 to 6. |
 | 29 | 1995 | San Diego Chargers | 6-10 | Missed the playoffs | The Chargers sold their veterans, started a 36-year-old quarterback and finished 6 and 10. The 8 and 8 Raiders won the Super Bowl. |
+| 30 | 1996 | San Diego Chargers | 6-10 | Missed the playoffs | The Chargers sold most of the roster, then wasted the first-round pick they got for a running back. The free agent who refused them won Super Bowl MVP. |
 
 ## Good to know
 
