@@ -45,6 +45,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 39 | 2005 | New York Jets | 9-7 | Missed the playoffs | The Jets had the best rating in the league but got hurt over and over. They won their last five and still missed the playoffs on a tiebreaker. |
 | 40 | 2006 | New York Jets | 14-2 | **Champions** | The Jets had one running back on the whole roster, and he got hurt in the Super Bowl. A 33-year-old receiver took over, ran for three touchdowns and won it. |
 | 41 | 2007 | New York Jets | 13-3 | **Champions** | The Jets were ten points down in the fourth quarter of the Super Bowl. A backup running back they got from the other team scored twice, once from 71 yards, and won it. |
+| 42 | 2008 | New York Jets | 15-1 | **Champions** | The Jets sold the champions, paid their new quarterback less than the league minimum and went 15 and 1. He won league MVP and finals MVP, and the title was their third in a row. |
 
 ## Good to know
 
