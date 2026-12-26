@@ -1,0 +1,123 @@
+"""The `ghost` command."""
+
+import argparse
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from . import config, pipeline, report, youtube
+from .config import Config, GhostError
+from .schedule import next_free
+from .store import Store
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(prog="ghost", description="Make and post Ghost Controller videos.")
+    p.add_argument("--config", type=Path, default=Path("ghost.toml"), help="settings file (default: ghost.toml)")
+    sub = p.add_subparsers(dest="command", required=True)
+    make = sub.add_parser("make", help="make videos from new season reports")
+    up = sub.add_parser("upload", help="upload finished videos and schedule them")
+    run = sub.add_parser("run", help="make, then upload")
+    sub.add_parser("auth", help="sign in to YouTube and check the channel")
+    sub.add_parser("status", help="list every video")
+    for c in (make, run):
+        c.add_argument("--force", action="store_true", help="remake videos that are not uploaded yet")
+    make.add_argument("--folder", type=Path, help="read reports from this folder instead of the ones in ghost.toml")
+    for c in (up, run):
+        c.add_argument("--private", action="store_true", help="upload as private with no publish date")
+        c.add_argument("--limit", type=int, metavar="N", help="upload at most N videos")
+        c.add_argument("--dry-run", action="store_true", help="show what would be uploaded and when, without signing in")
+    args = p.parse_args(argv)
+    try:
+        cfg = config.load(args.config)
+        store = Store(cfg.library)
+        code = 0
+        if args.command in ("make", "run"):
+            code = do_make(cfg, store, args.force, getattr(args, "folder", None))
+        if args.command in ("upload", "run"):
+            do_upload(cfg, store, args.private, args.limit, args.dry_run)
+        if args.command == "auth":
+            youtube.check_channel(youtube.connect(cfg), cfg.handle)
+            print(f"Signed in to {cfg.handle}. You're ready to upload.")
+        if args.command == "status":
+            do_status(cfg, store)
+        return code
+    except GhostError as e:
+        print(f"Error: {e}", file=sys.stderr)
+        return 1
+    except KeyboardInterrupt:
+        print("\nStopped.", file=sys.stderr)
+        return 130
+
+
+def do_make(cfg: Config, store: Store, force: bool, folder: Path | None) -> int:
+    seasons, errors = report.find([folder] if folder else cfg.report_folders)
+    if not seasons and not errors:
+        print("No season reports found. Put them in inbox/, or add their folder to ghost.toml.")
+        return 0
+    before = {k: v.fingerprint for k, v in store.videos.items()}
+    errors += pipeline.make(cfg, store, seasons, force=force)
+    made = [v for k, v in store.videos.items() if force or before.get(k) != v.fingerprint]
+    for v in made:
+        print(f"  {v.title}\n    {store.library / v.file}")
+    if not made:
+        print("Every video is up to date.")
+    for e in errors:
+        print(e, file=sys.stderr)
+    return 1 if errors else 0
+
+
+def do_upload(cfg: Config, store: Store, private: bool, limit: int | None, dry_run: bool) -> None:
+    waiting = [v for v in store.videos.values() if v.status != "uploaded" and not v.sample]
+    waiting = waiting[:limit] if limit is not None else waiting
+    thumbs = [v for v in store.videos.values() if v.status == "uploaded" and not v.thumbnail_set]
+    if not waiting and not (thumbs and not dry_run):
+        print("Nothing to upload.")
+        return
+
+    if dry_run:
+        taken = {k: store.taken(k) for k in ("short", "long")}
+        for v in waiting:
+            when = None if private else _slot(cfg, v.kind, taken[v.kind])
+            if when:
+                taken[v.kind].add(when)
+            print(f"{v.title}\n  {_when(cfg, when)}")
+        return
+
+    yt = youtube.connect(cfg)
+    playlist = youtube.check_channel(yt, cfg.handle)
+    for v in waiting:
+        print(f"Uploading {v.title}")
+        youtube.upload(yt, store, cfg, v, playlist, lambda v=v: None if private else _slot(cfg, v.kind, store.taken(v.kind)))
+        print(f"  {v.url}  {_when(cfg, datetime.fromisoformat(v.publish_at) if v.publish_at else None)}")
+    for v in [*thumbs, *waiting]:
+        if not v.thumbnail_set:
+            print(f"Setting the thumbnail for {v.title}")
+            youtube.set_thumbnail(yt, store, v)
+
+
+def _slot(cfg: Config, kind: str, taken: set[datetime]) -> datetime:
+    times = cfg.short_times if kind == "short" else cfg.long_times
+    return next_free(times, cfg.timezone, taken, datetime.now(timezone.utc))
+
+
+def _when(cfg: Config, when: datetime | None) -> str:
+    return f"goes public {when.astimezone(ZoneInfo(cfg.timezone)):%a %b %d %Y, %H:%M %Z}" if when else "private, not scheduled"
+
+
+def do_status(cfg: Config, store: Store) -> None:
+    if not store.videos:
+        print("No videos yet.")
+    for v in store.videos.values():
+        if v.sample:
+            state = "sample, never uploaded"
+        elif v.status == "uploaded":
+            state = f"{v.url}  {_when(cfg, datetime.fromisoformat(v.publish_at) if v.publish_at else None)}"
+        else:
+            state = {"ready": "ready to upload", "uploading": "upload interrupted; run ghost upload"}[v.status]
+        print(f"{v.title}\n  {state}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

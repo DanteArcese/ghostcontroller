@@ -1,0 +1,74 @@
+"""Reads ghost.toml."""
+
+import tomllib
+from dataclasses import dataclass
+from pathlib import Path
+
+
+class GhostError(Exception):
+    """A problem the person running the tool can fix. Shown without a traceback."""
+
+
+@dataclass
+class Config:
+    root: Path
+    channel_name: str
+    handle: str
+    report_folders: list[Path]
+    timezone: str
+    short_times: list[str]
+    long_times: list[str]
+    music: Path | None
+    short_max_seconds: float
+    category_id: str
+    made_for_kids: bool
+
+    @property
+    def library(self) -> Path:
+        return self.root / "library"
+
+    @property
+    def client_secret(self) -> Path:
+        return self.root / "secrets" / "client_secret.json"
+
+    @property
+    def token(self) -> Path:
+        return self.root / "secrets" / "token.json"
+
+
+def load(path: Path) -> Config:
+    path = path.expanduser().resolve()
+    if not path.is_file():
+        raise GhostError(f"Settings file not found: {path}. Run this from the ghostcontroller folder.")
+    try:
+        raw = tomllib.loads(path.read_text(encoding="utf-8"))
+    except tomllib.TOMLDecodeError as e:
+        raise GhostError(f"{path.name} has a typo: {e}") from None
+    root = path.parent
+
+    def resolve(p: str) -> Path:
+        q = Path(p).expanduser()
+        return q if q.is_absolute() else root / q
+
+    try:
+        music = raw["video"].get("music") or ""
+        cfg = Config(
+            root=root,
+            channel_name=raw["channel"]["name"],
+            handle=raw["channel"]["handle"],
+            report_folders=[resolve(p) for p in raw["reports"]["folders"]],
+            timezone=raw["schedule"]["timezone"],
+            short_times=list(raw["schedule"]["short_times"]),
+            long_times=list(raw["schedule"]["long_times"]),
+            music=resolve(music) if music else None,
+            short_max_seconds=float(raw["video"]["short_max_seconds"]),
+            category_id=str(raw["upload"]["category_id"]),
+            made_for_kids=bool(raw["upload"]["made_for_kids"]),
+        )
+    except KeyError as e:
+        raise GhostError(f"{path.name} is missing the setting {e}.") from None
+    if cfg.music and not cfg.music.is_file():
+        raise GhostError(f"Music file not found: {cfg.music}")
+    if not 15 <= cfg.short_max_seconds <= 175:
+        raise GhostError("short_max_seconds must be between 15 and 175 (YouTube's Shorts limit is 3 minutes).")
+    return cfg

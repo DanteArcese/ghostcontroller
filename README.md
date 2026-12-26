@@ -1,0 +1,117 @@
+# Ghost Controller
+
+Makes and posts videos for [@GhostController](https://www.youtube.com/@GhostController), where AI plays video games.
+
+The games are played in other projects. Each one writes a small report per season: what happened, why the AI did it, and any screenshots or clips. This project turns those reports into:
+
+- a **Short** for every season
+- a **full video** for every finished series, with chapters
+
+Captions, titles, descriptions and thumbnails are generated. Videos are uploaded as private and scheduled to go public at the times you choose.
+
+## 1. Install (Mac)
+
+```sh
+brew install python ffmpeg
+git clone https://github.com/DanteArcese/ghostcontroller.git
+cd ghostcontroller
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e .
+```
+
+Run `source .venv/bin/activate` again whenever you open a new terminal. Try it with the sample season:
+
+```sh
+ghost make --folder examples
+open library/football_gm/gold-club
+```
+
+Sample videos can't be uploaded.
+
+## 2. Add the YouTube login file
+
+Do this once, signed in to the Google account that owns the channel.
+
+1. In [Google Cloud Console](https://console.cloud.google.com/), create a project.
+2. Search for **YouTube Data API v3** and click **Enable**.
+3. Open **Google Auth Platform** and click **Get started**. Enter an app name and your email, and choose **External**.
+4. Under **Audience**, click **Publish app**. If you leave it in "Testing", Google signs you out every 7 days.
+5. Under **Clients**, click **Create client**, choose **Desktop app**, then download the JSON.
+6. Move it into this project with exactly this name:
+
+   ```sh
+   mkdir -p secrets
+   mv ~/Downloads/client_secret_*.json secrets/client_secret.json
+   ```
+
+7. Sign in:
+
+   ```sh
+   ghost auth
+   ```
+
+   Your browser opens. Google warns that it hasn't verified the app, which is expected because it's your own: click **Advanced**, then **Go to** your app, and allow both permissions. If you're asked to pick a channel, pick Ghost Controller.
+
+`ghost auth` confirms you're on the channel named in `ghost.toml`. Uploads stop if you aren't.
+
+Git ignores everything in `secrets/`. The saved sign-in (`secrets/token.json`) can upload to your channel, so don't share it.
+
+Also verify the channel's phone number at [youtube.com/verify](https://www.youtube.com/verify). Custom thumbnails and videos over 15 minutes need it.
+
+## 3. Connect a gameplay project
+
+Give [docs/REPORT_FORMAT.md](docs/REPORT_FORMAT.md) to the project that plays the game. Then either have it write into `inbox/`, or add its folder to `folders` in `ghost.toml`.
+
+## 4. First upload
+
+```sh
+ghost make                       # make videos from new reports
+ghost status                     # see what's ready
+ghost upload --private --limit 1 # upload one video, private, not scheduled
+```
+
+Check it in [YouTube Studio](https://studio.youtube.com/). You publish or schedule that one yourself in Studio. After that, upload the rest on the schedule in `ghost.toml`:
+
+```sh
+ghost upload --dry-run           # show each video and its publish time
+ghost upload
+```
+
+From then on, `ghost run` does both steps: it makes anything new, then uploads and schedules it.
+
+## Good to know
+
+- **Nothing uploads twice.** `library/videos.json` records what's been posted. If an upload is interrupted, the next run checks the channel first. Keep that file.
+- **Uploaded videos aren't remade** if a report changes later. Videos not yet uploaded are.
+- **Shorts thumbnails** can only be set once YouTube finishes processing. If that takes over 10 minutes, the next `ghost upload` sets it.
+- **Music:** videos are silent unless you set `music` in `ghost.toml` to a track you have the rights to.
+- **Limits:** Google allows 100 uploads per day per project. The channel itself may have a lower limit.
+
+## Add another game
+
+Add one file to `ghostcontroller/games/`. The smallest version:
+
+```python
+from . import Game
+
+
+class Chess(Game):
+    key = "chess"
+    name = "Chess"
+    tags = ["ai plays chess", "chess"]
+
+
+GAME = Chess()
+```
+
+It's picked up automatically and works with any report whose `game` is `chess` and whose `result` has a `text`, such as `{"text": "won in 34 moves"}`. Add methods for better titles, result screens and drawn cards; `football_gm.py` shows how.
+
+## Development
+
+```sh
+pip install -e '.[dev]'
+pytest
+```
+
+The fonts (Anton and Inter) are under the SIL Open Font License; see `ghostcontroller/assets/fonts/`.

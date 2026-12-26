@@ -1,0 +1,26 @@
+# Ghost Controller settings. Paths are relative to this file; ~ works too.
+
+[channel]
+name = "Ghost Controller"
+# Uploads stop if the signed-in Google account is not this channel.
+handle = "@GhostController"
+
+[reports]
+# Folders to look in for season reports (season.json files, at any depth).
+# Add your gameplay projects' output folders here, e.g. "~/Projects/football-gm/ghost".
+folders = ["inbox"]
+
+[schedule]
+timezone = "America/New_York"
+# Next free slot is used for each video, in the order they were made.
+short_times = ["12:00"]          # every day
+long_times = ["Sat 11:00"]       # "HH:MM" for daily, or "Sat 11:00" for one weekday
+
+[video]
+# Optional background music you have the rights to, e.g. "music/theme.mp3".
+music = ""
+short_max_seconds = 55
+
+[upload]
+category_id = "20"               # Gaming
+made_for_kids = false

@@ -1,0 +1,198 @@
+import json
+import stat
+import subprocess
+from datetime import datetime, timezone
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+from googleapiclient.errors import HttpError
+
+from ghostcontroller import cli, youtube
+from ghostcontroller.config import GhostError
+from ghostcontroller.schedule import next_free
+from ghostcontroller.store import Store, Video
+
+UTC = timezone.utc
+
+
+class Call:
+    def __init__(self, result):
+        self.result = result
+
+    def execute(self):
+        return self.result
+
+    def next_chunk(self):
+        if isinstance(self.result, list):
+            step = self.result.pop(0)
+            if isinstance(step, Exception):
+                raise step
+            return None, step
+        return None, self.result
+
+
+class FakeYouTube:
+    def __init__(self, handle="@ghostcontroller", insert=None, recent=(), processing="succeeded"):
+        self.handle, self.insert_result, self.recent, self.processing = handle, insert or {"id": "vid1"}, recent, processing
+        self.inserted, self.thumbs = [], []
+
+    def channels(self):
+        item = {"snippet": {"customUrl": self.handle, "title": "x"}, "contentDetails": {"relatedPlaylists": {"uploads": "UU"}}}
+        return SimpleNamespace(list=lambda **k: Call({"items": [item]}))
+
+    def videos(self):
+        def insert(**k):
+            self.inserted.append(k["body"])
+            return Call(self.insert_result)
+
+        return SimpleNamespace(
+            insert=insert, list=lambda **k: Call({"items": [{"processingDetails": {"processingStatus": self.processing}}]})
+        )
+
+    def thumbnails(self):
+        return SimpleNamespace(set=lambda **k: (self.thumbs.append(k["videoId"]), Call({}))[1])
+
+    def playlistItems(self):
+        items = [{"snippet": {"title": t, "resourceId": {"videoId": i}}} for t, i in self.recent]
+        return SimpleNamespace(list=lambda **k: Call({"items": items}))
+
+
+def http_error(status, reason):
+    content = json.dumps({"error": {"message": "no", "errors": [{"reason": reason}]}}).encode()
+    return HttpError(SimpleNamespace(status=status, reason=reason), content)
+
+
+@pytest.fixture
+def store(cfg):
+    s = Store(cfg.library)
+    cfg.library.mkdir()
+    for n in (1, 2):
+        (cfg.library / f"{n}.mp4").write_bytes(b"video")
+        (cfg.library / f"{n}.jpg").write_bytes(b"thumb")
+        s.put(Video(f"k{n}", "short", f"Title {n}", "d", ["t"], f"{n}.mp4", f"{n}.jpg", "f"))
+    return s
+
+
+def send(yt, store, cfg, key="k1", when=None):
+    youtube.upload(yt, store, cfg, store.videos[key], "UU", lambda: when, sleep=lambda s: None)
+
+
+def test_scheduled_uploads_take_the_next_free_slots(cfg, store, monkeypatch):
+    yt = FakeYouTube()
+    monkeypatch.setattr(youtube, "connect", lambda c: yt)
+    cli.do_upload(cfg, store, private=False, limit=None, dry_run=False)
+    assert [b["status"]["privacyStatus"] for b in yt.inserted] == ["private", "private"]
+    times = [b["status"]["publishAt"] for b in yt.inserted]
+    assert len(set(times)) == 2 and times == sorted(times)
+    saved = Store(cfg.library).videos.values()
+    assert all(v.status == "uploaded" and v.thumbnail_set for v in saved)
+    cli.do_upload(cfg, store, private=False, limit=None, dry_run=False)
+    assert len(yt.inserted) == 2
+
+
+def test_private_upload_has_no_publish_date(cfg, store):
+    yt = FakeYouTube()
+    send(yt, store, cfg)
+    assert yt.inserted[0]["status"]["privacyStatus"] == "private" and "publishAt" not in yt.inserted[0]["status"]
+
+
+def test_wrong_channel_is_refused():
+    with pytest.raises(GhostError, match="ghost.toml says"):
+        youtube.check_channel(FakeYouTube("@someoneelse"), "@GhostController")
+
+
+def test_interrupted_upload_is_found_not_repeated(cfg, store):
+    store.videos["k1"].status = "uploading"
+    yt = FakeYouTube(recent=[("Title 1", "old")])
+    send(yt, store, cfg)
+    assert not yt.inserted and store.videos["k1"].video_id == "old"
+
+
+def test_dropped_connection_is_retried(cfg, store):
+    send(FakeYouTube(insert=[ConnectionError(), http_error(503, "x"), {"id": "ok"}]), store, cfg)
+    assert store.videos["k1"].video_id == "ok"
+
+
+def test_quota_error_leaves_the_video_ready(cfg, store):
+    with pytest.raises(GhostError, match="quota"):
+        send(FakeYouTube(insert=[http_error(403, "quotaExceeded")]), store, cfg, when=datetime.now(UTC))
+    v = Store(cfg.library).videos["k1"]
+    assert v.status == "ready" and not v.publish_at
+
+
+def test_sample_videos_cannot_be_uploaded(cfg, store):
+    store.videos["k1"].sample = True
+    with pytest.raises(GhostError, match="sample"):
+        send(FakeYouTube(), store, cfg)
+
+
+def test_thumbnail_waits_for_processing(cfg, store):
+    yt = FakeYouTube(processing="processing")
+    store.videos["k1"].video_id = "v"
+    assert not youtube.set_thumbnail(yt, store, store.videos["k1"], wait=30, sleep=lambda s: None)
+    assert not yt.thumbs
+
+
+def test_slots_follow_local_time_across_daylight_saving():
+    now = datetime(2027, 3, 13, 18, 0, tzinfo=UTC)  # clocks change on March 14
+    first = next_free(["12:00"], "America/New_York", set(), now)
+    assert first == datetime(2027, 3, 14, 16, 0, tzinfo=UTC)
+    assert next_free(["12:00"], "America/New_York", {first}, now) == datetime(2027, 3, 15, 16, 0, tzinfo=UTC)
+    assert next_free(["Sat 11:00"], "America/New_York", set(), now) == datetime(2027, 3, 20, 15, 0, tzinfo=UTC)
+
+
+@pytest.mark.parametrize("slot", ["noon", "Someday 11:00", "25:00"])
+def test_bad_slots(slot):
+    with pytest.raises(GhostError, match="should look like"):
+        next_free([slot], "America/New_York", set(), datetime.now(UTC))
+
+
+def test_login_file_checks(tmp_path):
+    f = tmp_path / "client_secret.json"
+    with pytest.raises(GhostError, match="not found"):
+        youtube.check_client_file(f)
+    f.write_text('{"web": {}}')
+    with pytest.raises(GhostError, match="Desktop app"):
+        youtube.check_client_file(f)
+
+
+def test_token_is_private(tmp_path):
+    youtube._write_private(tmp_path / "s" / "token.json", "{}")
+    assert stat.S_IMODE((tmp_path / "s" / "token.json").stat().st_mode) == 0o600
+
+
+@pytest.mark.parametrize(
+    "path", ["secrets/client_secret.json", "secrets/token.json", "client_secret_123.apps.googleusercontent.com.json", "token.json"]
+)
+def test_git_ignores_login_files(path):
+    root = Path(__file__).parents[1]
+    assert subprocess.run(["git", "check-ignore", "-q", path], cwd=root).returncode == 0
+
+
+def test_requests_are_valid_for_the_real_google_client(cfg, store):
+    """Runs the real client library against canned responses, so wrong names or fields fail."""
+    from googleapiclient.discovery import build
+    from googleapiclient.http import HttpMockSequence
+
+    channel = {"items": [{"snippet": {"customUrl": "@ghostcontroller"}, "contentDetails": {"relatedPlaylists": {"uploads": "UU"}}}]}
+    http = HttpMockSequence(
+        [
+            ({"status": "200"}, json.dumps(channel)),
+            ({"status": "200"}, '{"items": []}'),
+            ({"status": "200", "location": "https://upload.example/1"}, ""),
+            ({"status": "200"}, '{"id": "real1"}'),
+            ({"status": "200"}, '{"items": [{"processingDetails": {"processingStatus": "succeeded"}}]}'),
+            ({"status": "200"}, "{}"),
+        ]
+    )
+    yt = build("youtube", "v3", http=http, static_discovery=True)
+    playlist = youtube.check_channel(yt, cfg.handle)
+    v = store.videos["k1"]
+    v.status = "uploading"
+    youtube.upload(yt, store, cfg, v, playlist, lambda: datetime(2027, 1, 2, 17, tzinfo=UTC))
+    assert v.video_id == "real1" and youtube.set_thumbnail(yt, store, v)
+    uri, method, sent, _ = http.request_sequence[2]
+    sent = json.loads(sent)
+    assert method == "POST" and "uploadType=resumable" in uri and "part=snippet%2Cstatus" in uri
+    assert sent["status"]["publishAt"] == "2027-01-02T17:00:00Z" and sent["status"]["privacyStatus"] == "private"

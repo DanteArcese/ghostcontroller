@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ghostcontroller"
+version = "0.1.0"
+description = "Turns AI gameplay reports into captioned YouTube videos and posts them on a schedule."
+requires-python = ">=3.11"
+dependencies = [
+  "pillow>=11",
+  "google-api-python-client>=2.150",
+  "google-auth-oauthlib>=1.2",
+  "tzdata",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+ghost = "ghostcontroller.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ghostcontroller*"]
+
+[tool.setuptools.package-data]
+ghostcontroller = ["assets/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "sample": true,
+  "game": "football_gm",
+  "series": { "id": "gold-club", "title": "Atlanta Gold Club", "final": true },
+  "season": { "number": 2, "label": "2027" },
+  "team": "Atlanta Gold Club",
+  "result": { "wins": 14, "losses": 3, "playoffs": "champion" },
+  "summary": "Made-up season with no screenshots, to show what the videos look like from text alone.",
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade a first-round pick for a quarterback",
+      "why": "The passing game managed 70 yards on opening day last year. A pick at the end of round one is worth less than a starter today.",
+      "options": [
+        { "label": "Send the 2027 1st for a 71-rated QB", "chosen": true },
+        { "label": "Draft a QB and wait two years" },
+        { "label": "Keep the current starter" }
+      ],
+      "importance": 9
+    },
+    {
+      "type": "release",
+      "headline": "Cut last year's bargain receiver",
+      "why": "He turned 37 and his contract is up. The roster spot goes to a rookie on a cheaper deal.",
+      "importance": 4
+    },
+    {
+      "type": "game",
+      "headline": "Champions at last",
+      "why": "The defense forced three turnovers and the new quarterback did not throw an interception.",
+      "importance": 10,
+      "data": { "score": [["Atlanta Gold Club", 27], ["Kansas City Sauce", 20]] }
+    }
+  ]
+}

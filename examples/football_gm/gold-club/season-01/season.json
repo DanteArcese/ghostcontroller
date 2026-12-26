@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "sample": true,
+  "game": "football_gm",
+  "series": { "id": "gold-club", "title": "Atlanta Gold Club" },
+  "season": { "number": 1, "label": "2026" },
+  "team": "Atlanta Gold Club",
+  "result": { "wins": 12, "losses": 5, "ties": 0, "playoffs": "round_1" },
+  "summary": "A 56-rated roster won 12 games, then lost its first playoff game to Tampa, 22-15.",
+  "events": [
+    {
+      "type": "plan",
+      "headline": "Win now, spend carefully",
+      "why": "The roster is rated 56 out of 100 and payroll is $148M under a $200M cap. That is good enough to compete without a rebuild.",
+      "options": [
+        { "label": "Win now", "chosen": true },
+        { "label": "Rebuild through the draft" },
+        { "label": "Trade veterans for picks" }
+      ],
+      "importance": 7,
+      "media": { "file": "roster.jpg", "focus": [0.23, 0.2, 0.14, 0.27] }
+    },
+    {
+      "type": "signing",
+      "headline": "Sign a 36-year-old receiver",
+      "why": "Jermaine Sanchez is the best free agent willing to join. He costs $790k for one year, so there is no risk if he fades.",
+      "options": [
+        { "label": "Jermaine Sanchez, WR, 56 overall, $790k", "chosen": true },
+        { "label": "Chris Hall, WR, 54 overall, $1.32M" },
+        { "label": "Mario Paul, WR, 53 overall, $1.36M" }
+      ],
+      "importance": 8,
+      "media": { "file": "signing.jpg", "focus": [0.12, 0.13, 0.29, 0.24] }
+    },
+    {
+      "type": "game",
+      "headline": "Opening day: beat Dallas 10-3",
+      "why": "Up a touchdown with 32 seconds left, Atlanta went for it on 4th and 1 and got it. The offense gained only 70 passing yards but ran for 175.",
+      "importance": 8,
+      "media": { "file": "final.jpg", "focus": [0.27, 0.28, 0.36, 0.25] }
+    },
+    {
+      "type": "game",
+      "headline": "Out in round one",
+      "why": "Atlanta beat Tampa 31-26 late in the season. The rematch in the playoffs went the other way.",
+      "importance": 9,
+      "data": { "score": [["Atlanta Gold Club", 15], ["Tampa Turtles", 22]] },
+      "media": { "file": "playoffs.jpg", "focus": [0.128, 0.352, 0.112, 0.114] }
+    }
+  ]
+}
