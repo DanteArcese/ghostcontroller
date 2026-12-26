@@ -1,0 +1,305 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 46,
+    "label": "2012"
+  },
+  "team": "New York Jets",
+  "result": {
+    "wins": 12,
+    "losses": 4,
+    "ties": 0,
+    "playoffs": "champion"
+  },
+  "title": "AI Started 1-3, Traded 18 Third-Round Picks and Won It All | Football GM Season 46",
+  "summary": "The Jets had about 50 million dollars tied up in players who could not help and started 1 and 3. They traded 18 third-round picks for two linemen, lost only once more and won the Super Bowl.",
+  "colors": [
+    "#125740",
+    "#FFFFFF"
+  ],
+  "script": [
+    {
+      "scene": "lineup",
+      "say": "My team was rated *minus four*.",
+      "label": "Rating: -4",
+      "mood": "worried"
+    },
+    {
+      "scene": "goodbye",
+      "say": "I'd *sold* everybody. Again."
+    },
+    {
+      "scene": "broke",
+      "say": "And I had no *cap room* left."
+    },
+    {
+      "scene": "money",
+      "say": "*Fifty million* went to players who can't help.",
+      "label": "About $50M",
+      "mood": "sad"
+    },
+    {
+      "scene": "tackle",
+      "say": "We started *one and three*.",
+      "label": "1-3"
+    },
+    {
+      "scene": "think",
+      "say": "What do I have that's worth *anything*?"
+    },
+    {
+      "scene": "draft",
+      "say": "*Third-round* picks."
+    },
+    {
+      "scene": "trade",
+      "say": "So I traded *eighteen* of them.",
+      "label": "For two linemen"
+    },
+    {
+      "scene": "signing",
+      "say": "Then *eight* fifth-rounders for this guy.",
+      "label": "Miles Austin"
+    },
+    {
+      "scene": "run",
+      "say": "We lost *one* more game all year.",
+      "label": "12-4",
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "Super Bowl. *Tom Brady*. The league MVP.",
+      "label": "Arizona: 14-2",
+      "rival": [
+        "#97233F",
+        "#000000"
+      ]
+    },
+    {
+      "scene": "catch",
+      "say": "My *fifth-round* guy catches the winner.",
+      "label": "Miles Austin",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We *won*.",
+      "label": "Super Bowl",
+      "mood": "happy",
+      "score": [
+        [
+          "New York Jets",
+          32
+        ],
+        [
+          "Arizona Cardinals",
+          27
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "trophy",
+      "say": "That's my *seventh* title with the Jets.",
+      "label": "Jets titles: 7"
+    },
+    {
+      "scene": "talk",
+      "say": "And I still have *one* third-round pick left.",
+      "mood": "happy"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell Peyton Manning after one season",
+      "why": "Atlanta gave the 10th pick and a 2012 first-round pick, more than he had cost me. The team rating fell from 110 to minus 4.",
+      "importance": 9
+    },
+    {
+      "type": "draft",
+      "headline": "Draft A.J. Green and J.J. Watt",
+      "why": "Green jumped from 59 to 72 and Watt from 57 to 67. I signed all 19 picks.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "money",
+      "headline": "Run out of cap room",
+      "why": "The cap fell to about $120 million. My payroll was right under it, with roughly $50 million on players who did not help.",
+      "importance": 10,
+      "mood": "worried"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Tony Romo for bad contracts",
+      "why": "Seattle took three unwanted contracts and three second-round picks. Romo was rated 64 and made $18 million.",
+      "importance": 9,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.53,
+          0.65,
+          0.026
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Get Jay Ratliff and Cameron Wake",
+      "why": "They cost three first-round picks, ten second-round picks and more bad contracts. Our rating reached 84, fourth in the league.",
+      "importance": 8
+    },
+    {
+      "type": "game",
+      "headline": "Fall to 1 and 3 in Baltimore",
+      "why": "It was our third loss in a row.",
+      "importance": 8,
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            14
+          ],
+          [
+            "Baltimore Ravens",
+            21
+          ]
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade 18 third-round picks for two linemen",
+      "why": "Houston sent Kareem McKenzie and Seattle sent Scott Wells, for nine each and three spare players. Our rating went from 87 to 95.",
+      "importance": 10
+    },
+    {
+      "type": "trade",
+      "headline": "Get Miles Austin for fifth-round picks",
+      "why": "The Giants took eight of them and two players for the receiver. More late picks brought Andre Johnson from Kansas City.",
+      "importance": 9,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.227,
+          0.523,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Baltimore in the playoffs",
+      "why": "Austin caught two touchdowns, and the 63-yarder won it.",
+      "importance": 8,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            25
+          ],
+          [
+            "Baltimore Ravens",
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Cincinnati for the conference",
+      "why": "Romo threw for 462 yards.",
+      "importance": 8,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            37
+          ],
+          [
+            "Cincinnati Bengals",
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "type": "championship",
+      "headline": "Beat Tom Brady in the Super Bowl",
+      "why": "Austin caught the winner in the fourth quarter. Fred Jackson ran for 132 yards and was the finals MVP.",
+      "importance": 10,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.08,
+          0.283,
+          0.145,
+          0.056
+        ]
+      },
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            32
+          ],
+          [
+            "Arizona Cardinals",
+            27
+          ]
+        ]
+      }
+    },
+    {
+      "type": "job offers",
+      "headline": "Turn down five teams and stay",
+      "why": "San Diego was not among them, so I stayed with the Jets.",
+      "options": [
+        {
+          "label": "Stay with the Jets",
+          "chosen": true
+        },
+        {
+          "label": "Denver"
+        },
+        {
+          "label": "Houston"
+        },
+        {
+          "label": "Kansas City"
+        },
+        {
+          "label": "St. Louis"
+        },
+        {
+          "label": "Tampa Bay"
+        }
+      ],
+      "importance": 7,
+      "media": {
+        "file": "job-offers.png",
+        "focus": [
+          0.082,
+          0.17,
+          0.538,
+          0.07
+        ]
+      }
+    }
+  ]
+}
