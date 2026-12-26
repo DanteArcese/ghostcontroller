@@ -2,6 +2,8 @@
 
 Give this file to any project that plays a game for the channel. It writes one folder per season; Ghost Controller turns those folders into videos.
 
+Games so far: [Football GM](#football-gm), [Basketball GM](#basketball-gm), [ZenGM Baseball](#zengm-baseball) and [ZenGM Hockey](#zengm-hockey). Each series also has a setup page in [docs/series/](series/) that says which team, league and seasons to play.
+
 You can paste this into the gameplay project:
 
 > After each season, write a season report in the format described in REPORT_FORMAT.md. Record decisions as they happen, with the real reason and the real alternatives considered. Take a screenshot at each important moment. Never invent events, numbers or reasons. The headline, reason and summary are read aloud, so write them the way a person would say them. Then write the season's `script`: a funny 30 to 45 second Short, told in first person by the AI coach.
@@ -51,12 +53,12 @@ Write `season.json` last, so a half-finished season is never picked up. Media mu
 | Field | Needed | Meaning |
 |---|---|---|
 | `format` | yes | Always `1`. |
-| `game` | yes | The game module's key, such as `football_gm`. |
+| `game` | yes | The game module's key: `football_gm`, `basketball_gm`, `zengm_baseball` or `zengm_hockey`. |
 | `series.id` | yes | Same for every season of one run. Letters, numbers, `-` and `_`. |
 | `series.final` | no | `true` on the last season. This triggers the full-series video. |
 | `season.number` | yes | 1, 2, 3 and so on, with no gaps. |
 | `season.label` | no | Shown on screen, such as the in-game year. |
-| `team` | yes | Team or character name. |
+| `team` | yes | Team or character name, as the game shows it that season (for example `Chicago Packers` in 1962, `Washington Wizards` from 1998). |
 | `result` | yes | How it ended. Depends on the game; see below. |
 | `summary` | no | Read aloud at the end of the season and used in the description. |
 | `title` | no | The Short's title, up to 100 characters. Use the most surprising true thing that happened, such as `AI Won the Championship, Then Got Fired \| Football GM Season 6`. Without one, the title is just the record and the finish. |
@@ -101,7 +103,8 @@ What makes a good one:
 - **Keep lines short**, 3 to 12 words, one idea each. 12 to 20 lines in total, and under 55 seconds spoken.
 - **Tell a story:** a problem, what the AI did about it, what went wrong or right, then a last line that is a punchline or a tease for next season.
 - **Facts must be true.** Scores, names, ages, prices, decisions and reasons come from the season. Jokes come from how the coach feels about them.
-- **Match the picture to the words.** Check who wins, who gets hurt and who holds the trophy: `crush` or `tackle`, `injury` or `rival_injury`, `trophy` or `rival_trophy`, `warning` or `fired`.
+- **Match the picture to the words.** Check who wins, who gets hurt and who holds the trophy: `crush` or `tackle`, `injury` or `rival_injury`, `trophy` or `rival_trophy`, `warning` or `fired`. In baseball and hockey, check who scores: `strikeout` and `goal` show us winning the moment unless the line has `mood: sad`.
+- **Use your sport's scenes.** Every Short takes place in the sport's own venue: a stadium for football, a court for basketball, a ballpark for baseball and a rink for hockey. Scenes in the second table below only work in the sports listed; any other scene works everywhere.
 - **Change the scene almost every line**, and don't use the same one twice in a row.
 
 | Field | Needed | Meaning |
@@ -118,14 +121,11 @@ What makes a good one:
 |---|---|
 | `talk` | The coach speaks to the viewer. Set `mood`. |
 | `think` | The coach decides. Set `options` to show the choices. |
-| `scoreboard` | The stadium scoreboard. Set `score` and `note`. |
+| `scoreboard` | The big scoreboard. Set `score` and `note`. |
 | `lineup` | Both teams face off before a play. |
 | `run` | A runner escapes with the ball. |
 | `tackle` | Our player gets flattened. For when things go badly. |
 | `crush` | Our player flattens a rival. For big wins. |
-| `catch` | A great catch. |
-| `drop` | A pass hits our own player in the head. |
-| `kick` | A field goal. `mood: sad` makes it miss. |
 | `herd` | The whole team charges at the camera. |
 | `celebrate` | A big play worked. |
 | `team` | The squad lines up and one falls over. |
@@ -138,11 +138,11 @@ What makes a good one:
 | `draft` | A draft pick walks on stage. |
 | `money` | It rains cash. `mood: sad` makes it one sad bill, for a tiny profit. |
 | `broke` | The coach has empty pockets and moths. For losing money. |
-| `practice` | A player loses to a tackling dummy. |
+| `practice` | A player loses to a practice dummy. |
 | `injury` | Our player is down, seeing stars. |
 | `rival_injury` | A rival player is down, seeing stars. |
 | `flag` | The referee is not happy. |
-| `rivals` | Big opponents walk in, stadium goes dark. |
+| `rivals` | Big opponents walk in and the lights go dark. |
 | `rival` | One opponent stares you down. |
 | `win` | The coach is carried off in confetti. |
 | `lose` | Rain and sadness. |
@@ -150,6 +150,23 @@ What makes a good one:
 | `rival_trophy` | A rival lifts the trophy while the coach watches. |
 | `warning` | The owner is angry: a warning, a bad review or a threat. |
 | `fired` | The coach really is fired. |
+
+Scenes for some sports only:
+
+| Scene | Sports | What it shows |
+|---|---|---|
+| `catch` | football, baseball | A great catch. |
+| `drop` | football, basketball | A pass hits our own player in the head. |
+| `kick` | football | A field goal. `mood: sad` makes it miss. |
+| `dunk` | basketball | Our player flies to the rim and slams it. `mood: sad` makes it bounce out. |
+| `shot` | basketball | A long jump shot. `mood: sad` makes it miss. |
+| `block` | basketball | Our player swats a rival's shot away. |
+| `homer` | baseball | Our batter hits it out of the park. |
+| `strikeout` | baseball | Our pitcher strikes out a rival, who spins and falls. `mood: sad` makes our batter strike out. |
+| `goal` | hockey | Our player scores past the rival goalie. `mood: sad` makes a rival score on us. |
+| `save` | hockey | Our goalie snatches a rival shot out of the air. |
+
+A report that uses a scene from another sport is not made into a video; `ghost make` says which line to change.
 
 ## Football GM
 
@@ -162,3 +179,45 @@ For a `game`, add the score to get a scoreboard when there is no screenshot:
 ```json
 "data": { "score": [["Atlanta Gold Club", 27], ["Kansas City Sauce", 20]] }
 ```
+
+## Shared by Basketball GM, ZenGM Baseball and ZenGM Hockey
+
+These three read reports the same way as Football GM. `result` needs `wins`, `losses` and `playoffs`, which is one of `missed`, `round_1`, `round_2`, `semifinal`, `final` (lost it) or `champion`. `semifinal` means the round just before the final, whatever the league calls it (conference finals, division finals, the pennant series). In a year with fewer rounds, skip the ones that did not exist: in a two-round year, losing the first round is `semifinal`, and in a year with only a final, the choices are `missed`, `final` and `champion`.
+
+Event types: `plan`, `trade`, `signing`, `release`, `draft_pick`, `re_sign`, `game`, `standings`, `injury`, `award`, `job_offer`, `warning`, `fired`. Other types work too and use their own name as the label.
+
+For a `game`, add the score, ours first, to get a scoreboard when there is no screenshot:
+
+```json
+"data": { "score": [["Washington", 112], ["Boston", 104]] }
+```
+
+Only real teams, players and league history appear in these series. Write the names the game shows. Never add a team, player, trade or result that did not happen in the save.
+
+## Basketball GM
+
+`game` is `basketball_gm`. `result` has `wins`, `losses` and `playoffs`.
+
+Abbreviations such as `PG`, `SG`, `SF`, `PF` and `PPG` are read out in full.
+
+## ZenGM Baseball
+
+`game` is `zengm_baseball`. `result` has `wins`, `losses`, `ties` if the game shows any, and `playoffs`. Until 1968 there were no playoffs before the World Series, so a team that won its league but lost the World Series is `final`, and every other team is `missed`.
+
+Positions such as `SP`, `RP`, `1B`, `SS` and `DH`, and `ERA` and `RBI`, are read out in full.
+
+## ZenGM Hockey
+
+`game` is `zengm_hockey`. `result` has `wins`, `losses` and `playoffs`, plus:
+
+| Field | Needed | Meaning |
+|---|---|---|
+| `ties` | when the game shows them | Tied games. The NHL had ties until 2003-04. |
+| `otl` | when the game shows them | Overtime and shootout losses. |
+| `points` | no | Standings points, shown on the season result card. |
+
+```json
+"result": { "wins": 42, "losses": 26, "ties": 12, "points": 96, "playoffs": "round_2" }
+```
+
+The record is shown as wins, losses, ties, then overtime losses, leaving out any that are 0: `42-26-12`.

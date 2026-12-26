@@ -49,7 +49,7 @@ def short_story(voice: Narrator, game: Game, season: Season, limit: float) -> tu
                 left -= seconds
         lines = [opening, *(x for _, told in sorted(chosen, key=lambda pair: pair[0]) for x in told), ending]
         speech, _ = speak(lines)
-    return Story(season.team, lines, thumb=ending, colors=season.colors, number=season.number), speech
+    return Story(season.team, lines, thumb=ending, colors=season.colors, number=season.number, sport=game.sport), speech
 
 
 def long_scenes(voice: Narrator, game: Game, seasons: list[Season]) -> tuple[list[Scene], list[int]]:
@@ -119,19 +119,26 @@ def fit_tags(tags: list[str]) -> list[str]:
     return out
 
 
-def make(cfg: Config, store: Store, seasons: list[Season], *, force: bool = False) -> list[str]:
-    """Render every video that is missing or out of date. Returns problems found."""
-    voice = Narrator(cfg)
+def check(seasons: list[Season]) -> tuple[list[str], list[Season]]:
+    """What each game says is wrong with its reports, and the reports that are fine."""
     problems, good = [], []
     for s in seasons:
         try:
-            wrong = games.get(s.game).problems(s)
+            game = games.get(s.game)
+            wrong = game.problems(s) + game.scene_problems(s)
         except GhostError as e:
             wrong = [str(e)]
         if wrong:
             problems.append(f"{s.path} needs fixing:\n" + "\n".join(f"  - {p}" for p in wrong))
         else:
             good.append(s)
+    return problems, good
+
+
+def make(cfg: Config, store: Store, seasons: list[Season], *, force: bool = False) -> list[str]:
+    """Render every video that is missing or out of date. Returns problems found."""
+    voice = Narrator(cfg)
+    problems, good = check(seasons)
 
     for s in good:
         _retitle(cfg, store, s)

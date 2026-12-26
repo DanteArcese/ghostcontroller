@@ -38,6 +38,10 @@ class Story:
     thumb: Line
     colors: tuple[str, str] | None = None
     number: int = 1
+    sport: str = "football"  # the venue: a stadium, court, ballpark or rink
+
+
+INDOORS = {"basketball", "hockey"}
 
 
 def team_colors(name: str) -> tuple[str, str]:
@@ -128,7 +132,8 @@ def plan(story: Story, speech: list[Speech]) -> tuple[dict, np.ndarray]:
     spec = {
         "name": story.name.upper(),
         "colors": ours,
-        "sky": ("day", "sunset", "night")[(story.number - 1) % 3],
+        "sport": story.sport,
+        "sky": "arena" if story.sport in INDOORS else ("day", "sunset", "night")[(story.number - 1) % 3],
         "seconds": start,
         "lines": lines,
         "thumb": {**entry(story.thumb, story.number * 2), "start": 0, "dur": 2, "words": []},

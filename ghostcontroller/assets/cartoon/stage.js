@@ -93,8 +93,12 @@ function sign(text, w, h, ink, paper, parent, at) {
 }
 
 // ---------- stadium ----------
+// One stadium; the floor and what stands on it change with the sport (spec.sport).
 const world = new T.Group();
 S.add(world);
+const venues = { football: new T.Group(), basketball: new T.Group(), baseball: new T.Group(), hockey: new T.Group() };
+for (const v of Object.values(venues)) world.add(v);
+let sport = "football";
 const turf = canvasTexture(1024, 2048, (g, w, h) => {
   for (let i = 0; i < 20; i++) {
     g.fillStyle = i % 2 ? "#2f9a3c" : "#278a34";
@@ -106,8 +110,9 @@ const turf = canvasTexture(1024, 2048, (g, w, h) => {
   g.fillRect(36, 0, 8, h);
   g.fillRect(w - 44, 0, 8, h);
 });
-mesh(new T.PlaneGeometry(50, 100), new T.MeshStandardMaterial({ map: turf, roughness: 1 }), [0, 0, 0], world, false).rotation.x = -PI / 2;
-mesh(new T.PlaneGeometry(300, 300), mat(0x1d5c28), [0, -0.05, 0], world, false).rotation.x = -PI / 2;
+mesh(new T.PlaneGeometry(50, 100), new T.MeshStandardMaterial({ map: turf, roughness: 1 }), [0, 0, 0], venues.football, false).rotation.x = -PI / 2;
+const groundMat = mat(0x1d5c28);
+mesh(new T.PlaneGeometry(300, 300), groundMat, [0, -0.05, 0], world, false).rotation.x = -PI / 2;
 const SEATS = 5200;
 const crowd = new T.InstancedMesh(box(0.62, 0.95, 0.5), mat(0xffffff), SEATS);
 crowd.frustumCulled = false;
@@ -135,10 +140,167 @@ stand(PI, 54, 62);
 crowd.count = seats.length;
 for (const z of [-50, 50]) {
   const yellow = mat(0xffd02e);
-  mesh(new T.CylinderGeometry(0.16, 0.16, 3.2), yellow, [0, 1.6, z], world);
-  mesh(box(6, 0.22, 0.22), yellow, [0, 3.2, z], world);
-  for (const x of [-3, 3]) mesh(new T.CylinderGeometry(0.11, 0.11, 8), yellow, [x, 7.2, z], world);
+  mesh(new T.CylinderGeometry(0.16, 0.16, 3.2), yellow, [0, 1.6, z], venues.football);
+  mesh(box(6, 0.22, 0.22), yellow, [0, 3.2, z], venues.football);
+  for (const x of [-3, 3]) mesh(new T.CylinderGeometry(0.11, 0.11, 8), yellow, [x, 7.2, z], venues.football);
 }
+
+// Basketball: a court along z, hoops at both ends. The far rim is where dunks and shots go.
+const RIM = { y: 3.05, z: -12.72 };
+const court = canvasTexture(1024, 1920, (g, w, h) => {
+  const u = w / 16; // pixels per unit; the court is 16 by 30
+  for (let i = 0; i < 32; i++) {
+    g.fillStyle = ["#d9a864", "#cf9c58", "#d4a25e", "#c99552"][i % 4];
+    g.fillRect((i * w) / 32, 0, w / 32 + 1, h);
+  }
+  g.strokeStyle = WHITE;
+  g.lineWidth = 8;
+  g.strokeRect(0.65 * u, 0.65 * u, w - 1.3 * u, h - 1.3 * u);
+  g.beginPath();
+  g.moveTo(0.65 * u, h / 2);
+  g.lineTo(w - 0.65 * u, h / 2);
+  g.stroke();
+  g.beginPath();
+  g.arc(w / 2, h / 2, 1.8 * u, 0, PI * 2);
+  g.stroke();
+  for (const end of [0, 1]) {
+    const y = end ? h - 0.65 * u : 0.65 * u, dir = end ? -1 : 1;
+    g.fillStyle = "#7a2f2f";
+    g.fillRect(w / 2 - 2.45 * u, end ? y - 5.8 * u : y, 4.9 * u, 5.8 * u);
+    g.strokeRect(w / 2 - 2.45 * u, end ? y - 5.8 * u : y, 4.9 * u, 5.8 * u);
+    g.beginPath();
+    g.arc(w / 2, y + dir * 5.8 * u, 1.8 * u, 0, PI * 2);
+    g.stroke();
+    g.beginPath();
+    g.arc(w / 2, y + dir * 1.6 * u, 6.75 * u, end ? PI + 0.2 : 0.2, end ? -0.2 : PI - 0.2);
+    g.stroke();
+  }
+});
+mesh(new T.PlaneGeometry(16, 30), new T.MeshStandardMaterial({ map: court, roughness: 0.45 }), [0, 0.005, 0], venues.basketball, false).rotation.x = -PI / 2;
+function hoopModel(parent) {
+  const g = new T.Group(), steel = mat(0x3a3f4e, { metalness: 0.4, roughness: 0.4 });
+  parent.add(g);
+  mesh(box(0.25, 3.7, 0.25), steel, [0, 1.85, -1.6], g);
+  mesh(box(0.2, 0.2, 1.6), steel, [0, 3.55, -0.8], g);
+  mesh(box(1.8, 1.05, 0.06), new T.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.75, roughness: 0.2 }), [0, 3.4, 0], g);
+  mesh(box(0.6, 0.45, 0.07), new T.MeshBasicMaterial({ color: 0xd63b3b, wireframe: true }), [0, 3.25, 0.01], g, false);
+  mesh(new T.TorusGeometry(0.23, 0.025, 8, 28), mat(0xff6a1f), [0, RIM.y, 0.38], g).rotation.x = PI / 2;
+  mesh(new T.CylinderGeometry(0.23, 0.15, 0.45, 14, 3, true), new T.MeshBasicMaterial({ color: 0xffffff, wireframe: true }), [0, RIM.y - 0.24, 0.38], g, false);
+  return g;
+}
+const farHoop = hoopModel(venues.basketball);
+farHoop.position.z = RIM.z - 0.38;
+hoopModel(venues.basketball).position.z = -RIM.z + 0.38;
+venues.basketball.children.at(-1).rotation.y = PI;
+
+// Baseball: home plate at the middle, the pitcher's mound towards the far stand.
+const MOUND = -12, BASE = 24;
+const diamond = canvasTexture(2048, 2048, (g, w, h) => {
+  const u = w / 80, X = (x) => w / 2 + x * u, Y = (z) => (z + 72) * u; // 80 by 80, from z = -72 to 8
+  for (let i = 0; i < 16; i++) {
+    g.fillStyle = i % 2 ? "#2f9a3c" : "#2a8e37";
+    g.fillRect(0, (i * h) / 16, w, h / 16 + 1);
+  }
+  const d = BASE / Math.SQRT2, dirt = "#b9814f";
+  g.fillStyle = dirt;
+  g.beginPath();
+  g.arc(X(0), Y(MOUND), 22 * u, 0, PI * 2);
+  g.fill();
+  g.fillStyle = "#2f9a3c";
+  g.beginPath();
+  const inset = 2.2;
+  g.moveTo(X(0), Y(-inset * 1.4));
+  g.lineTo(X(d - inset), Y(-d));
+  g.lineTo(X(0), Y(-2 * d + inset * 1.4));
+  g.lineTo(X(-d + inset), Y(-d));
+  g.closePath();
+  g.fill();
+  g.fillStyle = dirt;
+  for (const [x, z, r] of [[0, 0, 3.6], [0, MOUND, 2.6], [d, -d, 1.6], [0, -2 * d, 1.6], [-d, -d, 1.6]]) {
+    g.beginPath();
+    g.arc(X(x), Y(z), r * u, 0, PI * 2);
+    g.fill();
+  }
+  g.strokeStyle = g.fillStyle = WHITE;
+  g.lineWidth = 7;
+  for (const s of [-1, 1]) {
+    g.beginPath();
+    g.moveTo(X(0), Y(0));
+    g.lineTo(X(s * 72), Y(-72));
+    g.stroke();
+  }
+  for (const [x, z] of [[d, -d], [0, -2 * d], [-d, -d]]) g.fillRect(X(x) - 0.45 * u, Y(z) - 0.45 * u, 0.9 * u, 0.9 * u);
+  g.beginPath();
+  g.moveTo(X(-0.45), Y(-0.45));
+  g.lineTo(X(0.45), Y(-0.45));
+  g.lineTo(X(0.45), Y(0));
+  g.lineTo(X(0), Y(0.45));
+  g.lineTo(X(-0.45), Y(0));
+  g.closePath();
+  g.fill();
+  g.lineWidth = 5;
+  for (const s of [-1, 1]) g.strokeRect(X(s * 1.05 - 0.6), Y(-1.2), 1.2 * u, 2.4 * u);
+  g.fillRect(X(-0.5), Y(MOUND) - 0.12 * u, u, 0.24 * u);
+});
+mesh(new T.PlaneGeometry(80, 80), new T.MeshStandardMaterial({ map: diamond, roughness: 1 }), [0, 0.005, -32], venues.baseball, false).rotation.x = -PI / 2;
+mesh(new T.CylinderGeometry(2.4, 2.8, 0.25, 32), mat(0xb9814f, { roughness: 1 }), [0, 0, MOUND], venues.baseball, false);
+mesh(box(80, 2.6, 0.5), mat(0x1f5a32), [0, 1.3, -53], venues.baseball, false);
+
+// Hockey: ice along z with boards around it and a goal at each end.
+const NET = -26.5;
+const ice = canvasTexture(1040, 2400, (g, w, h) => {
+  const u = w / 26, Y = (z) => (z + 30) * u; // 26 by 60
+  g.fillStyle = "#eef5fb";
+  g.fillRect(0, 0, w, h);
+  g.fillStyle = "#d63b3b";
+  g.fillRect(0, Y(0) - 0.15 * u, w, 0.3 * u);
+  for (const z of [NET, -NET]) g.fillRect(0, Y(z) - 0.05 * u, w, 0.1 * u);
+  g.fillStyle = "#2754c5";
+  for (const z of [-9, 9]) g.fillRect(0, Y(z) - 0.15 * u, w, 0.3 * u);
+  g.lineWidth = 0.1 * u;
+  g.strokeStyle = "#2754c5";
+  g.beginPath();
+  g.arc(w / 2, Y(0), 4.5 * u, 0, PI * 2);
+  g.stroke();
+  g.strokeStyle = g.fillStyle = "#d63b3b";
+  for (const z of [-20.5, 20.5])
+    for (const x of [-6.7, 6.7]) {
+      g.beginPath();
+      g.arc(w / 2 + x * u, Y(z), 4.5 * u, 0, PI * 2);
+      g.stroke();
+      g.beginPath();
+      g.arc(w / 2 + x * u, Y(z), 0.3 * u, 0, PI * 2);
+      g.fill();
+    }
+  g.fillStyle = "rgba(120,170,230,0.55)";
+  for (const z of [NET, -NET]) {
+    g.beginPath();
+    g.arc(w / 2, Y(z), 1.8 * u, z < 0 ? 0 : PI, z < 0 ? PI : 0);
+    g.fill();
+  }
+});
+mesh(new T.PlaneGeometry(26, 60), new T.MeshStandardMaterial({ map: ice, roughness: 0.15, metalness: 0.05 }), [0, 0.005, 0], venues.hockey, false).rotation.x = -PI / 2;
+{
+  const boards = mat(0xf4f3ee), kick = mat(0xffd02e), glass = new T.MeshStandardMaterial({ color: 0xcfe6ff, transparent: true, opacity: 0.18, roughness: 0.1 });
+  for (const [w, d, x, z] of [[0.3, 60, -13, 0], [0.3, 60, 13, 0], [26, 0.3, 0, -30], [26, 0.3, 0, 30]]) {
+    mesh(box(w, 1.1, d), boards, [x, 0.55, z], venues.hockey, false);
+    mesh(box(w + 0.02, 0.2, d + 0.02), kick, [x, 0.1, z], venues.hockey, false);
+    mesh(box(w, 1.8, d), glass, [x, 2, z], venues.hockey, false);
+  }
+}
+function goalModel(parent) {
+  const g = new T.Group(), red = mat(0xd63b3b), net = new T.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.8 });
+  parent.add(g);
+  for (const x of [-0.92, 0.92]) mesh(new T.CylinderGeometry(0.05, 0.05, 1.22), red, [x, 0.61, 0], g);
+  mesh(new T.CylinderGeometry(0.05, 0.05, 1.9), red, [0, 1.22, 0], g).rotation.z = PI / 2;
+  mesh(box(1.84, 1.22, 1.0, 8, 5, 4), net, [0, 0.61, -0.5], g, false);
+  return g;
+}
+goalModel(venues.hockey).position.z = NET;
+goalModel(venues.hockey).position.z = -NET;
+venues.hockey.children.at(-1).rotation.y = PI;
+const lampMat = new T.MeshStandardMaterial({ color: 0x7a1010, emissive: 0xff2a2a, emissiveIntensity: 0 });
+mesh(ball3(0.28), lampMat, [0, 3.3, NET - 3.6], venues.hockey);
 const board = new T.Group();
 board.position.set(0, 23, -66);
 world.add(board);
@@ -181,6 +343,16 @@ function showBoard(rows, note = "", noteColor = GOLD) {
 }
 
 // ---------- ghosts ----------
+const gear = [];
+// What the players wear on their heads in each sport.
+function wear(name) {
+  for (const { helmet, mask, brim, band } of gear) {
+    helmet.forEach((m, i) => (m.visible = name === "football" || name === "hockey" || (name === "baseball" && i < 2)));
+    mask.forEach((m) => (m.visible = name === "football"));
+    brim.visible = name === "baseball";
+    band.visible = name === "basketball";
+  }
+}
 const bodyShape = (() => {
   const p = [];
   for (let i = 0; i <= 14; i++) p.push(new T.Vector2(sin((i / 14) * PI / 2) * 0.72, 1.35 + cos((i / 14) * PI / 2) * 0.72));
@@ -240,10 +412,23 @@ function ghost({ skin = usSkin, main, trim, hat, num, coach, old }) {
   mouths.o.scale.set(1, 1.3, 0.4);
   mouths.grin.scale.set(1.1, 1.1, 0.5);
   if (hat) {
-    mesh(new T.SphereGeometry(0.8, 40, 24, PI / 2 + 0.85, PI * 2 - 1.7, 0, 1.95), hat, null, face);
-    mesh(new T.SphereGeometry(0.805, 40, 16, 0, PI * 2, 0, 0.98), hat, null, face);
-    mesh(new T.TorusGeometry(0.81, 0.06, 8, 40, PI * 0.66), trim, null, face).rotation.y = PI / 2;
-    for (const y of [-0.12, -0.42]) mesh(new T.TorusGeometry(0.84, 0.035, 8, 30, 1.7), mat(0xe8e8ee), [0, y, 0.08], face).rotation.set(PI / 2, 0, PI / 2 - 0.85);
+    // A helmet with a face mask for football; set by wear() for the other sports.
+    const helmet = [
+      mesh(new T.SphereGeometry(0.8, 40, 24, PI / 2 + 0.85, PI * 2 - 1.7, 0, 1.95), hat, null, face),
+      mesh(new T.SphereGeometry(0.805, 40, 16, 0, PI * 2, 0, 0.98), hat, null, face),
+    ];
+    const stripe = mesh(new T.TorusGeometry(0.81, 0.06, 8, 40, PI * 0.66), trim, null, face);
+    stripe.rotation.y = PI / 2;
+    const mask = [-0.12, -0.42].map((y) => {
+      const m = mesh(new T.TorusGeometry(0.84, 0.035, 8, 30, 1.7), mat(0xe8e8ee), [0, y, 0.08], face);
+      m.rotation.set(PI / 2, 0, PI / 2 - 0.85);
+      return m;
+    });
+    const brim = mesh(new T.CylinderGeometry(0.58, 0.58, 0.04, 28, 1, false, -PI / 2, PI), hat, [0, 0.43, 0.42], face);
+    brim.rotation.x = 0.12;
+    const band = mesh(new T.TorusGeometry(0.52, 0.06, 8, 40), trim, [0, 0.45, 0], face);
+    band.rotation.x = PI / 2;
+    gear.push({ helmet: [...helmet, stripe], mask, brim, band });
   }
   if (old) {
     const hair = mat(0xcfd3da), wood = mat(0x7a4a22);
@@ -303,8 +488,23 @@ const prop = () => {
   return g;
 };
 const ball = prop();
-mesh(ball3(0.26, 24), mat(0x8a4a22), null, ball).scale.set(1.6, 1, 1);
-mesh(box(0.32, 0.03, 0.05), mat(0xffffff), [0, 0.25, 0], ball);
+const balls = {
+  football: [mesh(ball3(0.26, 24), mat(0x8a4a22), null, ball), mesh(box(0.32, 0.03, 0.05), mat(0xffffff), [0, 0.25, 0], ball)],
+  basketball: [mesh(ball3(0.3, 24), mat(0xe8742a, { roughness: 0.8 }), null, ball)],
+  baseball: [mesh(ball3(0.17, 20), mat(0xf7f4ea), null, ball)],
+  hockey: [mesh(new T.CylinderGeometry(0.22, 0.22, 0.09, 24), mat(0x111111, { roughness: 0.4 }), null, ball)],
+};
+balls.football[0].scale.set(1.6, 1, 1);
+for (const [r, a] of [[0.302, 0], [0.302, PI / 2]]) mesh(new T.TorusGeometry(r, 0.012, 6, 32), black, null, ball).rotation.y = a;
+balls.basketball.push(...ball.children.slice(-2));
+mesh(new T.TorusGeometry(0.172, 0.012, 6, 28), mat(0xd63b3b), null, ball).rotation.x = 1.1;
+balls.baseball.push(ball.children.at(-1));
+const bat = prop();
+mesh(new T.CylinderGeometry(0.06, 0.028, 1.05, 14), mat(0xc28a4e, { roughness: 0.5 }), [0, 0.52, 0], bat);
+// A hockey stick stands on its blade. Lean it with rz < 0; ry = PI turns it to face the other way.
+const stick = prop();
+mesh(new T.CylinderGeometry(0.035, 0.035, 1.5, 10), mat(0x2b2f3d), [0, 0.75, 0], stick);
+mesh(box(0.45, 0.12, 0.05), mat(0x15171f), [-0.2, 0.06, 0], stick);
 const paper = prop();
 sign("CONTRACT", 0.95, 0.62, "#20232d", "#fffdf2", paper, [0, 0, 0]);
 const suitcase = prop();
@@ -377,7 +577,7 @@ function rain(t) {
 }
 
 // ---------- mood of the picture ----------
-const SKIES = { day: [0x8fd0f5, 1.9, 2.6, 0xfff2d8], sunset: [0xf7a873, 1.5, 2.4, 0xffc48a], night: [0x20264d, 1.0, 2.1, 0xd4dcff], gloom: [0x344a60, 0.95, 1.7, 0xb9c8ff] };
+const SKIES = { arena: [0x12141d, 1.6, 2.3, 0xfff6e8], day: [0x8fd0f5, 1.9, 2.6, 0xfff2d8], sunset: [0xf7a873, 1.5, 2.4, 0xffc48a], night: [0x20264d, 1.0, 2.1, 0xd4dcff], gloom: [0x344a60, 0.95, 1.7, 0xb9c8ff] };
 let sky = "day", excite = 0.15, shake = 0;
 function light(name) {
   const [back, h, s, c] = SKIES[name];
@@ -428,13 +628,18 @@ const scenes = {
   lineup(k, t) {
     row(us.slice(0, 5), 1.75, (i) => ({ z: 1.7, ry: PI, fx: 0.25, m: "flat", up: 0.03 * sin(t * 9 + i) }));
     row(them, 1.75, (i) => ({ z: -1.1, fx: 0.2, b: 0.45, m: "flat", up: 0.03 * sin(t * 8 + i * 2) }));
-    ball.at(0, 0.3, 0.5);
+    ball.at(0, sport === "hockey" ? 0.05 : 0.3, 0.5);
     look(lerp(8.6, 7.4, k), 1.9, lerp(3.4, 2.6, k), 0, 1, 0.2, 50);
   },
   run(k, t, v) {
     const z = lerp(-7, 2.5, k), x = v % 2 ? 1.2 * sin(k * 9) : 0, up = 0.35 * hop(t, 0, 13);
     us[v % 3].pose({ x, z, up, rx: 0.25, m: "grin", b: 0.3, l: 1, r: 0.9, rz: 0.12 * sin(t * 13) });
-    ball.at(x + 0.95, 1.05 + up, z + 0.35);
+    if (sport === "football") ball.at(x + 0.95, 1.05 + up, z + 0.35);
+    if (sport === "basketball") ball.at(x + 0.95, 0.3 + 0.75 * hop(t, 0, 10), z + 0.45);
+    if (sport === "hockey") {
+      ball.at(x + 1, 0.05, z + 0.75);
+      stick.at(x + 0.6, 0.02, z + 0.7, 0, PI, -0.55);
+    }
     row(them, 1.5, (i) => ({ z: z - 2.4 - (i % 2) * 1.2, up: 0.3 * hop(t, i, 12), rx: 0.35, l: 1.9, r: 1.9, b: 0.5, m: "o" }));
     look(1.3, 1.1, 7.2, 0, 1.3, z, 52);
     shake = 0.05;
@@ -481,6 +686,97 @@ const scenes = {
     if (good && t > 1.2) us[5].pose({ x: 1.6, z: -31, m: "grin", l: 2.6, r: 2.6, up: 0.6 * hop(t, 0, 8) });
     look(1.2, 2, -24, 0, 4.4, -50, 44);
     excite = good && t > 1.2 ? 0.9 : 0.15;
+  },
+  // ---- basketball: the far hoop's rim is at RIM ----
+  dunk(k, t, v, L) {
+    const good = L.mood !== "sad", f = ease(t / 0.55), rise = clamp((t - 0.25) / 0.5), fall = clamp((t - 1.05) / 0.25);
+    const y = t < 1.05 ? 1.55 * sin((rise * PI) / 2) : 1.55 * (1 - fall * fall);
+    const x = lerp(3.2, 0.35, f), z = lerp(-8, -12.25, f), hang = t > 0.75 && t < 1.05 && good;
+    us[(v + 1) % 7].pose({ x, y, z, ry: -0.5 + 0.5 * f, m: "grin", b: 0.35, l: t > 0.3 ? 2.7 : 0.9, r: t > 0.3 ? 2.7 : 1.4, rx: hang ? -0.15 : 0.1 });
+    them[v % 5].pose({ x: -1, z: -11.4, ry: 0.6, m: "o", b: -0.3, l: 1.6, r: 1.6, up: 0.4 * hop(t, 0, 6) * (t < 0.8) });
+    const out = clamp((t - 0.78) / 0.5);
+    if (t < 0.75) ball.at(x + 0.15, y + 2.55, z - 0.1, t * 3);
+    else if (good) ball.at(0, max(0.3, RIM.y - 0.1 - 9 * (t - 0.75) ** 2), RIM.z, t * 6);
+    else ball.at(lerp(0, 2.6, out), RIM.y + 0.3 + 1.8 * sin(out * PI), lerp(RIM.z, -10.5, out), t * 9);
+    farHoop.rotation.z = t > 0.75 ? 0.06 * sin(t * 45) * max(0, 1 - (t - 0.75) * 2) : 0;
+    look(4.8, 2.4, -6.4, 0.3, 2.4, -12.2, 50);
+    shake = t > 0.75 && t < 0.95 ? 0.08 : 0;
+    excite = t > 0.75 ? (good ? 1 : 0.1) : 0.4;
+  },
+  shot(k, t, v, L) {
+    const good = L.mood !== "sad", f = clamp((t - 0.35) / 0.8), after = clamp((t - 1.15) / 0.6);
+    const jump = 0.6 * sin(clamp((t - 0.05) / 0.45) * PI);
+    us[(v + 1) % 7].pose({ x: 0.4, y: jump, z: -4.2, ry: PI, l: 0.6, r: t < 0.5 ? 2.6 : 2.2, m: "grin", up: t > 1.2 && good ? 0.4 * hop(t, 0, 8) : 0 });
+    them[v % 5].pose({ x: -0.6, y: 0.55 * sin(clamp((t - 0.15) / 0.45) * PI), z: -6.6, m: "o", b: 0.4, l: 2.6, r: 2.6 });
+    if (t < 0.35) ball.at(0.55, 2.75 + jump, -4.4);
+    else if (f < 1) ball.at(lerp(0.55, 0, f), lerp(2.9, RIM.y + 0.1, f) + 3.2 * sin(f * PI), lerp(-4.4, RIM.z, f), t * 8);
+    else if (good) ball.at(0, max(0.3, RIM.y - 9 * (t - 1.15) ** 2 + abs(sin(after * 9)) * 0.6 * (1 - after) * (t > 1.4)), RIM.z, t * 6);
+    else ball.at(lerp(0, 1.9, after), RIM.y + 0.25 + 1.3 * sin(after * PI), lerp(RIM.z, -10.8, after), t * 9);
+    look(1.3, 2.4, 3.5, 0, 1.7, -9, 46);
+    excite = f >= 1 ? (good ? 1 : 0.05) : 0.4;
+  },
+  block(k, t, v) {
+    const hit = 0.45, up = sin(clamp((t - 0.05) / 0.6) * PI), d = clamp((t - hit) / 0.7);
+    them[v % 5].pose({ x: 0.5, y: 0.9 * up, z: -1, m: t > hit ? "o" : "flat", b: 0.3, l: 2.7, r: 2.7 });
+    us[(v + 2) % 7].pose({ x: lerp(-2.4, -0.3, ease(t / hit)), y: 1.1 * sin(clamp(t / 0.8) * PI), z: -0.2, ry: 0.4, m: "grin", b: 0.45, r: 2.9, l: 0.8, rz: -0.15 });
+    if (t < hit) ball.at(0.5, 2.95 + 0.9 * up, -0.9);
+    else ball.at(lerp(0.4, -5, d), max(0.3, 3.6 + 2.2 * sin(d * PI) - 4 * d), lerp(-0.9, 2, d), t * 12);
+    look(0.3, 1.9, 7.6, 0, 2, -0.5, 50);
+    shake = t > hit && t < hit + 0.2 ? 0.14 : 0;
+    excite = t > hit ? 0.9 : 0.3;
+  },
+  // ---- baseball: home plate at 0, the mound at MOUND ----
+  homer(k, t, v) {
+    const pitch = clamp((t - 0.1) / 0.35), hit = 0.45, f = clamp((t - hit) / 1.1), swing = clamp((t - 0.38) / 0.16);
+    them[v % 5].pose({ z: MOUND, y: 0.25, m: t > hit ? "o" : "flat", b: 0.4, r: t < 0.1 ? 2.4 : 0.4, rf: t < 0.2 ? 0 : 1.2, l: t > hit ? 1.6 : 0.3 });
+    us[v % 7].pose({ x: -0.9, z: 0.25, ry: PI / 2, m: t > hit ? "grin" : "flat", b: 0.3, l: 0.9, rf: 1.1, up: t > 1 ? 0.3 * hop(t, 0, 7) : 0 });
+    if (t < 1) bat.at(-0.55, 1.05, 0.45, 0, -PI * ease(swing), 0.6 + (PI / 2 - 0.6) * clamp(swing * 3));
+    else bat.at(0.4, 0.05, 0.9, 0, 0.5, PI / 2);
+    if (t < hit) ball.at(lerp(0.2, 0, pitch), lerp(1.7, 1.0, pitch), lerp(MOUND + 0.4, 0, pitch), t * 20);
+    else ball.at(lerp(0, 7, f), 1 + 26 * f - 8 * f * f, lerp(0, -80, f), t * 20);
+    // Follow the ball up and away, then come back to the batter's trot.
+    const follow = ease((t - hit) / 0.6) * (1 - ease((t - 1.75) / 0.5));
+    look(1.2, 1.9, 7.5, lerp(-0.6, 2, follow), lerp(1.3, 8, follow), lerp(-4, -40, follow), 50);
+    shake = t > hit && t < hit + 0.15 ? 0.1 : 0;
+    excite = t > hit + 0.3 ? 1 : 0.2;
+  },
+  strikeout(k, t, v, L) {
+    const ours = L.mood !== "sad", pitcher = ours ? us[v % 7] : them[v % 5], batter = ours ? them[v % 5] : us[(v + 3) % 7];
+    const pitch = clamp((t - 0.2) / 0.38), swing = clamp((t - 0.45) / 0.16), spin = clamp((t - 0.6) / 0.4), fall = ease((t - 0.95) / 0.3);
+    pitcher.pose({ z: MOUND, y: 0.25, ry: PI, m: t > 0.7 ? (ours ? "grin" : "smile") : "flat", b: 0.4, l: t > 0.7 ? 2.6 : 0.3, r: t < 0.2 ? 2.4 : 0.5, rf: t < 0.25 ? 0 : 1.2, up: t > 0.7 ? 0.3 * hop(t, 0, 8) : 0 });
+    batter.pose({ x: -0.9, z: 0.25, y: 0.55 * fall, ry: PI / 2, spin: spin * PI * 3, rz: 1.4 * fall, m: t > 0.6 ? "o" : "flat", b: -0.3, l: 0.9, rf: 1.1 });
+    if (t < 0.95) bat.at(-0.55, 1.05, 0.45, 0, -PI * ease(swing) - spin * PI * 3, 0.6 + (PI / 2 - 0.6) * clamp(swing * 3));
+    else bat.at(0.3, 0.05, 0.9, 0, 0.6, PI / 2);
+    if (pitch < 1) ball.at(lerp(0.3, 0.1, pitch), lerp(1.75, 0.85, pitch), lerp(MOUND + 0.5, 1.4, pitch), t * 20);
+    look(1.5, 2.6, MOUND - 7, -0.5, 1.1, -2, 30);
+    excite = t > 0.7 ? (ours ? 0.9 : 0.05) : 0.25;
+  },
+  // ---- hockey: the far goal line is at NET ----
+  goal(k, t, v, L) {
+    const ours = L.mood !== "sad", shooter = ours ? us[(v + 1) % 7] : them[v % 5], goalie = ours ? them[(v + 2) % 5] : us[(v + 4) % 7];
+    const skate = ease(t / 0.5), f = clamp((t - 0.5) / 0.22), dive = ease((t - 0.45) / 0.3);
+    const x = lerp(3.2, 1.3, skate), z = lerp(NET + 7.5, NET + 4.4, skate);
+    shooter.pose({ x, z, ry: -0.4, rx: 0.2, m: t > 0.8 ? "grin" : "flat", b: 0.35, l: t > 0.8 ? 2.6 : 0.6, r: t > 0.8 ? 2.6 : 0.6, up: t > 0.85 ? 0.35 * hop(t, 0, 8) : 0 });
+    goalie.pose({ x: 0.7 * dive, y: 0.4 * dive, z: NET + 0.55, rx: 0.15, rz: -1.1 * dive, s: 1.05, m: t > 0.75 ? "o" : "flat", b: 0.4, l: 1.3, r: 1.3 + dive });
+    if (t < 0.8) stick.at(x - 0.8, 0.02, z + lerp(0.7, -0.3, clamp((t - 0.38) / 0.12)), 0, 0, -0.55);
+    if (t < 0.5) ball.at(x - 1, 0.05, z + 0.4);
+    else ball.at(lerp(x - 1, -0.6, f), lerp(0.05, 0.95, f) - 0.6 * clamp((t - 0.75) / 0.2), lerp(z, NET - 0.7, f), t * 25);
+    lampMat.emissiveIntensity = t > 0.8 ? 2 + sin(t * 18) : 0;
+    look(2.6, 2.4, NET + 10, -0.2, 0.9, NET, 46);
+    excite = t > 0.8 ? (ours ? 1 : 0.05) : 0.4;
+  },
+  save(k, t, v) {
+    const skate = ease(t / 0.5), f = clamp((t - 0.5) / 0.25), caught = t > 0.75;
+    const x = lerp(-3.2, -1.3, skate), z = lerp(NET + 7.5, NET + 4.4, skate);
+    them[v % 5].pose({ x, z, ry: 0.4, rx: 0.2, m: caught ? "o" : "flat", b: 0.35, l: caught ? 2 : 0.6, r: caught ? 2 : 0.6 });
+    us[(v + 4) % 7].pose({ x: 0.15, z: NET + 0.55, rx: 0.15, s: 1.05, m: caught ? "grin" : "flat", b: 0.4, l: 1.3, r: lerp(1.3, 2.5, ease((t - 0.45) / 0.25)), up: t > 0.95 ? 0.15 * hop(t, 0, 6) : 0 });
+    if (t < 0.8) stick.at(x + 0.8, 0.02, z + lerp(0.7, -0.3, clamp((t - 0.38) / 0.12)), 0, PI, -0.55);
+    if (t < 0.5) ball.at(x + 1, 0.05, z + 0.4);
+    else if (!caught) ball.at(lerp(x + 1, 0.95, f), lerp(0.05, 2.1, f), lerp(z, NET + 0.7, f), t * 25);
+    else ball.at(0.95, 2.1 + (t > 0.95 ? 0.15 * hop(t, 0, 6) : 0), NET + 0.7);
+    look(-1.2, 2.4, NET + 10.5, 0.2, 1.1, NET + 1, 46);
+    shake = caught && t < 0.9 ? 0.06 : 0;
+    excite = caught ? 0.9 : 0.4;
   },
   herd(k, t) {
     const z = lerp(-9, 1, k);
@@ -761,6 +1057,8 @@ function draw(L, t) {
   shake = 0;
   light(spec.sky);
   showBoard([[spec.name]]);
+  farHoop.rotation.z = 0;
+  lampMat.emissiveIntensity = 0;
   paintTeam(themMain, themHat, themTrim, L.rival);
   themSkin.color.set(L.rival[0]).lerp(new T.Color(WHITE), 0.72);
   scenes[L.scene](t / L.dur, t, L.version >> 1, L);
@@ -775,8 +1073,14 @@ function draw(L, t) {
   R.render(S, cam);
   g2.drawImage(R.domElement, 0, 0, W, H);
 }
+const GROUND = { football: 0x1d5c28, basketball: 0x2a2320, baseball: 0x1d5c28, hockey: 0x23262f };
 window.setup = (s) => {
   spec = s;
+  sport = s.sport in venues ? s.sport : "football";
+  for (const k in venues) venues[k].visible = k === sport;
+  for (const k in balls) balls[k].forEach((m) => (m.visible = k === sport));
+  groundMat.color.set(GROUND[sport]);
+  wear(sport);
   paintTeam(usMain, usHat, usTrim, s.colors);
   wall.color.set(s.colors[0]).multiplyScalar(0.45);
   const shirts = [s.colors[0], s.colors[1], WHITE, s.colors[0], s.colors[1], "#d9d5ca"].map((c) => new T.Color(c));

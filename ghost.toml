@@ -16,6 +16,16 @@ timezone = "America/New_York"
 short_times = ["12:00"]          # every day
 long_times = ["Sat 11:00"]       # "HH:MM" for daily, or "Sat 11:00" for one weekday
 
+[series]
+# Posting order when more than one series has videos waiting: everything waiting from the
+# first series goes out before the next one starts. Series not listed come last.
+order = [
+  "football_gm/chargers-insane",   # Save the Chargers (Football GM)
+  "basketball_gm/wizards",         # Washington Wizards (Basketball GM)
+  "zengm_baseball/mets",           # New York Mets (ZenGM Baseball)
+  "zengm_hockey/stars",            # Dallas Stars (ZenGM Hockey)
+]
+
 [video]
 # Who narrates. Good ones to try: af_heart, af_bella, am_michael, am_fenrir, am_puck, bf_emma, bm_george.
 voice = "am_puck"
