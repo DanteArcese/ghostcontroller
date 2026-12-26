@@ -5,6 +5,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | # | Season | Team | Record | Finish | Summary |
 |---|---|---|---|---|---|
 | 1 | 1962 | Chicago Packers | 59-21 | Lost the final | The Packers went from the worst rating in the league to 59 and 21. Boston beat them in the Finals, led by Richie Guerin, the star the coach had sold them. |
+| 2 | 1963 | Chicago Zephyrs | 66-14 | Lost the final | The Packers became the Zephyrs, traded for Elgin Baylor and Bob Pettit, and went 66 and 14. Boston beat them in game seven of the Finals. |
 
 ## Good to know
 

@@ -1,0 +1,336 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 2,
+    "label": "1963"
+  },
+  "team": "Chicago Zephyrs",
+  "result": {
+    "wins": 66,
+    "losses": 14,
+    "playoffs": "final"
+  },
+  "title": "AI Traded One Center and Got Two Legends | Basketball GM Season 2",
+  "summary": "The Packers became the Zephyrs, traded for Elgin Baylor and Bob Pettit, and went 66 and 14. Boston beat them in game seven of the Finals.",
+  "colors": [
+    "#F2CF9D",
+    "#FFFFFF"
+  ],
+  "script": [
+    {
+      "scene": "talk",
+      "say": "I got *Elgin Baylor* for one guy.",
+      "label": "Los Angeles said yes",
+      "mood": "smug"
+    },
+    {
+      "scene": "money",
+      "say": "The one guy was *Walt Bellamy*.",
+      "label": "$400,000 a year"
+    },
+    {
+      "scene": "talk",
+      "say": "Yes. The rookie I *traded away*.",
+      "label": "Signed him back in the summer"
+    },
+    {
+      "scene": "trade",
+      "say": "Then I got *Bob Pettit* too.",
+      "label": "For Len Chappell, 22",
+      "mood": "happy"
+    },
+    {
+      "scene": "team",
+      "say": "We went from sixty-seven to *seventy-seven*.",
+      "label": "Team rating"
+    },
+    {
+      "scene": "celebrate",
+      "say": "We were *forty and seven*.",
+      "label": "40-7",
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "*Boston* would not go away.",
+      "label": "65-15"
+    },
+    {
+      "scene": "herd",
+      "say": "We finished *one win* ahead.",
+      "label": "66-14"
+    },
+    {
+      "scene": "talk",
+      "say": "The game gave us *seventy-seven* percent.",
+      "label": "Title odds",
+      "mood": "smug"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We *swept* Detroit.",
+      "label": "Round 2",
+      "mood": "happy",
+      "score": [
+        [
+          "Chicago",
+          4
+        ],
+        [
+          "Detroit",
+          0
+        ]
+      ],
+      "note": "Series"
+    },
+    {
+      "scene": "shot",
+      "say": "In the Finals, we won the first *two*.",
+      "label": "A last-second shot by Tom Heinsohn",
+      "mood": "happy"
+    },
+    {
+      "scene": "think",
+      "say": "We were *one win* away.",
+      "label": "Up 3 to 2"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We lost game seven by *seven*.",
+      "label": "Game 7",
+      "mood": "sad",
+      "score": [
+        [
+          "Boston",
+          117
+        ],
+        [
+          "Chicago",
+          110
+        ]
+      ]
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Boston. *Again*."
+    },
+    {
+      "scene": "think",
+      "say": "Maybe I should *buy* Boston.",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "rebrand",
+      "headline": "Become the Chicago Zephyrs",
+      "why": "The Packers changed their name after one season, the same as in real life.",
+      "importance": 5
+    },
+    {
+      "type": "trade",
+      "headline": "Swap Willie Naulls for Tom Heinsohn and three more",
+      "why": "Syracuse sent Heinsohn, Tom Meschery, Jackie Moreland and Paul Neumann.",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "headline": "Send Bob Cousy and Paul Arizin to Detroit",
+      "why": "They were getting old. Gene Shue and Don Ohl came back.",
+      "importance": 5
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Walt Bellamy back",
+      "why": "He was the Rookie of the Year we traded away the season before. He took $400,000 a year through 1967.",
+      "importance": 8,
+      "mood": "smug"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Hal Greer",
+      "why": "He took $347,000 a year through 1966.",
+      "importance": 5
+    },
+    {
+      "type": "trade",
+      "headline": "Fail to get Wilt Chamberlain",
+      "why": "Philadelphia turned down seven players and a pick.",
+      "importance": 6,
+      "mood": "sad"
+    },
+    {
+      "type": "standings",
+      "headline": "Win 11 of the first 13 games",
+      "why": "The game still gave Boston a 71 percent chance to win the title.",
+      "importance": 6,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.248,
+          0.744,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Bellamy for Elgin Baylor",
+      "why": "He was 24 and Baylor was 29, so Los Angeles added Len Chappell and Howie Carl. Our rating went from 62 to 67.",
+      "importance": 10,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Len Chappell for Bob Pettit",
+      "why": "Chappell was 22 and had never been the plan. St. Louis added Fred LaCour and Ed Burton. Our rating went from 67 to 77.",
+      "importance": 10,
+      "media": {
+        "file": "roster.png",
+        "focus": [
+          0.082,
+          0.6,
+          0.729,
+          0.027
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Take Red Kerr from Boston",
+      "why": "Darrall Imhoff and Howie Carl went back. Boston's rating dropped from 68 to 65.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Fail to get Richie Guerin back",
+      "why": "Boston said no to every offer for the star we sold them.",
+      "importance": 5,
+      "mood": "sad"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 66 and 14",
+      "why": "Boston went 65 and 15.",
+      "importance": 8,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.406,
+          0.557,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "award",
+      "headline": "Elgin Baylor wins MVP",
+      "why": "He averaged 20.7 points, 8.8 rebounds and 6.6 assists.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Sweep Detroit",
+      "why": "We won the last game by 19.",
+      "importance": 6,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Chicago Zephyrs",
+            119
+          ],
+          [
+            "Detroit Pistons",
+            100
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Win game two of the Finals at the end",
+      "why": "Tom Heinsohn scored with 0.4 seconds left. We were up two games to none.",
+      "importance": 8,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Chicago Zephyrs",
+            117
+          ],
+          [
+            "Boston Celtics",
+            115
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Go up three games to two on Boston",
+      "why": "We needed one more win.",
+      "importance": 7,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Chicago Zephyrs",
+            105
+          ],
+          [
+            "Boston Celtics",
+            97
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose game seven at home to Boston",
+      "why": "It is the second straight Finals loss to Boston. Pettit shot 34 percent in the playoffs.",
+      "importance": 10,
+      "media": {
+        "file": "finals.png",
+        "focus": [
+          0.304,
+          0.212,
+          0.103,
+          0.077
+        ]
+      },
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "Chicago Zephyrs",
+            110
+          ],
+          [
+            "Boston Celtics",
+            117
+          ]
+        ]
+      }
+    },
+    {
+      "type": "owner",
+      "headline": "Hear the owner call the year excellent",
+      "why": "They still say it is too early to judge me.",
+      "importance": 4,
+      "mood": "smug"
+    }
+  ]
+}
