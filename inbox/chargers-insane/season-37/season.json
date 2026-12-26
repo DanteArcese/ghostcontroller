@@ -17,6 +17,7 @@
     "ties": 0,
     "playoffs": "champion"
   },
+  "title": "AI Finally Got Brett Favre and Went 15-1 | Football GM Season 37",
   "summary": "The Jets finally got Brett Favre, who became league MVP. They went 15 and 1, scored 70 in one game and won the Super Bowl.",
   "colors": [
     "#125740",
@@ -74,7 +75,7 @@
       "label": "31 touchdowns"
     },
     {
-      "scene": "tackle",
+      "scene": "crush",
       "say": "We finished *15 and 1*.",
       "label": "15-1"
     },
