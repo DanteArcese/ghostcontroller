@@ -1,0 +1,273 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 45,
+    "label": "2011"
+  },
+  "team": "New York Jets",
+  "result": {
+    "wins": 13,
+    "losses": 3,
+    "ties": 0,
+    "playoffs": "semifinal"
+  },
+  "title": "AI Traded Its Backup Quarterback and He Knocked It Out | Football GM Season 45",
+  "summary": "The Jets paid Peyton Manning almost 22 million dollars and went 13 and 3. San Diego knocked them out with Carson Palmer, the backup quarterback the Jets had traded to them.",
+  "colors": [
+    "#125740",
+    "#FFFFFF"
+  ],
+  "script": [
+    {
+      "scene": "talk",
+      "say": "I had a *backup* quarterback."
+    },
+    {
+      "scene": "trade",
+      "say": "I traded him to *San Diego*.",
+      "label": "Carson Palmer"
+    },
+    {
+      "scene": "fired",
+      "say": "They used to *employ* me.",
+      "label": "Fired in 1998"
+    },
+    {
+      "scene": "signing",
+      "say": "Then I got a *real* quarterback.",
+      "label": "Peyton Manning",
+      "mood": "happy"
+    },
+    {
+      "scene": "money",
+      "say": "*Twenty-two million* dollars.",
+      "label": "$21.9M a year"
+    },
+    {
+      "scene": "run",
+      "say": "We went *thirteen and three*.",
+      "label": "Top seed",
+      "mood": "happy"
+    },
+    {
+      "scene": "crush",
+      "say": "Manning threw for *four hundred* yards in the playoffs.",
+      "label": "419 yards, 3 TDs"
+    },
+    {
+      "scene": "rivals",
+      "say": "Then *San Diego* came to town.",
+      "label": "AFC title game",
+      "rival": [
+        "#0080C6",
+        "#FFC20E"
+      ]
+    },
+    {
+      "scene": "rival",
+      "say": "With my *backup*.",
+      "label": "Carson Palmer",
+      "rival": [
+        "#0080C6",
+        "#FFC20E"
+      ]
+    },
+    {
+      "scene": "tackle",
+      "say": "He threw *three touchdowns*.",
+      "label": "3 TDs"
+    },
+    {
+      "scene": "drop",
+      "say": "And my *old safety* intercepted Manning.",
+      "label": "Quintin Mikell",
+      "mood": "sad"
+    },
+    {
+      "scene": "lose",
+      "say": "We lost by *five*.",
+      "label": "San Diego 29, Jets 24"
+    },
+    {
+      "scene": "think",
+      "say": "I waited for San Diego to offer me a *job*."
+    },
+    {
+      "scene": "talk",
+      "say": "They only wanted my *quarterback*.",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell the veterans for five first-round picks",
+      "why": "Jonathan Stinchcomb, Matt Light, London Fletcher and Chad Pennington were among them. The team rating fell from 102 to 26.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Send Carson Palmer to San Diego",
+      "why": "He was my backup quarterback. My old team gave a second-round pick, a fifth-round pick and Jerome Boyd.",
+      "importance": 9
+    },
+    {
+      "type": "draft",
+      "headline": "Find three stars in the draft",
+      "why": "I signed all 17 picks. Eric Berry jumped from 58 to 70, Dez Bryant from 53 to 66 and Jahvid Best from 52 to 66.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade the rookies for starters",
+      "why": "Bryant and a first-round pick brought Justin Tuck, rated 78, and Calvin Pace from St. Louis. Berry brought Kris Dielman, rated 77.",
+      "importance": 8
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for Peyton Manning",
+      "why": "He was 35 and rated 73. Cleveland got a first-round pick and four second-round picks, and I took on $21.9 million a year.",
+      "options": [
+        {
+          "label": "Peyton Manning",
+          "chosen": true
+        },
+        {
+          "label": "Philip Rivers, for Tuck and Dielman"
+        }
+      ],
+      "importance": 10,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.53,
+          0.645,
+          0.026
+        ]
+      }
+    },
+    {
+      "type": "signing",
+      "headline": "Sign pass rusher Jason Babin",
+      "why": "He was rated 71 and cost $11.6 million a year.",
+      "importance": 7
+    },
+    {
+      "type": "standings",
+      "headline": "Lead the division at the deadline",
+      "why": "We were 6 and 2 and had outscored teams by 146 points.",
+      "importance": 6,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.227,
+          0.522,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Buffalo by 45 points",
+      "why": "We finished 13 and 3 with the top seed.",
+      "importance": 6,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            48
+          ],
+          [
+            "Buffalo Bills",
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Denver in the playoffs",
+      "why": "Manning threw for 419 yards and three touchdowns.",
+      "importance": 8,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            38
+          ],
+          [
+            "Denver Broncos",
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the conference final to San Diego",
+      "why": "Palmer threw three touchdowns. Quintin Mikell, my safety the year before, intercepted Manning. We had beaten San Diego in three of the last four playoffs.",
+      "importance": 10,
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            24
+          ],
+          [
+            "San Diego Chargers",
+            29
+          ]
+        ]
+      }
+    },
+    {
+      "type": "job offers",
+      "headline": "Turn down five teams and stay",
+      "why": "San Diego was not among them, so I stayed with the Jets.",
+      "options": [
+        {
+          "label": "Stay with the Jets",
+          "chosen": true
+        },
+        {
+          "label": "Arizona"
+        },
+        {
+          "label": "Green Bay"
+        },
+        {
+          "label": "Jacksonville"
+        },
+        {
+          "label": "Kansas City"
+        },
+        {
+          "label": "Miami"
+        }
+      ],
+      "importance": 7,
+      "media": {
+        "file": "job-offers.png",
+        "focus": [
+          0.082,
+          0.17,
+          0.538,
+          0.07
+        ]
+      }
+    }
+  ]
+}
