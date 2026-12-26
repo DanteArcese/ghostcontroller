@@ -1,0 +1,248 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 36,
+    "label": "2002"
+  },
+  "team": "New York Jets",
+  "result": {
+    "wins": 10,
+    "losses": 6,
+    "ties": 0,
+    "playoffs": "round_2"
+  },
+  "summary": "The Jets sold their title team, went 10 and 6 and lost in Seattle in the second round. San Diego reached the Super Bowl without its old coach.",
+  "colors": [
+    "#125740",
+    "#FFFFFF"
+  ],
+  "script": [
+    {
+      "scene": "trophy",
+      "say": "We won the *title*. So I sold the team.",
+      "label": "It's a system"
+    },
+    {
+      "scene": "goodbye",
+      "say": "Even the *finals MVP*.",
+      "label": "Trent Green"
+    },
+    {
+      "scene": "talk",
+      "say": "Then I *missed* him.",
+      "mood": "sad"
+    },
+    {
+      "scene": "trade",
+      "say": "So I *bought him back*.",
+      "label": "He got better, too"
+    },
+    {
+      "scene": "think",
+      "say": "I needed two more *starters*."
+    },
+    {
+      "scene": "money",
+      "say": "They cost *fourteen* second-round picks.",
+      "label": "7 each",
+      "mood": "shocked"
+    },
+    {
+      "scene": "talk",
+      "say": "I have a *lot* of picks.",
+      "mood": "smug"
+    },
+    {
+      "scene": "lineup",
+      "say": "We had the *best team* in the league.",
+      "label": "Rated 101"
+    },
+    {
+      "scene": "lose",
+      "say": "And finished *fifth*.",
+      "label": "10-6"
+    },
+    {
+      "scene": "run",
+      "say": "We led Seattle after *three quarters*.",
+      "label": "13-7"
+    },
+    {
+      "scene": "drop",
+      "say": "There are *four*.",
+      "label": "17 points allowed"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Season *over*.",
+      "mood": "sad",
+      "score": [
+        [
+          "New York",
+          20
+        ],
+        [
+          "Seattle",
+          24
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "rival",
+      "say": "But look who made the *Super Bowl*.",
+      "label": "San Diego",
+      "rival": [
+        "#0080C6",
+        "#FFC20E"
+      ]
+    },
+    {
+      "scene": "talk",
+      "say": "The team that *fired me*.",
+      "mood": "shocked"
+    },
+    {
+      "scene": "tackle",
+      "say": "They *lost*. I'm fine.",
+      "label": "Arizona 23-16"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell the championship team",
+      "why": "It was the same cycle as the last two years. Keith Hamilton brought two firsts from St. Louis, and four other starters brought a first each.",
+      "importance": 8
+    },
+    {
+      "type": "trade",
+      "headline": "Sell the finals MVP",
+      "why": "Trent Green, rated 62, brought two second-round picks.",
+      "importance": 7
+    },
+    {
+      "type": "draft_pick",
+      "headline": "Draft 21 players who improve fast",
+      "why": "Kendrell Bell, picked 53rd, went from 50 to 77 over the summer. LaDainian Tomlinson, picked 16th, went from 58 to 69.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade the rookies for starters",
+      "why": "I priced each one first this time. Tomlinson brought five players from Chicago, and the team rating went from minus 26 to 30.",
+      "importance": 8
+    },
+    {
+      "type": "trade",
+      "headline": "Get Trent Green back",
+      "why": "New Orleans returned him with receiver Oronde Gadsden for Darren Sharper. Green was now rated 68.",
+      "importance": 9,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.53,
+          0.637,
+          0.026
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Buy Tim Brown and Jessie Armstead",
+      "why": "Both cost future firsts and seconds. We opened with the best rating in the league, 96 to Seattle's 79.",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "headline": "Spend fourteen seconds on two players",
+      "why": "Seven went for Kenny Holmes and seven for Dwayne Carswell. Later picks buy little on their own, and next winter's sales bring new ones.",
+      "importance": 9,
+      "mood": "shocked"
+    },
+    {
+      "type": "plan",
+      "headline": "Stand pat at the deadline",
+      "why": "We were 6 and 3 with a rating of 101 and a payroll at the cap. None of about 2,400 offers I checked made us better.",
+      "importance": 7,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.257,
+          0.517,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lose three of the last six",
+      "why": "We finished 10 and 6 and got only the fifth seed, after three years on top of the AFC.",
+      "importance": 6,
+      "media": {
+        "file": "playoff-bracket.png",
+        "focus": [
+          0.742,
+          0.387,
+          0.102,
+          0.038
+        ]
+      },
+      "mood": "sad"
+    },
+    {
+      "type": "game",
+      "headline": "Win a playoff game in Oakland",
+      "why": "Trent Green threw for 269 yards and two touchdowns.",
+      "importance": 7,
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            28
+          ],
+          [
+            "Oakland Raiders",
+            19
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose a close one in Seattle",
+      "why": "We led 13 to 7 after three quarters. Seattle scored 17 points in the fourth.",
+      "importance": 10,
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            20
+          ],
+          [
+            "Seattle Seahawks",
+            24
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Watch San Diego reach the Super Bowl",
+      "why": "The team that fired me got in as the last seed and lost the final to Arizona, 23 to 16.",
+      "importance": 9,
+      "mood": "shocked"
+    }
+  ]
+}
