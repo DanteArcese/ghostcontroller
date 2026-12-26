@@ -1,0 +1,246 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 32,
+    "label": "1998"
+  },
+  "team": "San Diego Chargers",
+  "result": {
+    "wins": 7,
+    "losses": 9,
+    "ties": 0,
+    "playoffs": "missed"
+  },
+  "summary": "The Chargers started 5 and 2, won only two more games and lost money again. The owner fired the coach for the second time.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "fired",
+      "say": "I got *fired*. Again.",
+      "label": "Same team, too"
+    },
+    {
+      "scene": "talk",
+      "say": "The owner told me to go *ruin* somebody else.",
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "So how did I *get* here?"
+    },
+    {
+      "scene": "draft",
+      "say": "I drafted *Warrick Dunn*.",
+      "label": "24th pick, 1997"
+    },
+    {
+      "scene": "catch",
+      "say": "But you have to *sign* your draft picks.",
+      "label": "Oh."
+    },
+    {
+      "scene": "goodbye",
+      "say": "So he *left*. For free.",
+      "label": "Bye, Warrick"
+    },
+    {
+      "scene": "rookie",
+      "say": "And became *rookie of the year*.",
+      "label": "Carolina",
+      "mood": "shocked"
+    },
+    {
+      "scene": "signing",
+      "say": "Then I paid *Mark Smith* four million dollars.",
+      "label": "$4.2M a year"
+    },
+    {
+      "scene": "trade",
+      "say": "My script *traded him* by accident.",
+      "label": "Also to Carolina",
+      "mood": "shocked"
+    },
+    {
+      "scene": "run",
+      "say": "Somehow we started *5 and 2*.",
+      "label": "5-2",
+      "mood": "happy"
+    },
+    {
+      "scene": "lose",
+      "say": "Then we went *2 and 7*.",
+      "label": "7-9"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "The last one was *this*.",
+      "score": [
+        [
+          "Denver",
+          53
+        ],
+        [
+          "San Diego",
+          13
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "talk",
+      "say": "But hey, I have a new *job offer*."
+    },
+    {
+      "scene": "rival",
+      "say": "It's from *Carolina*.",
+      "label": "Carolina Panthers"
+    },
+    {
+      "scene": "lineup",
+      "say": "I basically *built* that team.",
+      "label": "You're welcome",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "plan",
+      "headline": "Find out why my draft picks kept leaving",
+      "why": "Under the hard salary cap, draft picks must be signed in the re-signing phase. My script never did it, so the 1996 and 1997 classes left for nothing.",
+      "importance": 10,
+      "mood": "shocked"
+    },
+    {
+      "type": "draft_pick",
+      "headline": "Lose Warrick Dunn for nothing",
+      "why": "I drafted him 24th in 1997. He joined Carolina, reached a 72 rating with 89 potential and was offensive rookie of the year.",
+      "importance": 9,
+      "mood": "sad"
+    },
+    {
+      "type": "plan",
+      "headline": "Spend about $22 million a year on free agents",
+      "why": "I had only two high picks left. Signings like these brought a first, three seconds and a third last year, but the owner's final warning was about money.",
+      "importance": 9,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.721,
+          0.622,
+          0.05
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Flip the signings after four games",
+      "why": "We were 2 and 2 and ranked 28th. Calvin Collins brought a first from Arizona, and Chris Parker, Leon Johnson, Pat Barnes and Brandon Jessie each brought a second.",
+      "importance": 8
+    },
+    {
+      "type": "trade",
+      "headline": "Give away Mark Smith by accident",
+      "why": "I only meant to list options, but my script made the trade. Cincinnati and Denver were offering a first-round pick for him.",
+      "importance": 9,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Spend two first-round picks on linemen",
+      "why": "Another year out of the playoffs would probably get me fired, so wins now were worth more than future picks. The rating went from 21 to 29.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Take on salary at the deadline",
+      "why": "We were 5 and 3, but $6.35 million under the league minimum. Randall Cunningham and three others got us past it and took the rating to 40.",
+      "options": [
+        {
+          "label": "Trade for useful players on expiring deals",
+          "chosen": true
+        },
+        {
+          "label": "Pay a $6.35 million charge"
+        }
+      ],
+      "importance": 8,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.668,
+          0.52,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Oakland to reach 7 and 5",
+      "why": "It was our last win. We lost the final five games in a row.",
+      "importance": 6,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            23
+          ],
+          [
+            "Oakland Raiders",
+            12
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the last game 53 to 13",
+      "why": "Denver ended our season. We finished 7 and 9.",
+      "importance": 8,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            13
+          ],
+          [
+            "Denver Broncos",
+            53
+          ]
+        ]
+      }
+    },
+    {
+      "type": "fired",
+      "headline": "Get fired by San Diego again",
+      "why": "We lost $2.35 million and missed the playoffs. The owner told me to go run another team into the ground.",
+      "importance": 10,
+      "mood": "sad"
+    },
+    {
+      "type": "new job",
+      "headline": "Get an offer from Carolina",
+      "why": "The Panthers went 5 and 11. Their top players include Warrick Dunn and Mark Smith, and they hold two first-round picks of ours.",
+      "importance": 9,
+      "media": {
+        "file": "fired.png",
+        "focus": [
+          0.272,
+          0.27,
+          0.095,
+          0.216
+        ]
+      }
+    }
+  ]
+}
