@@ -1,0 +1,15 @@
+# Season reports: Washington Wizards (Insane)
+
+One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season to come is the game's 2027 (2026-27), which will be marked `final`.
+
+| # | Season | Team | Record | Finish | Summary |
+|---|---|---|---|---|---|
+| 1 | 1962 | Chicago Packers | 59-21 | Lost the final | The Packers went from the worst rating in the league to 59 and 21. Boston beat them in the Finals, led by Richie Guerin, the star the coach had sold them. |
+
+## Good to know
+
+- The game names a season after the year it ends, so 1962 is 1961-62. Offseason moves count toward the next season.
+- Rosters carry over between seasons. Dante chose this on 2026-12-26, so Force Historical Rosters is off, unlike the setup in `docs/series/wizards.md`. Players can end up on teams they never played for in real life.
+- Team names, moves, expansion, draft classes and rules follow the real league. The names come from `team data.json` in domini7/Rosters.
+- The run is played on play.basketball-gm.com. God Mode has never been on in this league.
+- Team logos do not load where the game is played, so screenshots show the names without them.
