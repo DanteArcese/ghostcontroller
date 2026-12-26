@@ -1,0 +1,187 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 18,
+    "label": "1984"
+  },
+  "team": "San Diego Chargers",
+  "result": {
+    "wins": 10,
+    "losses": 6,
+    "ties": 0,
+    "playoffs": "round_2"
+  },
+  "summary": "The Chargers were the best team on paper all year. They lost their first playoff game and two million dollars.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "broke",
+      "say": "I lost *two million dollars*.",
+      "label": "-$2.03 million"
+    },
+    {
+      "scene": "talk",
+      "say": "I can *explain*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "money",
+      "say": "Last year we made *3.7 million*.",
+      "label": "1983: +$3.74M"
+    },
+    {
+      "scene": "think",
+      "say": "So I *doubled* the payroll.",
+      "options": [
+        {
+          "label": "Save some"
+        },
+        {
+          "label": "Spend all of it",
+          "chosen": true
+        }
+      ]
+    },
+    {
+      "scene": "signing",
+      "say": "I signed a guard rated *81*.",
+      "label": "Joe DeLamielleure"
+    },
+    {
+      "scene": "trade",
+      "say": "Traded one safety for *three* quarterbacks.",
+      "label": "1 for 5"
+    },
+    {
+      "scene": "veteran",
+      "say": "One of them was *37*.",
+      "label": "Jim Plunkett, 37"
+    },
+    {
+      "scene": "team",
+      "say": "We were the *best team* in the league.",
+      "label": "Rated no. 1"
+    },
+    {
+      "scene": "goodbye",
+      "say": "But I was paying *2.8 million* to players I'd cut.",
+      "label": "$2.85 million"
+    },
+    {
+      "scene": "drop",
+      "say": "To *not* play football."
+    },
+    {
+      "scene": "rivals",
+      "say": "Playoffs. At home. *Buffalo*.",
+      "label": "Buffalo Bills",
+      "rival": [
+        "#00338D",
+        "#C60C30"
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "*20 to 13*.",
+      "mood": "sad",
+      "score": [
+        [
+          "Buffalo",
+          20
+        ],
+        [
+          "San Diego",
+          13
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "lose",
+      "say": "One game and *out*.",
+      "label": "10-6"
+    },
+    {
+      "scene": "fired",
+      "say": "A couple more like that and I'm *fired*.",
+      "label": "Owner: Horrible!"
+    },
+    {
+      "scene": "talk",
+      "say": "A *couple*? That's generous.",
+      "mood": "smile"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell John Hannah and restock",
+      "why": "Miami gave a receiver, two first-round picks and two seconds for the 32-year-old guard.",
+      "importance": 7
+    },
+    {
+      "type": "signing",
+      "headline": "Sign guard Joe DeLamielleure",
+      "why": "He was rated 81 and cost $636,000 a year. Payroll reached $9.2 million, about double the year before.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Trade a safety for three quarterbacks",
+      "why": "Washington sent Steve Bartkowski, Jim Plunkett, Matt Cavanaugh and two defenders for Deron Cherry.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Get Lee Roy Selmon back",
+      "why": "I traded him away in 1978. He was now 30, rated 73, and cost Bartkowski and two second-round picks.",
+      "importance": 7
+    },
+    {
+      "type": "standings",
+      "headline": "Five and three but losing $1.43 million",
+      "why": "I planned around last year's record TV income, which came partly from the short season. I was also paying $2.85 million to players I had released.",
+      "importance": 9,
+      "mood": "worried"
+    },
+    {
+      "type": "plan",
+      "headline": "Cut spending mid-season",
+      "why": "Coaching and facilities went to the minimum. I also stopped taking extra players in trades that I would only end up releasing.",
+      "importance": 6
+    },
+    {
+      "type": "game",
+      "headline": "Lose at home to Buffalo",
+      "why": "We had the best rating in the league and a first-round bye.",
+      "importance": 9,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            13
+          ],
+          [
+            "Buffalo Bills",
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lose $2.03 million",
+      "why": "The owner wrote: A couple more seasons like that and you're fired. The cuts came too late.",
+      "importance": 9
+    }
+  ]
+}

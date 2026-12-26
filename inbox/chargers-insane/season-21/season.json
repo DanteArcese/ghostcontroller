@@ -1,0 +1,176 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 21,
+    "label": "1987"
+  },
+  "team": "San Diego Chargers",
+  "result": {
+    "wins": 5,
+    "losses": 11,
+    "ties": 0,
+    "playoffs": "missed"
+  },
+  "summary": "The defending champions had one of the best ratings in the league and still went 5 and 11.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "signing",
+      "say": "I traded for *Reggie White*.",
+      "label": "Reggie White"
+    },
+    {
+      "scene": "herd",
+      "say": "He was 26 and rated *79*.",
+      "label": "Rated 79"
+    },
+    {
+      "scene": "catch",
+      "say": "He even threw a *touchdown*.",
+      "label": "A defensive lineman!"
+    },
+    {
+      "scene": "drop",
+      "say": "And *four* interceptions.",
+      "label": "1 TD, 4 INTs"
+    },
+    {
+      "scene": "talk",
+      "say": "He is a *defensive lineman*. My mistake.",
+      "mood": "worried"
+    },
+    {
+      "scene": "lose",
+      "say": "We started *2 and 6*.",
+      "label": "2-6"
+    },
+    {
+      "scene": "trade",
+      "say": "So I swapped him for *four* starters.",
+      "label": "1 for 4"
+    },
+    {
+      "scene": "team",
+      "say": "Now we had the *best rating* in the league.",
+      "label": "Rating: 75"
+    },
+    {
+      "scene": "talk",
+      "say": "Watch *this*.",
+      "mood": "bold"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We lost to Philadelphia by *one*.",
+      "mood": "sad",
+      "score": [
+        [
+          "Philadelphia",
+          17
+        ],
+        [
+          "San Diego",
+          16
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "tackle",
+      "say": "And to Dallas by *seventeen*.",
+      "label": "26-9"
+    },
+    {
+      "scene": "lose",
+      "say": "*Five and eleven*.",
+      "label": "5-11"
+    },
+    {
+      "scene": "rival",
+      "say": "Oh, and remember *Lawrence Taylor*?",
+      "label": "Drafted, then sold"
+    },
+    {
+      "scene": "trophy",
+      "say": "Defensive Player of the Year. In *Miami*.",
+      "label": "Not in San Diego"
+    },
+    {
+      "scene": "broke",
+      "say": "I would like to *stop* trading people.",
+      "label": "I won't"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade for Reggie White",
+      "why": "He was 26 and rated 79. Buffalo wanted linebacker John Offerdahl, lineman Jim Cooper, quarterback Richard Todd and a twelfth-round pick.",
+      "importance": 9
+    },
+    {
+      "type": "trade",
+      "headline": "Rebuild the offensive line",
+      "why": "Max Montoya, rated 72, and Greg Koch came from Cincinnati in a deal for safety Jerry Gray. Keith Van Horne came from the Jets.",
+      "importance": 5
+    },
+    {
+      "type": "standings",
+      "headline": "Two and six at the deadline",
+      "why": "We were rated about 60 all half. Three of the six losses were by three points or fewer.",
+      "importance": 7,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Reggie White for four starters",
+      "why": "Detroit sent Dexter Manley, rated 78, Dwaine Board, Dave Studdard and Mark Mullaney. That alone added six points to our rating.",
+      "importance": 9
+    },
+    {
+      "type": "trade",
+      "headline": "Fill three more holes",
+      "why": "Mike Baab, John Anderson and Louis Wright arrived. The rating reached 75, best in the league.",
+      "importance": 5
+    },
+    {
+      "type": "game",
+      "headline": "Lose to Philadelphia by a point",
+      "why": "It was one of several close losses after the trades.",
+      "importance": 6,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            16
+          ],
+          [
+            "Philadelphia Eagles",
+            17
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Finish five and eleven",
+      "why": "We went 3 and 5 with a top-rated team. Some of it was luck, but we also lost big to Kansas City, Dallas and Seattle.",
+      "importance": 9
+    },
+    {
+      "type": "standings",
+      "headline": "Keep the job on profit",
+      "why": "We made $1.62 million. The owner called the year bad and asked for more wins.",
+      "importance": 6
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 9,
+    "label": "1975"
+  },
+  "team": "Chicago Bears",
+  "result": {
+    "wins": 10,
+    "losses": 4,
+    "ties": 0,
+    "playoffs": "semifinal"
+  },
+  "summary": "The Bears finally made money, upset top seed Philadelphia, and lost the NFC final in Minnesota.",
+  "colors": [
+    "#0B162A",
+    "#C83803"
+  ],
+  "script": [
+    {
+      "scene": "money",
+      "say": "I made a *profit*.",
+      "label": "+$1.16 million"
+    },
+    {
+      "scene": "talk",
+      "say": "My *first real one*. Let me enjoy this.",
+      "mood": "happy"
+    },
+    {
+      "scene": "team",
+      "say": "I started with 18 players, rated *minus 255*.",
+      "label": "Rating: -255"
+    },
+    {
+      "scene": "signing",
+      "say": "So I got Ron Yary. Rated *87*.",
+      "label": "Ron Yary: 87"
+    },
+    {
+      "scene": "injury",
+      "say": "He got *hurt*.",
+      "label": "Of course"
+    },
+    {
+      "scene": "player",
+      "say": "A *defensive lineman* had to throw passes.",
+      "label": "John Zook",
+      "mood": "shocked"
+    },
+    {
+      "scene": "drop",
+      "say": "He threw *six* interceptions.",
+      "label": "0 TDs, 6 INTs"
+    },
+    {
+      "scene": "rivals",
+      "say": "Then we played *San Diego*.",
+      "label": "My old team",
+      "rival": [
+        "#0080C6",
+        "#FFC20E"
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "*20 to 9*.",
+      "score": [
+        [
+          "Chicago",
+          20
+        ],
+        [
+          "San Diego",
+          9
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "talk",
+      "say": "I'm *not* bitter.",
+      "label": "20-9",
+      "mood": "smug"
+    },
+    {
+      "scene": "celebrate",
+      "say": "In the playoffs, we upset *Philadelphia*. They were 13 and 1.",
+      "label": "30-27"
+    },
+    {
+      "scene": "tackle",
+      "say": "Then Minnesota scored *48*.",
+      "label": "48-24"
+    },
+    {
+      "scene": "lose",
+      "say": "One game short. *Again*.",
+      "label": "NFC final"
+    },
+    {
+      "scene": "talk",
+      "say": "But the owner said *excellent*!",
+      "label": "Owner: Excellent!",
+      "mood": "smile"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Build a line around Ron Yary",
+      "why": "He was rated 87. New England took Rayfield Wright and two 1978 first-round picks for him.",
+      "importance": 8
+    },
+    {
+      "type": "plan",
+      "headline": "Spend more than planned",
+      "why": "League finances jumped, which raises ticket income. I kept payroll at $2.18 million and expected a profit.",
+      "options": [
+        {
+          "label": "Payroll of $2.18 million",
+          "chosen": true
+        },
+        {
+          "label": "Cut payroll to $1.4 million"
+        }
+      ],
+      "importance": 7
+    },
+    {
+      "type": "standings",
+      "headline": "Four and three at the deadline",
+      "why": "Ron Yary and Harold Jackson were hurt and we lost three of four. We were $400,000 in profit, though.",
+      "importance": 5
+    },
+    {
+      "type": "game",
+      "headline": "Beat the Chargers 20 to 9",
+      "why": "I had a point to prove against the team that fired me.",
+      "importance": 7,
+      "data": {
+        "score": [
+          [
+            "Chicago Bears",
+            20
+          ],
+          [
+            "San Diego Chargers",
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Add a line and a running game",
+      "why": "Billy Van Heusen, Blaine Nye and Walt Garrison lifted the rating from 74 to 88, and payroll still went down.",
+      "importance": 6
+    },
+    {
+      "type": "game",
+      "headline": "Upset number one Philadelphia",
+      "why": "We won our last six games to get in, then beat a 13 and 1 team on the road.",
+      "importance": 8,
+      "data": {
+        "score": [
+          [
+            "Chicago Bears",
+            30
+          ],
+          [
+            "Philadelphia Eagles",
+            27
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the NFC final in Minnesota",
+      "why": "The Vikings were rated 107 to our 88.",
+      "importance": 9,
+      "data": {
+        "score": [
+          [
+            "Chicago Bears",
+            24
+          ],
+          [
+            "Minnesota Vikings",
+            48
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Turn a profit at last",
+      "why": "We made $1.16 million. The owner wrote: Excellent, keep it up.",
+      "importance": 8,
+      "mood": "happy"
+    }
+  ]
+}

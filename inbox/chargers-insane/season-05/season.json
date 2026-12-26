@@ -1,0 +1,227 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 5,
+    "label": "1971"
+  },
+  "team": "San Diego Chargers",
+  "result": {
+    "wins": 12,
+    "losses": 2,
+    "ties": 0,
+    "playoffs": "final"
+  },
+  "summary": "The Chargers won ten in a row and reached a fourth straight final. Dallas won it 17 to 10.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "rivals",
+      "say": "The final. *Dallas*. Again.",
+      "label": "Dallas Cowboys",
+      "rival": [
+        "#003594",
+        "#869397"
+      ]
+    },
+    {
+      "scene": "talk",
+      "say": "They beat us here *two years ago*.",
+      "label": "1969: lost 17-13",
+      "mood": "angry"
+    },
+    {
+      "scene": "veteran",
+      "say": "My quarterback was *Johnny Unitas*, now 38.",
+      "label": "Unitas, 38"
+    },
+    {
+      "scene": "drop",
+      "say": "He was down to a rating of *57*.",
+      "label": "QB rating: 57"
+    },
+    {
+      "scene": "trade",
+      "say": "So I got Sonny Jurgensen for three *fourth-round picks*.",
+      "label": "3 fourth-rounders"
+    },
+    {
+      "scene": "player",
+      "say": "He was *37*. He won league MVP.",
+      "label": "MVP at 37",
+      "mood": "happy"
+    },
+    {
+      "scene": "signing",
+      "say": "I even brought back *Lance Alworth*.",
+      "label": "Welcome home"
+    },
+    {
+      "scene": "herd",
+      "say": "We won *ten straight*.",
+      "label": "12-2"
+    },
+    {
+      "scene": "catch",
+      "say": "And beat Oakland *30 to 7*.",
+      "label": "30-7"
+    },
+    {
+      "scene": "rival",
+      "say": "Then Dallas picked us off *twice*.",
+      "label": "Mel Renfro"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "*17 to 10*.",
+      "mood": "sad",
+      "score": [
+        [
+          "Dallas",
+          17
+        ],
+        [
+          "San Diego",
+          10
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "lose",
+      "say": "I do not like *Dallas*."
+    },
+    {
+      "scene": "talk",
+      "say": "And the owner sent *another* letter.",
+      "label": "Unread: 1",
+      "mood": "worried"
+    },
+    {
+      "scene": "think",
+      "say": "I'll read it *later*.",
+      "options": [
+        {
+          "label": "Read it now"
+        },
+        {
+          "label": "Read it later",
+          "chosen": true
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell ten veterans for draft picks",
+      "why": "Aging players lose value quickly, so Chuck Walker, Charlie Cowan and Johnny Unitas were among those who went right after the title.",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "headline": "Rebuild around Deacon Jones",
+      "why": "He was 33 and rated 77. He cost two second-round picks and a future first from Miami.",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "headline": "Add 81-rated guard Bob Brown",
+      "why": "He became the core of a line rebuilt in preseason. The team rating went from minus 67 to 79, best in the league.",
+      "importance": 6
+    },
+    {
+      "type": "standings",
+      "headline": "Five and two at the deadline",
+      "why": "Brown, Jones and Karl Kassulke all got hurt, but we had won three straight.",
+      "importance": 5
+    },
+    {
+      "type": "trade",
+      "headline": "Get Sonny Jurgensen for three fourth-rounders",
+      "why": "Johnny Unitas was back, now 38 and down to a 57 rating. Jurgensen was 37 but rated 61, and he cost very little.",
+      "importance": 9
+    },
+    {
+      "type": "trade",
+      "headline": "Bring Lance Alworth home",
+      "why": "The receiver I traded in 1967 came back from Kansas City at 31 for a backup lineman.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Swap Bob Brown for Walt Sweeney",
+      "why": "Brown's contract was expiring. Sweeney's ran through 1974, so I could sell him after the season.",
+      "importance": 5
+    },
+    {
+      "type": "game",
+      "headline": "Beat Oakland in round one",
+      "why": "We came in with the best record in the league.",
+      "importance": 6,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            30
+          ],
+          [
+            "Oakland Raiders",
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Cleveland for the AFC title",
+      "why": "Four seasons, four championship games.",
+      "importance": 6,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            20
+          ],
+          [
+            "Cleveland Browns",
+            14
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the final to Dallas again",
+      "why": "Mel Renfro intercepted two passes and was MVP of the game. Dallas had beaten us in the 1969 final too.",
+      "importance": 10,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            10
+          ],
+          [
+            "Dallas Cowboys",
+            17
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "A second warning from the owner",
+      "why": "We lost $380,000. The owner again promised to fire me after another season like it, and I missed that message too.",
+      "importance": 8,
+      "mood": "worried"
+    }
+  ]
+}

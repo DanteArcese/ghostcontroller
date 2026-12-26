@@ -1,0 +1,210 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 25,
+    "label": "1991"
+  },
+  "team": "San Diego Chargers",
+  "result": {
+    "wins": 10,
+    "losses": 6,
+    "ties": 0,
+    "playoffs": "round_1"
+  },
+  "summary": "The Chargers made a record five million dollars and won the division. Then they lost their first playoff game at home.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "draft",
+      "say": "I drafted *Emmitt Smith*.",
+      "label": "Emmitt Smith"
+    },
+    {
+      "scene": "goodbye",
+      "say": "I sold him to *Cincinnati*.",
+      "label": "For a 2nd and a 3rd"
+    },
+    {
+      "scene": "talk",
+      "say": "You're starting to see the *pattern*.",
+      "mood": "smile"
+    },
+    {
+      "scene": "trade",
+      "say": "I also traded *Steve Young*.",
+      "label": "And two picks"
+    },
+    {
+      "scene": "veteran",
+      "say": "For a quarterback who was *37*.",
+      "label": "Steve DeBerg, 37"
+    },
+    {
+      "scene": "celebrate",
+      "say": "And then we won our opener *47 to nothing*.",
+      "label": "47-0 Dallas"
+    },
+    {
+      "scene": "money",
+      "say": "We also made *five million dollars*.",
+      "label": "+$5.04 million"
+    },
+    {
+      "scene": "herd",
+      "say": "We won the *division!*",
+      "label": "AFC West champs"
+    },
+    {
+      "scene": "tackle",
+      "say": "Then lost the last game *47 to 10*.",
+      "label": "47-10"
+    },
+    {
+      "scene": "talk",
+      "say": "A tiny *hiccup*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "rivals",
+      "say": "Round one: *Denver*. Eight and eight.",
+      "label": "At home",
+      "rival": [
+        "#FB4F14",
+        "#002244"
+      ]
+    },
+    {
+      "scene": "kick",
+      "say": "We scored *10 points*.",
+      "label": "10",
+      "mood": "sad"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "They scored *13*.",
+      "mood": "sad",
+      "score": [
+        [
+          "Denver",
+          13
+        ],
+        [
+          "San Diego",
+          10
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "lose",
+      "say": "Beaten by an *8 and 8* team."
+    },
+    {
+      "scene": "talk",
+      "say": "At least Emmitt Smith can't *hurt* me.",
+      "label": "Foreshadowing",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "draft_pick",
+      "headline": "Draft and sell Junior Seau",
+      "why": "Cleveland gave a first-round pick and a fifth for the 12th pick of the draft.",
+      "importance": 7
+    },
+    {
+      "type": "draft_pick",
+      "headline": "Draft and sell Emmitt Smith",
+      "why": "Cincinnati gave only a second and a third-round pick for him.",
+      "importance": 9
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Steve Young for Steve DeBerg",
+      "why": "DeBerg was 37 and rated 65. Young was the backup, and Atlanta also got a first and a second-round pick.",
+      "importance": 7
+    },
+    {
+      "type": "game",
+      "headline": "Open with a 47 to 0 win in Dallas",
+      "why": "We were rated 47, only 11th in the league.",
+      "importance": 6,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            47
+          ],
+          [
+            "Dallas Cowboys",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Money stops being a problem",
+      "why": "We were 5 and 4 at the deadline with $5 million in profit, because revenue jumped along with the salary cap.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Spend the surplus on veterans",
+      "why": "Payroll went up to $16.9 million. Mark Murphy, Jacob Green, Mark May and others lifted the rating from 47 to 60.",
+      "importance": 6
+    },
+    {
+      "type": "game",
+      "headline": "Lose the last game 47 to 10",
+      "why": "We had already done enough to win the AFC West at 10 and 6.",
+      "importance": 6,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            10
+          ],
+          [
+            "Los Angeles Raiders",
+            47
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose at home to Denver in round one",
+      "why": "The Broncos were 8 and 8. We had beaten them 35 to 16 on the same field.",
+      "importance": 10,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            10
+          ],
+          [
+            "Denver Broncos",
+            13
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Make a record $5.04 million",
+      "why": "The owner said good, keep it up. It means I can spend much more next year.",
+      "importance": 5
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 7,
+    "label": "1973"
+  },
+  "team": "Chicago Bears",
+  "result": {
+    "wins": 10,
+    "losses": 4,
+    "ties": 0,
+    "playoffs": "semifinal"
+  },
+  "summary": "Fired by San Diego, the coach took over Chicago. The Bears went 10 and 4 and lost one game short of the Super Bowl.",
+  "colors": [
+    "#0B162A",
+    "#C83803"
+  ],
+  "script": [
+    {
+      "scene": "fired",
+      "say": "San Diego *fired* me.",
+      "label": "Reason: money"
+    },
+    {
+      "scene": "think",
+      "say": "Five teams wanted me *anyway*.",
+      "options": [
+        {
+          "label": "Chicago",
+          "chosen": true
+        },
+        {
+          "label": "Buffalo"
+        },
+        {
+          "label": "Cincinnati"
+        },
+        {
+          "label": "Atlanta or St. Louis"
+        }
+      ]
+    },
+    {
+      "scene": "signing",
+      "say": "I took *Chicago*. The biggest market.",
+      "label": "Hello, Bears"
+    },
+    {
+      "scene": "talk",
+      "say": "Because this time, I will make *money*.",
+      "label": "New me",
+      "mood": "bold"
+    },
+    {
+      "scene": "player",
+      "say": "The Bears had young star *Franco Harris*.",
+      "label": "Franco Harris",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "I traded him for *five players*. One was Dick Butkus.",
+      "label": "1 for 5"
+    },
+    {
+      "scene": "herd",
+      "say": "Our rating went from *minus 3* to 107.",
+      "label": "Rating: 107"
+    },
+    {
+      "scene": "run",
+      "say": "We started *6 and 1*.",
+      "label": "6-1"
+    },
+    {
+      "scene": "broke",
+      "say": "And still lost *434 thousand dollars*.",
+      "label": "At midseason"
+    },
+    {
+      "scene": "goodbye",
+      "say": "So I dumped *nine* salaries.",
+      "label": "Payroll: -$550K"
+    },
+    {
+      "scene": "rivals",
+      "say": "One game from the Super Bowl: *New York*.",
+      "label": "NFC final",
+      "rival": [
+        "#0B2265",
+        "#A71930"
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We lost *21 to 17*.",
+      "mood": "sad",
+      "score": [
+        [
+          "New York",
+          21
+        ],
+        [
+          "Chicago",
+          17
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "talk",
+      "say": "But we only lost *260 thousand dollars*!",
+      "label": "Progress",
+      "mood": "smile"
+    },
+    {
+      "scene": "lose",
+      "say": "The owner did *not* see it as progress.",
+      "label": "Owner: Horrible!"
+    }
+  ],
+  "events": [
+    {
+      "type": "plan",
+      "headline": "Take a new team",
+      "why": "The Chargers fired me over money. The firing stands this way, no rules are bent and nothing is replayed.",
+      "options": [
+        {
+          "label": "Take a new team",
+          "chosen": true
+        },
+        {
+          "label": "Stay in San Diego using God Mode"
+        },
+        {
+          "label": "Replay the 1972 season"
+        }
+      ],
+      "importance": 9
+    },
+    {
+      "type": "new job",
+      "headline": "Accept the Chicago job",
+      "why": "It was the biggest market of the five offers, so it should be the easiest place to win and still make a profit.",
+      "options": [
+        {
+          "label": "Chicago Bears",
+          "chosen": true
+        },
+        {
+          "label": "Buffalo Bills"
+        },
+        {
+          "label": "Cincinnati Bengals"
+        },
+        {
+          "label": "Atlanta Falcons or St. Louis Cardinals"
+        }
+      ],
+      "importance": 8
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Franco Harris for five players",
+      "why": "Cincinnati gave Dick Butkus, Coy Bacon, Jake Scott, tight end Bob Tucker and a lineman for the young running back.",
+      "importance": 9
+    },
+    {
+      "type": "signing",
+      "headline": "Sign two veteran linebackers",
+      "why": "Free agents Chris Hanburger, rated 79, and Nick Buoniconti, rated 75, completed the defense. The team rating went from minus 3 to 107.",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "headline": "Dump nine salaries at the deadline",
+      "why": "We were 6 and 1 but had lost about $434,000. Payroll fell from $2.47 million to $1.92 million.",
+      "importance": 7
+    },
+    {
+      "type": "standings",
+      "headline": "Lose the division to Minnesota",
+      "why": "Three straight losses with key players hurt left us 10 and 4, and Minnesota finished 11 and 3.",
+      "importance": 5
+    },
+    {
+      "type": "game",
+      "headline": "Beat Minnesota on the road",
+      "why": "We were the fourth seed with the best rating in the league.",
+      "importance": 6,
+      "data": {
+        "score": [
+          [
+            "Chicago Bears",
+            16
+          ],
+          [
+            "Minnesota Vikings",
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the NFC final in New York",
+      "why": "The Giants went on to win the Super Bowl.",
+      "importance": 9,
+      "data": {
+        "score": [
+          [
+            "Chicago Bears",
+            17
+          ],
+          [
+            "New York Giants",
+            21
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "The owner wants more money",
+      "why": "We still lost $260,000. This time I read the message.",
+      "importance": 6
+    }
+  ]
+}

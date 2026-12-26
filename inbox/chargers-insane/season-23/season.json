@@ -1,0 +1,193 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 23,
+    "label": "1989"
+  },
+  "team": "San Diego Chargers",
+  "result": {
+    "wins": 13,
+    "losses": 3,
+    "ties": 0,
+    "playoffs": "semifinal"
+  },
+  "summary": "The best record since the perfect season, 13 and 3. The Jets ended it one game short of the Super Bowl.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "signing",
+      "say": "I finally got *Warren Moon*.",
+      "label": "Warren Moon: 74"
+    },
+    {
+      "scene": "money",
+      "say": "He cost *five* second-round picks.",
+      "label": "And two players"
+    },
+    {
+      "scene": "goodbye",
+      "say": "Then my script traded him *away*.",
+      "label": "Wait, what?"
+    },
+    {
+      "scene": "talk",
+      "say": "In the *same* preseason.",
+      "mood": "shocked"
+    },
+    {
+      "scene": "draft",
+      "say": "And threw in a *first-round pick*.",
+      "label": "You're welcome"
+    },
+    {
+      "scene": "veteran",
+      "say": "So I started a *35-year-old*.",
+      "label": "Steve DeBerg, 35"
+    },
+    {
+      "scene": "herd",
+      "say": "We won *thirteen games*.",
+      "label": "13-3"
+    },
+    {
+      "scene": "trade",
+      "say": "I even traded *Bo Jackson*.",
+      "label": "For Mark Rypien"
+    },
+    {
+      "scene": "talk",
+      "say": "I *know*. I know.",
+      "mood": "worried"
+    },
+    {
+      "scene": "celebrate",
+      "say": "In the playoffs, we scored *51*.",
+      "label": "51-23 Seattle"
+    },
+    {
+      "scene": "rivals",
+      "say": "One game from the Super Bowl. The *Jets*.",
+      "label": "AFC title game",
+      "rival": [
+        "#115740",
+        "#FFFFFF"
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "They won *34 to 16*.",
+      "mood": "sad",
+      "score": [
+        [
+          "New York",
+          34
+        ],
+        [
+          "San Diego",
+          16
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "lose",
+      "say": "At *our* place."
+    },
+    {
+      "scene": "talk",
+      "say": "I wonder how *Warren Moon* is doing.",
+      "label": "Stay tuned",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "draft_pick",
+      "headline": "Draft and sell Michael Irvin",
+      "why": "I kept turning prospects into picks and veterans. Houston gave two second-round picks, a punter and two others for him.",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "headline": "Finally land Warren Moon",
+      "why": "He was rated 74. Denver took a safety, a young running back and five second-round picks.",
+      "importance": 8
+    },
+    {
+      "type": "trade",
+      "headline": "Lose Warren Moon by mistake",
+      "why": "My trade script sent him and a first-round pick to Cincinnati in the deal for lineman Steve McMichael.",
+      "importance": 10,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Pay up for Anthony Carter and Darrell Green",
+      "why": "The receiver, rated 72, and the cornerback, rated 68, cost most of our draft picks.",
+      "importance": 6
+    },
+    {
+      "type": "standings",
+      "headline": "Win seven in a row",
+      "why": "We lost the opener and then nothing else before the deadline, including 37 to 10 at Miami.",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Bo Jackson for a quarterback",
+      "why": "Jackson had been a $55,000 free agent. Houston sent Mark Rypien for him.",
+      "importance": 7
+    },
+    {
+      "type": "standings",
+      "headline": "Take the AFC's top seed",
+      "why": "We won the division by three games at 13 and 3 and got a first-round bye.",
+      "importance": 6
+    },
+    {
+      "type": "game",
+      "headline": "Crush Seattle 51 to 23",
+      "why": "Our first playoff game since the 1986 title was over early.",
+      "importance": 7,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            51
+          ],
+          [
+            "Seattle Seahawks",
+            23
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the AFC title game at home",
+      "why": "The Jets were rated 73 to our 74. They went on to lose the Super Bowl 37 to 34.",
+      "importance": 10,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            16
+          ],
+          [
+            "New York Jets",
+            34
+          ]
+        ]
+      }
+    }
+  ]
+}

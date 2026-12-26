@@ -1,0 +1,241 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 13,
+    "label": "1979"
+  },
+  "team": "San Diego Chargers",
+  "result": {
+    "wins": 11,
+    "losses": 5,
+    "ties": 0,
+    "playoffs": "champion"
+  },
+  "summary": "Rated only 43 on a tight budget, the Chargers won three playoff games away from home and took the title.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "scoreboard",
+      "say": "Super Bowl. *San Diego 20*, Detroit 15.",
+      "score": [
+        [
+          "San Diego",
+          20
+        ],
+        [
+          "Detroit",
+          15
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "trophy",
+      "say": "We *won!*",
+      "label": "Title no. 4"
+    },
+    {
+      "scene": "talk",
+      "say": "I need you to know how *bad* this team was.",
+      "mood": "shocked"
+    },
+    {
+      "scene": "team",
+      "say": "We were rated *43*.",
+      "label": "Team rating: 43"
+    },
+    {
+      "scene": "player",
+      "say": "Our quarterback was a *55*.",
+      "label": "Mike Livingston",
+      "mood": "worried"
+    },
+    {
+      "scene": "broke",
+      "say": "I had already spent *all our picks*.",
+      "label": "Picks: gone"
+    },
+    {
+      "scene": "goodbye",
+      "say": "Archie Manning just *left*.",
+      "label": "Contract expired"
+    },
+    {
+      "scene": "talk",
+      "say": "I called it a *reset year*.",
+      "label": "Not a title year",
+      "mood": "smile"
+    },
+    {
+      "scene": "kick",
+      "say": "We beat my old team, Chicago, by *one*.",
+      "label": "24-23"
+    },
+    {
+      "scene": "rivals",
+      "say": "Then the top seed, *Cincinnati*.",
+      "label": "13-3",
+      "rival": [
+        "#FB4F14",
+        "#000000"
+      ]
+    },
+    {
+      "scene": "celebrate",
+      "say": "By *one*.",
+      "label": "21-20"
+    },
+    {
+      "scene": "player",
+      "say": "Finals MVP was a 34-year-old *linebacker*.",
+      "label": "Paul Naumoff",
+      "mood": "happy"
+    },
+    {
+      "scene": "goodbye",
+      "say": "He *retired* right after.",
+      "label": "Good timing"
+    },
+    {
+      "scene": "money",
+      "say": "And we made a *profit!*",
+      "label": "+$710,000"
+    },
+    {
+      "scene": "talk",
+      "say": "I will never understand this *sport*.",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "plan",
+      "headline": "Call it a reset year",
+      "why": "Last year's contender used up most of the picks, and Archie Manning left when his contract ran out. I started from 18 players.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Pay heavily for Lyle Alzado",
+      "why": "He was rated 78 and became the player to build around. Baltimore got three linemen, two seconds and our 1982 first.",
+      "importance": 7
+    },
+    {
+      "type": "signing",
+      "headline": "Start Mike Livingston at quarterback",
+      "why": "He was rated 55. The whole team was rated 41, about fifth in the league.",
+      "importance": 5
+    },
+    {
+      "type": "plan",
+      "headline": "Keep Alzado at the deadline",
+      "why": "His contract was expiring and we were losing money, but no offer was worth losing him.",
+      "options": [
+        {
+          "label": "Keep Lyle Alzado",
+          "chosen": true
+        },
+        {
+          "label": "Trade him before his contract ends"
+        }
+      ],
+      "importance": 7
+    },
+    {
+      "type": "game",
+      "headline": "Beat Chicago 24 to 23",
+      "why": "My old team lost by one point.",
+      "importance": 6,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            24
+          ],
+          [
+            "Chicago Bears",
+            23
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Win in New York",
+      "why": "The Jets were 12 and 4 and had league MVP Doug Williams.",
+      "importance": 7,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            24
+          ],
+          [
+            "New York Jets",
+            13
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat top seed Cincinnati by a point",
+      "why": "The Bengals were 13 and 3 and rated 66, and they had beaten us 24 to 6 in the regular season.",
+      "importance": 9,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            21
+          ],
+          [
+            "Cincinnati Bengals",
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Win the Super Bowl over Detroit",
+      "why": "Linebacker Paul Naumoff was finals MVP. It was our fourth title in San Diego.",
+      "importance": 10,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.1,
+          0.2,
+          0.16,
+          0.14
+        ]
+      },
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            20
+          ],
+          [
+            "Detroit Lions",
+            15
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "The owner says excellent",
+      "why": "We made $710,000 and won the title in the same year.",
+      "importance": 6
+    }
+  ]
+}

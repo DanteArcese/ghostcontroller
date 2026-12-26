@@ -1,0 +1,168 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 22,
+    "label": "1988"
+  },
+  "team": "San Diego Chargers",
+  "result": {
+    "wins": 8,
+    "losses": 7,
+    "ties": 0,
+    "playoffs": "missed"
+  },
+  "summary": "The Chargers had the highest rating in the league at 93 and missed the playoffs again.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "flag",
+      "say": "I just fired my kicker. By *accident*.",
+      "label": "Nick Lowery"
+    },
+    {
+      "scene": "talk",
+      "say": "He was rated *75*. Out of 100. That's great, for a kicker.",
+      "label": "Oops",
+      "mood": "shocked"
+    },
+    {
+      "scene": "draft",
+      "say": "Replacing him cost a *first-round pick*.",
+      "label": "For a kicker"
+    },
+    {
+      "scene": "veteran",
+      "say": "My quarterback was *38*.",
+      "label": "Tony Adams, 38"
+    },
+    {
+      "scene": "think",
+      "say": "I offered *nine picks* for Warren Moon.",
+      "options": [
+        {
+          "label": "Warren Moon: refused"
+        },
+        {
+          "label": "Tony Adams",
+          "chosen": true
+        }
+      ]
+    },
+    {
+      "scene": "signing",
+      "say": "Then I found stars for *57 thousand dollars*.",
+      "label": "$57,000"
+    },
+    {
+      "scene": "team",
+      "say": "I signed a whole *team* of them.",
+      "label": "11 starters"
+    },
+    {
+      "scene": "herd",
+      "say": "We were rated *93*. Best in the league.",
+      "label": "Rating: 93"
+    },
+    {
+      "scene": "talk",
+      "say": "This is *it*. This is the year.",
+      "mood": "bold"
+    },
+    {
+      "scene": "tackle",
+      "say": "We went *3 and 4*.",
+      "label": "3-4"
+    },
+    {
+      "scene": "lose",
+      "say": "And missed the *playoffs*.",
+      "label": "8-7"
+    },
+    {
+      "scene": "talk",
+      "say": "But hey, we have a great *team*!",
+      "mood": "smile"
+    },
+    {
+      "scene": "goodbye",
+      "say": "Then ten of them *retired*.",
+      "label": "10 retirements"
+    },
+    {
+      "scene": "broke",
+      "say": "As soon as the season *ended*.",
+      "label": "All at once"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell the deadline veterans",
+      "why": "Dexter Manley and others brought four first-round picks and nine second-rounders in one offseason.",
+      "importance": 6
+    },
+    {
+      "type": "signing",
+      "headline": "Start a 38-year-old quarterback",
+      "why": "Tony Adams was rated 57. Denver wouldn't sell Warren Moon even for nine second-round picks.",
+      "options": [
+        {
+          "label": "Tony Adams, QB, rated 57",
+          "chosen": true
+        },
+        {
+          "label": "Warren Moon, QB, rated 69: Denver refused"
+        }
+      ],
+      "importance": 7
+    },
+    {
+      "type": "signing",
+      "headline": "Sign a wave of minimum-salary starters",
+      "why": "Good unsigned players had dropped to the minimum. Eleven of our starters now earned about $57,000 each.",
+      "importance": 9
+    },
+    {
+      "type": "release",
+      "headline": "Cut kicker Nick Lowery by accident",
+      "why": "My roster cleanup released him at a 75 rating. Replacing him cost a first-round pick.",
+      "importance": 9,
+      "mood": "shocked"
+    },
+    {
+      "type": "standings",
+      "headline": "Jump to a 93 rating",
+      "why": "We were 5 and 3 at the deadline. Our rating went from 66 to 93, with Detroit next at 85.",
+      "importance": 7
+    },
+    {
+      "type": "standings",
+      "headline": "Miss the playoffs at 8 and 7",
+      "why": "We went only 3 and 4 after the deadline and finished seventh in the AFC. I found no lineup problem, but neither quarterback rated above 60.",
+      "importance": 10,
+      "mood": "sad"
+    },
+    {
+      "type": "standings",
+      "headline": "Ten players retire at once",
+      "why": "Most were the cheap midseason signings. That left us almost starting over.",
+      "importance": 7,
+      "mood": "shocked"
+    },
+    {
+      "type": "standings",
+      "headline": "The owner loses patience",
+      "why": "We made $1.18 million, but missing the playoffs two years running was hurting. The verdict was bad again.",
+      "importance": 6
+    }
+  ]
+}

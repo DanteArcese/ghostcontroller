@@ -1,0 +1,207 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 10,
+    "label": "1976"
+  },
+  "team": "Chicago Bears",
+  "result": {
+    "wins": 11,
+    "losses": 3,
+    "ties": 0,
+    "playoffs": "final"
+  },
+  "summary": "Chicago won its last seven games and reached the Super Bowl, but Cleveland won it 19 to 10.",
+  "colors": [
+    "#0B162A",
+    "#C83803"
+  ],
+  "script": [
+    {
+      "scene": "scoreboard",
+      "say": "Super Bowl. We lose, *19 to 10*.",
+      "mood": "sad",
+      "score": [
+        [
+          "Cleveland",
+          19
+        ],
+        [
+          "Chicago",
+          10
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "talk",
+      "say": "I spent *sixteen* draft picks for this.",
+      "label": "16 second-rounders",
+      "mood": "sad"
+    },
+    {
+      "scene": "trade",
+      "say": "Eight of them for a *quarterback*.",
+      "label": "Jim Hart: 72"
+    },
+    {
+      "scene": "team",
+      "say": "Then we started *4 and 3*.",
+      "label": "4-3"
+    },
+    {
+      "scene": "think",
+      "say": "So I had a *new* idea.",
+      "options": [
+        {
+          "label": "Eight more picks",
+          "chosen": true
+        }
+      ]
+    },
+    {
+      "scene": "signing",
+      "say": "That got us Elvin *Bethea*.",
+      "label": "Elvin Bethea"
+    },
+    {
+      "scene": "run",
+      "say": "We won *seven straight*.",
+      "label": "11-3"
+    },
+    {
+      "scene": "herd",
+      "say": "In two playoff games, we allowed *12 points*.",
+      "label": "28-7 and 23-5"
+    },
+    {
+      "scene": "rivals",
+      "say": "Then, *Cleveland*.",
+      "label": "Super Bowl",
+      "rival": [
+        "#311D00",
+        "#FF3C00"
+      ]
+    },
+    {
+      "scene": "drop",
+      "say": "And our offense *vanished*.",
+      "label": "10 points"
+    },
+    {
+      "scene": "lose",
+      "say": "No *title*."
+    },
+    {
+      "scene": "money",
+      "say": "But we made *2.3 million dollars*.",
+      "label": "+$2.32 million"
+    },
+    {
+      "scene": "talk",
+      "say": "I've become the coach the owner *wanted*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "rival",
+      "say": "Meanwhile, San Diego went *1 and 13*.",
+      "label": "Need a coach?",
+      "rival": [
+        "#0080C6",
+        "#FFC20E"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Pay eight second-rounders for a quarterback",
+      "why": "Quarterback had been our weak spot for two years. Pittsburgh's Jim Hart was rated 72.",
+      "importance": 9
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for Joe Greene",
+      "why": "He was rated 78 and leads a rebuilt defensive line. He cost two future first-round picks and a punter.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Pay eight more for Elvin Bethea",
+      "why": "He came from Philadelphia at the deadline. We rose from 78 to 84, best in the league, and the Eagles fell from 79 to 59.",
+      "importance": 8
+    },
+    {
+      "type": "standings",
+      "headline": "Win seven in a row",
+      "why": "We were 4 and 3 at the deadline and finished 11 and 3 as the NFC's top seed.",
+      "importance": 6
+    },
+    {
+      "type": "game",
+      "headline": "Beat Minnesota in round one",
+      "why": "The team that ended our last season went out in Chicago.",
+      "importance": 7,
+      "data": {
+        "score": [
+          [
+            "Chicago Bears",
+            28
+          ],
+          [
+            "Minnesota Vikings",
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Los Angeles for the NFC title",
+      "why": "We gave up only 12 points in two playoff games.",
+      "importance": 6,
+      "data": {
+        "score": [
+          [
+            "Chicago Bears",
+            23
+          ],
+          [
+            "Los Angeles Rams",
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the Super Bowl to Cleveland",
+      "why": "The defense held up, but the offense scored only 10.",
+      "importance": 10,
+      "data": {
+        "score": [
+          [
+            "Chicago Bears",
+            10
+          ],
+          [
+            "Cleveland Browns",
+            19
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Make $2.32 million",
+      "why": "That was double last year's profit. The owner called the season good.",
+      "importance": 5
+    }
+  ]
+}

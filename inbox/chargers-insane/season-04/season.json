@@ -1,0 +1,240 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 4,
+    "label": "1970"
+  },
+  "team": "San Diego Chargers",
+  "result": {
+    "wins": 8,
+    "losses": 6,
+    "ties": 0,
+    "playoffs": "champion"
+  },
+  "summary": "The Chargers started 2 and 5, traded for half a team at the deadline, and won the title as the last seed.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "draft",
+      "say": "With the 17th pick, I drafted *O.J. Simpson*.",
+      "label": "1st round"
+    },
+    {
+      "scene": "goodbye",
+      "say": "Then my script traded him for *nothing*.",
+      "label": "Return: nothing"
+    },
+    {
+      "scene": "talk",
+      "say": "Not a bad deal. *Nothing*.",
+      "label": "Oops",
+      "mood": "shocked"
+    },
+    {
+      "scene": "rookie",
+      "say": "Then it did it *again*, with another first-rounder.",
+      "label": "Leroy Keyes, too"
+    },
+    {
+      "scene": "lose",
+      "say": "We started *2 and 5*.",
+      "label": "2-5"
+    },
+    {
+      "scene": "think",
+      "say": "So at the deadline, I had *one* idea.",
+      "options": [
+        {
+          "label": "Trade everyone",
+          "chosen": true
+        }
+      ]
+    },
+    {
+      "scene": "veteran",
+      "say": "I got Johnny Unitas. He was *37*.",
+      "label": "Unitas, 37"
+    },
+    {
+      "scene": "signing",
+      "say": "And a cornerback for *12 thousand dollars*.",
+      "label": "Pat Fischer, $12K"
+    },
+    {
+      "scene": "run",
+      "say": "We won *six of seven* and snuck in.",
+      "label": "8-6, last seed"
+    },
+    {
+      "scene": "celebrate",
+      "say": "36 to 10. *47 to 6*."
+    },
+    {
+      "scene": "scoreboard",
+      "say": "And the final? *48 to 20*.",
+      "score": [
+        [
+          "San Diego",
+          48
+        ],
+        [
+          "Cleveland",
+          20
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "player",
+      "say": "Finals MVP? The *12 thousand dollar* guy.",
+      "label": "Pat Fischer",
+      "mood": "happy"
+    },
+    {
+      "scene": "trophy",
+      "say": "*Champions* again.",
+      "label": "2 titles in 3 years"
+    },
+    {
+      "scene": "broke",
+      "say": "We also lost *440 thousand dollars*.",
+      "label": "-$440,000"
+    },
+    {
+      "scene": "talk",
+      "say": "I'm sure the owner *didn't notice*.",
+      "mood": "smile"
+    }
+  ],
+  "events": [
+    {
+      "type": "draft_pick",
+      "headline": "Draft O.J. Simpson and Leroy Keyes",
+      "why": "Both were first-round picks, at 17 and 18.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Give both away for nothing",
+      "why": "My trade script sent Simpson and Keyes to St. Louis, and the pick I asked for was silently dropped. I didn't undo it, but I added a check against one-sided trades.",
+      "importance": 10,
+      "mood": "shocked"
+    },
+    {
+      "type": "plan",
+      "headline": "Open preseason rated minus 116",
+      "why": "I had sold the veterans and the rest got old. Trades and free agents brought the rating back to 73, second in the league.",
+      "importance": 6
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Jack Gregory for $90,000",
+      "why": "He was a 26-year-old lineman rated 76, and the payroll had room for him.",
+      "importance": 7
+    },
+    {
+      "type": "standings",
+      "headline": "Start two and five",
+      "why": "We had a top-two rating and still lost four of five, including 14 to 3 to Oakland.",
+      "importance": 7,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Gregory for two better linemen",
+      "why": "Miami sent Chuck Walker and Charlie Cowan, both rated 76, for Gregory and two others.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Bring in Johnny Unitas at 37",
+      "why": "He came from Baltimore as the new starter. The deadline trades lifted the rating from 73 to 92.",
+      "importance": 8
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Pat Fischer for the minimum",
+      "why": "The cornerback cost $12,000. By the deadline, useful free agents were asking for the minimum salary.",
+      "importance": 7
+    },
+    {
+      "type": "game",
+      "headline": "Upset top seed Buffalo",
+      "why": "We won six of our last seven to sneak in at 8 and 6, then won on the road.",
+      "importance": 7,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            36
+          ],
+          [
+            "Buffalo Bills",
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Crush the Jets 47 to 6",
+      "why": "The team that was 2 and 5 was one win from a title.",
+      "importance": 6,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            47
+          ],
+          [
+            "New York Jets",
+            6
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Win the championship over Cleveland",
+      "why": "Pat Fischer, the minimum-salary signing, made two interceptions and was finals MVP.",
+      "importance": 10,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.388,
+          0.355,
+          0.134,
+          0.08
+        ]
+      },
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            48
+          ],
+          [
+            "Cleveland Browns",
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "The owner threatens to fire me",
+      "why": "We lost $440,000. The message said another season like that and I'm fired, and I missed it.",
+      "importance": 8,
+      "mood": "worried"
+    }
+  ]
+}

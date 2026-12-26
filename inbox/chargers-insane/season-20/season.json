@@ -1,0 +1,255 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 20,
+    "label": "1986"
+  },
+  "team": "San Diego Chargers",
+  "result": {
+    "wins": 9,
+    "losses": 7,
+    "ties": 0,
+    "playoffs": "champion"
+  },
+  "summary": "One season from being fired, the Chargers got in as the last seed, won four straight playoff games and took their fifth title.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "talk",
+      "say": "One more bad year and I'm *fired*.",
+      "label": "Final warning",
+      "mood": "worried"
+    },
+    {
+      "scene": "think",
+      "say": "So I picked a *cheap* team.",
+      "options": [
+        {
+          "label": "Cheap team",
+          "chosen": true
+        },
+        {
+          "label": "Good team"
+        }
+      ]
+    },
+    {
+      "scene": "team",
+      "say": "We were rated *38*.",
+      "label": "14th in the league"
+    },
+    {
+      "scene": "lose",
+      "say": "And started *3 and 5*.",
+      "label": "3-5"
+    },
+    {
+      "scene": "veteran",
+      "say": "So I called Lyle Alzado. He was *37*.",
+      "label": "Lyle Alzado, 37"
+    },
+    {
+      "scene": "herd",
+      "say": "We went *6 and 2*.",
+      "label": "6-2"
+    },
+    {
+      "scene": "run",
+      "say": "And snuck in as the *last seed*.",
+      "label": "9-7"
+    },
+    {
+      "scene": "celebrate",
+      "say": "We beat Denver. *31 to 21*.",
+      "label": "31-21"
+    },
+    {
+      "scene": "tackle",
+      "say": "The top seed? *26 to 10*.",
+      "label": "Cincinnati: out"
+    },
+    {
+      "scene": "catch",
+      "say": "Seattle? *27 to 6*.",
+      "label": "27-6"
+    },
+    {
+      "scene": "rivals",
+      "say": "Super Bowl. San Francisco. *13 and 3*.",
+      "label": "San Francisco",
+      "rival": [
+        "#AA0000",
+        "#B3995D"
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "*27 to 21!*",
+      "score": [
+        [
+          "San Diego",
+          27
+        ],
+        [
+          "San Francisco",
+          21
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "trophy",
+      "say": "*Champions!* Number five.",
+      "label": "Title no. 5"
+    },
+    {
+      "scene": "money",
+      "say": "And a profit of *2.7 million*.",
+      "label": "+$2.69 million"
+    },
+    {
+      "scene": "talk",
+      "say": "So. About that *warning*.",
+      "label": "Owner: Excellent!",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "plan",
+      "headline": "Choose profit over talent",
+      "why": "Payroll of $6.5 million should give a solid profit. We were rated only 38, about 14th in the league.",
+      "options": [
+        {
+          "label": "A cheaper team and a solid profit",
+          "chosen": true
+        },
+        {
+          "label": "More talent and another loss"
+        }
+      ],
+      "importance": 8
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for quarterback Mark Malone",
+      "why": "He came from St. Louis with a lineman for two second-round picks, and was rated 56.",
+      "importance": 7
+    },
+    {
+      "type": "standings",
+      "headline": "Three and five, but $1.21 million up",
+      "why": "The owner needed wins too, and now I could afford to go for them.",
+      "importance": 5
+    },
+    {
+      "type": "trade",
+      "headline": "Bring back Lyle Alzado at 37",
+      "why": "The star of our 1979 title was still rated 66. He came from Cincinnati with receiver Henry Marshall for two second-round picks.",
+      "importance": 8
+    },
+    {
+      "type": "standings",
+      "headline": "Go six and two to sneak in",
+      "why": "The deadline deals lifted the rating from 42 to 58. At 9 and 7 we took the AFC's last spot.",
+      "importance": 6
+    },
+    {
+      "type": "game",
+      "headline": "Win at Denver",
+      "why": "We had split two games with them in the regular season.",
+      "importance": 6,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            31
+          ],
+          [
+            "Denver Broncos",
+            21
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Upset top seed Cincinnati",
+      "why": "The Bengals were 12 and 4, and had beaten us 23 to 3 in the regular season.",
+      "importance": 7,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            26
+          ],
+          [
+            "Cincinnati Bengals",
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Win at Seattle for the AFC title",
+      "why": "It was our third road win in a row.",
+      "importance": 6,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            27
+          ],
+          [
+            "Seattle Seahawks",
+            6
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat San Francisco in the Super Bowl",
+      "why": "The 49ers were 13 and 3. Mark Malone threw for 224 yards and 2 touchdowns and was finals MVP.",
+      "importance": 10,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.1,
+          0.2,
+          0.18,
+          0.14
+        ]
+      },
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            27
+          ],
+          [
+            "San Francisco 49ers",
+            21
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Make $2.69 million and keep the job",
+      "why": "The owner went from a final warning to excellent in one year.",
+      "importance": 8,
+      "mood": "happy"
+    }
+  ]
+}
