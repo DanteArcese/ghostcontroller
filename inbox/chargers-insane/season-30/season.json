@@ -1,0 +1,240 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 30,
+    "label": "1996"
+  },
+  "team": "San Diego Chargers",
+  "result": {
+    "wins": 6,
+    "losses": 10,
+    "ties": 0,
+    "playoffs": "missed"
+  },
+  "summary": "The Chargers sold most of the roster, then wasted the first-round pick they got for a running back. The free agent who refused them won Super Bowl MVP.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "talk",
+      "say": "My team is rated *minus 162*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "goodbye",
+      "say": "I sold almost *everybody*.",
+      "label": "29 players left"
+    },
+    {
+      "scene": "player",
+      "say": "But this guy was a *free agent*.",
+      "label": "Terrell Davis",
+      "mood": "happy"
+    },
+    {
+      "scene": "think",
+      "say": "He likes *loyalty*.",
+      "label": "Rated 81"
+    },
+    {
+      "scene": "talk",
+      "say": "I make a *lot* of trades.",
+      "mood": "worried"
+    },
+    {
+      "scene": "flag",
+      "say": "He said *no*.",
+      "label": "Near 0% chance"
+    },
+    {
+      "scene": "veteran",
+      "say": "So my quarterback was *forty-one*.",
+      "label": "Vince Evans"
+    },
+    {
+      "scene": "lose",
+      "say": "By October, *2 and 6*.",
+      "label": "2-6"
+    },
+    {
+      "scene": "trade",
+      "say": "I sold a running back for a *first-round pick*.",
+      "label": "Smart!"
+    },
+    {
+      "scene": "celebrate",
+      "say": "Finally, a *future*!"
+    },
+    {
+      "scene": "catch",
+      "say": "Then my own script *spent it*.",
+      "label": "Gone"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "And Oakland did *this*.",
+      "mood": "shocked",
+      "score": [
+        [
+          "Oakland",
+          51
+        ],
+        [
+          "San Diego",
+          10
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "trophy",
+      "say": "So who was Super Bowl *MVP*?",
+      "label": "Dallas won it"
+    },
+    {
+      "scene": "rival",
+      "say": "*Terrell Davis*.",
+      "label": "Terrell Davis"
+    },
+    {
+      "scene": "talk",
+      "say": "I'm loyal. I'm loyal *now*.",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell every contract running past 1995",
+      "why": "I turned them into second and third-round picks. That left 29 players and a team rating of minus 162.",
+      "importance": 8
+    },
+    {
+      "type": "signing",
+      "headline": "Miss out on Terrell Davis",
+      "why": "The free agent running back was rated 81 with 95 potential. He values loyalty, and my huge number of trades made his chance of signing near zero.",
+      "importance": 10,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Send Carolina a 1999 first for three linemen",
+      "why": "Joe Phillips, Mark Schlereth and Greg Kragen took us from minus 9 to 11. The expansion team fell to minus 35.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Rebuild both lines with second-round picks",
+      "why": "Two seconds went to Detroit and two to Houston for six linemen. The rating went from 11 to 25.",
+      "importance": 6
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Darick Holmes for $2.7 million a year",
+      "why": "We would be charged for a payroll under $33 million, so his salary was close to free. A young back can also be traded for starters in October.",
+      "importance": 8
+    },
+    {
+      "type": "plan",
+      "headline": "Start Vince Evans at age 41",
+      "why": "He was rated 53. The high picks went to the two lines, where each point counts nearly as much and costs far less.",
+      "importance": 8,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.588,
+          0.645,
+          0.026
+        ]
+      }
+    },
+    {
+      "type": "plan",
+      "headline": "Sell at the deadline",
+      "why": "We were 2 and 6. The playoffs were out of reach, and a shortage of high picks had caused two bad seasons.",
+      "options": [
+        {
+          "label": "Sell for picks",
+          "chosen": true
+        },
+        {
+          "label": "Buy for a playoff run with a team rated 37"
+        }
+      ],
+      "importance": 8,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.583,
+          0.531,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Turn Darick Holmes into a first-round pick",
+      "why": "Cincinnati gave its 1996 first, a fourth and three minor players for a back I had signed as a free agent.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Let my script spend the new picks",
+      "why": "I left its limit on high picks too loose. The new first went to New England for Jim Everett and Otis Smith, and two seconds went for Shaun Gayle.",
+      "importance": 10,
+      "mood": "shocked"
+    },
+    {
+      "type": "game",
+      "headline": "Lose to Oakland 51 to 10",
+      "why": "It was the worst loss of the season. Even so, we went 4 and 4 after the deadline.",
+      "importance": 6,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            10
+          ],
+          [
+            "Oakland Raiders",
+            51
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Watch Terrell Davis win Super Bowl MVP",
+      "why": "He did it for Dallas, a sixth seed that beat the Jets 10 to 0.",
+      "importance": 9,
+      "media": {
+        "file": "playoff-bracket.png",
+        "focus": [
+          0.414,
+          0.408,
+          0.102,
+          0.039
+        ]
+      },
+      "mood": "sad"
+    },
+    {
+      "type": "standings",
+      "headline": "Hear the owner call the year horrible",
+      "why": "We made $1.33 million on $56.8 million of revenue. The owner said I need to win more and make more money.",
+      "importance": 7,
+      "mood": "worried"
+    }
+  ]
+}
