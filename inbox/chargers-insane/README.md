@@ -48,6 +48,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 42 | 2008 | New York Jets | 15-1 | **Champions** | The Jets sold the champions, paid their new quarterback less than the league minimum and went 15 and 1. He won league MVP and finals MVP, and the title was their third in a row. |
 | 43 | 2009 | New York Jets | 15-1 | **Champions** | The Jets brought back Brett Favre at age 40, five years after selling him as the league MVP. He won MVP again, and the team won its fourth title in a row. |
 | 44 | 2010 | New York Jets | 13-3 | Lost the final | The Jets won 11 straight to finish 13 and 3 and reached a fifth Super Bowl in a row. Arizona beat them with three touchdowns, all scored by players the Jets had drafted and traded away. |
+| 45 | 2011 | New York Jets | 13-3 | Lost the conference final | The Jets paid Peyton Manning almost 22 million dollars and went 13 and 3. San Diego knocked them out with Carson Palmer, the backup quarterback the Jets had traded to them. |
 
 ## Good to know
 
