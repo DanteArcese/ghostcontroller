@@ -67,18 +67,7 @@
     {
       "scene": "think",
       "say": "Maybe they'd *sell him back*?",
-      "options": [
-        {
-          "label": "Three first-round picks"
-        },
-        {
-          "label": "Five first-round picks"
-        },
-        {
-          "label": "Eight first-round picks",
-          "chosen": true
-        }
-      ]
+      "label": "I offered plenty"
     },
     {
       "scene": "flag",
@@ -141,7 +130,7 @@
     {
       "type": "trade",
       "headline": "Send Kurt Warner to the Giants",
-      "why": "He was rated 53, so a second-round pick seemed fair. He jumped to 86 over the summer.",
+      "why": "He was a backup rated 53, and they gave a second-round pick. Then he jumped to 86.",
       "importance": 10,
       "mood": "shocked"
     },
@@ -228,7 +217,7 @@
     {
       "type": "game",
       "headline": "Beat Tennessee in a wild playoff game",
-      "why": "We led by 21 going into the fourth quarter, and Tennessee scored 28. Kitna threw for 350 yards.",
+      "why": "We led by 28 going into the fourth quarter, and Tennessee scored 28. Kitna threw for 350 yards.",
       "importance": 8,
       "media": {
         "file": "playoff-bracket.png",
