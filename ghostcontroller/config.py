@@ -1,7 +1,7 @@
 """Reads ghost.toml."""
 
 import tomllib
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 
@@ -23,6 +23,9 @@ class Config:
     short_max_seconds: float
     category_id: str
     made_for_kids: bool
+    # "game/series" names, such as "football_gm/chargers-insane". Waiting videos of an earlier
+    # series are posted before any of a later one; series not listed go last.
+    series_order: list[str] = field(default_factory=list)
 
     @property
     def library(self) -> Path:
@@ -66,9 +69,13 @@ def load(path: Path) -> Config:
             short_max_seconds=float(raw["video"]["short_max_seconds"]),
             category_id=str(raw["upload"]["category_id"]),
             made_for_kids=bool(raw["upload"]["made_for_kids"]),
+            series_order=list(raw.get("series", {}).get("order", [])),
         )
     except KeyError as e:
         raise GhostError(f"{path.name} is missing the setting {e}.") from None
+    for name in cfg.series_order:
+        if not isinstance(name, str) or name.count("/") != 1:
+            raise GhostError(f'{path.name}: each series in [series] order should look like "football_gm/chargers-insane", not {name!r}.')
     if cfg.music and not cfg.music.is_file():
         raise GhostError(f"Music file not found: {cfg.music}")
     if not 15 <= cfg.short_max_seconds <= 175:

@@ -63,7 +63,9 @@ Also verify the channel's phone number at [youtube.com/verify](https://www.youtu
 
 ## 3. Connect a gameplay project
 
-Give [docs/REPORT_FORMAT.md](docs/REPORT_FORMAT.md) to the project that plays the game. Then either have it write into `inbox/`, or add its folder to `folders` in `ghost.toml`.
+Give [docs/REPORT_FORMAT.md](docs/REPORT_FORMAT.md) to the project that plays the game, with its series page from [docs/series/](docs/series/) (team, league file and seasons for the Wizards, Mets and Stars). Then either have it write into `inbox/`, or add its folder to `folders` in `ghost.toml`. `ghost check` reads every report and lists anything to fix, without making videos.
+
+Each series gets its own folder under `library/` and its own place in the posting queue: `[series] order` in `ghost.toml` says which series posts first. League files for the baseball and hockey series are in [leagues/](leagues/).
 
 ## 4. First upload
 
@@ -94,7 +96,7 @@ From then on, `ghost run` does both steps: it makes anything new, then uploads a
 
 ## Add another game
 
-Add one file to `ghostcontroller/games/`. The smallest version:
+Football GM, Basketball GM, ZenGM Baseball and ZenGM Hockey are already here. To add another, put one file in `ghostcontroller/games/`. The smallest version:
 
 ```python
 from . import Game
@@ -109,9 +111,9 @@ class Chess(Game):
 GAME = Chess()
 ```
 
-It's picked up automatically and works with any report whose `game` is `chess` and whose `result` has a `text`, such as `{"text": "won in 34 moves"}`. Add methods for better titles, result screens and drawn cards; `football_gm.py` shows how.
+It's picked up automatically and works with any report whose `game` is `chess` and whose `result` has a `text`, such as `{"text": "won in 34 moves"}`. Add methods for better titles, result screens and drawn cards; `football_gm.py` shows how, and the other ZenGM games share `_zengm.py`.
 
-Shorts for any game take place in the football stadium for now. A new set or scene goes in `ghostcontroller/assets/cartoon/stage.js` and is described in `ghostcontroller/script.py`.
+A game's `sport` picks where its Shorts take place: a stadium (`football`, the default), a court (`basketball`), a ballpark (`baseball`) or a rink (`hockey`). Scenes made for one sport, such as `dunk` or `goal`, are marked in `ghostcontroller/script.py`. A new venue or scene goes in `ghostcontroller/assets/cartoon/stage.js` and is described in `script.py`.
 
 ## Development
 

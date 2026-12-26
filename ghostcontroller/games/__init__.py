@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 
 from ..config import GhostError
 from ..report import Event, Media, Season
-from ..script import Line
+from ..script import SCENES, Line, fits
 
 
 @dataclass
@@ -44,6 +44,7 @@ class Game:
     key = ""  # must match "game" in the reports
     name = ""
     link = ""  # shown in descriptions
+    sport = "football"  # picks the cartoon's venue and which scenes fit; see script.SPORTS
     tags: list[str] = []
     event_tags: dict[str, str] = {}  # event type -> on-screen label
     scenes: dict[str, str] = {}  # event type -> cartoon scene, for reports without a script
@@ -53,6 +54,14 @@ class Game:
     def problems(self, season: Season) -> list[str]:
         """Anything in the report that would make a wrong or empty video."""
         return []
+
+    def scene_problems(self, season: Season) -> list[str]:
+        """Script lines whose scene belongs to another sport."""
+        return [
+            f"script line {i}: scene {x.scene} is for {' and '.join(SCENES[x.scene].sports)}, not {self.sport}"
+            for i, x in enumerate(season.script, 1)
+            if not fits(x.scene, self.sport)
+        ]
 
     def outcome(self, season: Season) -> str:
         """How the season ended, in a few words."""

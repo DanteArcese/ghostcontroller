@@ -12,19 +12,31 @@ class Set:
     shortest: float = 0.9  # seconds the action needs
     effects: tuple[tuple[float, str], ...] = ()
     beat: float = 0.0  # extra silence after the line, for a punchline
+    sports: tuple[str, ...] = ()  # the only sports it fits; empty means every sport
+
+
+SPORTS = ("football", "basketball", "baseball", "hockey")
+FOOTBALL, BASKETBALL, BASEBALL, HOCKEY = ((s,) for s in SPORTS)
 
 
 SCENES = {
     "talk": Set("The coach speaks to the viewer. Set `mood`."),
     "think": Set("The coach decides. Set `options` to show the choices.", shortest=1.6),
-    "scoreboard": Set("The stadium scoreboard. Set `score` and `note`.", 0.1),
+    "scoreboard": Set("The big scoreboard. Set `score` and `note`.", 0.1),
     "lineup": Set("Both teams face off before a play."),
     "run": Set("A runner escapes with the ball.", 0.12),
     "tackle": Set("Our player gets flattened. For when things go badly.", 0.1, 1.3, ((0.45, "thud"),)),
     "crush": Set("Our player flattens a rival. For big wins.", 0.18, 1.3, ((0.45, "thud"),)),
-    "catch": Set("A great catch.", 0.14, 1.4),
-    "drop": Set("A pass hits our own player in the head.", 0.05, 1.7, ((1.1, "thud"),)),
-    "kick": Set("A field goal. `mood: sad` makes it miss.", 0.06, 1.7, ((0.3, "thud"),)),
+    "catch": Set("A great catch.", 0.14, 1.4, sports=("football", "baseball")),
+    "drop": Set("A pass hits our own player in the head.", 0.05, 1.7, ((1.1, "thud"),), sports=("football", "basketball")),
+    "kick": Set("A field goal. `mood: sad` makes it miss.", 0.06, 1.7, ((0.3, "thud"),), sports=FOOTBALL),
+    "dunk": Set("Our player flies to the rim and slams it. `mood: sad` makes it bounce out.", 0.2, 1.5, ((0.75, "thud"),), 0.2, BASKETBALL),
+    "shot": Set("A long jump shot. `mood: sad` makes it miss.", 0.12, 1.8, ((0.35, "swish"),), sports=BASKETBALL),
+    "block": Set("Our player swats a rival's shot away.", 0.15, 1.3, ((0.5, "thud"),), sports=BASKETBALL),
+    "homer": Set("Our batter hits it out of the park.", 0.2, 1.7, ((0.5, "thud"),), 0.25, BASEBALL),
+    "strikeout": Set("Our pitcher strikes out a rival, who spins and falls. `mood: sad` makes our batter strike out.", 0.1, 1.6, ((0.55, "swish"),), sports=BASEBALL),
+    "goal": Set("Our player scores past the rival goalie. `mood: sad` makes a rival score on us.", 0.2, 1.6, ((0.5, "swish"), (0.85, "fanfare")), 0.2, HOCKEY),
+    "save": Set("Our goalie snatches a rival shot out of the air.", 0.12, 1.4, ((0.6, "thud"),), sports=HOCKEY),
     "herd": Set("The whole team charges at the camera.", 0.12),
     "celebrate": Set("A big play worked.", 0.2, 1.1, ((0.05, "thud"),), 0.25),
     "team": Set("The squad lines up and one falls over.", 0.05, 1.5, ((1.1, "thud"),)),
@@ -37,11 +49,11 @@ SCENES = {
     "draft": Set("A draft pick walks on stage.", 0.12, 1.4, ((0.7, "ding"),)),
     "money": Set("It rains cash. `mood: sad` makes it one sad bill, for a tiny profit."),
     "broke": Set("The coach has empty pockets and moths. For losing money."),
-    "practice": Set("A player loses to a tackling dummy.", 0.0, 1.4, ((0.6, "thud"),)),
+    "practice": Set("A player loses to a practice dummy.", 0.0, 1.4, ((0.6, "thud"),)),
     "injury": Set("Our player is down, seeing stars.", 0.0),
     "rival_injury": Set("A rival player is down, seeing stars.", 0.0),
     "flag": Set("The referee is not happy.", 0.08, effects=((0.05, "whistle"),)),
-    "rivals": Set("Big opponents walk in, stadium goes dark.", 0.03, 1.3),
+    "rivals": Set("Big opponents walk in and the lights go dark.", 0.03, 1.3),
     "rival": Set("One opponent stares you down.", 0.01, 1.0, ((0.02, "thud"),), 0.25),
     "win": Set("The coach is carried off in confetti.", 0.2, 1.2, beat=0.25),
     "lose": Set("Rain and sadness.", 0.0, 1.4, ((0.3, "thud"), (0.45, "womp")), 0.25),
@@ -50,6 +62,12 @@ SCENES = {
     "warning": Set("The owner is angry: a warning, a bad review or a threat.", 0.0, 1.3, ((0.05, "whistle"),), 0.25),
     "fired": Set("The coach really is fired.", 0.0, 1.3, ((0.3, "womp"),), 0.25),
 }
+
+
+def fits(scene: str, sport: str) -> bool:
+    return not SCENES[scene].sports or sport in SCENES[scene].sports
+
+
 MOODS = ("smile", "happy", "smug", "worried", "angry", "shocked", "sad", "bold")
 
 

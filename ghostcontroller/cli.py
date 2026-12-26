@@ -21,6 +21,8 @@ def main(argv: list[str] | None = None) -> int:
     run = sub.add_parser("run", help="make, then upload")
     sub.add_parser("auth", help="sign in to YouTube and check the channel")
     sub.add_parser("status", help="list every video")
+    check = sub.add_parser("check", help="check season reports without making anything")
+    check.add_argument("--folder", type=Path, help="read reports from this folder instead of the ones in ghost.toml")
     for c in (make, run):
         c.add_argument("--force", action="store_true", help="remake videos that are not uploaded yet")
     make.add_argument("--folder", type=Path, help="read reports from this folder instead of the ones in ghost.toml")
@@ -42,6 +44,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Signed in to {cfg.handle}. You're ready to upload.")
         if args.command == "status":
             do_status(cfg, store)
+        if args.command == "check":
+            code = do_check(cfg, args.folder)
         return code
     except GhostError as e:
         print(f"Error: {e}", file=sys.stderr)
@@ -68,8 +72,17 @@ def do_make(cfg: Config, store: Store, force: bool, folder: Path | None) -> int:
     return 1 if errors else 0
 
 
+def do_check(cfg: Config, folder: Path | None) -> int:
+    seasons, errors = report.find([folder] if folder else cfg.report_folders)
+    errors += pipeline.check(seasons)[0]
+    for e in errors:
+        print(e, file=sys.stderr)
+    print(f"{len(seasons)} season report{'s' if len(seasons) != 1 else ''} read, {len(errors)} with problems.")
+    return 1 if errors else 0
+
+
 def do_upload(cfg: Config, store: Store, private: bool, limit: int | None, dry_run: bool) -> None:
-    waiting = [v for v in store.videos.values() if v.status != "uploaded" and not v.sample]
+    waiting = queue(cfg, [v for v in store.videos.values() if v.status != "uploaded" and not v.sample])
     waiting = waiting[:limit] if limit is not None else waiting
     thumbs = [v for v in store.videos.values() if v.status == "uploaded" and not v.thumbnail_set]
     if not waiting and not (thumbs and not dry_run):
@@ -97,6 +110,12 @@ def do_upload(cfg: Config, store: Store, private: bool, limit: int | None, dry_r
             youtube.set_thumbnail(yt, store, v)
 
 
+def queue(cfg: Config, videos: list) -> list:
+    """Videos in posting order: series by [series] order in ghost.toml, then the order they were made."""
+    rank = {name: i for i, name in enumerate(cfg.series_order)}
+    return sorted(videos, key=lambda v: rank.get("/".join(v.key.split("/")[:2]), len(rank)))
+
+
 def _slot(cfg: Config, kind: str, taken: set[datetime]) -> datetime:
     times = cfg.short_times if kind == "short" else cfg.long_times
     return next_free(times, cfg.timezone, taken, datetime.now(timezone.utc))
@@ -109,7 +128,7 @@ def _when(cfg: Config, when: datetime | None) -> str:
 def do_status(cfg: Config, store: Store) -> None:
     if not store.videos:
         print("No videos yet.")
-    for v in store.videos.values():
+    for v in queue(cfg, list(store.videos.values())):
         if v.sample:
             state = "sample, never uploaded"
         elif v.status == "uploaded":
