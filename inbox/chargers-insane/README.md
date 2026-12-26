@@ -43,6 +43,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 37 | 2003 | New York Jets | 15-1 | **Champions** | The Jets finally got Brett Favre, who became league MVP. They went 15 and 1, scored 70 in one game and won the Super Bowl. |
 | 38 | 2004 | New York Jets | 14-2 | Lost in round 2 | The Jets paid a first-round pick for Warrick Dunn, a player San Diego once let leave for nothing. They went 14 and 2 and lost their first playoff game. |
 | 39 | 2005 | New York Jets | 9-7 | Missed the playoffs | The Jets had the best rating in the league but got hurt over and over. They won their last five and still missed the playoffs on a tiebreaker. |
+| 40 | 2006 | New York Jets | 14-2 | **Champions** | The Jets had one running back on the whole roster, and he got hurt in the Super Bowl. A 33-year-old receiver took over, ran for three touchdowns and won it. |
 
 ## Good to know
 

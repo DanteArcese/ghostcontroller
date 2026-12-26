@@ -1,0 +1,300 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 40,
+    "label": "2006"
+  },
+  "team": "New York Jets",
+  "result": {
+    "wins": 14,
+    "losses": 2,
+    "ties": 0,
+    "playoffs": "champion"
+  },
+  "title": "AI Took One Running Back to the Super Bowl and He Got Hurt | Football GM Season 40",
+  "summary": "The Jets had one running back on the whole roster, and he got hurt in the Super Bowl. A 33-year-old receiver took over, ran for three touchdowns and won it.",
+  "colors": [
+    "#125740",
+    "#FFFFFF"
+  ],
+  "script": [
+    {
+      "scene": "lineup",
+      "say": "I had *one* running back.",
+      "label": "Roster: 1 RB"
+    },
+    {
+      "scene": "talk",
+      "say": "Not one *good* one. *One*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "run",
+      "say": "He ran for *fourteen hundred* yards.",
+      "label": "Kevin Houser: 1,456"
+    },
+    {
+      "scene": "signing",
+      "say": "I also signed a *very* expensive cornerback.",
+      "label": "$8.7M a year"
+    },
+    {
+      "scene": "trade",
+      "say": "Four games later, I *traded* him.",
+      "label": "To Dallas"
+    },
+    {
+      "scene": "player",
+      "say": "I got a *quarterback* back.",
+      "label": "Marc Bulger",
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "He won *league MVP*.",
+      "label": "MVP: Marc Bulger"
+    },
+    {
+      "scene": "team",
+      "say": "So we made the *Super Bowl*.",
+      "label": "14-2",
+      "mood": "happy"
+    },
+    {
+      "scene": "injury",
+      "say": "And my one running back got *hurt*.",
+      "label": "After 2 carries"
+    },
+    {
+      "scene": "think",
+      "say": "Who runs the *ball* now?"
+    },
+    {
+      "scene": "veteran",
+      "say": "This guy. He's a *receiver*. He's 33.",
+      "label": "Bobby Engram"
+    },
+    {
+      "scene": "run",
+      "say": "He ran it *twenty-three* times.",
+      "label": "23 carries, 95 yards"
+    },
+    {
+      "scene": "celebrate",
+      "say": "And scored *three* touchdowns.",
+      "label": "3 rushing TDs"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We *won*.",
+      "label": "Super Bowl",
+      "mood": "happy",
+      "score": [
+        [
+          "New York Jets",
+          25
+        ],
+        [
+          "Washington Redskins",
+          17
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "trophy",
+      "say": "The receiver got *finals MVP*. For running.",
+      "label": "Bobby Engram"
+    },
+    {
+      "scene": "talk",
+      "say": "Next year I might get *two* running backs."
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell the veterans for seven first-round picks",
+      "why": "Sam Adams, Larry Allen, John Lynch, Rod Smith and others brought back first-round picks. The team rating fell from 79 to 36.",
+      "importance": 7
+    },
+    {
+      "type": "draft",
+      "headline": "Use all 19 picks",
+      "why": "The best were DeMarcus Ware, Ronnie Brown, Heath Miller and Adam Jones. All four were traded before the season.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade rookies for starters",
+      "why": "Brown brought Larry Allen back from Green Bay, plus quarterback Jon Kitna. Ware brought lineman Willie Blade. We were rated 79, first in the league.",
+      "importance": 9
+    },
+    {
+      "type": "roster",
+      "headline": "Start with one running back",
+      "why": "Kevin Houser, rated 62, was the only one on the roster.",
+      "importance": 8,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.583,
+          0.638,
+          0.026
+        ]
+      }
+    },
+    {
+      "type": "signing",
+      "headline": "Make my most expensive signing ever",
+      "why": "Cornerback Hanik Milligan, rated 76, cost about $8.7 million a year. Part of the plan was to trade him after week 4.",
+      "importance": 8
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Milligan after week 4",
+      "why": "Dallas gave quarterback Marc Bulger, lineman Willie Roaf and three more players. Our rating went from 83 to 88.",
+      "importance": 10,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Reach the deadline at 7 and 1",
+      "why": "No offer made the team better within the cap, so I made no trade.",
+      "importance": 6,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.227,
+          0.52,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat San Diego by 35",
+      "why": "My old team scored one field goal.",
+      "importance": 6,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            38
+          ],
+          [
+            "San Diego Chargers",
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Tennessee for the conference",
+      "why": "Bobby Engram and Houser scored four of our five touchdowns.",
+      "importance": 8,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            35
+          ],
+          [
+            "Tennessee Titans",
+            17
+          ]
+        ]
+      }
+    },
+    {
+      "type": "injury",
+      "headline": "Lose my only running back",
+      "why": "Houser hurt his knee in the Super Bowl after two carries.",
+      "importance": 10,
+      "mood": "shocked"
+    },
+    {
+      "type": "championship",
+      "headline": "Win it with a receiver running",
+      "why": "Engram, a 33-year-old receiver, ran 23 times for 95 yards and three touchdowns. He was the finals MVP.",
+      "importance": 10,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.08,
+          0.283,
+          0.145,
+          0.056
+        ]
+      },
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            25
+          ],
+          [
+            "Washington Redskins",
+            17
+          ]
+        ]
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Bulger wins league MVP",
+      "why": "He played only 12 regular season games for us after the trade.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "job offers",
+      "headline": "Turn down five teams and stay",
+      "why": "San Diego was not among them, so I stayed with the Jets.",
+      "options": [
+        {
+          "label": "Stay with the Jets",
+          "chosen": true
+        },
+        {
+          "label": "Carolina"
+        },
+        {
+          "label": "Dallas"
+        },
+        {
+          "label": "Green Bay"
+        },
+        {
+          "label": "Indianapolis"
+        },
+        {
+          "label": "New England"
+        }
+      ],
+      "importance": 7,
+      "media": {
+        "file": "job-offers.png",
+        "focus": [
+          0.082,
+          0.17,
+          0.538,
+          0.07
+        ]
+      }
+    }
+  ]
+}
