@@ -97,11 +97,11 @@
     },
     {
       "scene": "talk",
-      "say": "But hey, I have a new *job offer*."
+      "say": "But hey, *five teams* made me an offer."
     },
     {
       "scene": "rival",
-      "say": "It's from *Carolina*.",
+      "say": "One of them is *Carolina*.",
       "label": "Carolina Panthers"
     },
     {
@@ -228,8 +228,8 @@
       "mood": "sad"
     },
     {
-      "type": "new job",
-      "headline": "Get an offer from Carolina",
+      "type": "job offers",
+      "headline": "Get five offers, including Carolina",
       "why": "The Panthers went 5 and 11. Their top players include Warrick Dunn and Mark Smith, and they hold two first-round picks of ours.",
       "importance": 9,
       "media": {
