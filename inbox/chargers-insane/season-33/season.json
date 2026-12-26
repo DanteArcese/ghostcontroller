@@ -1,0 +1,254 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 33,
+    "label": "1999"
+  },
+  "team": "New York Jets",
+  "result": {
+    "wins": 13,
+    "losses": 3,
+    "ties": 0,
+    "playoffs": "round_2"
+  },
+  "summary": "Fired by San Diego, the coach took over the New York Jets and started 8 and 0. Then the quarterback was traded, and Denver won the first playoff game.",
+  "colors": [
+    "#125740",
+    "#FFFFFF"
+  ],
+  "script": [
+    {
+      "scene": "run",
+      "say": "We're *eight and oh*.",
+      "label": "8-0"
+    },
+    {
+      "scene": "talk",
+      "say": "And I'm about to *trade my quarterback*.",
+      "mood": "smug"
+    },
+    {
+      "scene": "think",
+      "say": "Wait. Who's *we*?"
+    },
+    {
+      "scene": "signing",
+      "say": "San Diego fired me, so I took the *Jets*.",
+      "label": "17.4 million people"
+    },
+    {
+      "scene": "money",
+      "say": "They have *three hundred ninety-six million* dollars.",
+      "label": "$396M in cash"
+    },
+    {
+      "scene": "talk",
+      "say": "I *love* it here.",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "I traded Ray Lewis for *five starters*.",
+      "label": "22 to 59"
+    },
+    {
+      "scene": "player",
+      "say": "And I signed *Doug Flutie*. He's 37.",
+      "label": "Doug Flutie: 74"
+    },
+    {
+      "scene": "tackle",
+      "say": "We crushed *everybody*.",
+      "label": "217 to 63"
+    },
+    {
+      "scene": "goodbye",
+      "say": "So I sent Flutie to *St. Louis*.",
+      "label": "At 8-0"
+    },
+    {
+      "scene": "talk",
+      "say": "The team *rating* went up!",
+      "label": "95 to 101",
+      "mood": "smug"
+    },
+    {
+      "scene": "standings",
+      "say": "We got the *top seed*.",
+      "label": "13-3"
+    },
+    {
+      "scene": "lose",
+      "say": "And lost our *first playoff game*.",
+      "label": "At home"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "To *Denver*.",
+      "mood": "sad",
+      "score": [
+        [
+          "New York",
+          16
+        ],
+        [
+          "Denver",
+          27
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "catch",
+      "say": "Touchdown passes: *zero*.",
+      "label": "No Flutie"
+    },
+    {
+      "scene": "talk",
+      "say": "The rating looked *great*, though."
+    }
+  ],
+  "events": [
+    {
+      "type": "new job",
+      "headline": "Accept the New York Jets job",
+      "why": "They were 4 and 12 but by far the richest, with 17.4 million people and $396 million in cash. Money should not get me fired here.",
+      "options": [
+        {
+          "label": "New York Jets, 4-12",
+          "chosen": true
+        },
+        {
+          "label": "Carolina, 5-11, with Warrick Dunn"
+        },
+        {
+          "label": "Kansas City, 5-11"
+        },
+        {
+          "label": "New England, 5-11, lost $3.3M"
+        },
+        {
+          "label": "Philadelphia, 4-12, with a 77-rated QB"
+        }
+      ],
+      "importance": 10
+    },
+    {
+      "type": "trade",
+      "headline": "Sell the older starters for picks",
+      "why": "Erik Williams, Tony Mayberry, Chris Warren and Darren Woodson brought four first-round picks between them. I kept Larry Allen and Ray Lewis.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Ray Lewis for five starters",
+      "why": "Linebackers count little in the team rating, and other teams want young stars most. One trade with Tennessee took us from 22 to 59.",
+      "importance": 10
+    },
+    {
+      "type": "trade",
+      "headline": "Turn a late first-rounder into Michael Strahan",
+      "why": "Terry Fair, the 28th pick, jumped from 54 to 76 over the summer. Buffalo also added a first and two seconds.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Flip Strahan and Spikes for John Randle",
+      "why": "Tampa Bay's lineman was rated 77. He finished with 13 sacks for us.",
+      "importance": 6
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Doug Flutie and Rod Smith",
+      "why": "We had $20 million of cap room. Flutie was a 37-year-old quarterback rated 74, and Smith a receiver rated 73.",
+      "importance": 8,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.53,
+          0.638,
+          0.026
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Larry Allen partly by accident",
+      "why": "I wanted a list of quarterback offers, and my script completed its best one. Dallas sent Tom Nalen and Steve Beuerlein, and our rating still rose by 7.",
+      "importance": 8,
+      "mood": "shocked"
+    },
+    {
+      "type": "standings",
+      "headline": "Reach the deadline at 8 and 0",
+      "why": "Our team rating of 95 was the best in the league before the season. We had outscored teams 217 to 63.",
+      "importance": 8,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.227,
+          0.52,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Doug Flutie at 8 and 0",
+      "why": "St. Louis sent star lineman Kevin Mawae and Kurt Warner for him and two seconds. Our deadline trades took the rating from 95 to 101, with Beuerlein at quarterback.",
+      "importance": 10,
+      "mood": "shocked"
+    },
+    {
+      "type": "standings",
+      "headline": "Earn the top seed at 13 and 3",
+      "why": "We went 5 and 3 after the trade and still finished two games clear in the AFC.",
+      "importance": 7,
+      "media": {
+        "file": "playoff-bracket.png",
+        "focus": [
+          0.742,
+          0.305,
+          0.102,
+          0.038
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose at home to Denver in round two",
+      "why": "It was our first playoff game after a week off. Beuerlein and Warner threw no touchdowns.",
+      "importance": 10,
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            16
+          ],
+          [
+            "Denver Broncos",
+            27
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Make $18.3 million",
+      "why": "The owner called the year excellent. San Diego went 6 and 10 without me and did not offer me my job back.",
+      "importance": 7,
+      "mood": "happy"
+    }
+  ]
+}
