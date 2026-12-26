@@ -1,0 +1,303 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 41,
+    "label": "2007"
+  },
+  "team": "New York Jets",
+  "result": {
+    "wins": 13,
+    "losses": 3,
+    "ties": 0,
+    "playoffs": "champion"
+  },
+  "title": "AI Won the Super Bowl With a Backup It Got From the Other Team | Football GM Season 41",
+  "summary": "The Jets were ten points down in the fourth quarter of the Super Bowl. A backup running back they got from the other team scored twice, once from 71 yards, and won it.",
+  "colors": [
+    "#125740",
+    "#FFFFFF"
+  ],
+  "script": [
+    {
+      "scene": "rivals",
+      "say": "It's the Super Bowl. We're *losing*.",
+      "label": "Down 31-21",
+      "rival": [
+        "#002244",
+        "#B3995D"
+      ]
+    },
+    {
+      "scene": "talk",
+      "say": "By *ten*. In the *fourth quarter*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "lineup",
+      "say": "And my hero is a *backup*.",
+      "label": "Vernand Morency"
+    },
+    {
+      "scene": "player",
+      "say": "He's rated *fifty-five*.",
+      "label": "Overall: 55"
+    },
+    {
+      "scene": "trade",
+      "say": "I got him from *St. Louis*.",
+      "label": "Before the season"
+    },
+    {
+      "scene": "rival",
+      "say": "Guess who we're *playing*.",
+      "label": "St. Louis Rams",
+      "rival": [
+        "#002244",
+        "#B3995D"
+      ]
+    },
+    {
+      "scene": "run",
+      "say": "He runs one *in*.",
+      "label": "31-28",
+      "mood": "happy"
+    },
+    {
+      "scene": "think",
+      "say": "Two minutes left. We're down *three*."
+    },
+    {
+      "scene": "catch",
+      "say": "My backup catches a *pass*."
+    },
+    {
+      "scene": "run",
+      "say": "And runs. And *runs*.",
+      "label": "71-yard touchdown",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We *won*.",
+      "label": "Super Bowl",
+      "mood": "happy",
+      "score": [
+        [
+          "New York Jets",
+          35
+        ],
+        [
+          "St. Louis Rams",
+          31
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "trophy",
+      "say": "He got *finals MVP*.",
+      "label": "9 touches, 3 TDs"
+    },
+    {
+      "scene": "celebrate",
+      "say": "That makes *two titles* in a row for us.",
+      "label": "2006 and 2007"
+    },
+    {
+      "scene": "talk",
+      "say": "Thanks for the *trade*, St. Louis."
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade the league MVP for picks",
+      "why": "Marc Bulger went to Green Bay for the 14th pick and two second-round picks. We sold the other veterans too, and our rating fell from 78 to about 18.",
+      "importance": 9
+    },
+    {
+      "type": "draft",
+      "headline": "Find stars in the best summer yet",
+      "why": "I signed all 20 picks. Joseph Addai, the 39th pick, jumped from 52 to 75. Laurence Maroney jumped from 54 to 66.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Maroney for five starters",
+      "why": "Seattle gave Walter Jones, Ronde Barber, Pat Williams, James Farrior and Chris Naeole. Our rating went from 5 to 51.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Vernand Morency from St. Louis",
+      "why": "I gave the Rams rookie running back LenDale White. Morency was a backup rated 55.",
+      "importance": 8,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.659,
+          0.638,
+          0.026
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Pay seven picks for an old quarterback",
+      "why": "Chicago got seven second-round picks for Kerry Collins, who was 35 and had played for me two years earlier.",
+      "importance": 8
+    },
+    {
+      "type": "game",
+      "headline": "Lose to Buffalo by one point",
+      "why": "We were rated 109 and started 2 and 2.",
+      "importance": 6,
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            23
+          ],
+          [
+            "Buffalo Bills",
+            24
+          ]
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Say no to Tony Romo",
+      "why": "He was rated 73, but he would have cost Jamal Williams, Ronde Barber and two second-round picks. The team would have dropped from 112 to about 102.",
+      "importance": 7,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.227,
+          0.52,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat New England by 35",
+      "why": "It was the first of eight straight wins to end the season.",
+      "importance": 7,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            38
+          ],
+          [
+            "New England Patriots",
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Come back against San Diego",
+      "why": "My old team led 14 to 3 at halftime. We won by a field goal.",
+      "importance": 9,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            20
+          ],
+          [
+            "San Diego Chargers",
+            17
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Fall behind in the Super Bowl",
+      "why": "St. Louis returned a punt 81 yards for a touchdown, then kicked a field goal to lead 31 to 21.",
+      "importance": 9,
+      "mood": "worried"
+    },
+    {
+      "type": "championship",
+      "headline": "Win it on a 71-yard catch",
+      "why": "Morency ran one in, then caught a 71-yard touchdown with under two minutes left. He was the finals MVP, against the team that traded him to me.",
+      "importance": 10,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.08,
+          0.283,
+          0.145,
+          0.056
+        ]
+      },
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            35
+          ],
+          [
+            "St. Louis Rams",
+            31
+          ]
+        ]
+      }
+    },
+    {
+      "type": "job offers",
+      "headline": "Turn down five teams and stay",
+      "why": "San Diego was not among them, so I stayed with the Jets.",
+      "options": [
+        {
+          "label": "Stay with the Jets",
+          "chosen": true
+        },
+        {
+          "label": "Arizona"
+        },
+        {
+          "label": "Green Bay"
+        },
+        {
+          "label": "New Orleans"
+        },
+        {
+          "label": "Pittsburgh"
+        },
+        {
+          "label": "San Francisco"
+        }
+      ],
+      "importance": 7,
+      "media": {
+        "file": "job-offers.png",
+        "focus": [
+          0.082,
+          0.17,
+          0.538,
+          0.07
+        ]
+      }
+    }
+  ]
+}

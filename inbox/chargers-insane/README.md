@@ -44,6 +44,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 38 | 2004 | New York Jets | 14-2 | Lost in round 2 | The Jets paid a first-round pick for Warrick Dunn, a player San Diego once let leave for nothing. They went 14 and 2 and lost their first playoff game. |
 | 39 | 2005 | New York Jets | 9-7 | Missed the playoffs | The Jets had the best rating in the league but got hurt over and over. They won their last five and still missed the playoffs on a tiebreaker. |
 | 40 | 2006 | New York Jets | 14-2 | **Champions** | The Jets had one running back on the whole roster, and he got hurt in the Super Bowl. A 33-year-old receiver took over, ran for three touchdowns and won it. |
+| 41 | 2007 | New York Jets | 13-3 | **Champions** | The Jets were ten points down in the fourth quarter of the Super Bowl. A backup running back they got from the other team scored twice, once from 71 yards, and won it. |
 
 ## Good to know
 
