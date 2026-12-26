@@ -134,6 +134,7 @@ def make(cfg: Config, store: Store, seasons: list[Season], *, force: bool = Fals
             good.append(s)
 
     for s in good:
+        _retitle(cfg, store, s)
         if _needed(store, f"{s.key}/short", _print(cfg, [s]), force, problems):
             try:
                 _short(cfg, store, voice, s)
@@ -175,6 +176,20 @@ def _needed(store: Store, key: str, fingerprint: str, force: bool, problems: lis
     return force or changed or not (store.library / old.file).exists() or not (store.library / old.thumbnail).exists()
 
 
+def _short_text(cfg: Config, s: Season) -> tuple[str, str]:
+    game = games.get(s.game)
+    return plain(s.title or game.short_title(s), 100), describe(cfg, game, [s], [])
+
+
+def _retitle(cfg: Config, store: Store, s: Season) -> None:
+    """A new title or summary needs no new video, as long as the Short is not on YouTube yet."""
+    old = store.videos.get(f"{s.key}/short")
+    if old and old.status == "ready" and (old.title, old.description) != _short_text(cfg, s):
+        print(f"New title or description for {s.key}.", flush=True)
+        old.title, old.description = _short_text(cfg, s)
+        store.put(old)
+
+
 def _short(cfg: Config, store: Store, voice: Narrator, s: Season) -> None:
     game = games.get(s.game)
     print(f"Making the Short for {s.key} ...", flush=True)
@@ -182,13 +197,14 @@ def _short(cfg: Config, store: Store, voice: Narrator, s: Season) -> None:
     story, speech = short_story(voice, game, s, cfg.short_max_seconds)
     thumb = folder / "short.jpg"
     cartoon.film(story, speech, store.library / folder / "short.mp4", store.library / thumb, cfg.music)
+    title, description = _short_text(cfg, s)
     thumbs.short(store.library / thumb, big=game.big_text(s), small=game.thumb_line(s))
     store.put(
         Video(
             key=f"{s.key}/short",
             kind="short",
-            title=plain(s.title or game.short_title(s), 100),
-            description=describe(cfg, game, [s], []),
+            title=title,
+            description=description,
             tags=fit_tags(game.tags),
             file=str(folder / "short.mp4"),
             thumbnail=str(thumb),

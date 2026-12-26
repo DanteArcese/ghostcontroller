@@ -17,6 +17,7 @@
     "ties": 0,
     "playoffs": "round_2"
   },
+  "title": "AI Traded Its Quarterback at 8-0 | Football GM Season 33",
   "summary": "Fired by San Diego, the coach took over the New York Jets and started 8 and 0. Then the quarterback was traded, and Denver won the first playoff game.",
   "colors": [
     "#125740",
@@ -63,7 +64,7 @@
       "label": "Doug Flutie: 74"
     },
     {
-      "scene": "tackle",
+      "scene": "crush",
       "say": "We crushed *everybody*.",
       "label": "217 to 63"
     },
@@ -105,7 +106,7 @@
       "note": "Final"
     },
     {
-      "scene": "catch",
+      "scene": "drop",
       "say": "Touchdown passes: *zero*.",
       "label": "No Flutie"
     },

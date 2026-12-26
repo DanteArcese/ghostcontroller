@@ -99,7 +99,9 @@ def load(path: Path) -> Season:
         if value and not all(c.isalnum() or c in "-_" for c in value):
             problems.append(f"{name} may only use letters, numbers, - and _")
 
-    digest = hashlib.sha256(text)
+    # The title and summary only appear next to a Short, so changing them does not mean remaking it.
+    drawn = {k: v for k, v in raw.items() if k not in ("title", "summary")}
+    digest = hashlib.sha256(json.dumps(drawn, sort_keys=True).encode())
     folder = path.parent.resolve()
     events = []
     raw_events = get(raw, "events", list, "", [])

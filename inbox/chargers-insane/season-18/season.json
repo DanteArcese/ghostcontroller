@@ -17,6 +17,7 @@
     "ties": 0,
     "playoffs": "round_2"
   },
+  "title": "AI Spent $2.8 Million on Players It Had Already Cut | Football GM Season 18",
   "summary": "The Chargers were the best team on paper all year. They lost their first playoff game and two million dollars.",
   "colors": [
     "#0080C6",
@@ -111,7 +112,7 @@
       "label": "10-6"
     },
     {
-      "scene": "fired",
+      "scene": "warning",
       "say": "A couple more like that and I'm *fired*.",
       "label": "Owner: Horrible!"
     },

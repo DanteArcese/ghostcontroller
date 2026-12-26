@@ -17,6 +17,7 @@
     "ties": 0,
     "playoffs": "champion"
   },
+  "title": "AI Was One Bad Year From Being Fired. It Won the Super Bowl | Football GM Season 20",
   "summary": "One season from being fired, the Chargers got in as the last seed, won four straight playoff games and took their fifth title.",
   "colors": [
     "#0080C6",
@@ -73,7 +74,7 @@
       "label": "31-21"
     },
     {
-      "scene": "tackle",
+      "scene": "crush",
       "say": "The top seed? *26 to 10*.",
       "label": "Cincinnati: out"
     },

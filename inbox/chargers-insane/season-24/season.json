@@ -17,6 +17,7 @@
     "ties": 0,
     "playoffs": "round_1"
   },
+  "title": "AI Tried to Sabotage Its Rival With a Trade. It Backfired | Football GM Season 24",
   "summary": "The Chargers weakened their rivals with trades and went 10 and 6. Seattle beat them for a third time to end it.",
   "colors": [
     "#0080C6",
@@ -57,7 +58,7 @@
       ]
     },
     {
-      "scene": "tackle",
+      "scene": "crush",
       "say": "Their rating dropped *ten points*.",
       "label": "77 to 67"
     },
@@ -97,7 +98,7 @@
       ]
     },
     {
-      "scene": "injury",
+      "scene": "rival_injury",
       "say": "But now they were *all hurt*.",
       "label": "Seattle rating: 30"
     },

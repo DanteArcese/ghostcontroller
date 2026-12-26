@@ -17,6 +17,7 @@
     "ties": 0,
     "playoffs": "missed"
   },
+  "title": "AI Paid to Get Back the Player It Gave Away | Football GM Season 14",
   "summary": "The bill for all those trades came due. The defending champions finished 7 and 9, the first losing season of the run.",
   "colors": [
     "#0080C6",
@@ -99,12 +100,13 @@
       "mood": "sad"
     },
     {
-      "scene": "broke",
+      "scene": "money",
       "say": "And a profit of *70 thousand dollars*.",
-      "label": "+$70,000"
+      "label": "+$70,000",
+      "mood": "sad"
     },
     {
-      "scene": "fired",
+      "scene": "warning",
       "say": "The owner wants *more*. Of everything.",
       "label": "Owner: Horrible!"
     }

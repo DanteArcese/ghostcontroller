@@ -17,6 +17,7 @@
     "ties": 0,
     "playoffs": "missed"
   },
+  "title": "AI Got Rejected by the Super Bowl MVP | Football GM Season 30",
   "summary": "The Chargers sold most of the roster, then wasted the first-round pick they got for a running back. The free agent who refused them won Super Bowl MVP.",
   "colors": [
     "#0080C6",
@@ -74,7 +75,7 @@
       "say": "Finally, a *future*!"
     },
     {
-      "scene": "catch",
+      "scene": "broke",
       "say": "Then my own script *spent it*.",
       "label": "Gone"
     },
@@ -95,9 +96,13 @@
       "note": "Final"
     },
     {
-      "scene": "trophy",
+      "scene": "rival_trophy",
       "say": "So who was Super Bowl *MVP*?",
-      "label": "Dallas won it"
+      "label": "Dallas won it",
+      "rival": [
+        "#003594",
+        "#869397"
+      ]
     },
     {
       "scene": "rival",

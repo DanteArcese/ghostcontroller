@@ -17,6 +17,7 @@
     "ties": 0,
     "playoffs": "missed"
   },
+  "title": "AI Started 0-5 With Its Job on the Line | Football GM Season 16",
   "summary": "The job was on the line and the Chargers started 0 and 5. They finished 9 and 7, and the coach survived.",
   "colors": [
     "#0080C6",
@@ -39,7 +40,7 @@
       "note": "Uh oh"
     },
     {
-      "scene": "fired",
+      "scene": "warning",
       "say": "And I'm on my *final warning*.",
       "label": "Job: in danger"
     },
@@ -92,9 +93,13 @@
       "say": "I signed *eight* of them."
     },
     {
-      "scene": "tackle",
+      "scene": "crush",
       "say": "We beat Chicago *31 to 7*.",
-      "label": "31-7"
+      "label": "31-7",
+      "rival": [
+        "#0B162A",
+        "#C83803"
+      ]
     },
     {
       "scene": "run",

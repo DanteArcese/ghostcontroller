@@ -17,6 +17,7 @@
     "ties": 0,
     "playoffs": "champion"
   },
+  "title": "AI Built a Perfect 17-0 Team, Then Traded the MVP | Football GM Season 2",
   "summary": "A perfect season. The Chargers went 14 and 0, then beat Kansas City, Buffalo and Green Bay for the title.",
   "colors": [
     "#0080C6",
@@ -92,9 +93,13 @@
       "label": "42-17"
     },
     {
-      "scene": "tackle",
+      "scene": "crush",
       "say": "Buffalo scored *three* points. We scored 56.",
-      "label": "56-3"
+      "label": "56-3",
+      "rival": [
+        "#00338D",
+        "#C60C30"
+      ]
     },
     {
       "scene": "player",

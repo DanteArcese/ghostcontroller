@@ -71,6 +71,18 @@ def test_final_series_with_a_gap_is_reported(cfg, write_season, quick):
     assert not any(v.kind == "long" for v in store.videos.values())
 
 
+def test_new_title_does_not_remake_the_short(cfg, write_season, quick, monkeypatch):
+    path = write_season()
+    store = Store(cfg.library)
+    pipeline.make(cfg, store, report.find(cfg.report_folders)[0])
+    monkeypatch.setattr(pipeline, "_short", lambda *a: pytest.fail("remade"))
+    raw = json.loads(path.read_text())
+    path.write_text(json.dumps({**raw, "title": "Better title", "summary": "Better summary."}))
+    assert not pipeline.make(cfg, store, report.find(cfg.report_folders)[0])
+    short = next(v for v in Store(cfg.library).videos.values() if v.kind == "short")
+    assert short.title == "Better title" and short.description.startswith("Better summary.")
+
+
 def test_uploaded_video_is_never_remade(cfg, write_season, quick):
     write_season(1)
     store = Store(cfg.library)

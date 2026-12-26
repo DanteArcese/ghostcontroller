@@ -322,6 +322,8 @@ const trophy = prop();
 }
 const pink = prop();
 sign("YOU'RE FIRED", 2.3, 0.85, "#ffffff", "#d63b3b", pink, [0, 0, 0]);
+const caution = prop();
+sign("WARNING!", 2.3, 0.85, "#11131a", "#ffd23f", caution, [0, 0, 0]);
 const dummy = prop();
 mesh(new T.CylinderGeometry(0.45, 0.45, 1.9, 28), mat(0xd63b3b), [0, 0.95, 0], dummy);
 mesh(new T.CylinderGeometry(0.46, 0.46, 0.5, 28), mat(0xf4f3ee), [0, 1.15, 0], dummy);
@@ -446,6 +448,15 @@ const scenes = {
     look(0, 1.5, 8.6, 0, 1.3, 0, 46);
     shake = t > hit && t < hit + 0.25 ? 0.2 : 0;
   },
+  crush(k, t, v) {
+    const hit = 0.45, f = clamp(t / hit), d = ease((t - hit) / 0.4), z = -1;
+    them[(v + 1) % 5].pose({ x: lerp(-3.5, -0.4, f) - d * 0.6, z, y: 0.6 * d + 0.9 * sin(clamp((t - hit) / 0.5) * PI), rz: 1.5 * d, m: "o", ry: 0.5, l: 1.8, r: 1.8 });
+    us[v % 5].pose({ x: lerp(3.5, 0.6, f), z, rz: 0.35 * (1 - d), b: 0.4, m: "grin", ry: -0.5 * (1 - d), l: 1.6 + d, r: 1.6 + d, up: d < 1 ? 0 : 0.3 * hop(t, 0, 8) });
+    ball.at(-0.4 + d * 2, 0.4 + abs(1.6 * sin((t - hit) * 4)) * d, 0.6, t * 9);
+    look(0, 1.5, 8.6, 0, 1.3, 0, 46);
+    shake = t > hit && t < hit + 0.25 ? 0.2 : 0;
+    excite = t > hit ? 0.8 : 0.2;
+  },
   catch(k, t, v) {
     const land = 0.75, f = clamp(t / land), got = t > land;
     us[(v + 4) % 7].pose({ x: 0.3, y: got ? 0 : 1.2 * sin(f * PI), z: -0.5, m: "grin", l: got ? 1 : 2.6, r: got ? 1 : 2.6, up: got ? 0.35 * hop(t - land, 0, 8) : 0 });
@@ -541,7 +552,14 @@ const scenes = {
     look(0, 1.8, lerp(9.2, 8.5, k), 0, 1.5, 0);
     excite = 0.5;
   },
-  money(k, t) {
+  money(k, t, v, L) {
+    if (L.mood === "sad") {
+      const f = clamp(k * 1.5);
+      coach.pose({ m: "flat", b: -0.4, fx: lerp(-0.25, 0.25, f), l: 0.9, r: 0.9 });
+      bills[0].at(0.9 * sin(t * 2.5), lerp(4, 0.5, f), 1.3, 0.5 * sin(t * 3), 0, 0.4 * sin(t * 2.5));
+      look(0, 1.6, 5.4, 0, 1.5, 0);
+      return;
+    }
     coach.pose({ m: "grin", l: 2.4 + 0.3 * sin(t * 12), r: 2.4 - 0.3 * sin(t * 12), up: 0.15 * hop(t) });
     bills.forEach((b, i) => b.at((b.r[0] - 0.5) * 5, 5.2 - ((b.r[1] * 5 + t * 2) % 5.2), (b.r[2] - 0.6) * 2.4 - (b.r[2] > 0.6 ? 0 : 0.8), t * 3 + i, i, t * 2 + i));
     look(0, 1.6, 5.4, 0, 1.5, 0);
@@ -559,14 +577,15 @@ const scenes = {
     look(0.4, 1.6, 7.6, 0.4, 1.2, 0);
     excite = 0;
   },
-  injury(k, t, v) {
-    us[(v + 2) % 7].pose({ x: 0.9, y: 0.75, rz: 1.5, m: "o", b: -0.35, l: 0.8, r: 0.5 + 0.3 * sin(t * 6) });
+  injury(k, t, v, L) {
+    (L.scene === "injury" ? us[(v + 2) % 7] : them[v % 5]).pose({ x: 0.9, y: 0.75, rz: 1.5, m: "o", b: -0.35, l: 0.8, r: 0.5 + 0.3 * sin(t * 6) });
     stars.forEach((s, i) => s.at(-0.95 + 0.9 * cos(t * 4 + i * 1.26), 1.8 + 0.1 * sin(t * 6 + i), 0.75 * sin(t * 4 + i * 1.26), t * 3, t * 4));
     medic.at(1.25, 0, 1);
     referee.pose({ x: 1.2, z: -2, ry: -0.3, m: "o", b: -0.3 });
     look(0, 2.2, lerp(7.8, 7.2, k), 0, 1.2, 0);
     excite = 0.02;
   },
+  rival_injury: (...a) => scenes.injury(...a),
   flag(k, t) {
     referee.pose({ m: "o", b: 0.45, l: 2.6, r: 2.6, up: 0.1 * hop(t, 0, 8) });
     us[1].pose({ x: -1.7, z: -2.4, m: "o", l: 1.7, r: 1.7, ry: 0.5 });
@@ -612,6 +631,23 @@ const scenes = {
     confetti(t + 1);
     look(0, 1.5, lerp(8.4, 7.6, k), 0, 1.75, 0, 46);
     excite = 1;
+  },
+  rival_trophy(k, t, v) {
+    them[v % 5].pose({ m: "grin", l: 2.7, r: 2.7, up: 0.3 * hop(t, 0, 7) });
+    trophy.at(0, 2.45 + 0.3 * hop(t, 0, 7), 0.1, 0, t * 2);
+    [1, 2].forEach((n, i) => them[(v + n) % 5].pose({ x: i ? 3.3 : -3.3, z: -1.6, m: "grin", l: 2.5, r: 2.5, up: 0.5 * hop(t, i, 8) }));
+    coach.pose({ x: 1.4, z: 0.9, s: 0.72, ry: -0.5, m: "sad", b: -0.45, l: 0.3, r: 0.3 });
+    confetti(t + 1);
+    look(0.3, 1.5, lerp(8.6, 7.9, k), 0.25, 1.75, 0, 46);
+    excite = 0.5;
+  },
+  warning(k, t) {
+    light("gloom");
+    coach.pose({ m: "o", b: -0.45, fx: -0.15, l: 1.3, r: 1.3, rz: 0.03 * sin(t * 40) });
+    caution.at(0, 3 - 0.5 * ease(t / 0.3), 0.4, 0, 0, 0.05 * sin(t * 4));
+    look(0, 1.7, lerp(6.6, 6, k), 0, 1.6, 0);
+    shake = t < 0.3 ? 0.1 : 0;
+    excite = 0;
   },
   fired(k, t) {
     light("gloom");

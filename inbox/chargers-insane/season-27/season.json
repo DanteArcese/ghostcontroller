@@ -17,6 +17,7 @@
     "ties": 0,
     "playoffs": "missed"
   },
+  "title": "The Quarterback AI Traded Away Won the Super Bowl | Football GM Season 27",
   "summary": "The Chargers went 8 and 8, lost money and missed the playoffs by one game. A quarterback they traded away won the Super Bowl for Atlanta.",
   "colors": [
     "#0080C6",
@@ -24,9 +25,13 @@
   ],
   "script": [
     {
-      "scene": "trophy",
+      "scene": "rival_trophy",
       "say": "Steve Young just won the *Super Bowl*.",
-      "label": "Finals MVP"
+      "label": "Finals MVP",
+      "rival": [
+        "#A71930",
+        "#000000"
+      ]
     },
     {
       "scene": "goodbye",
@@ -108,7 +113,7 @@
       "label": "8-8"
     },
     {
-      "scene": "fired",
+      "scene": "warning",
       "say": "The owner said *horrible*.",
       "label": "Owner: Horrible!"
     },

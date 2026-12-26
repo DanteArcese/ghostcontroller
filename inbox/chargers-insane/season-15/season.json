@@ -17,6 +17,7 @@
     "ties": 0,
     "playoffs": "missed"
   },
+  "title": "AI Went 5-11 and Got a Final Warning | Football GM Season 15",
   "summary": "The worst season of the run. A 2 and 0 start turned into 5 and 11, and the owner gave a final warning.",
   "colors": [
     "#0080C6",
@@ -30,7 +31,7 @@
       "mood": "worried"
     },
     {
-      "scene": "fired",
+      "scene": "warning",
       "say": "Another season like that and I'm *fired*.",
       "label": "Final warning"
     },
@@ -98,9 +99,10 @@
       "label": "5-11"
     },
     {
-      "scene": "broke",
+      "scene": "money",
       "say": "The profit was *157 thousand dollars*.",
-      "label": "+$157,000"
+      "label": "+$157,000",
+      "mood": "sad"
     },
     {
       "scene": "talk",

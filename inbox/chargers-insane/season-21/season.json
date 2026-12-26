@@ -17,6 +17,7 @@
     "ties": 0,
     "playoffs": "missed"
   },
+  "title": "AI Had Reggie White Play Quarterback | Football GM Season 21",
   "summary": "The defending champions had one of the best ratings in the league and still went 5 and 11.",
   "colors": [
     "#0080C6",
@@ -97,17 +98,22 @@
     {
       "scene": "rival",
       "say": "Oh, and remember *Lawrence Taylor*?",
-      "label": "Drafted, then sold"
+      "label": "Drafted, then sold",
+      "rival": [
+        "#008E97",
+        "#FC4C02"
+      ]
     },
     {
-      "scene": "trophy",
+      "scene": "rival_trophy",
       "say": "Defensive Player of the Year. In *Miami*.",
       "label": "Not in San Diego"
     },
     {
-      "scene": "broke",
+      "scene": "talk",
       "say": "I would like to *stop* trading people.",
-      "label": "I won't"
+      "label": "I won't",
+      "mood": "sad"
     }
   ],
   "events": [

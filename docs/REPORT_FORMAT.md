@@ -59,7 +59,7 @@ Write `season.json` last, so a half-finished season is never picked up. Media mu
 | `team` | yes | Team or character name. |
 | `result` | yes | How it ended. Depends on the game; see below. |
 | `summary` | no | Read aloud at the end of the season and used in the description. |
-| `title` | no | Replaces the generated title of the Short. |
+| `title` | no | The Short's title, up to 100 characters. Use the most surprising true thing that happened, such as `AI Won the Championship, Then Got Fired \| Football GM Season 6`. Without one, the title is just the record and the finish. |
 | `sample` | no | `true` for test data. Videos are made but can never be uploaded. |
 | `colors` | no | Your team's two colours, such as `["#5b2fc4", "#f2b632"]`. Use the same ones every season. |
 | `script` | no | The Short, line by line; see below. Without one, the Short tells the biggest events plainly. |
@@ -101,6 +101,7 @@ What makes a good one:
 - **Keep lines short**, 3 to 12 words, one idea each. 12 to 20 lines in total, and under 55 seconds spoken.
 - **Tell a story:** a problem, what the AI did about it, what went wrong or right, then a last line that is a punchline or a tease for next season.
 - **Facts must be true.** Scores, names, ages, prices, decisions and reasons come from the season. Jokes come from how the coach feels about them.
+- **Match the picture to the words.** Check who wins, who gets hurt and who holds the trophy: `crush` or `tackle`, `injury` or `rival_injury`, `trophy` or `rival_trophy`, `warning` or `fired`.
 - **Change the scene almost every line**, and don't use the same one twice in a row.
 
 | Field | Needed | Meaning |
@@ -120,7 +121,8 @@ What makes a good one:
 | `scoreboard` | The stadium scoreboard. Set `score` and `note`. |
 | `lineup` | Both teams face off before a play. |
 | `run` | A runner escapes with the ball. |
-| `tackle` | A hard hit. |
+| `tackle` | Our player gets flattened. For when things go badly. |
+| `crush` | Our player flattens a rival. For big wins. |
 | `catch` | A great catch. |
 | `drop` | A pass hits our own player in the head. |
 | `kick` | A field goal. `mood: sad` makes it miss. |
@@ -134,17 +136,20 @@ What makes a good one:
 | `trade` | Two players swap teams. |
 | `goodbye` | A player leaves with a suitcase. |
 | `draft` | A draft pick walks on stage. |
-| `money` | It rains cash. |
-| `broke` | The coach has empty pockets and moths. |
+| `money` | It rains cash. `mood: sad` makes it one sad bill, for a tiny profit. |
+| `broke` | The coach has empty pockets and moths. For losing money. |
 | `practice` | A player loses to a tackling dummy. |
-| `injury` | A player is down, seeing stars. |
+| `injury` | Our player is down, seeing stars. |
+| `rival_injury` | A rival player is down, seeing stars. |
 | `flag` | The referee is not happy. |
 | `rivals` | Big opponents walk in, stadium goes dark. |
 | `rival` | One opponent stares you down. |
 | `win` | The coach is carried off in confetti. |
 | `lose` | Rain and sadness. |
-| `trophy` | The coach lifts the trophy. |
-| `fired` | The coach is fired. |
+| `trophy` | The coach lifts the trophy. Only for awards and titles we won. |
+| `rival_trophy` | A rival lifts the trophy while the coach watches. |
+| `warning` | The owner is angry: a warning, a bad review or a threat. |
+| `fired` | The coach really is fired. |
 
 ## Football GM
 

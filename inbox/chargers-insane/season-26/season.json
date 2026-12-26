@@ -17,6 +17,7 @@
     "ties": 0,
     "playoffs": "semifinal"
   },
+  "title": "AI Got Knocked Out by Two Stars It Gave Away | Football GM Season 26",
   "summary": "The preseason favorites reached the AFC title game. Cincinnati, with two stars the Chargers gave away, won it 34 to 14.",
   "colors": [
     "#0080C6",
@@ -44,7 +45,7 @@
       "mood": "worried"
     },
     {
-      "scene": "run",
+      "scene": "rival",
       "say": "Their running back: *Emmitt Smith*.",
       "label": "Emmitt Smith"
     },
@@ -105,7 +106,7 @@
       "say": "I basically *built* that team."
     },
     {
-      "scene": "trophy",
+      "scene": "rival_trophy",
       "say": "They won the title *49 to nothing*.",
       "label": "Cincinnati 49-0"
     },

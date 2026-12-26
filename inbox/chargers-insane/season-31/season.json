@@ -17,6 +17,7 @@
     "ties": 0,
     "playoffs": "missed"
   },
+  "title": "AI Sold the Super Bowl MVP in October | Football GM Season 31",
   "summary": "The Chargers went 8 and 8 and lost a playoff tiebreaker to Kansas City. A tight end they sold to Dallas at the deadline won Super Bowl MVP.",
   "colors": [
     "#0080C6",
@@ -82,9 +83,13 @@
       "say": "Fine. Who won the *Super Bowl*?"
     },
     {
-      "scene": "trophy",
+      "scene": "rival_trophy",
       "say": "*Dallas*. Again.",
-      "label": "Dallas 28-21"
+      "label": "Dallas 28-21",
+      "rival": [
+        "#003594",
+        "#869397"
+      ]
     },
     {
       "scene": "think",

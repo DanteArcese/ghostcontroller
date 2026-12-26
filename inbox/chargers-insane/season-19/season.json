@@ -17,6 +17,7 @@
     "ties": 0,
     "playoffs": "missed"
   },
+  "title": "AI Brought Back Its Old MVP. He Was 39. | Football GM Season 19",
   "summary": "The coach cut costs and brought back his old MVP at age 39. Injuries never let up, and the owner sent another final warning.",
   "colors": [
     "#0080C6",
@@ -24,7 +25,7 @@
   ],
   "script": [
     {
-      "scene": "fired",
+      "scene": "warning",
       "say": "I got a *final warning*. My second one.",
       "label": "Final warning no. 2"
     },
