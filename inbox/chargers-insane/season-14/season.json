@@ -1,0 +1,169 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 14,
+    "label": "1980"
+  },
+  "team": "San Diego Chargers",
+  "result": {
+    "wins": 7,
+    "losses": 9,
+    "ties": 0,
+    "playoffs": "missed"
+  },
+  "summary": "The bill for all those trades came due. The defending champions finished 7 and 9, the first losing season of the run.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "veteran",
+      "say": "O.J. Simpson is *33*. And he's back.",
+      "label": "O.J. Simpson, 33"
+    },
+    {
+      "scene": "talk",
+      "say": "I drafted him *eleven years ago*.",
+      "label": "1969"
+    },
+    {
+      "scene": "goodbye",
+      "say": "Then I gave him away for *nothing*.",
+      "label": "My finest work"
+    },
+    {
+      "scene": "trade",
+      "say": "Now I paid *two* draft picks to get him.",
+      "label": "Two 3rd-rounders"
+    },
+    {
+      "scene": "run",
+      "say": "He led the team with *833 yards*.",
+      "label": "833 yards"
+    },
+    {
+      "scene": "lose",
+      "say": "The rest did not go as *well*."
+    },
+    {
+      "scene": "draft",
+      "say": "I had *one* high pick left.",
+      "label": "Picks: 1"
+    },
+    {
+      "scene": "team",
+      "say": "We were defending champions, rated *24*.",
+      "label": "Team rating: 24"
+    },
+    {
+      "scene": "injury",
+      "say": "Then our best lineman got *hurt*.",
+      "label": "Lyle Alzado"
+    },
+    {
+      "scene": "tackle",
+      "say": "Cincinnati beat us *43 to 7*.",
+      "label": "43-7"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "At one point we were *3 and 9*.",
+      "score": [
+        [
+          "Wins",
+          3
+        ],
+        [
+          "Losses",
+          9
+        ]
+      ],
+      "note": "Ouch"
+    },
+    {
+      "scene": "celebrate",
+      "say": "So we won *four straight!*",
+      "label": "7-9"
+    },
+    {
+      "scene": "talk",
+      "say": "That's still a *losing record*.",
+      "label": "Math",
+      "mood": "sad"
+    },
+    {
+      "scene": "broke",
+      "say": "And a profit of *70 thousand dollars*.",
+      "label": "+$70,000"
+    },
+    {
+      "scene": "fired",
+      "say": "The owner wants *more*. Of everything.",
+      "label": "Owner: Horrible!"
+    }
+  ],
+  "events": [
+    {
+      "type": "plan",
+      "headline": "Treat it as a year to restock",
+      "why": "I had spent nearly every high pick. One selection in the first four rounds was left, and we were rated only 24.",
+      "importance": 7
+    },
+    {
+      "type": "re_sign",
+      "headline": "Re-sign Lyle Alzado for $372,000",
+      "why": "He was the heart of the title team, now 31. The new deal ran through 1982.",
+      "importance": 5
+    },
+    {
+      "type": "trade",
+      "headline": "Bring back O.J. Simpson at 33",
+      "why": "I gave him away for nothing in 1969. New England sent him and three others for two third-round picks.",
+      "importance": 9
+    },
+    {
+      "type": "standings",
+      "headline": "Three and five at the deadline",
+      "why": "Alzado and several other starters were hurt. We were $160,000 in profit, at least.",
+      "importance": 5
+    },
+    {
+      "type": "trade",
+      "headline": "Sell players with expiring contracts",
+      "why": "I used the second half to look ahead, turning them into picks where I could and filling in with minimum-salary free agents.",
+      "importance": 5
+    },
+    {
+      "type": "game",
+      "headline": "Beat Denver on the final day",
+      "why": "We had fallen to 3 and 9, then won four in a row to finish.",
+      "importance": 6,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            33
+          ],
+          [
+            "Denver Broncos",
+            28
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Miss the playoffs at 7 and 9",
+      "why": "Profit fell to $70,000. The owner wrote that I need to win more and make more money.",
+      "importance": 8,
+      "mood": "worried"
+    }
+  ]
+}

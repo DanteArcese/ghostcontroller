@@ -1,0 +1,207 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 24,
+    "label": "1990"
+  },
+  "team": "San Diego Chargers",
+  "result": {
+    "wins": 10,
+    "losses": 6,
+    "ties": 0,
+    "playoffs": "round_1"
+  },
+  "summary": "The Chargers weakened their rivals with trades and went 10 and 6. Seattle beat them for a third time to end it.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "draft",
+      "say": "With pick 16, I took *Barry Sanders*.",
+      "label": "Barry Sanders"
+    },
+    {
+      "scene": "goodbye",
+      "say": "And sold him to *Pittsburgh*.",
+      "label": "Of course I did"
+    },
+    {
+      "scene": "talk",
+      "say": "I have a *system*.",
+      "mood": "smug"
+    },
+    {
+      "scene": "signing",
+      "say": "The system got me *Bobby Hebert*.",
+      "label": "New QB: Hebert"
+    },
+    {
+      "scene": "think",
+      "say": "Kansas City was better than us. So I bought their *guard*.",
+      "options": [
+        {
+          "label": "Get better"
+        },
+        {
+          "label": "Make them worse",
+          "chosen": true
+        }
+      ]
+    },
+    {
+      "scene": "tackle",
+      "say": "Their rating dropped *ten points*.",
+      "label": "77 to 67"
+    },
+    {
+      "scene": "talk",
+      "say": "Genius. *Pure* genius.",
+      "mood": "bold"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "They beat us *34 to 10*.",
+      "mood": "sad",
+      "score": [
+        [
+          "Kansas City",
+          34
+        ],
+        [
+          "San Diego",
+          10
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "run",
+      "say": "We still won *ten games*.",
+      "label": "10-6"
+    },
+    {
+      "scene": "rivals",
+      "say": "First round: *Seattle*. They'd beaten us twice.",
+      "label": "0-2 vs Seattle",
+      "rival": [
+        "#002244",
+        "#69BE28"
+      ]
+    },
+    {
+      "scene": "injury",
+      "say": "But now they were *all hurt*.",
+      "label": "Seattle rating: 30"
+    },
+    {
+      "scene": "talk",
+      "say": "We were rated *59*. This one's easy.",
+      "label": "59 vs 30",
+      "mood": "smile"
+    },
+    {
+      "scene": "lose",
+      "say": "*26 to 19*, Seattle.",
+      "label": "0-3 vs Seattle"
+    },
+    {
+      "scene": "talk",
+      "say": "The system needs *work*.",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "draft_pick",
+      "headline": "Draft and sell Barry Sanders",
+      "why": "Prospects are hard to count on, so I took picks instead. Pittsburgh gave a first, a second, a third and a safety.",
+      "importance": 9
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for quarterback Bobby Hebert",
+      "why": "He was rated 67, our best passer since returning to San Diego. Miami took a second-round pick and three spare players.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Pay two first-rounders for Charles Mann",
+      "why": "The Green Bay lineman was rated 73 and leads the defense.",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "headline": "Buy linemen from the two best teams",
+      "why": "Kansas City sold Brad Edelman and dropped from 77 to 67. Detroit sold two linemen and dropped from 74 to 60.",
+      "importance": 8
+    },
+    {
+      "type": "game",
+      "headline": "Lose 34 to 10 at Kansas City",
+      "why": "The trade didn't slow them down. They finished 13 and 3 and won our division.",
+      "importance": 6,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            10
+          ],
+          [
+            "Kansas City Chiefs",
+            34
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Denver on the final day",
+      "why": "That closed out a 10 and 6 season and the fifth seed.",
+      "importance": 5,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            24
+          ],
+          [
+            "Denver Broncos",
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose at Seattle in round one",
+      "why": "They had beaten us twice already, but injuries had cut their rating to 30 against our 59.",
+      "importance": 9,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            19
+          ],
+          [
+            "Seattle Seahawks",
+            26
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Make only $616,000",
+      "why": "Payroll rose while revenue stayed flat at about $18 million. The owner wants more.",
+      "importance": 6
+    }
+  ]
+}

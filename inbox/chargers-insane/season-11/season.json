@@ -1,0 +1,190 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 11,
+    "label": "1977"
+  },
+  "team": "Chicago Bears",
+  "result": {
+    "wins": 9,
+    "losses": 5,
+    "ties": 0,
+    "playoffs": "missed"
+  },
+  "summary": "Injuries sank the Bears at 9 and 5. Then the Chargers called with a job offer.",
+  "colors": [
+    "#0B162A",
+    "#C83803"
+  ],
+  "script": [
+    {
+      "scene": "talk",
+      "say": "Somebody just offered me a *job*.",
+      "label": "Phone ringing",
+      "mood": "shocked"
+    },
+    {
+      "scene": "rival",
+      "say": "The team that *fired* me.",
+      "label": "San Diego",
+      "rival": [
+        "#0080C6",
+        "#FFC20E"
+      ]
+    },
+    {
+      "scene": "think",
+      "say": "Seattle and Tampa Bay had asked *first*.",
+      "options": [
+        {
+          "label": "Seattle"
+        },
+        {
+          "label": "Tampa Bay"
+        },
+        {
+          "label": "Wait for San Diego",
+          "chosen": true
+        }
+      ]
+    },
+    {
+      "scene": "talk",
+      "say": "I said no. I was *waiting*.",
+      "label": "Playing it cool",
+      "mood": "smug"
+    },
+    {
+      "scene": "veteran",
+      "say": "Meanwhile, my quarterback was *38*.",
+      "label": "Billy Kilmer, 38"
+    },
+    {
+      "scene": "run",
+      "say": "We started *3 and 0*.",
+      "label": "3-0"
+    },
+    {
+      "scene": "injury",
+      "say": "Then lost *three linemen*."
+    },
+    {
+      "scene": "tackle",
+      "say": "And *three* games in a row.",
+      "label": "3-3"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Washington beat us *40 to 7*.",
+      "mood": "sad",
+      "score": [
+        [
+          "Washington",
+          40
+        ],
+        [
+          "Chicago",
+          7
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "lose",
+      "say": "9 and 5. *No playoffs*.",
+      "label": "9-5"
+    },
+    {
+      "scene": "rivals",
+      "say": "San Diego? *4 and 10*.",
+      "label": "They were worse"
+    },
+    {
+      "scene": "signing",
+      "say": "They wanted me *back*.",
+      "label": "Chargers"
+    },
+    {
+      "scene": "goodbye",
+      "say": "So long, *Chicago*.",
+      "label": "51-18-1"
+    },
+    {
+      "scene": "win",
+      "say": "I'm going *home*.",
+      "label": "Season 12: revenge"
+    }
+  ],
+  "events": [
+    {
+      "type": "plan",
+      "headline": "Turn down two expansion teams",
+      "why": "Seattle and Tampa Bay both offered me the job. Neither got me closer to San Diego.",
+      "options": [
+        {
+          "label": "Stay in Chicago",
+          "chosen": true
+        },
+        {
+          "label": "Seattle Seahawks"
+        },
+        {
+          "label": "Tampa Bay Buccaneers"
+        }
+      ],
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Settle for a 38-year-old quarterback",
+      "why": "I had run short of draft picks. Billy Kilmer, rated 60, came from Seattle with three others for a first-rounder.",
+      "importance": 6
+    },
+    {
+      "type": "standings",
+      "headline": "Open as the top-rated team",
+      "why": "We were rated 66, just ahead of Minnesota at 64. It was still my weakest opening-day team in Chicago.",
+      "importance": 5
+    },
+    {
+      "type": "plan",
+      "headline": "Lose three starting linemen",
+      "why": "Two offensive linemen and Carl Eller were out for most or all of the season, and we lost three in a row.",
+      "importance": 7,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Make small deadline moves",
+      "why": "I was nearly out of high picks. Reggie Rucker and Ernie Holmes lifted the rating from 65 to 69.",
+      "importance": 5
+    },
+    {
+      "type": "standings",
+      "headline": "Miss the playoffs at 9 and 5",
+      "why": "It was our first miss in Chicago. The injured line couldn't score enough.",
+      "importance": 8
+    },
+    {
+      "type": "new job",
+      "headline": "San Diego offers me the job",
+      "why": "The Chargers had gone 4 and 10. The plan was to go back at the first opportunity, so I accepted.",
+      "options": [
+        {
+          "label": "Return to San Diego",
+          "chosen": true
+        },
+        {
+          "label": "Stay in Chicago"
+        }
+      ],
+      "importance": 10
+    }
+  ]
+}

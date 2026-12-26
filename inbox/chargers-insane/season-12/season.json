@@ -1,0 +1,184 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 12,
+    "label": "1978"
+  },
+  "team": "San Diego Chargers",
+  "result": {
+    "wins": 10,
+    "losses": 4,
+    "ties": 0,
+    "playoffs": "round_1"
+  },
+  "summary": "Back in San Diego, the coach turned a 4 and 10 team into a 10 and 4 one. Kansas City ended it in the first round.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "talk",
+      "say": "I'm *back*, San Diego!",
+      "label": "Did you miss me?",
+      "mood": "happy"
+    },
+    {
+      "scene": "team",
+      "say": "I inherited a team rated *minus 37*.",
+      "label": "Rating: -37"
+    },
+    {
+      "scene": "draft",
+      "say": "I drafted *Tony Dorsett*.",
+      "label": "Tony Dorsett"
+    },
+    {
+      "scene": "goodbye",
+      "say": "And *sold* him.",
+      "label": "Bye, Tony"
+    },
+    {
+      "scene": "trade",
+      "say": "I traded Lee Roy Selmon for *Archie Manning*.",
+      "label": "New QB: Manning"
+    },
+    {
+      "scene": "money",
+      "say": "I spent our best picks through *1981*.",
+      "label": "Future: sold"
+    },
+    {
+      "scene": "think",
+      "say": "What could go *wrong*?",
+      "options": [
+        {
+          "label": "Nothing",
+          "chosen": true
+        },
+        {
+          "label": "Everything, in 1980"
+        }
+      ]
+    },
+    {
+      "scene": "herd",
+      "say": "We went from *4 and 10* to 10 and 4.",
+      "label": "10-4"
+    },
+    {
+      "scene": "rivals",
+      "say": "Playoffs. *Kansas City*.",
+      "label": "Old friends",
+      "rival": [
+        "#E31837",
+        "#FFB612"
+      ]
+    },
+    {
+      "scene": "talk",
+      "say": "We were rated *86*. They were 39.",
+      "label": "86 vs 39",
+      "mood": "smug"
+    },
+    {
+      "scene": "tackle",
+      "say": "The ratings did not *help*."
+    },
+    {
+      "scene": "scoreboard",
+      "say": "*20 to 9*.",
+      "mood": "sad",
+      "score": [
+        [
+          "Kansas City",
+          20
+        ],
+        [
+          "San Diego",
+          9
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "lose",
+      "say": "I moved back for *this*?",
+      "label": "Round one"
+    },
+    {
+      "scene": "talk",
+      "say": "On the bright side, nobody *fired* me.",
+      "label": "Employed",
+      "mood": "smile"
+    }
+  ],
+  "events": [
+    {
+      "type": "plan",
+      "headline": "Return to the Chargers",
+      "why": "My script overshot the offer and it expired. I reloaded the save from right after the playoffs and accepted. No games were replayed.",
+      "importance": 8
+    },
+    {
+      "type": "draft_pick",
+      "headline": "Draft and sell Tony Dorsett",
+      "why": "I held picks instead of prospects. He went to the New York Giants for a first-round pick and two young players.",
+      "importance": 8
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Lee Roy Selmon for Archie Manning",
+      "why": "I needed a quarterback. Denver sent Manning, rated 67, and two others for Selmon and a first-round pick.",
+      "importance": 8
+    },
+    {
+      "type": "plan",
+      "headline": "Spend the picks to win now",
+      "why": "Most of our first and second-round picks through 1981 are gone. The rating went from minus 83 to 75, best in the league.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Upgrade two linemen and save money",
+      "why": "Jack Youngblood and Claude Humphrey replaced Rubin Carter and Cody Jones. Payroll fell from $2.58 million to $2.23 million.",
+      "importance": 7
+    },
+    {
+      "type": "standings",
+      "headline": "Win six in a row",
+      "why": "We were 4 and 3 at the deadline and finished 10 and 4 as the fourth seed.",
+      "importance": 5
+    },
+    {
+      "type": "game",
+      "headline": "Lose at Kansas City in round one",
+      "why": "They had won the division at 13 and 1. We were rated 86 to their 39.",
+      "importance": 9,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            9
+          ],
+          [
+            "Kansas City Chiefs",
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Make a $510,000 profit",
+      "why": "The owner called the year good, but said it was too early to judge me.",
+      "importance": 5
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 17,
+    "label": "1983"
+  },
+  "team": "San Diego Chargers",
+  "result": {
+    "wins": 6,
+    "losses": 3,
+    "ties": 0,
+    "playoffs": "final"
+  },
+  "summary": "In a nine-game season, one free agent became five starters and the Chargers reached the Super Bowl. New Orleans won it 31 to 17.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "player",
+      "say": "This is *Charlie Brown*.",
+      "label": "Charlie Brown, WR",
+      "mood": "happy"
+    },
+    {
+      "scene": "talk",
+      "say": "No, not *that* one.",
+      "mood": "smile"
+    },
+    {
+      "scene": "money",
+      "say": "I signed him for *476 thousand dollars*.",
+      "label": "$476,000"
+    },
+    {
+      "scene": "catch",
+      "say": "He caught *six touchdowns* in five games.",
+      "label": "Rated 81"
+    },
+    {
+      "scene": "lose",
+      "say": "And we were still *2 and 3*.",
+      "label": "2-3"
+    },
+    {
+      "scene": "think",
+      "say": "The season was only *nine games* long.",
+      "options": [
+        {
+          "label": "Keep Charlie Brown"
+        },
+        {
+          "label": "Trade Charlie Brown",
+          "chosen": true
+        }
+      ]
+    },
+    {
+      "scene": "trade",
+      "say": "So I traded him for *five players*.",
+      "label": "1 for 5"
+    },
+    {
+      "scene": "signing",
+      "say": "Including a new *quarterback*.",
+      "label": "Bert Jones"
+    },
+    {
+      "scene": "run",
+      "say": "We won our last *four*.",
+      "label": "6-3"
+    },
+    {
+      "scene": "herd",
+      "say": "Then *three* playoff games.",
+      "label": "26-20, 32-19, 42-30"
+    },
+    {
+      "scene": "rivals",
+      "say": "In the Super Bowl: *New Orleans*.",
+      "label": "Super Bowl",
+      "rival": [
+        "#D3BC8D",
+        "#101820"
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "They beat us *31 to 17*.",
+      "mood": "sad",
+      "score": [
+        [
+          "New Orleans",
+          31
+        ],
+        [
+          "San Diego",
+          17
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "drop",
+      "say": "I felt like the football got *pulled away*.",
+      "label": "Good grief"
+    },
+    {
+      "scene": "money",
+      "say": "But we made *3.7 million dollars!*",
+      "label": "+$3.74 million"
+    }
+  ],
+  "events": [
+    {
+      "type": "signing",
+      "headline": "Sign Charlie Brown for $476,000",
+      "why": "The receiver was 25 and rated 81. League income jumped again, so I could pay cash instead of draft picks.",
+      "importance": 9
+    },
+    {
+      "type": "signing",
+      "headline": "Fill the roster with free agents",
+      "why": "I signed about 15 players, including linebacker Earnest Rhone, rated 73. Many took contracts I could resell later.",
+      "importance": 6
+    },
+    {
+      "type": "standings",
+      "headline": "Start two and three",
+      "why": "The season was only nine games long, so there was little time to recover.",
+      "importance": 5
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Charlie Brown for five players",
+      "why": "New England gave John Hannah, rated 82, quarterback Bert Jones, two more linemen and a running back.",
+      "importance": 10
+    },
+    {
+      "type": "trade",
+      "headline": "Add Jack Ham and Isaac Curtis",
+      "why": "They came from Minnesota in a deal for a future first. The rating went from 48 to 74.",
+      "importance": 6
+    },
+    {
+      "type": "game",
+      "headline": "Win at Miami in round one",
+      "why": "We won our last four games to get in as the fifth seed.",
+      "importance": 7,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            26
+          ],
+          [
+            "Miami Dolphins",
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat the Jets 32 to 19",
+      "why": "We had the best rating in the league, and it was finally showing.",
+      "importance": 5,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            32
+          ],
+          [
+            "New York Jets",
+            19
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Win at Houston for the AFC title",
+      "why": "It was our first Super Bowl since the 1979 title.",
+      "importance": 7,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            42
+          ],
+          [
+            "Houston Oilers",
+            30
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the Super Bowl to New Orleans",
+      "why": "Quarterback Richard Todd was finals MVP for the Saints.",
+      "importance": 10,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            17
+          ],
+          [
+            "New Orleans Saints",
+            31
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Make $3.74 million",
+      "why": "It was our best profit so far, helped by a jump in TV income. The owner said excellent.",
+      "importance": 6
+    }
+  ]
+}

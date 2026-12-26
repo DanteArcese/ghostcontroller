@@ -1,0 +1,277 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 27,
+    "label": "1993"
+  },
+  "team": "San Diego Chargers",
+  "result": {
+    "wins": 8,
+    "losses": 8,
+    "ties": 0,
+    "playoffs": "missed"
+  },
+  "summary": "The Chargers went 8 and 8, lost money and missed the playoffs by one game. A quarterback they traded away won the Super Bowl for Atlanta.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "trophy",
+      "say": "Steve Young just won the *Super Bowl*.",
+      "label": "Finals MVP"
+    },
+    {
+      "scene": "goodbye",
+      "say": "I *traded* him to Atlanta.",
+      "label": "In 1991"
+    },
+    {
+      "scene": "talk",
+      "say": "This keeps *happening*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "think",
+      "say": "I needed a *quarterback*.",
+      "options": [
+        {
+          "label": "Bobby Hebert, $378k",
+          "chosen": true
+        },
+        {
+          "label": "Warren Moon, $3.5M"
+        }
+      ]
+    },
+    {
+      "scene": "money",
+      "say": "I picked the *cheap* one.",
+      "label": "$378,000"
+    },
+    {
+      "scene": "celebrate",
+      "say": "We beat Indianapolis by *one point*.",
+      "label": "42-41"
+    },
+    {
+      "scene": "run",
+      "say": "That was *four wins* in a row.",
+      "label": "4-2"
+    },
+    {
+      "scene": "talk",
+      "say": "Then we played them *again*.",
+      "label": "Two weeks later",
+      "mood": "smug"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "They won *30 to nothing*.",
+      "mood": "sad",
+      "score": [
+        [
+          "Indianapolis",
+          30
+        ],
+        [
+          "San Diego",
+          0
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "broke",
+      "say": "And we were losing *money*.",
+      "label": "-$1.62M at midseason"
+    },
+    {
+      "scene": "goodbye",
+      "say": "So I traded away *three* big salaries."
+    },
+    {
+      "scene": "tackle",
+      "say": "The Raiders beat us in *overtime*.",
+      "label": "22-19"
+    },
+    {
+      "scene": "lose",
+      "say": "We missed the playoffs by *one game*.",
+      "label": "8-8"
+    },
+    {
+      "scene": "fired",
+      "say": "The owner said *horrible*.",
+      "label": "Owner: Horrible!"
+    },
+    {
+      "scene": "talk",
+      "say": "I hope he doesn't follow *Atlanta*.",
+      "mood": "smile"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade four picks for Bobby Hebert",
+      "why": "Quarterback moves the team rating most, and at $378,000 a year he was the only good one with a low salary.",
+      "options": [
+        {
+          "label": "Bobby Hebert, QB, 66, $378k",
+          "chosen": true
+        },
+        {
+          "label": "Warren Moon, QB, 71, $3.5M"
+        },
+        {
+          "label": "Dave Krieg, QB, 61, $1.46M"
+        },
+        {
+          "label": "Troy Aikman, QB, 74: refused every offer"
+        }
+      ],
+      "importance": 9,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.588,
+          0.632,
+          0.026
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Turn a young tight end into three defenders",
+      "why": "Indianapolis sent Eric Williams, Gary Reasons and Tony Siragusa for Kerry Cash. One prospect bought several starters.",
+      "importance": 7
+    },
+    {
+      "type": "signing",
+      "headline": "Sign two linemen to long contracts",
+      "why": "Blaise Winter and Joe Milinichik got long deals on purpose, so I can sell them later. I dumped other salaries first to pay for them.",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "headline": "Spend four second-rounders on linebackers",
+      "why": "Andre Tippett, rated 64, and Gary Plummer, rated 63, took the team rating from 54 to 58.",
+      "importance": 5
+    },
+    {
+      "type": "game",
+      "headline": "Beat Indianapolis 42 to 41",
+      "why": "It was our fourth win in a row, by a single point.",
+      "importance": 7,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            42
+          ],
+          [
+            "Indianapolis Colts",
+            41
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the rematch 30 to nothing",
+      "why": "Two weeks later, the same team shut us out.",
+      "importance": 7,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            0
+          ],
+          [
+            "Indianapolis Colts",
+            30
+          ]
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Save money at the deadline",
+      "why": "We were 4 and 4 and had lost $1.62 million. Nothing on offer moved the rating by more than a point or two.",
+      "options": [
+        {
+          "label": "Trade away three big salaries",
+          "chosen": true
+        },
+        {
+          "label": "Keep payroll at $23M and accept the loss"
+        }
+      ],
+      "importance": 8,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.524,
+          0.53,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Two trades I would not repeat",
+      "why": "I paid two second-round picks for a backup quarterback, and my cleanup script sold a 63-rated lineman for a late pick.",
+      "importance": 6,
+      "mood": "worried"
+    },
+    {
+      "type": "game",
+      "headline": "Lose to the Raiders in overtime",
+      "why": "We finished one game short of the playoffs, so any of the close losses would have mattered.",
+      "importance": 8,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            19
+          ],
+          [
+            "Los Angeles Raiders",
+            22
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Miss the playoffs by one game",
+      "why": "Kansas City got the last spot at 9 and 7. Steve Young, who I traded to Atlanta in 1991, won the Super Bowl and was finals MVP.",
+      "importance": 10,
+      "media": {
+        "file": "playoff-bracket.png",
+        "focus": [
+          0.742,
+          0.487,
+          0.103,
+          0.039
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lose $1.23 million",
+      "why": "The owner called the year horrible, but still rates me pretty good overall.",
+      "importance": 6
+    }
+  ]
+}
