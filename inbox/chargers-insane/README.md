@@ -40,6 +40,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 34 | 2000 | New York Jets | 14-2 | Lost the conference final | The Jets sold a 13-win team, rebuilt it and went 14 and 2. The backup quarterback they gave up for a second-round pick became league MVP. |
 | 35 | 2001 | New York Jets | 13-3 | **Champions** | The Jets won the title, beating the Giants 43 to 5. The losing quarterback was league MVP Kurt Warner, the backup they once sold. |
 | 36 | 2002 | New York Jets | 10-6 | Lost in round 2 | The Jets sold their title team, went 10 and 6 and lost in Seattle in the second round. San Diego reached the Super Bowl without its old coach. |
+| 37 | 2003 | New York Jets | 15-1 | **Champions** | The Jets finally got Brett Favre, who became league MVP. They went 15 and 1, scored 70 in one game and won the Super Bowl. |
 
 ## Good to know
 
