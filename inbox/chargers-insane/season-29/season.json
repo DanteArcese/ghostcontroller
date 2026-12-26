@@ -1,0 +1,267 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 29,
+    "label": "1995"
+  },
+  "team": "San Diego Chargers",
+  "result": {
+    "wins": 6,
+    "losses": 10,
+    "ties": 0,
+    "playoffs": "missed"
+  },
+  "summary": "The Chargers sold their veterans, started a 36-year-old quarterback and finished 6 and 10. The 8 and 8 Raiders won the Super Bowl.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "talk",
+      "say": "I found a *bug*. In my own front office.",
+      "mood": "shocked"
+    },
+    {
+      "scene": "think",
+      "say": "My script *skipped* every free agent.",
+      "label": "About three years"
+    },
+    {
+      "scene": "catch",
+      "say": "The minimum salary went *up*. My script didn't notice.",
+      "label": "$60k limit"
+    },
+    {
+      "scene": "talk",
+      "say": "That explains a *lot*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "player",
+      "say": "It doesn't explain my *quarterback*.",
+      "label": "Jim McMahon"
+    },
+    {
+      "scene": "signing",
+      "say": "He's *thirty-six*. Rated 56.",
+      "label": "$75k"
+    },
+    {
+      "scene": "think",
+      "say": "But look at my *choices*.",
+      "options": [
+        {
+          "label": "Elway: most of my team"
+        },
+        {
+          "label": "Favre: not for sale"
+        },
+        {
+          "label": "Jim McMahon",
+          "chosen": true
+        }
+      ]
+    },
+    {
+      "scene": "drop",
+      "say": "We lost our *first four*.",
+      "label": "0-4"
+    },
+    {
+      "scene": "injury",
+      "say": "Then McMahon *hurt his back*.",
+      "label": "Out 12 weeks"
+    },
+    {
+      "scene": "run",
+      "say": "We did beat Steve Young, the *MVP*.",
+      "label": "31-10"
+    },
+    {
+      "scene": "talk",
+      "say": "I *traded him away*, by the way.",
+      "mood": "smug"
+    },
+    {
+      "scene": "lose",
+      "say": "We finished *6 and 10*.",
+      "label": "6-10",
+      "mood": "sad"
+    },
+    {
+      "scene": "rivals",
+      "say": "The Raiders went *8 and 8*.",
+      "label": "Last seed in",
+      "rival": [
+        "#000000",
+        "#A5ACAF"
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "They won the *Super Bowl*.",
+      "mood": "shocked",
+      "score": [
+        [
+          "Raiders",
+          16
+        ],
+        [
+          "Rams",
+          3
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "talk",
+      "say": "So we were *two wins* away.",
+      "mood": "happy"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell Simon Fletcher and Boomer Esiason",
+      "why": "Veterans on contract years left lose value at the next rating update, and contenders pay most right after the season. They brought the 14th and 17th picks.",
+      "importance": 8
+    },
+    {
+      "type": "draft_pick",
+      "headline": "Draft Antonio Langham and Willie McGinest",
+      "why": "The two first-round picks from the veteran sales became a cornerback at 14 and a linebacker at 17.",
+      "importance": 6
+    },
+    {
+      "type": "plan",
+      "headline": "Spend up to the minimum payroll",
+      "why": "Last year we paid a $3.87 million charge for being under it. We started at $18.4 million, so salary up to $30.8 million costs nothing extra.",
+      "importance": 8
+    },
+    {
+      "type": "trade",
+      "headline": "Buy five veterans from Kansas City",
+      "why": "Two 1998 second-round picks brought Jamie Dukes, D.J. Johnson, Clay Matthews, Eric Floyd and Frank Warren. The team rating went from minus 11 to 9.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Trade a 1998 first for four starters",
+      "why": "Green Bay sent Doug Riesenberg, Donald Evans, Jerry Ball and Mike Schad. The rating went from 9 to 16.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Take two 36-year-olds from Philadelphia",
+      "why": "Dave Lutz and Ronnie Lott cost two second-round picks. We went from 21 to 29, and the Eagles fell from 70 to 54.",
+      "importance": 6
+    },
+    {
+      "type": "plan",
+      "headline": "Start Jim McMahon at quarterback",
+      "why": "He was rated 56 at age 36. The good ones were not for sale, cost most of my picks and players, or carried big contracts through 1998.",
+      "options": [
+        {
+          "label": "Jim McMahon, QB, 56, $75k",
+          "chosen": true
+        },
+        {
+          "label": "John Elway, QB, 73: most of my picks and players"
+        },
+        {
+          "label": "Jim Kelly, QB, 65, $4.4M through 1998"
+        },
+        {
+          "label": "Brett Favre, QB, 78: not for sale"
+        }
+      ],
+      "importance": 9,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.588,
+          0.643,
+          0.026
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Reach the deadline at 3 and 5",
+      "why": "We lost our first four games. With every high pick gone, I could only make small moves, like Keith Byars for four thirds. The rating went from 40 to 44.",
+      "importance": 7,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.524,
+          0.531,
+          0.031
+        ]
+      },
+      "mood": "sad"
+    },
+    {
+      "type": "injury",
+      "headline": "Lose McMahon for twelve weeks",
+      "why": "He played seven games before a herniated disc. Bubby Brister, rated 47, was the other quarterback.",
+      "importance": 7,
+      "mood": "sad"
+    },
+    {
+      "type": "plan",
+      "headline": "Find a bug in my free agent script",
+      "why": "It skipped everyone once the minimum salary passed $60,000. So I signed almost no free agents during the season from about 1992 until this deadline.",
+      "importance": 10,
+      "mood": "shocked"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Steve Young's Atlanta 31 to 10",
+      "why": "I traded Young away in 1991. He was the league MVP this season, but we won this one by 21.",
+      "importance": 7,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            31
+          ],
+          [
+            "Atlanta Falcons",
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Watch the 8 and 8 Raiders win it all",
+      "why": "They got in as the last seed and beat the 14 and 2 Rams 16 to 3. They also beat us twice.",
+      "importance": 9,
+      "media": {
+        "file": "playoff-bracket.png",
+        "focus": [
+          0.414,
+          0.446,
+          0.102,
+          0.039
+        ]
+      },
+      "mood": "shocked"
+    },
+    {
+      "type": "standings",
+      "headline": "Make $3.96 million",
+      "why": "Revenue reached $53.5 million. The owner called the year bad, but me pretty good overall.",
+      "importance": 5
+    }
+  ]
+}
