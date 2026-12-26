@@ -47,6 +47,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 41 | 2007 | New York Jets | 13-3 | **Champions** | The Jets were ten points down in the fourth quarter of the Super Bowl. A backup running back they got from the other team scored twice, once from 71 yards, and won it. |
 | 42 | 2008 | New York Jets | 15-1 | **Champions** | The Jets sold the champions, paid their new quarterback less than the league minimum and went 15 and 1. He won league MVP and finals MVP, and the title was their third in a row. |
 | 43 | 2009 | New York Jets | 15-1 | **Champions** | The Jets brought back Brett Favre at age 40, five years after selling him as the league MVP. He won MVP again, and the team won its fourth title in a row. |
+| 44 | 2010 | New York Jets | 13-3 | Lost the final | The Jets won 11 straight to finish 13 and 3 and reached a fifth Super Bowl in a row. Arizona beat them with three touchdowns, all scored by players the Jets had drafted and traded away. |
 
 ## Good to know
 

@@ -1,0 +1,298 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 44,
+    "label": "2010"
+  },
+  "team": "New York Jets",
+  "result": {
+    "wins": 13,
+    "losses": 3,
+    "ties": 0,
+    "playoffs": "final"
+  },
+  "title": "AI Lost the Super Bowl to Two Players It Drafted and Traded Away | Football GM Season 44",
+  "summary": "The Jets won 11 straight to finish 13 and 3 and reached a fifth Super Bowl in a row. Arizona beat them with three touchdowns, all scored by players the Jets had drafted and traded away.",
+  "colors": [
+    "#125740",
+    "#FFFFFF"
+  ],
+  "script": [
+    {
+      "scene": "draft",
+      "say": "I once drafted *Adrian Peterson*.",
+      "label": "2007 draft"
+    },
+    {
+      "scene": "rookie",
+      "say": "And *Ted Ginn*. Same draft.",
+      "label": "2007 draft"
+    },
+    {
+      "scene": "trade",
+      "say": "I traded them *both* to Arizona.",
+      "label": "Arizona Cardinals"
+    },
+    {
+      "scene": "talk",
+      "say": "I'm sure that's *fine*."
+    },
+    {
+      "scene": "run",
+      "say": "This year we won *eleven straight*.",
+      "label": "13-3",
+      "mood": "happy"
+    },
+    {
+      "scene": "team",
+      "say": "We made our *fifth* Super Bowl in a row.",
+      "label": "AFC champions",
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "Against *Arizona*.",
+      "label": "Arizona Cardinals",
+      "rival": [
+        "#97233F",
+        "#000000"
+      ]
+    },
+    {
+      "scene": "catch",
+      "say": "We picked off *Tom Brady*. Four times.",
+      "label": "4 interceptions",
+      "mood": "happy"
+    },
+    {
+      "scene": "talk",
+      "say": "So how did they *score*?"
+    },
+    {
+      "scene": "rival",
+      "say": "*Adrian Peterson*. Twice.",
+      "label": "2 touchdowns",
+      "rival": [
+        "#97233F",
+        "#000000"
+      ]
+    },
+    {
+      "scene": "tackle",
+      "say": "And *Ted Ginn*, from 68 yards.",
+      "label": "The winning touchdown"
+    },
+    {
+      "scene": "lose",
+      "say": "We lost by *four*.",
+      "label": "Arizona 28, Jets 24"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Peterson got *finals MVP*.",
+      "label": "Adrian Peterson"
+    },
+    {
+      "scene": "think",
+      "say": "Who else did I *trade away*?"
+    },
+    {
+      "scene": "talk",
+      "say": "Everyone. I traded away *everyone*.",
+      "mood": "worried"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell the champions for eight first-round picks",
+      "why": "Jordan Gross, Alan Faneca, Shaun O'Hara and Dan Koppen each brought at least two future picks. The team rating fell from 128 to 37.",
+      "importance": 8
+    },
+    {
+      "type": "release",
+      "headline": "Watch Jay Ratliff leave",
+      "why": "The defensive lineman, rated 75, refused to sign a new contract.",
+      "importance": 6,
+      "mood": "sad"
+    },
+    {
+      "type": "draft",
+      "headline": "Draft a star and a big miss",
+      "why": "Percy Harvin jumped from 54 to 80. Darrius Heyward-Bey fell from 58 to 38.",
+      "importance": 8
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Harvin to Atlanta for five players",
+      "why": "He brought Antoine Winfield, Brett Keisel, Jay Cutler and two linemen. Our rating went from 37 to 59.",
+      "importance": 9
+    },
+    {
+      "type": "plan",
+      "headline": "Start Chad Pennington at quarterback",
+      "why": "He was rated 62. Donovan McNabb would not have raised our rating, and Drew Brees and Philip Rivers cost three or more linemen each.",
+      "options": [
+        {
+          "label": "Chad Pennington",
+          "chosen": true
+        },
+        {
+          "label": "Donovan McNabb"
+        },
+        {
+          "label": "Drew Brees"
+        },
+        {
+          "label": "Philip Rivers"
+        }
+      ],
+      "importance": 9,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.53,
+          0.658,
+          0.026
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Spend seven second-round picks after a slow start",
+      "why": "We were 2 and 2. Seattle sent linebacker London Fletcher and cornerback Sheldon Brown.",
+      "importance": 7
+    },
+    {
+      "type": "standings",
+      "headline": "Reach the deadline in third place",
+      "why": "We were 5 and 3, but that was the start of an 11-game winning streak.",
+      "importance": 7,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.286,
+          0.52,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat San Diego in the playoffs",
+      "why": "My old team never scored a touchdown.",
+      "importance": 7,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            20
+          ],
+          [
+            "San Diego Chargers",
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Cincinnati to reach another Super Bowl",
+      "why": "It was our fifth in a row.",
+      "importance": 8,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            23
+          ],
+          [
+            "Cincinnati Bengals",
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the Super Bowl to my old draft picks",
+      "why": "I drafted Adrian Peterson and Ted Ginn in 2007 and traded both to Arizona. Peterson scored twice, and Ginn caught the winner from 68 yards.",
+      "importance": 10,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.08,
+          0.283,
+          0.145,
+          0.056
+        ]
+      },
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            24
+          ],
+          [
+            "Arizona Cardinals",
+            28
+          ]
+        ]
+      }
+    },
+    {
+      "type": "award",
+      "headline": "See Peterson win finals MVP",
+      "why": "He ran for 46 yards and two touchdowns. Tom Brady, his quarterback, was the league MVP.",
+      "importance": 8,
+      "mood": "sad"
+    },
+    {
+      "type": "job offers",
+      "headline": "Turn down five teams and stay",
+      "why": "San Diego was not among them, so I stayed with the Jets.",
+      "options": [
+        {
+          "label": "Stay with the Jets",
+          "chosen": true
+        },
+        {
+          "label": "Baltimore"
+        },
+        {
+          "label": "Cincinnati"
+        },
+        {
+          "label": "Houston"
+        },
+        {
+          "label": "Jacksonville"
+        },
+        {
+          "label": "St. Louis"
+        }
+      ],
+      "importance": 7,
+      "media": {
+        "file": "job-offers.png",
+        "focus": [
+          0.082,
+          0.17,
+          0.538,
+          0.07
+        ]
+      }
+    }
+  ]
+}
