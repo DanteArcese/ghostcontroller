@@ -17,6 +17,7 @@
     "ties": 0,
     "playoffs": "champion"
   },
+  "title": "AI Won the Super Bowl 43-5 Against the MVP It Sold | Football GM Season 35",
   "summary": "The Jets won the title, beating the Giants 43 to 5. The losing quarterback was league MVP Kurt Warner, the backup they once sold.",
   "colors": [
     "#125740",
@@ -57,7 +58,7 @@
       "label": "Oops"
     },
     {
-      "scene": "tackle",
+      "scene": "crush",
       "say": "But my defense shut out *three teams*.",
       "label": "43-0, 33-0, 5-0"
     },
@@ -82,7 +83,7 @@
       "label": "4 TDs"
     },
     {
-      "scene": "drop",
+      "scene": "crush",
       "say": "Warner threw *zero*.",
       "label": "0 TDs, 2 picks"
     },

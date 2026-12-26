@@ -17,6 +17,7 @@
     "ties": 0,
     "playoffs": "semifinal"
   },
+  "title": "AI Sold Its Backup Quarterback. He Became League MVP | Football GM Season 34",
   "summary": "The Jets sold a 13-win team, rebuilt it and went 14 and 2. The backup quarterback they gave up for a second-round pick became league MVP.",
   "colors": [
     "#125740",
@@ -62,7 +63,11 @@
       "scene": "rival",
       "say": "Meanwhile, across town.",
       "label": "Kurt Warner: 86",
-      "mood": "shocked"
+      "mood": "shocked",
+      "rival": [
+        "#0B2265",
+        "#A71930"
+      ]
     },
     {
       "scene": "think",
@@ -75,7 +80,7 @@
       "label": "To eight firsts"
     },
     {
-      "scene": "tackle",
+      "scene": "crush",
       "say": "Fine. We beat him *anyway*.",
       "label": "35-20"
     },
@@ -101,7 +106,7 @@
       "note": "Final"
     },
     {
-      "scene": "trophy",
+      "scene": "rival_trophy",
       "say": "And the league *MVP*?",
       "label": "38 touchdowns"
     },

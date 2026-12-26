@@ -17,6 +17,7 @@
     "ties": 0,
     "playoffs": "round_2"
   },
+  "title": "AI Won the Title, Then Sold the Whole Team | Football GM Season 36",
   "summary": "The Jets sold their title team, went 10 and 6 and lost in Seattle in the second round. San Diego reached the Super Bowl without its old coach.",
   "colors": [
     "#125740",
@@ -109,7 +110,7 @@
       "mood": "shocked"
     },
     {
-      "scene": "tackle",
+      "scene": "crush",
       "say": "They *lost*. I'm fine.",
       "label": "Arizona 23-16"
     }
