@@ -1,0 +1,14 @@
+# Season reports: Save the Dallas Stars (Insane)
+
+One folder per season, in the format of `docs/REPORT_FORMAT.md`. The franchise is the Minnesota North Stars until it becomes the Dallas Stars in 1993-94. The last season to come is the game's 2027, which will be marked `final`.
+
+| # | Season | Team | Record (W-L-T) | Finish | Summary |
+|---|---|---|---|---|---|
+| 1 | 1968 | Minnesota North Stars | 31-27-16 | Lost the final | The North Stars signed 39-year-old goalie Jacques Plante, won their division and led Montreal three games to one in the final. Montreal won the last three. |
+
+## Good to know
+
+- The game names a season after the year it ends, so 1967-68 is 1968, and the reports use that name.
+- Records, playoff results and game scores were read from the game's own pages after each season.
+- Ratings are the ones the game shows on the roster page (team rating) at the time.
+- Colors are the North Stars' green (`#009639`) and gold (`#FFD100`), as listed for 1967 to 1985 on [teamcolorcodes.com](https://teamcolorcodes.com/minnesota-north-stars-colors/).
