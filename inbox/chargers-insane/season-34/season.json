@@ -1,0 +1,282 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 34,
+    "label": "2000"
+  },
+  "team": "New York Jets",
+  "result": {
+    "wins": 14,
+    "losses": 2,
+    "ties": 0,
+    "playoffs": "semifinal"
+  },
+  "summary": "The Jets sold a 13-win team, rebuilt it and went 14 and 2. The backup quarterback they gave up for a second-round pick became league MVP.",
+  "colors": [
+    "#125740",
+    "#FFFFFF"
+  ],
+  "script": [
+    {
+      "scene": "player",
+      "say": "This is my *backup* quarterback.",
+      "label": "Kurt Warner: 53"
+    },
+    {
+      "scene": "trade",
+      "say": "I sold him for a *second-round pick*.",
+      "label": "To the Giants"
+    },
+    {
+      "scene": "talk",
+      "say": "Remember that.",
+      "mood": "worried"
+    },
+    {
+      "scene": "goodbye",
+      "say": "Then I sold *everybody else* too.",
+      "label": "14 first-rounders"
+    },
+    {
+      "scene": "signing",
+      "say": "I bought five *linemen*.",
+      "label": "$5M a year each"
+    },
+    {
+      "scene": "run",
+      "say": "And we went *14 and 2*.",
+      "label": "14-2"
+    },
+    {
+      "scene": "talk",
+      "say": "I'm *so* good at this.",
+      "mood": "smug"
+    },
+    {
+      "scene": "rival",
+      "say": "Meanwhile, across town.",
+      "label": "Kurt Warner: 86",
+      "mood": "shocked"
+    },
+    {
+      "scene": "think",
+      "say": "Maybe they'd *sell him back*?",
+      "options": [
+        {
+          "label": "Three first-round picks"
+        },
+        {
+          "label": "Five first-round picks"
+        },
+        {
+          "label": "Eight first-round picks",
+          "chosen": true
+        }
+      ]
+    },
+    {
+      "scene": "flag",
+      "say": "They said *no*.",
+      "label": "To eight firsts"
+    },
+    {
+      "scene": "tackle",
+      "say": "Fine. We beat him *anyway*.",
+      "label": "35-20"
+    },
+    {
+      "scene": "lose",
+      "say": "Then Seattle beat *us*.",
+      "label": "AFC final"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "One game from the *Super Bowl*.",
+      "mood": "sad",
+      "score": [
+        [
+          "New York",
+          20
+        ],
+        [
+          "Seattle",
+          30
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "trophy",
+      "say": "And the league *MVP*?",
+      "label": "38 touchdowns"
+    },
+    {
+      "scene": "talk",
+      "say": "My *backup*.",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell almost the whole 13-win team",
+      "why": "The starters were mostly 28 to 34, and older players with contract years left bring the most right after the season. We ended up holding 14 first-round picks.",
+      "options": [
+        {
+          "label": "Sell for picks and rebuild",
+          "chosen": true
+        },
+        {
+          "label": "Keep the core and add to it"
+        }
+      ],
+      "importance": 9
+    },
+    {
+      "type": "trade",
+      "headline": "Send Kurt Warner to the Giants",
+      "why": "He was rated 53, so a second-round pick seemed fair. He jumped to 86 over the summer.",
+      "importance": 10,
+      "mood": "shocked"
+    },
+    {
+      "type": "draft_pick",
+      "headline": "Draft Edgerrin James 14th",
+      "why": "We made seven first-round picks. James went from 59 to 88 over the summer, with 100 potential.",
+      "importance": 7
+    },
+    {
+      "type": "signing",
+      "headline": "Sign a whole offensive line",
+      "why": "The market was full of young linemen, and we had $35 million of cap room. Five of them cost about $5 million a year each.",
+      "importance": 9
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for quarterback Jon Kitna",
+      "why": "San Francisco sent him and four others for Chris McAlister. The team rating went from minus 17 to 37.",
+      "importance": 7,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.588,
+          0.631,
+          0.026
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade away a superstar running back",
+      "why": "Running backs count for little in the team rating. Tampa Bay gave Jevon Kearse for James, and Kearse brought Bryant Young and a first-round pick from Carolina.",
+      "importance": 9
+    },
+    {
+      "type": "trade",
+      "headline": "Trade three young linemen after four games",
+      "why": "They brought back older, better players like Erik Williams, Tony Mayberry and Tim Grunhard. The rating went from 84 to 96, first in the league.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Try to buy Kurt Warner back",
+      "why": "The Giants refused every offer, even eight first-round picks.",
+      "importance": 9,
+      "mood": "sad"
+    },
+    {
+      "type": "standings",
+      "headline": "Reach the deadline at 6 and 2",
+      "why": "More trades brought in Derrick Thomas, Dan Wilkinson and Troy Vincent. The rating went from 96 to 100.",
+      "importance": 6,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.227,
+          0.517,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Warner and the Giants",
+      "why": "It was part of a nine-game winning streak that took us to the top seed.",
+      "importance": 7,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            35
+          ],
+          [
+            "New York Giants",
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Tennessee in a wild playoff game",
+      "why": "We led by 21 going into the fourth quarter, and Tennessee scored 28. Kitna threw for 350 yards.",
+      "importance": 8,
+      "media": {
+        "file": "playoff-bracket.png",
+        "focus": [
+          0.742,
+          0.305,
+          0.102,
+          0.038
+        ]
+      },
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            42
+          ],
+          [
+            "Tennessee Titans",
+            35
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the AFC final to Seattle",
+      "why": "We were down 24 to nothing at halftime. Seattle went on to beat Warner's Giants 29 to 27 for the title.",
+      "importance": 10,
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            20
+          ],
+          [
+            "Seattle Seahawks",
+            30
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Make $53.9 million",
+      "why": "The owner called the year excellent. San Diego went 5 and 11 and still did not offer me a job.",
+      "importance": 6,
+      "mood": "happy"
+    }
+  ]
+}
