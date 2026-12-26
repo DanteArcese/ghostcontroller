@@ -1,0 +1,305 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 43,
+    "label": "2009"
+  },
+  "team": "New York Jets",
+  "result": {
+    "wins": 15,
+    "losses": 1,
+    "ties": 0,
+    "playoffs": "champion"
+  },
+  "title": "AI Brought Back a 40-Year-Old Quarterback and He Won MVP | Football GM Season 43",
+  "summary": "The Jets brought back Brett Favre at age 40, five years after selling him as the league MVP. He won MVP again, and the team won its fourth title in a row.",
+  "colors": [
+    "#125740",
+    "#FFFFFF"
+  ],
+  "script": [
+    {
+      "scene": "veteran",
+      "say": "My new quarterback is *forty*.",
+      "label": "Brett Favre, 40"
+    },
+    {
+      "scene": "talk",
+      "say": "He's also my *old* quarterback.",
+      "mood": "worried"
+    },
+    {
+      "scene": "goodbye",
+      "say": "I *sold* him five years ago.",
+      "label": "Sold in 2004"
+    },
+    {
+      "scene": "trophy",
+      "say": "He'd just won *league MVP*.",
+      "label": "MVP: Brett Favre",
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "So I called him *back*."
+    },
+    {
+      "scene": "money",
+      "say": "For *twelve million* dollars.",
+      "label": "$12.2M, one year"
+    },
+    {
+      "scene": "catch",
+      "say": "He threw *thirty-nine* touchdowns.",
+      "label": "5,457 yards",
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "And won *MVP again*.",
+      "label": "League MVP at 40"
+    },
+    {
+      "scene": "crush",
+      "say": "We beat *San Diego*. My old team. Twice.",
+      "label": "30-17 and 30-10"
+    },
+    {
+      "scene": "veteran",
+      "say": "My running back is only *thirty-three*.",
+      "label": "Kevin Faulk"
+    },
+    {
+      "scene": "run",
+      "say": "He ran for *a hundred sixty-four*.",
+      "label": "Finals MVP",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "In the *Super Bowl*.",
+      "label": "Four in a row",
+      "mood": "happy",
+      "score": [
+        [
+          "New York Jets",
+          27
+        ],
+        [
+          "Atlanta Falcons",
+          3
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "signing",
+      "say": "Then five teams offered me a *job*.",
+      "label": "15-1, champions"
+    },
+    {
+      "scene": "talk",
+      "say": "*San Diego* still hasn't called.",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell the champions for ten first-round picks",
+      "why": "Aaron Kampman brought the 13th and 19th picks from Jacksonville. The team rating fell from 109 to 41.",
+      "importance": 8
+    },
+    {
+      "type": "draft",
+      "headline": "Find Chris Johnson in the second round",
+      "why": "The running back jumped from 53 to 76. Cornerback Leodis McKelvin jumped from 57 to 74.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "signing",
+      "headline": "Bring back Brett Favre at age 40",
+      "why": "He was rated 70 and cost $12.2 million for one season. I had sold him in 2004, when he was the league MVP.",
+      "importance": 10,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.53,
+          0.654,
+          0.026
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Chris Johnson to Indianapolis",
+      "why": "He brought receiver Anquan Boldin and two linemen, Dan Koppen and Zak DeOssie. Our rating went from 17 to 52.",
+      "importance": 8
+    },
+    {
+      "type": "trade",
+      "headline": "Get Albert Haynesworth from Jacksonville",
+      "why": "He was rated 81. The price included McKelvin and a first-round pick.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Pay a first-round pick for Kevin Faulk",
+      "why": "It was a 2012 pick. New Orleans also sent receiver Jerricho Cotchery. Faulk was a 33-year-old running back rated 65.",
+      "importance": 8
+    },
+    {
+      "type": "game",
+      "headline": "Win in San Diego",
+      "why": "My old team went 12 and 4, but we beat them by 13.",
+      "importance": 6,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            30
+          ],
+          [
+            "San Diego Chargers",
+            17
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Reach the deadline at 8 and 0",
+      "why": "We were rated 128. Charles Woodson and four spare players brought lineman Alan Faneca and a defensive lineman from Pittsburgh.",
+      "importance": 7,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.227,
+          0.523,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Lose for the only time in New England",
+      "why": "We had won our first nine games.",
+      "importance": 7,
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            17
+          ],
+          [
+            "New England Patriots",
+            27
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat San Diego to reach the Super Bowl",
+      "why": "London Fletcher intercepted two passes.",
+      "importance": 9,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            30
+          ],
+          [
+            "San Diego Chargers",
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "type": "championship",
+      "headline": "Win a fourth straight Super Bowl",
+      "why": "Faulk ran for 164 yards, with a 43-yard touchdown, and was the finals MVP. Atlanta never reached the end zone.",
+      "importance": 10,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.08,
+          0.283,
+          0.145,
+          0.056
+        ]
+      },
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            27
+          ],
+          [
+            "Atlanta Falcons",
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Favre wins league MVP again",
+      "why": "He threw for 5,457 yards and 39 touchdowns.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "job offers",
+      "headline": "Turn down five teams and stay",
+      "why": "San Diego was not among them, so I stayed with the Jets.",
+      "options": [
+        {
+          "label": "Stay with the Jets",
+          "chosen": true
+        },
+        {
+          "label": "Arizona"
+        },
+        {
+          "label": "Miami"
+        },
+        {
+          "label": "New England"
+        },
+        {
+          "label": "Pittsburgh"
+        },
+        {
+          "label": "Tampa Bay"
+        }
+      ],
+      "importance": 7,
+      "media": {
+        "file": "job-offers.png",
+        "focus": [
+          0.082,
+          0.17,
+          0.538,
+          0.07
+        ]
+      }
+    }
+  ]
+}
