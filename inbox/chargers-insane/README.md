@@ -35,6 +35,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 29 | 1995 | San Diego Chargers | 6-10 | Missed the playoffs | The Chargers sold their veterans, started a 36-year-old quarterback and finished 6 and 10. The 8 and 8 Raiders won the Super Bowl. |
 | 30 | 1996 | San Diego Chargers | 6-10 | Missed the playoffs | The Chargers sold most of the roster, then wasted the first-round pick they got for a running back. The free agent who refused them won Super Bowl MVP. |
 | 31 | 1997 | San Diego Chargers | 8-8 | Missed the playoffs | The Chargers went 8 and 8 and lost a playoff tiebreaker to Kansas City. A tight end they sold to Dallas at the deadline won Super Bowl MVP. |
+| 32 | 1998 | San Diego Chargers | 7-9 | Missed the playoffs | The Chargers started 5 and 2, won only two more games and lost money again. The owner fired the coach for the second time. |
 
 ## Good to know
 
