@@ -4,6 +4,7 @@ Each scene becomes its own short file, several at a time, and the files are then
 Text is drawn with Pillow because many ffmpeg builds come without text support.
 """
 
+import multiprocessing
 import os
 import shutil
 import subprocess
@@ -12,15 +13,18 @@ from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 from . import draw
 from .config import GhostError
 from .draw import ACCENT, INK, LINE, MUTED, PANEL, WHITE
 from .games import Beat
+from .voice import RATE, Speech, read_wav, write_wav
 
 FPS = 30
 CLIP_MAX = 15.0
+LEAD, TAIL = 0.3, 0.6  # quiet before and after the voice in each scene
 
 
 @dataclass
@@ -41,7 +45,8 @@ class Layout:
 # YouTube covers the bottom and right edge of Shorts with buttons and the title,
 # so nothing that must be read goes below about y=1560.
 TALL = Layout((1080, 1920), (0, 790, 1080, 780), (70, 150, 940, 610), range(96, 55, -4), range(50, 33, -2), 34, 1.3)
-WIDE = Layout((1920, 1080), (580, 0, 1340, 1080), (48, 96, 484, 860), range(68, 39, -4), range(36, 23, -2), 24, 1.0)
+# The full video leaves the reasons to the voice. Its bar is on top because subtitles cover the bottom.
+WIDE = Layout((1920, 1080), (0, 240, 1920, 840), (48, 0, 1824, 240), range(76, 35, -4), range(0), 24, 1.0)
 
 
 @dataclass
@@ -49,15 +54,15 @@ class Scene:
     beat: Beat
     footer: str = ""  # small text, such as the season
     style: str = "beat"  # "beat" or "title"
+    speech: Speech | None = None
 
     def seconds(self) -> float:
-        words = len(f"{self.beat.headline} {self.beat.why}".split())
-        if self.style == "title":
-            return min(5.0, max(2.4, 1.2 + words / 3.2))
-        read = max(3.4, 1.4 + words / 3.0)
-        if self.beat.media and self.beat.media.is_clip:
-            return max(read, min(CLIP_MAX, probe_seconds(self.beat.media.path)))
-        return min(14.0, read)
+        need = 2.4 if self.style == "title" else 3.4
+        if self.speech:
+            need = max(need, LEAD + self.speech.seconds + TAIL)
+        if self.style == "beat" and self.beat.media and self.beat.media.is_clip:
+            need = max(need, min(CLIP_MAX, probe_seconds(self.beat.media.path)))
+        return need
 
 
 def need_ffmpeg() -> None:
@@ -86,20 +91,25 @@ def render(scenes: list[Scene], layout: Layout, out: Path, music: Path | None = 
     with tempfile.TemporaryDirectory(dir=out.parent, prefix=".render-") as tmp:
         parts = [Path(tmp) / f"{i:04d}.mp4" for i in range(len(scenes))]
         workers = max(1, min(len(scenes), (os.cpu_count() or 2) - 1))
-        with ProcessPoolExecutor(workers) as pool:
+        with ProcessPoolExecutor(workers, multiprocessing.get_context("spawn")) as pool:
             list(pool.map(_encode, scenes, [layout] * len(scenes), counts, parts))
         listing = Path(tmp) / "list.txt"
         listing.write_text("".join(f"file '{p.name}'\n" for p in parts))
         total = sum(counts) / FPS
-        audio = (
-            ["-stream_loop", "-1", "-i", str(music)]
-            if music
-            else ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
-        )
-        fade = ["-af", f"afade=t=in:d=0.5,afade=t=out:st={max(0, total - 1.5):.2f}:d=1.5"] if music else []
+        track = Path(tmp) / "voice.wav"
+        write_wav(track, _narration(scenes, counts))
+        audio = ["-i", str(track)]
+        # -14 LUFS is about how loud YouTube plays things.
+        mix = "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,aformat=channel_layouts=stereo"
+        if music:
+            audio += ["-stream_loop", "-1", "-i", str(music)]
+            mix += (
+                "[v];[2:a]loudnorm=I=-34,aresample=48000,aformat=channel_layouts=stereo,"
+                f"afade=t=in:d=0.5,afade=t=out:st={max(0, total - 1.5):.2f}:d=1.5[m];[v][m]amix=2:duration=first:normalize=0"
+            )
         done = Path(tmp) / "done.mp4"
         _ffmpeg(
-            ["-f", "concat", "-i", str(listing), *audio, "-map", "0:v", "-map", "1:a", "-c:v", "copy", *fade]
+            ["-f", "concat", "-i", str(listing), *audio, "-filter_complex", mix + "[a]", "-map", "0:v", "-map", "[a]", "-c:v", "copy"]
             + ["-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{total:.3f}", "-movflags", "+faststart", str(done)]
         )
         os.replace(done, out)
@@ -108,6 +118,19 @@ def render(scenes: list[Scene], layout: Layout, out: Path, music: Path | None = 
         starts.append(t / FPS)
         t += c
     return starts
+
+
+def _narration(scenes: list[Scene], counts: list[int]) -> np.ndarray:
+    """One track with each scene's speech at the right time."""
+    track = np.zeros(round(sum(counts) / FPS * RATE), np.float32)
+    frame = 0
+    for scene, count in zip(scenes, counts, strict=True):
+        if scene.speech:
+            at = round((frame / FPS + LEAD) * RATE)
+            sound = read_wav(scene.speech.path)[: len(track) - at]
+            track[at : at + len(sound)] = sound
+        frame += count
+    return track
 
 
 def _ffmpeg(args: list[str]) -> None:
@@ -150,16 +173,18 @@ def frames(scene: Scene, layout: Layout, count: int):
 
     base = Image.new("RGB", layout.size, INK)
     d = ImageDraw.Draw(base)
-    _chrome(base, scene, layout)
-    reveal = _text(d, scene.beat, layout)
+    if layout.tall:
+        _chrome(base, scene)
+        reveal = _text(d, scene.beat, layout)
+    else:
+        _bar(base, scene, layout)
+        reveal = []
+    times = _word_times(scene, [word for _, word, _ in reveal], count)
     shots = _media(scene.beat, layout, count)
     x, y, _, _ = layout.media
-    words = len(reveal)
-    # The reason appears word by word and is fully up for at least the last 40% of the scene.
-    pace = max(1.0, min(5.0, count * 0.6 / words)) if words else 1.0
     shown = 0
     for i in range(count):
-        while shown < words and i >= shown * pace:
+        while shown < len(reveal) and i >= times[shown]:
             pos, word, font = reveal[shown]
             d.text(pos, word, font=font, fill=WHITE)
             shown += 1
@@ -169,40 +194,67 @@ def frames(scene: Scene, layout: Layout, count: int):
         yield base
 
 
-def _chrome(img: Image.Image, scene: Scene, layout: Layout) -> None:
-    d = ImageDraw.Draw(img)
-    w, h = layout.size
-    if layout.tall:
-        g = draw.ghost(150)
-        img.paste(g, (70, 1610), g)
-        d.text((70 + g.width + 30, 1685), scene.footer, font=draw.body(34, 600), fill=MUTED, anchor="lm")
+def _word_times(scene: Scene, words: list[str], count: int) -> list[float]:
+    """The frame each word of the reason appears on, close to when the voice says it."""
+    if scene.speech:
+        start, length = LEAD * FPS, scene.speech.seconds * FPS
     else:
-        g = draw.ghost(64)
-        img.paste(g, (48, h - 96), g)
-        font, lines, step = draw.fit(scene.footer, lambda s: draw.body(s, 600), range(22, 15, -2), 400, 2)
-        y = h - 64 - step * len(lines) / 2
-        for line in lines:
-            d.text((48 + g.width + 18, y), line, font=font, fill=MUTED)
-            y += step
+        start, length = 0, count * 0.6
+    before = len(scene.beat.headline) + 1  # the voice reads the headline first
+    total = before + sum(len(w) + 1 for w in words)
+    out = []
+    for word in words:
+        out.append(start + length * before / total)
+        before += len(word) + 1
+    return out
+
+
+def _chrome(img: Image.Image, scene: Scene) -> None:
+    g = draw.ghost(150)
+    img.paste(g, (70, 1610), g)
+    ImageDraw.Draw(img).text((70 + g.width + 30, 1685), scene.footer, font=draw.body(34, 600), fill=MUTED, anchor="lm")
+
+
+def _bar(img: Image.Image, scene: Scene, layout: Layout) -> None:
+    """The strip above the picture in full videos: what happened and the options."""
+    d = ImageDraw.Draw(img)
+    beat = scene.beat
+    x, y, w, h = layout.text
+    right = x + w
+    g = draw.ghost(140)
+    img.paste(g, (x, y + (h - g.height) // 2), g)
+    x += g.width + 40
+    y += 34
+    options = beat.options[:4] if _uses_media(beat) else []
+    split = x + 640 if options else right
+    top = y + draw.tag(d, (x, y), beat.tag, layout.tag) + 18
+    space = layout.text[1] + h - 24 - top
+    font, lines, step = draw.fit(beat.headline.upper(), draw.display, layout.headline, split - x, 2, space)
+    ty = top + (space - step * len(lines)) / 2
+    for line in lines:
+        d.text((x, ty), line, font=font, fill=WHITE)
+        ty += step
+    d.text((right, y + 20), scene.footer, font=draw.body(22, 600), fill=MUTED, anchor="rm")
+    if options:
+        left = split + 40
+        d.text((left, y + 20), "Options it weighed", font=draw.body(22, 600), fill=MUTED, anchor="lm")
+        gap = 14
+        col = (right - left + gap) / len(options)
+        for i, option in enumerate(options):
+            _option_rows(d, [option], (left + i * col, top, col - gap, space / 0.86), 25, 3)
 
 
 def _text(d: ImageDraw.ImageDraw, beat: Beat, layout: Layout) -> list[tuple]:
-    """Draw the tag, headline and options now; return the reason's words for the reveal."""
+    """Draw a Short's tag and headline now; return the reason's words for the reveal."""
     x, y, w, h = layout.text
     bottom = y + h
     y += draw.tag(d, (x, y), beat.tag, layout.tag) + layout.tag
-    font, lines, step = draw.fit(beat.headline.upper(), draw.display, layout.headline, w, 3 if layout.tall else 4)
+    font, lines, step = draw.fit(beat.headline.upper(), draw.display, layout.headline, w, 3)
     for line in lines:
         d.text((x, y), line, font=font, fill=WHITE)
         y += step
     y += round(layout.tag * 1.1)
-
-    # In wide videos the options sit under the reason; Shorts only show them as a card.
-    options = beat.options[:4] if not layout.tall and _uses_media(beat) else []
-    option_h = 0
-    if options:
-        option_h = 50 + 74 * len(options)
-    font, lines, step = draw.fit(beat.why, draw.body, layout.why, w, 12, bottom - y - option_h)
+    font, lines, step = draw.fit(beat.why, draw.body, layout.why, w, 12, bottom - y)
     words = []
     for line in lines:
         cx = float(x)
@@ -210,14 +262,10 @@ def _text(d: ImageDraw.ImageDraw, beat: Beat, layout: Layout) -> list[tuple]:
             words.append(((cx, y), word, font))
             cx += font.getlength(word + " ")
         y += step
-    if options:
-        y = bottom - option_h
-        d.text((x, y), "Options it weighed", font=draw.body(22, 600), fill=MUTED)
-        _option_rows(d, options, (x, y + 40, w, 74 * len(options)), 24)
     return words
 
 
-def _option_rows(d: ImageDraw.ImageDraw, options: list[tuple[str, bool]], box, size: int) -> None:
+def _option_rows(d: ImageDraw.ImageDraw, options: list[tuple[str, bool]], box, size: int, most: int = 2) -> None:
     x, y, w, h = box
     row = h / len(options)
     gap = row * 0.14
@@ -227,7 +275,7 @@ def _option_rows(d: ImageDraw.ImageDraw, options: list[tuple[str, bool]], box, s
         d.rounded_rectangle((x, top, x + w, top + row - gap), radius=size // 2, fill=fill)
         pad = round(size * 0.7)
         font, lines, step = draw.fit(
-            label, lambda s: draw.body(s, 700 if chosen else 500), range(size, size // 2, -2), w - 2 * pad, 2, int(row - gap)
+            label, lambda s: draw.body(s, 700 if chosen else 500), range(size, size // 2, -2), w - 2 * pad, most, int(row - gap)
         )
         ty = top + (row - gap - step * len(lines)) / 2
         for line in lines:

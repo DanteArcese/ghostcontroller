@@ -8,35 +8,51 @@ from .games import Beat, Game
 from .render import TALL, WIDE, Scene
 from .report import Season
 from .store import Store, Video
+from .voice import Narrator
 
-VERSION = "1"  # raise this when a look or wording change should remake videos not yet uploaded
+VERSION = "2"  # raise this when a look or wording change should remake videos not yet uploaded
 
 
-def short_scenes(game: Game, season: Season, limit: float) -> list[Scene]:
+def _scene(voice: Narrator, game: Game, beat: Beat, footer: str = "", style: str = "beat") -> Scene:
+    return Scene(beat, footer, style, voice.say(beat.script, game.spoken))
+
+
+def short_scenes(voice: Narrator, game: Game, season: Season, limit: float) -> list[Scene]:
     """A title, the season's biggest moments in order, then the result."""
     footer = f"{game.name}  ·  Season {season.number}"
     first = max(season.events, key=lambda e: e.importance)
-    title = Scene(
-        Beat(f"SEASON {season.number}", game.intro(season), "Every decision here was made by AI.", media=first.media),
+    intro = game.intro(season)
+    title = _scene(
+        voice,
+        game,
+        Beat(
+            f"SEASON {season.number}",
+            intro,
+            "Every decision here was made by AI.",
+            media=first.media,
+            say=f"{intro}, season {season.number}.",
+        ),
         style="title",
     )
-    end = Scene(game.result_beat(season), footer)
+    end = _scene(voice, game, game.result_beat(season), footer)
     left = limit - title.seconds() - end.seconds()
     chosen = []
     # sorted() is stable, so equally important moments keep their order.
     for i, event in sorted(enumerate(season.events), key=lambda pair: -pair[1].importance):
-        scene = Scene(game.beat(event), footer)
+        scene = _scene(voice, game, game.beat(event), footer)
         if scene.seconds() <= left:
             chosen.append((i, scene))
             left -= scene.seconds()
     return [title, *(s for _, s in sorted(chosen, key=lambda pair: pair[0])), end]
 
 
-def long_scenes(game: Game, seasons: list[Season]) -> tuple[list[Scene], list[int]]:
+def long_scenes(voice: Narrator, game: Game, seasons: list[Season]) -> tuple[list[Scene], list[int]]:
     """Everything, in order. Also returns which scene starts each season."""
     n = len(seasons)
     scenes = [
-        Scene(
+        _scene(
+            voice,
+            game,
             Beat("FULL SERIES", f"{game.intro(seasons[0])} for {n} season{'s' if n != 1 else ''}", "Every decision here was made by AI."),
             style="title",
         )
@@ -45,13 +61,23 @@ def long_scenes(game: Game, seasons: list[Season]) -> tuple[list[Scene], list[in
     for i, season in enumerate(seasons):
         footer = f"{season.team}  ·  Season {season.number}"
         starts.append(len(scenes))
-        before = f"Last season: {game.outcome(seasons[i - 1])}" if i else "Where it all starts."
-        scenes.append(Scene(Beat(f"SEASON {season.number} OF {n}", season.label, before), style="title"))
-        scenes += [Scene(game.beat(e), footer) for e in season.events]
-        scenes.append(Scene(game.result_beat(season), footer))
-    recap = [(f"Season {s.number}", game.outcome(s)) for s in seasons]
+        before, said = "Where it all starts.", "Where it all starts."
+        if i:
+            before = f"Last season: {game.outcome(seasons[i - 1])}"
+            said = f"Last season: {game.spoken_outcome(seasons[i - 1])}."
+        title = Beat(f"SEASON {season.number} OF {n}", season.label, before, say=f"Season {season.number}. {said}")
+        scenes.append(_scene(voice, game, title, style="title"))
+        scenes += [_scene(voice, game, game.beat(e), footer) for e in season.events]
+        scenes.append(_scene(voice, game, game.result_beat(season), footer))
     for i in range(0, n, 5):
-        scenes.append(Scene(Beat("THE WHOLE RUN", "How every season ended", card=("stats", recap[i : i + 5])), seasons[0].team))
+        some = seasons[i : i + 5]
+        recap = Beat(
+            "THE WHOLE RUN",
+            "How every season ended",
+            card=("stats", [(f"Season {s.number}", game.outcome(s)) for s in some]),
+            say=" ".join(f"Season {s.number}: {game.spoken_outcome(s)}." for s in some),
+        )
+        scenes.append(_scene(voice, game, recap, seasons[0].team))
     return scenes, starts
 
 
@@ -59,7 +85,7 @@ def describe(cfg: Config, game: Game, seasons: list[Season], chapters: list[tupl
     parts = []
     if len(seasons) == 1 and seasons[0].summary:
         parts.append(seasons[0].summary)
-    parts.append(f"An AI plays {game.name} and explains every decision on screen. No human picks, no voice-over.")
+    parts.append(f"An AI plays {game.name} and explains every decision. No human picks, and the voice is AI too.")
     # YouTube only shows chapters when there are three or more, each at least 10 seconds long.
     gaps = [b[0] - a[0] for a, b in zip(chapters, chapters[1:], strict=False)]
     if len(chapters) >= 3 and min(gaps) >= 10:
@@ -89,6 +115,7 @@ def fit_tags(tags: list[str]) -> list[str]:
 
 def make(cfg: Config, store: Store, seasons: list[Season], *, force: bool = False) -> list[str]:
     """Render every video that is missing or out of date. Returns problems found."""
+    voice = Narrator(cfg)
     problems, good = [], []
     for s in seasons:
         try:
@@ -101,8 +128,8 @@ def make(cfg: Config, store: Store, seasons: list[Season], *, force: bool = Fals
             good.append(s)
 
     for s in good:
-        if _needed(store, f"{s.key}/short", _print([s]), force, problems):
-            _short(cfg, store, s)
+        if _needed(store, f"{s.key}/short", _print(cfg, [s]), force, problems):
+            _short(cfg, store, voice, s)
 
     series: dict[tuple[str, str], list[Season]] = {}
     for s in good:
@@ -118,13 +145,13 @@ def make(cfg: Config, store: Store, seasons: list[Season], *, force: bool = Fals
             problems.append(f"{name} is marked final, but season {', '.join(map(str, missing))} is missing or has errors.")
             continue
         group = [s for s in group if s.number <= last.number]
-        if _needed(store, f"{name}/long", _print(group), force, problems):
-            _long(cfg, store, name, group)
+        if _needed(store, f"{name}/long", _print(cfg, group), force, problems):
+            _long(cfg, store, voice, name, group)
     return problems
 
 
-def _print(seasons: list[Season]) -> str:
-    return "-".join([VERSION, *(s.fingerprint for s in seasons)])
+def _print(cfg: Config, seasons: list[Season]) -> str:
+    return "-".join([VERSION, cfg.voice, *(s.fingerprint for s in seasons)])
 
 
 def _needed(store: Store, key: str, fingerprint: str, force: bool, problems: list[str]) -> bool:
@@ -139,11 +166,11 @@ def _needed(store: Store, key: str, fingerprint: str, force: bool, problems: lis
     return force or changed or not (store.library / old.file).exists() or not (store.library / old.thumbnail).exists()
 
 
-def _short(cfg: Config, store: Store, s: Season) -> None:
+def _short(cfg: Config, store: Store, voice: Narrator, s: Season) -> None:
     game = games.get(s.game)
     print(f"Making the Short for {s.key} ...", flush=True)
     folder = Path(s.key)
-    render.render(short_scenes(game, s, cfg.short_max_seconds), TALL, store.library / folder / "short.mp4", cfg.music)
+    render.render(short_scenes(voice, game, s, cfg.short_max_seconds), TALL, store.library / folder / "short.mp4", cfg.music)
     thumb = folder / "short.jpg"
     thumbs.make(store.library / thumb, big=game.big_text(s), small=game.thumb_line(s), media=thumbs.pick_media([s]), tall=True)
     store.put(
@@ -155,17 +182,17 @@ def _short(cfg: Config, store: Store, s: Season) -> None:
             tags=fit_tags(game.tags),
             file=str(folder / "short.mp4"),
             thumbnail=str(thumb),
-            fingerprint=_print([s]),
+            fingerprint=_print(cfg, [s]),
             sample=s.sample,
         )
     )
 
 
-def _long(cfg: Config, store: Store, name: str, group: list[Season]) -> None:
+def _long(cfg: Config, store: Store, voice: Narrator, name: str, group: list[Season]) -> None:
     game = games.get(group[0].game)
     print(f"Making the full video for {name} ...", flush=True)
     folder = Path(name)
-    scenes, season_scenes = long_scenes(game, group)
+    scenes, season_scenes = long_scenes(voice, game, group)
     starts = render.render(scenes, WIDE, store.library / folder / "long.mp4", cfg.music)
     # Chapters must begin at 0:00, so the first season's chapter includes the opening.
     chapters = [
@@ -185,7 +212,7 @@ def _long(cfg: Config, store: Store, name: str, group: list[Season]) -> None:
             tags=fit_tags(game.tags),
             file=str(folder / "long.mp4"),
             thumbnail=str(thumb),
-            fingerprint=_print(group),
+            fingerprint=_print(cfg, group),
             sample=any(s.sample for s in group),
         )
     )

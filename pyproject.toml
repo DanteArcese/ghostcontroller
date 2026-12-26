@@ -5,13 +5,16 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ghostcontroller"
 version = "0.1.0"
-description = "Turns AI gameplay reports into captioned YouTube videos and posts them on a schedule."
+description = "Turns AI gameplay reports into narrated YouTube videos and posts them on a schedule."
 requires-python = ">=3.11"
 dependencies = [
   "pillow>=11",
   "google-api-python-client>=2.150",
   "google-auth-oauthlib>=1.2",
   "tzdata",
+  "kokoro-onnx>=0.7",
+  "numpy>=2",
+  "requests>=2.31",
 ]
 
 [project.optional-dependencies]

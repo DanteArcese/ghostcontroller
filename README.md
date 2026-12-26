@@ -7,7 +7,7 @@ The games are played in other projects. Each one writes a small report per seaso
 - a **Short** for every season
 - a **full video** for every finished series, with chapters
 
-Captions, titles, descriptions and thumbnails are generated. Videos are uploaded as private and scheduled to go public at the times you choose.
+An AI voice explains each decision. Shorts also show the words on screen for people watching muted; full videos show the game with a headline and the options. Titles, descriptions and thumbnails are generated too. Videos are uploaded as private and scheduled to go public at the times you choose.
 
 ## 1. Install (Mac)
 
@@ -20,6 +20,8 @@ source .venv/bin/activate
 pip install -e .
 ```
 
+You need an Apple silicon Mac on macOS 14 or newer, because the voice needs it.
+
 Run `source .venv/bin/activate` again whenever you open a new terminal. Try it with the sample season:
 
 ```sh
@@ -27,7 +29,7 @@ ghost make --folder examples
 open library/football_gm/gold-club
 ```
 
-Sample videos can't be uploaded.
+The first run downloads the voice (about 350 MB, one time). It then runs on your Mac with no account or fees. Sample videos can't be uploaded.
 
 ## 2. Add the YouTube login file
 
@@ -85,7 +87,8 @@ From then on, `ghost run` does both steps: it makes anything new, then uploads a
 - **Nothing uploads twice.** `library/videos.json` records what's been posted. If an upload is interrupted, the next run checks the channel first. Keep that file.
 - **Uploaded videos aren't remade** if a report changes later. Videos not yet uploaded are.
 - **Shorts thumbnails** can only be set once YouTube finishes processing. If that takes over 10 minutes, the next `ghost upload` sets it.
-- **Music:** videos are silent unless you set `music` in `ghost.toml` to a track you have the rights to.
+- **Voice:** change `voice` in `ghost.toml`. Videos not yet uploaded are remade with the new voice.
+- **Music:** set `music` in `ghost.toml` to a track you have the rights to, and it plays quietly under the voice.
 - **Limits:** Google allows 100 uploads per day per project. The channel itself may have a lower limit.
 
 ## Add another game
@@ -114,4 +117,4 @@ pip install -e '.[dev]'
 pytest
 ```
 
-The fonts (Anton and Inter) are under the SIL Open Font License; see `ghostcontroller/assets/fonts/`.
+The voice is [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0), downloaded rather than stored here. The fonts (Anton and Inter) are under the SIL Open Font License; see `ghostcontroller/assets/fonts/`.

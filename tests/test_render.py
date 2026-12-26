@@ -2,6 +2,7 @@ import json
 import pickle
 import subprocess
 
+import numpy as np
 import pytest
 
 from ghostcontroller import draw, pipeline, render, report
@@ -9,6 +10,7 @@ from ghostcontroller.games import Beat
 from ghostcontroller.render import TALL, WIDE, Scene
 from ghostcontroller.report import Media
 from ghostcontroller.store import Store
+from ghostcontroller.voice import Narrator
 
 
 def probe(path):
@@ -21,7 +23,8 @@ def probe(path):
 @pytest.fixture
 def quick(monkeypatch):
     """Keep scenes to a fraction of a second. Workers get frame counts, so this reaches them."""
-    monkeypatch.setattr(Scene, "seconds", lambda self: 0.2)
+    monkeypatch.setattr(Scene, "seconds", lambda self: 0.5)
+    monkeypatch.setattr(Narrator, "_speak", lambda self, text: np.zeros(2400, np.float32))
 
 
 def test_season_and_series_make_the_right_videos(cfg, write_season, quick, tmp_path):
@@ -70,7 +73,7 @@ def test_uploaded_video_is_never_remade(cfg, write_season, quick):
 def test_short_stays_under_the_limit_and_in_order(cfg, write_season):
     events = [{"type": "trade", "headline": f"Move {i}", "why": "word " * 20, "importance": 1 + i % 10} for i in range(30)]
     s = report.load(write_season(events=events))
-    scenes = pipeline.short_scenes(pipeline.games.get("football_gm"), s, 55)
+    scenes = pipeline.short_scenes(Narrator(cfg), pipeline.games.get("football_gm"), s, 55)
     assert sum(x.seconds() for x in scenes) <= 55
     order = [int(x.beat.headline.split()[1]) for x in scenes[1:-1]]
     assert order == sorted(order) and {9, 19, 29} <= set(order)
@@ -80,8 +83,40 @@ def test_layouts_survive_being_sent_to_a_worker():
     assert pickle.loads(pickle.dumps(TALL)).tall and not pickle.loads(pickle.dumps(WIDE)).tall
 
 
-@pytest.mark.parametrize("layout", [TALL, WIDE])
-def test_all_text_is_on_screen_by_the_end(layout):
+def loudness(path, start, length):
+    r = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-ss", str(start), "-t", str(length), "-i", str(path), "-af", "volumedetect", "-vn", "-f", "null", "-"],
+        capture_output=True,
+        text=True,
+    )
+    return float(r.stderr.split("mean_volume:")[1].split("dB")[0])
+
+
+@pytest.mark.parametrize("with_music", [False, True])
+def test_voice_is_heard_in_its_scene_and_over_music(cfg, tmp_path, with_music):
+    music = tmp_path / "music.wav"
+    subprocess.check_call(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=f=500:d=2", str(music)])
+    said = Narrator(cfg).say("Some words that take a while to say out loud.")  # 3 seconds
+    scenes = [Scene(Beat("A", "Quiet")), Scene(Beat("B", "Loud"), speech=said)]
+    out = tmp_path / "v.mp4"
+    starts = render.render(scenes, WIDE, out, music if with_music else None)
+    quiet, loud = loudness(out, 1, 2), loudness(out, starts[1] + 0.8, 2)
+    assert loud > -25 and loud > quiet + 12
+    assert (quiet > -50) == with_music
+    lengths = [float(s["duration"]) for s in probe(out)["streams"]]
+    assert abs(lengths[0] - lengths[1]) < 0.1
+
+
+def test_captions_follow_the_voice(cfg):
+    beat = Beat("TRADE", "Short headline", "one two three four five six")
+    scene = Scene(beat, speech=Narrator(cfg).say(beat.script))
+    times = render._word_times(scene, beat.why.split(), round(scene.seconds() * render.FPS))
+    spoken_until = (render.LEAD + scene.speech.seconds) * render.FPS
+    assert times == sorted(times) and times[0] > render.LEAD * render.FPS and times[-1] < spoken_until
+
+
+def test_all_text_is_on_screen_by_the_end():
+    layout = TALL
     beat = Beat("TRADE", "A " + "very long headline " * 6, "Reason word " * 60, [("Option " * 20, i == 0) for i in range(4)])
     beat.card = ("score", [("A", 1), ("B", 2)])
     from PIL import Image, ImageDraw

@@ -32,6 +32,20 @@ class FootballGM(Game):
         "fired": "FIRED",
     }
 
+    spoken = {
+        "QB": "quarterback",
+        "RB": "running back",
+        "WR": "wide receiver",
+        "TE": "tight end",
+        "OL": "offensive lineman",
+        "DL": "defensive lineman",
+        "LB": "linebacker",
+        "CB": "cornerback",
+        "QBs": "quarterbacks",
+        "RBs": "running backs",
+        "WRs": "wide receivers",
+    }
+
     def problems(self, season: Season) -> list[str]:
         out = []
         for name in ("wins", "losses"):
@@ -53,6 +67,11 @@ class FootballGM(Game):
 
     def outcome(self, season: Season) -> str:
         return f"{self.record(season)}, {PLAYOFFS[season.result['playoffs']]}"
+
+    def spoken_outcome(self, season: Season) -> str:
+        r = season.result
+        ties = f", with {r['ties']} tie{'s' if r['ties'] != 1 else ''}" if r.get("ties") else ""
+        return f"{r['wins']} and {r['losses']}{ties}, {PLAYOFFS[r['playoffs']]}"
 
     def big_text(self, season: Season) -> str:
         return "CHAMPIONS" if season.result["playoffs"] == "champion" else self.record(season)
@@ -76,6 +95,7 @@ class FootballGM(Game):
             season.summary or f"The AI {finish}.",
             card=("stats", [("Record", self.record(season)), ("Finish", finish[0].upper() + finish[1:])]),
             importance=10,
+            say=f"{season.team} finished {self.spoken_outcome(season)}. {season.summary}".strip(),
         )
 
     def short_title(self, season: Season) -> str:

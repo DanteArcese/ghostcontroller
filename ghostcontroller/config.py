@@ -18,6 +18,7 @@ class Config:
     timezone: str
     short_times: list[str]
     long_times: list[str]
+    voice: str
     music: Path | None
     short_max_seconds: float
     category_id: str
@@ -60,6 +61,7 @@ def load(path: Path) -> Config:
             timezone=raw["schedule"]["timezone"],
             short_times=list(raw["schedule"]["short_times"]),
             long_times=list(raw["schedule"]["long_times"]),
+            voice=str(raw["video"]["voice"]),
             music=resolve(music) if music else None,
             short_max_seconds=float(raw["video"]["short_max_seconds"]),
             category_id=str(raw["upload"]["category_id"]),

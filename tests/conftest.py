@@ -1,9 +1,22 @@
 import json
 
+import numpy as np
 import pytest
 from PIL import Image
 
+from ghostcontroller import voice
 from ghostcontroller.config import load
+
+
+@pytest.fixture(autouse=True)
+def fake_voice(monkeypatch):
+    """A tone about as long as real speech, so tests don't need the 350 MB model."""
+
+    def speak(self, text):
+        n = round(len(text) / 15 * voice.RATE)
+        return 0.3 * np.sin(np.arange(n) * 2 * np.pi * 220 / voice.RATE).astype(np.float32)
+
+    monkeypatch.setattr(voice.Narrator, "_speak", speak)
 
 
 @pytest.fixture
@@ -20,6 +33,7 @@ timezone = "America/New_York"
 short_times = ["12:00"]
 long_times = ["Sat 11:00"]
 [video]
+voice = "af_heart"
 music = ""
 short_max_seconds = 55
 [upload]

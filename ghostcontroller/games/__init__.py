@@ -25,6 +25,17 @@ class Beat:
     # ("stats", [(label, value), ...]) or None for the options or headline.
     card: tuple[str, list] | None = None
     importance: int = 5
+    say: str = ""  # what the voice says, when it should differ from the headline and reason
+
+    @property
+    def script(self) -> str:
+        return self.say or " ".join(sentence(t) for t in (self.headline, self.why) if t)
+
+
+def sentence(text: str) -> str:
+    """End with a full stop so the voice pauses."""
+    text = text.strip()
+    return text if text.endswith((".", "!", "?")) else text + "."
 
 
 class Game:
@@ -33,6 +44,7 @@ class Game:
     link = ""  # shown in descriptions
     tags: list[str] = []
     event_tags: dict[str, str] = {}  # event type -> on-screen label
+    spoken: dict[str, str] = {}  # abbreviation -> how the voice says it
 
     def problems(self, season: Season) -> list[str]:
         """Anything in the report that would make a wrong or empty video."""
@@ -41,6 +53,10 @@ class Game:
     def outcome(self, season: Season) -> str:
         """How the season ended, in a few words."""
         return str(season.result.get("text", ""))
+
+    def spoken_outcome(self, season: Season) -> str:
+        """The outcome as the voice says it."""
+        return self.outcome(season)
 
     def big_text(self, season: Season) -> str:
         """One or two words for a thumbnail."""

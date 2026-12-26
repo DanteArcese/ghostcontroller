@@ -4,7 +4,7 @@ Give this file to any project that plays a game for the channel. It writes one f
 
 You can paste this into the gameplay project:
 
-> After each season, write a season report in the format described in REPORT_FORMAT.md. Record decisions as they happen, with the real reason and the real alternatives considered. Take a screenshot at each important moment. Never invent events, numbers or reasons.
+> After each season, write a season report in the format described in REPORT_FORMAT.md. Record decisions as they happen, with the real reason and the real alternatives considered. Take a screenshot at each important moment. Never invent events, numbers or reasons. The headline, reason and summary are read aloud, so write them the way a person would say them.
 
 ## Folder layout
 
@@ -58,7 +58,7 @@ Write `season.json` last, so a half-finished season is never picked up. Media mu
 | `season.label` | no | Shown on screen, such as the in-game year. |
 | `team` | yes | Team or character name. |
 | `result` | yes | How it ended. Depends on the game; see below. |
-| `summary` | no | Shown on the result screen and in the description. |
+| `summary` | no | Read aloud at the end of the season and used in the description. |
 | `title` | no | Replaces the generated title of the Short. |
 | `sample` | no | `true` for test data. Videos are made but can never be uploaded. |
 | `events` | yes | At least one, in the order they happened. |
@@ -69,7 +69,7 @@ Each event:
 |---|---|---|
 | `type` | yes | What kind of moment. Each game has its own list. |
 | `headline` | yes | What happened, in about 3 to 8 words. |
-| `why` | no | The AI's reason, in one or two sentences (up to about 35 words). |
+| `why` | no | The AI's reason, in one or two sentences (up to about 35 words). Read aloud after the headline. |
 | `options` | no | Up to 4 choices considered, with `"chosen": true` on the one picked. |
 | `importance` | no | 1 to 10, default 5. A Short keeps the highest ones that fit. The full video shows everything. |
 | `media` | no | A screenshot (`png`, `jpg`, `webp`) or clip (`mp4`, `mov`, `webm`, `mkv`; first 15 seconds used). |
