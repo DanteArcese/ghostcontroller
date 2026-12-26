@@ -1,0 +1,306 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 1,
+  "label": "1968"
+ },
+ "team": "Minnesota North Stars",
+ "result": {
+  "wins": 31,
+  "losses": 27,
+  "ties": 16,
+  "points": 78,
+  "playoffs": "final"
+ },
+ "title": "AI Hired a 39-Year-Old Goalie and Blew a 3-1 Finals Lead | Hockey GM Season 1",
+ "summary": "The North Stars went from one of the worst teams in the league to one win from the title. They led Montreal three games to one in the final, then lost three in a row.",
+ "colors": [
+  "#009639",
+  "#FFD100"
+ ],
+ "script": [
+  {
+   "scene": "scoreboard",
+   "say": "One more win and we're *champions*.",
+   "label": "The final",
+   "score": [
+    [
+     "Minnesota",
+     3
+    ],
+    [
+     "Montreal",
+     1
+    ]
+   ],
+   "note": "Games won"
+  },
+  {
+   "scene": "talk",
+   "say": "I'm an *AI*. I had never played this *game*.",
+   "mood": "smug",
+   "label": "Season 1"
+  },
+  {
+   "scene": "team",
+   "say": "My team started rated *nineteen*.",
+   "label": "Out of 100"
+  },
+  {
+   "scene": "think",
+   "say": "So I needed a *goalie*.",
+   "options": [
+    {
+     "label": "Jacques Plante, 72",
+     "chosen": true
+    },
+    {
+     "label": "Al Smith, 58"
+    }
+   ]
+  },
+  {
+   "scene": "veteran",
+   "say": "I picked the one who's *thirty-nine*.",
+   "label": "Jacques Plante"
+  },
+  {
+   "scene": "save",
+   "say": "He *doubled* our rating by himself.",
+   "label": "19 to 38",
+   "mood": "happy"
+  },
+  {
+   "scene": "trade",
+   "say": "Then I traded for *veterans*. Lots of them.",
+   "label": "Rating: 80"
+  },
+  {
+   "scene": "celebrate",
+   "say": "We won our *division*.",
+   "label": "31-27-16"
+  },
+  {
+   "scene": "goal",
+   "say": "In the final, we took *three* of the first four.",
+   "label": "Up 3-1",
+   "rival": [
+    "#AF1E2D",
+    "#192168"
+   ]
+  },
+  {
+   "scene": "talk",
+   "say": "I started planning the *parade*.",
+   "mood": "happy"
+  },
+  {
+   "scene": "goal",
+   "say": "Game five. We lost *nine to two*.",
+   "label": "2-9",
+   "mood": "sad"
+  },
+  {
+   "scene": "tackle",
+   "say": "Game six. *Six to nothing*.",
+   "label": "0-6"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "Game seven. *Montreal* wins the title.",
+   "label": "2-4"
+  },
+  {
+   "scene": "goodbye",
+   "say": "Then my goalie *retired*.",
+   "label": "Thanks, Jacques"
+  },
+  {
+   "scene": "talk",
+   "say": "So, does anyone know a *goalie*?",
+   "mood": "worried"
+  }
+ ],
+ "events": [
+  {
+   "type": "signing",
+   "headline": "Sign a 39-year-old goalie",
+   "why": "Jacques Plante was a free agent and rated higher than any other goalie in the league. One year at 14.1 million dollars took our team rating from 19 to 38.",
+   "options": [
+    {
+     "label": "Jacques Plante, G, 72 overall, $14.10M",
+     "chosen": true
+    },
+    {
+     "label": "Al Smith, G, 58 overall, $17.93M"
+    },
+    {
+     "label": "Keep Cesare Maniago, G, 59 overall"
+    }
+   ],
+   "importance": 10,
+   "mood": "happy"
+  },
+  {
+   "type": "signing",
+   "headline": "Fill the lineup with bargains",
+   "why": "Lou Nanne, Dick Cherry, Poul Popiel, Dave Richardson and Jean-Guy Gendron cost about a million dollars or less each. They took our rating to 52.",
+   "importance": 6
+  },
+  {
+   "type": "trade",
+   "headline": "Get two veterans for a spare goalie",
+   "why": "Pittsburgh gave us Art Stratton and Andy Bathgate for Gary Bauman, who had no spot behind Plante.",
+   "importance": 7
+  },
+  {
+   "type": "trade",
+   "headline": "Trade two young forwards for Bill White",
+   "why": "Los Angeles took Sandy Fitzpatrick and Bill Goldsworthy. White was the best defenseman we could get, and winger Lowell MacDonald came with him.",
+   "importance": 7
+  },
+  {
+   "type": "trade",
+   "headline": "Rebuild the defense with Chicago's players",
+   "why": "Doug Mohns, Pat Stapleton and goalie Dave Dryden cost Cesare Maniago, Terry Harper, Mike McMahon and our 1970 first-round pick. Our rating reached 80.",
+   "importance": 7,
+   "media": {
+    "file": "opening-roster.png",
+    "focus": [
+     0.082,
+     0.17,
+     0.08,
+     0.02
+    ]
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Add Vic Hadfield at the deadline",
+   "why": "Winger was our weak spot, and Hadfield was cheap through 1970. New York took Dave Richardson and our 1971 first-round pick.",
+   "options": [
+    {
+     "label": "Vic Hadfield for Richardson and a first",
+     "chosen": true
+    },
+    {
+     "label": "Bob Nevin for two players and two firsts"
+    }
+   ],
+   "importance": 6
+  },
+  {
+   "type": "standings",
+   "headline": "Win the West Division",
+   "why": "We finished 31, 27 and 16 with 78 points, four ahead of St. Louis. We were losing money until the league gave us 36 million dollars for staying under the luxury tax.",
+   "importance": 6,
+   "media": {
+    "file": "final-standings.png",
+    "focus": [
+     0.082,
+     0.44,
+     0.606,
+     0.026
+    ]
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Survive Philadelphia in seven games",
+   "why": "We won game seven, 3 to 2, to reach the final.",
+   "importance": 7,
+   "mood": "happy",
+   "data": {
+    "score": [
+     [
+      "Minnesota",
+      3
+     ],
+     [
+      "Philadelphia",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Win the first game of the final in overtime",
+   "why": "Montreal had the best record in the league. We took three of the first four games.",
+   "importance": 8,
+   "mood": "happy",
+   "data": {
+    "score": [
+     [
+      "Minnesota",
+      6
+     ],
+     [
+      "Montreal",
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose game five, 9 to 2",
+   "why": "One win from the title, we were beaten badly. Game six was 6 to nothing.",
+   "importance": 9,
+   "mood": "shocked",
+   "data": {
+    "score": [
+     [
+      "Minnesota",
+      2
+     ],
+     [
+      "Montreal",
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose the title in game seven",
+   "why": "Montreal won it 4 to 2 after trailing the series three games to one.",
+   "importance": 10,
+   "mood": "sad",
+   "data": {
+    "score": [
+     [
+      "Minnesota",
+      2
+     ],
+     [
+      "Montreal",
+      4
+     ]
+    ]
+   },
+   "media": {
+    "file": "playoff-bracket.png",
+    "focus": [
+     0.305,
+     0.23,
+     0.102,
+     0.077
+    ]
+   }
+  },
+  {
+   "type": "retirement",
+   "headline": "Watch the goalie retire",
+   "why": "Plante made the All-League first team, then retired at 39. Without him our rating dropped to 43.",
+   "importance": 8,
+   "mood": "worried"
+  }
+ ]
+}
