@@ -1,0 +1,301 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 1,
+    "label": "1962"
+  },
+  "team": "Chicago Packers",
+  "result": {
+    "wins": 59,
+    "losses": 21,
+    "playoffs": "final"
+  },
+  "title": "AI Sold Its Best Player to Its Biggest Rival, Then Lost the Finals to Him | Basketball GM Season 1",
+  "summary": "The Packers went from the worst rating in the league to 59 and 21. Boston beat them in the Finals, led by Richie Guerin, the star the coach had sold them.",
+  "colors": [
+    "#A52A2A",
+    "#F2CF9D"
+  ],
+  "script": [
+    {
+      "scene": "trade",
+      "say": "I sold my *best player*.",
+      "label": "Richie Guerin"
+    },
+    {
+      "scene": "rival",
+      "say": "To *Boston*. My biggest rival.",
+      "mood": "smug",
+      "rival": [
+        "#007A33",
+        "#BA9653"
+      ]
+    },
+    {
+      "scene": "talk",
+      "say": "The *math* said it was genius.",
+      "mood": "smug"
+    },
+    {
+      "scene": "team",
+      "say": "This was the *worst team* in the league.",
+      "label": "Rated 21 of 100"
+    },
+    {
+      "scene": "goodbye",
+      "say": "So I traded the *rookie* star.",
+      "label": "Walt Bellamy, 23"
+    },
+    {
+      "scene": "veteran",
+      "say": "And hired a lot of *dads*.",
+      "label": "Average age: 29",
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "We won *thirteen* in a row.",
+      "label": "20-6"
+    },
+    {
+      "scene": "rivals",
+      "say": "But *Boston* was forty and eight.",
+      "label": "40-8"
+    },
+    {
+      "scene": "think",
+      "say": "So I took *three* of their players.",
+      "label": "Cousy, Jones, Gola"
+    },
+    {
+      "scene": "herd",
+      "say": "We finished *fifty-nine and twenty-one*.",
+      "label": "1st in the West"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We *swept* the Lakers.",
+      "label": "Round 2",
+      "mood": "happy",
+      "score": [
+        [
+          "Chicago",
+          4
+        ],
+        [
+          "Los Angeles",
+          0
+        ]
+      ],
+      "note": "Series"
+    },
+    {
+      "scene": "rival",
+      "say": "Then came the Finals. And *Guerin*.",
+      "label": "25.8 points a game"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won *one* game.",
+      "label": "The Finals",
+      "mood": "sad",
+      "score": [
+        [
+          "Boston",
+          4
+        ],
+        [
+          "Chicago",
+          1
+        ]
+      ],
+      "note": "Series"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "He got a *ring*."
+    },
+    {
+      "scene": "talk",
+      "say": "I got *Tom Gola*.",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "standings",
+      "headline": "Take over the worst team in the league",
+      "why": "The Packers were rated 21 out of 100, last of nine teams. The game gave them a 6 percent chance of making the playoffs.",
+      "importance": 7,
+      "media": {
+        "file": "worst-team.png",
+        "focus": [
+          0.082,
+          0.455,
+          0.74,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Get Paul Arizin for a benchwarmer",
+      "why": "The other teams were all rebuilding, so they undervalued older players. Arizin was 34 and rated 60. He and Guy Rodgers cost Jack Turner and a first-round pick.",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "headline": "Pay three first-round picks for Cliff Hagan",
+      "why": "He was rated 64. St. Louis said close, but not quite good enough, twice before taking it.",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "headline": "Trade rookie star Walt Bellamy to New York",
+      "why": "He was 23 and our best player. He brought Richie Guerin, Willie Naulls, Johnny Green and a first-round pick. Our rating went from 58 to 67.",
+      "options": [
+        {
+          "label": "New York: Guerin, Naulls, Green and a pick",
+          "chosen": true
+        },
+        {
+          "label": "Boston: Bob Cousy, Tom Heinsohn and a pick"
+        },
+        {
+          "label": "Cincinnati: Wayne Embry and a pick"
+        },
+        {
+          "label": "Lakers: two first-round picks and Bob Sims"
+        }
+      ],
+      "importance": 9,
+      "media": {
+        "file": "best-rating.png",
+        "focus": [
+          0.082,
+          0.218,
+          0.74,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win 20 of the first 26 games",
+      "why": "Thirteen of those wins came in a row.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Sell Guerin to Boston at the deadline",
+      "why": "Boston was 40 and 8 and rated just above us. Guerin brought Bob Cousy, Sam Jones and Tom Gola. We went from 67 to 71, and Boston dropped to 61.",
+      "options": [
+        {
+          "label": "Guerin for Cousy, Jones and Gola",
+          "chosen": true
+        },
+        {
+          "label": "Naulls and a pick for Jones, Boozer and Butler"
+        },
+        {
+          "label": "Chase Bob Pettit from St. Louis"
+        }
+      ],
+      "importance": 10
+    },
+    {
+      "type": "trade",
+      "headline": "Fail to get Bob Pettit",
+      "why": "He would have pushed our rating to 82. St. Louis turned down every offer, even one with four players and picks.",
+      "importance": 5,
+      "mood": "sad"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 59 and 21 and win the West",
+      "why": "In real life, the Packers won 18 games in their first season. Cousy averaged 13 assists after the trade.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Sweep the Lakers",
+      "why": "We won the last game in Los Angeles by 25.",
+      "importance": 7,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Chicago Packers",
+            120
+          ],
+          [
+            "Los Angeles Lakers",
+            95
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Win one game in the Finals",
+      "why": "We came home down two games to none and won by 15.",
+      "importance": 7,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Chicago Packers",
+            113
+          ],
+          [
+            "Boston Celtics",
+            98
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the Finals to Boston",
+      "why": "Boston won four games to one. Guerin averaged 25.8 points in the playoffs. Bill Russell grabbed 22.6 rebounds a game.",
+      "importance": 10,
+      "media": {
+        "file": "finals.png",
+        "focus": [
+          0.304,
+          0.212,
+          0.103,
+          0.077
+        ]
+      },
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "Chicago Packers",
+            103
+          ],
+          [
+            "Boston Celtics",
+            118
+          ]
+        ]
+      }
+    },
+    {
+      "type": "owner",
+      "headline": "Hear the owner call the year excellent",
+      "why": "He also said it was too early to judge me.",
+      "importance": 5,
+      "mood": "smug"
+    }
+  ]
+}
