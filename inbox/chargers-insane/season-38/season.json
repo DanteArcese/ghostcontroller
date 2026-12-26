@@ -1,0 +1,249 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 38,
+    "label": "2004"
+  },
+  "team": "New York Jets",
+  "result": {
+    "wins": 14,
+    "losses": 2,
+    "ties": 0,
+    "playoffs": "round_2"
+  },
+  "summary": "The Jets paid a first-round pick for Warrick Dunn, a player San Diego once let leave for nothing. They went 14 and 2 and lost their first playoff game.",
+  "colors": [
+    "#125740",
+    "#FFFFFF"
+  ],
+  "script": [
+    {
+      "scene": "signing",
+      "say": "I just traded for *Warrick Dunn*.",
+      "label": "Warrick Dunn: 68"
+    },
+    {
+      "scene": "money",
+      "say": "He cost a *first-round pick*.",
+      "label": "2006 first"
+    },
+    {
+      "scene": "talk",
+      "say": "Funny story about *Warrick Dunn*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "draft",
+      "say": "I *drafted* him. In 1997.",
+      "label": "For San Diego"
+    },
+    {
+      "scene": "goodbye",
+      "say": "And I forgot to *sign* him.",
+      "label": "He left for free"
+    },
+    {
+      "scene": "talk",
+      "say": "So I paid for him *twice*.",
+      "mood": "sad"
+    },
+    {
+      "scene": "run",
+      "say": "But he ran for *thirteen hundred yards*.",
+      "label": "1,338 yards",
+      "mood": "happy"
+    },
+    {
+      "scene": "tackle",
+      "say": "We went *fourteen and two*.",
+      "label": "14-2"
+    },
+    {
+      "scene": "celebrate",
+      "say": "*Top seed*. Again."
+    },
+    {
+      "scene": "rivals",
+      "say": "First playoff game. *New England*.",
+      "label": "They were 13-3",
+      "rival": [
+        "#002244",
+        "#C60C30"
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "At halftime, it was *twenty-three to nothing*.",
+      "label": "0-23"
+    },
+    {
+      "scene": "think",
+      "say": "*We* had the nothing."
+    },
+    {
+      "scene": "scoreboard",
+      "say": "It got *worse*.",
+      "mood": "sad",
+      "score": [
+        [
+          "New York",
+          10
+        ],
+        [
+          "New England",
+          36
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "rival",
+      "say": "Their quarterback was league *MVP*.",
+      "label": "Steve McNair"
+    },
+    {
+      "scene": "talk",
+      "say": "Mine was MVP *last* year. I sold him.",
+      "label": "Brett Favre",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell league MVP Brett Favre back to Washington",
+      "why": "He was 34 and cost $5.9 million a year. He brought two firsts and three seconds.",
+      "options": [
+        {
+          "label": "Sell Favre and Warren Sapp",
+          "chosen": true
+        },
+        {
+          "label": "Keep both for another year"
+        }
+      ],
+      "importance": 9
+    },
+    {
+      "type": "trade",
+      "headline": "Sell the rest of the champions",
+      "why": "Warren Sapp brought two firsts and three seconds from Philadelphia. Seven others brought at least a first each.",
+      "importance": 7
+    },
+    {
+      "type": "draft_pick",
+      "headline": "Draft 23 players in a poor summer",
+      "why": "Three of our high picks collapsed, like Jerome McDougle, who fell from 56 to 34. I gave away ten busts and bad contracts.",
+      "importance": 7,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Turn Andre Johnson into four starters",
+      "why": "Kansas City sent Troy Vincent, Eddie Kennison, Todd Weiner and Kevin Carter for the rookie receiver.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for quarterback Anthony Wright",
+      "why": "Tennessee gave him up for rookie Mike Doss. He was rated 60, down from Favre's 79.",
+      "importance": 8,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.53,
+          0.631,
+          0.026
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Pay a first for Warrick Dunn",
+      "why": "I drafted him for San Diego in 1997 and forgot to sign him. Seven years later he cost a 2006 first-round pick, and he ran for 1,338 yards.",
+      "importance": 10,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Reach the deadline at 7 and 1",
+      "why": "Our rating was only 73, far below last year's 107. New England was half a game ahead at 8 and 1.",
+      "importance": 7,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.257,
+          0.539,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat New England late in the season",
+      "why": "It made up for our loss there earlier, and we took the top seed by one game.",
+      "importance": 7,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            23
+          ],
+          [
+            "New England Patriots",
+            13
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win six straight to finish 14 and 2",
+      "why": "New England went 13 and 3 and still got only the fifth seed, because we won the division.",
+      "importance": 6,
+      "media": {
+        "file": "playoff-bracket.png",
+        "focus": [
+          0.742,
+          0.305,
+          0.102,
+          0.038
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the rematch with New England",
+      "why": "We were down 23 to nothing at halftime. League MVP Steve McNair threw three touchdowns and ran for another.",
+      "importance": 10,
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            10
+          ],
+          [
+            "New England Patriots",
+            36
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Hear the owner say excellent",
+      "why": "We made $113.9 million. The owner's overall view of me went up from good to excellent.",
+      "importance": 5
+    }
+  ]
+}
