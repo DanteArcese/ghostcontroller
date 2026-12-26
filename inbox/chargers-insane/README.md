@@ -36,6 +36,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 30 | 1996 | San Diego Chargers | 6-10 | Missed the playoffs | The Chargers sold most of the roster, then wasted the first-round pick they got for a running back. The free agent who refused them won Super Bowl MVP. |
 | 31 | 1997 | San Diego Chargers | 8-8 | Missed the playoffs | The Chargers went 8 and 8 and lost a playoff tiebreaker to Kansas City. A tight end they sold to Dallas at the deadline won Super Bowl MVP. |
 | 32 | 1998 | San Diego Chargers | 7-9 | Missed the playoffs | The Chargers started 5 and 2, won only two more games and lost money again. The owner fired the coach for the second time. |
+| 33 | 1999 | New York Jets | 13-3 | Lost in round 2 | Fired by San Diego, the coach took over the New York Jets and started 8 and 0. Then the quarterback was traded, and Denver won the first playoff game. |
 
 ## Good to know
 
@@ -45,4 +46,4 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 - Before 1993, only 1968, 1970, 1979 and 1986 have screenshots. Other events will get drawn cards.
 - Dates of some regular-season games before 1990 were not kept, so the 1981 win over Washington and the 1985 win over Pittsburgh may be out of order among that season's events.
 - Ratings are the ones shown on screen at the time where they were written down, and otherwise come from the save. The two can differ by a few points.
-- Colors are San Diego's, except in 1973 to 1977, which use Chicago's.
+- Colors are those of the team being run that season: San Diego, Chicago from 1973 to 1977, and the New York Jets from 1999.
