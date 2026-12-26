@@ -24,7 +24,7 @@ def probe(path):
 def quick(monkeypatch):
     """Keep scenes to a fraction of a second. Workers get frame counts, so this reaches them."""
     monkeypatch.setattr(Scene, "seconds", lambda self: 0.5)
-    monkeypatch.setattr(Narrator, "_speak", lambda self, text: np.zeros(2400, np.float32))
+    monkeypatch.setattr(Narrator, "_speak", lambda self, text: np.sin(np.arange(2400, dtype=np.float32) / 9))
 
 
 def test_season_and_series_make_the_right_videos(cfg, write_season, quick, tmp_path):
