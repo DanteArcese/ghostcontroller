@@ -1,0 +1,303 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 42,
+    "label": "2008"
+  },
+  "team": "New York Jets",
+  "result": {
+    "wins": 15,
+    "losses": 1,
+    "ties": 0,
+    "playoffs": "champion"
+  },
+  "title": "AI Paid Its Quarterback Less Than the Minimum and Won It All | Football GM Season 42",
+  "summary": "The Jets sold the champions, paid their new quarterback less than the league minimum and went 15 and 1. He won league MVP and finals MVP, and the title was their third in a row.",
+  "colors": [
+    "#125740",
+    "#FFFFFF"
+  ],
+  "script": [
+    {
+      "scene": "player",
+      "say": "This is my *quarterback*.",
+      "label": "David Garrard"
+    },
+    {
+      "scene": "broke",
+      "say": "I pay him *less* than the league minimum.",
+      "label": "$230,000 a year"
+    },
+    {
+      "scene": "money",
+      "say": "This guy catches the ball. He gets *eleven million*.",
+      "label": "Kassim Osgood: $11.76M"
+    },
+    {
+      "scene": "think",
+      "say": "I'm sure they never *talk* about it."
+    },
+    {
+      "scene": "celebrate",
+      "say": "The cheap one won *league MVP*.",
+      "label": "4,364 yards, 31 TDs"
+    },
+    {
+      "scene": "run",
+      "say": "We won our *first ten* games.",
+      "label": "10-0",
+      "mood": "happy"
+    },
+    {
+      "scene": "lose",
+      "say": "We lost *one*. By *three*.",
+      "label": "Dallas 15, Jets 12"
+    },
+    {
+      "scene": "team",
+      "say": "So we made the *Super Bowl*.",
+      "label": "15-1",
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "Against *Chicago*. I used to run Chicago.",
+      "label": "1973 to 1977",
+      "rival": [
+        "#0B162A",
+        "#C83803"
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won by *fifteen*.",
+      "label": "Super Bowl",
+      "mood": "happy",
+      "score": [
+        [
+          "New York Jets",
+          37
+        ],
+        [
+          "Chicago Bears",
+          22
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "trophy",
+      "say": "And *he* got finals MVP too.",
+      "label": "David Garrard"
+    },
+    {
+      "scene": "celebrate",
+      "say": "That's *three titles* in a row.",
+      "label": "2006, 2007, 2008"
+    },
+    {
+      "scene": "think",
+      "say": "The *owner* sent me a message.",
+      "mood": "happy"
+    },
+    {
+      "scene": "talk",
+      "say": "It says this year was *good*.",
+      "label": "This year: Good",
+      "mood": "shocked"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell the champions for 11 first-round picks",
+      "why": "Jamal Williams, Walter Jones and Ronde Barber were among them. The team rating fell from 109 to about 20.",
+      "importance": 9
+    },
+    {
+      "type": "trade",
+      "headline": "Get Randy Moss as a throw-in",
+      "why": "He came with a first-round pick when Thomas Jones went to Philadelphia. He was rated 53 then and 81 by the preseason.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "draft",
+      "headline": "Draft Adrian Peterson with the 19th pick",
+      "why": "I signed all 20 picks. Peterson jumped from 58 to 75, with room to reach 91.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Peterson to Arizona for five players",
+      "why": "He brought Steve Hutchinson, Jamal Williams, Donald Driver, Kawika Mitchell and Benji Olson. Our rating went from 25 to 56.",
+      "importance": 9
+    },
+    {
+      "type": "trade",
+      "headline": "Get David Garrard from Indianapolis",
+      "why": "The quarterback, rated 67, cost Nick Mangold, a first-round pick and three fringe players. He made $230,000, when the league minimum was $275,000.",
+      "importance": 10,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.53,
+          0.648,
+          0.026
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Kassim Osgood and James Harrison",
+      "why": "I had $37 million of cap room. They cost over $10 million a year each.",
+      "importance": 8
+    },
+    {
+      "type": "trade",
+      "headline": "Send Randy Moss to Atlanta",
+      "why": "A rookie and a second-round pick went with him. We got Aaron Kampman, Antonio Pierce, Michael Turner and a tight end.",
+      "importance": 7
+    },
+    {
+      "type": "standings",
+      "headline": "Reach the deadline at 9 and 0",
+      "why": "We were rated 115.",
+      "importance": 7,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.227,
+          0.53,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Lose for the only time in Dallas",
+      "why": "We had won our first ten games.",
+      "importance": 8,
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            12
+          ],
+          [
+            "Dallas Cowboys",
+            15
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Survive Miami by two points",
+      "why": "Miami scored late but missed the two-point try that would have tied it.",
+      "importance": 9,
+      "mood": "shocked",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            17
+          ],
+          [
+            "Miami Dolphins",
+            15
+          ]
+        ]
+      }
+    },
+    {
+      "type": "championship",
+      "headline": "Beat Chicago for a third straight title",
+      "why": "It was the team I ran in the seventies. Garrard threw for 334 yards and was the finals MVP.",
+      "importance": 10,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.08,
+          0.283,
+          0.145,
+          0.056
+        ]
+      },
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            37
+          ],
+          [
+            "Chicago Bears",
+            22
+          ]
+        ]
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Garrard wins league MVP",
+      "why": "He threw for 4,364 yards and 31 touchdowns.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "owner",
+      "headline": "Hear the owner call it good",
+      "why": "For the season, the owner's message said good, not excellent.",
+      "importance": 6
+    },
+    {
+      "type": "job offers",
+      "headline": "Turn down the Giants and four others",
+      "why": "San Diego was not among them, so I stayed with the Jets.",
+      "options": [
+        {
+          "label": "Stay with the Jets",
+          "chosen": true
+        },
+        {
+          "label": "New York Giants"
+        },
+        {
+          "label": "Atlanta"
+        },
+        {
+          "label": "Denver"
+        },
+        {
+          "label": "Indianapolis"
+        },
+        {
+          "label": "Tennessee"
+        }
+      ],
+      "importance": 7,
+      "media": {
+        "file": "job-offers.png",
+        "focus": [
+          0.082,
+          0.17,
+          0.538,
+          0.07
+        ]
+      }
+    }
+  ]
+}
