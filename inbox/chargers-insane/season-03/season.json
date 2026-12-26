@@ -1,0 +1,216 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 3,
+    "label": "1969"
+  },
+  "team": "San Diego Chargers",
+  "result": {
+    "wins": 12,
+    "losses": 2,
+    "ties": 0,
+    "playoffs": "final"
+  },
+  "summary": "The Chargers sold their MVP, rebuilt, won 11 in a row and reached the final again. Dallas beat them 17 to 13.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "rival",
+      "say": "The playoffs. On their bench: *John Hadl*.",
+      "label": "John Hadl",
+      "rival": [
+        "#00338D",
+        "#C60C30"
+      ]
+    },
+    {
+      "scene": "talk",
+      "say": "*My* John Hadl. Last year's MVP.",
+      "label": "Awkward",
+      "mood": "worried"
+    },
+    {
+      "scene": "goodbye",
+      "say": "I *sold* him after we won the title.",
+      "label": "Sold to Buffalo"
+    },
+    {
+      "scene": "draft",
+      "say": "For a *first-round pick*, two seconds and two players."
+    },
+    {
+      "scene": "veteran",
+      "say": "Then I paid *two* first-rounders for a 39-year-old.",
+      "label": "Doug Atkins, 39"
+    },
+    {
+      "scene": "talk",
+      "say": "I now have a *price cap*.",
+      "label": "Lesson learned",
+      "mood": "sad"
+    },
+    {
+      "scene": "tackle",
+      "say": "Cincinnati beat us *twice*.",
+      "label": "0-2 vs Cincinnati"
+    },
+    {
+      "scene": "run",
+      "say": "Then we won *eleven in a row*.",
+      "label": "12-2"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "And we beat Buffalo, *27 to 21*.",
+      "score": [
+        [
+          "San Diego",
+          27
+        ],
+        [
+          "Buffalo",
+          21
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "talk",
+      "say": "Sorry, *John*.",
+      "mood": "smug"
+    },
+    {
+      "scene": "rivals",
+      "say": "In the final, *Dallas* was waiting.",
+      "label": "Dallas Cowboys",
+      "rival": [
+        "#003594",
+        "#869397"
+      ]
+    },
+    {
+      "scene": "drop",
+      "say": "We scored *13 points*.",
+      "label": "13"
+    },
+    {
+      "scene": "lose",
+      "say": "They scored *17*.",
+      "label": "17-13"
+    },
+    {
+      "scene": "talk",
+      "say": "Does anyone have John Hadl's *phone number*?",
+      "mood": "worried"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell MVP quarterback John Hadl",
+      "why": "Most of the title team was 28 or older. Buffalo gave a first-round pick, two seconds and two players for Hadl.",
+      "importance": 9
+    },
+    {
+      "type": "plan",
+      "headline": "Lose two stars for nothing",
+      "why": "Willie Richardson and Fred Miller had expiring contracts, could not be traded after the playoffs, and refused to re-sign.",
+      "importance": 6,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Turn a fifth-rounder into four starters",
+      "why": "Paul Robinson jumped to a 67 rating in preseason. St. Louis gave four players for him, and our rating rose 41 points.",
+      "importance": 8
+    },
+    {
+      "type": "trade",
+      "headline": "Pay two first-rounders for a 39-year-old",
+      "why": "Doug Atkins was rated 76, but two first-round picks was too much. I put a price cap on every target after that.",
+      "importance": 8,
+      "mood": "worried"
+    },
+    {
+      "type": "standings",
+      "headline": "Open as the top-rated team",
+      "why": "Preseason trades took the rating from 6 to 89, with Billy Kilmer at quarterback as the weak spot.",
+      "importance": 5
+    },
+    {
+      "type": "game",
+      "headline": "Lose twice to Cincinnati",
+      "why": "The Bengals were rated far below us and beat us 35 to 25 and 10 to 7. We were 5 and 2 at the deadline.",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for quarterback John Brodie",
+      "why": "Billy Kilmer was out for four weeks, so I needed cover. Other deals lifted the rating to 100.",
+      "importance": 6
+    },
+    {
+      "type": "game",
+      "headline": "Beat John Hadl's new team",
+      "why": "Our old MVP was on Buffalo's roster, but he didn't throw a pass.",
+      "importance": 8,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            27
+          ],
+          [
+            "Buffalo Bills",
+            21
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat the Jets for the AFL title",
+      "why": "That was our second championship game in a row.",
+      "importance": 6,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            27
+          ],
+          [
+            "New York Jets",
+            13
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the final to Dallas",
+      "why": "The offense managed only 13 points. Dallas receiver Bob Hayes was finals MVP with 8 catches for 100 yards.",
+      "importance": 10,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            13
+          ],
+          [
+            "Dallas Cowboys",
+            17
+          ]
+        ]
+      }
+    }
+  ]
+}

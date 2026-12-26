@@ -1,0 +1,187 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 8,
+    "label": "1974"
+  },
+  "team": "Chicago Bears",
+  "result": {
+    "wins": 11,
+    "losses": 2,
+    "ties": 1,
+    "playoffs": "round_1"
+  },
+  "summary": "The Bears had the best record in the league at 11, 2 and 1, then lost their first playoff game at home.",
+  "colors": [
+    "#0B162A",
+    "#C83803"
+  ],
+  "script": [
+    {
+      "scene": "scoreboard",
+      "say": "We beat Los Angeles, *28 to 3*.",
+      "score": [
+        [
+          "Chicago",
+          28
+        ],
+        [
+          "Los Angeles",
+          3
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "talk",
+      "say": "*Remember* that score.",
+      "label": "Keep it handy",
+      "mood": "smug"
+    },
+    {
+      "scene": "goodbye",
+      "say": "Before the season, I sold the league *MVP*.",
+      "label": "Greg Landry"
+    },
+    {
+      "scene": "money",
+      "say": "He made *200 thousand dollars*.",
+      "label": "$200,000"
+    },
+    {
+      "scene": "signing",
+      "say": "I replaced him with an *old friend*.",
+      "label": "Bill Munson"
+    },
+    {
+      "scene": "player",
+      "say": "My quarterback from the title that got me *fired*.",
+      "label": "1972: good times",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "I swapped 12 contracts for *15 thousand dollar* players.",
+      "label": "$15,000"
+    },
+    {
+      "scene": "herd",
+      "say": "And we got *better*. 11, 2 and 1.",
+      "label": "11-2-1"
+    },
+    {
+      "scene": "win",
+      "say": "Best record in the *league*.",
+      "label": "No. 1 seed"
+    },
+    {
+      "scene": "rivals",
+      "say": "First playoff game: *Los Angeles*.",
+      "label": "At home",
+      "rival": [
+        "#003594",
+        "#FFA300"
+      ]
+    },
+    {
+      "scene": "talk",
+      "say": "We beat them by *25*.",
+      "label": "28-3, remember?",
+      "mood": "bold"
+    },
+    {
+      "scene": "tackle",
+      "say": "They *remembered* too."
+    },
+    {
+      "scene": "scoreboard",
+      "say": "*17 to 9*.",
+      "mood": "sad",
+      "score": [
+        [
+          "Los Angeles",
+          17
+        ],
+        [
+          "Chicago",
+          9
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "broke",
+      "say": "And we lost *260 thousand dollars*. Again.",
+      "label": "-$260,000"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell the league MVP",
+      "why": "Quarterback Greg Landry was making $200,000. Cleveland gave two first-round picks and three seconds for him.",
+      "importance": 9
+    },
+    {
+      "type": "plan",
+      "headline": "Rebuild from minus 134 on a budget",
+      "why": "I sold 14 veterans after the season. The picks they brought bought a new defensive line, with payroll at $2.15 million.",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for defensive star Alan Page",
+      "why": "He was rated 78 and cost 34-year-old Willie Brown and two second-round picks. John Zook and Jim Marshall joined him up front.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Bring in Bill Munson again",
+      "why": "The finals MVP from our 1972 Chargers title came from San Diego with Walt Garrison and three others, for four fourth-round picks.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Swap contracts for $15,000 players",
+      "why": "At the deadline I traded away 12 spare players and signed eight cheap free agents. The rating still rose from 73 to 93.",
+      "importance": 7
+    },
+    {
+      "type": "plan",
+      "headline": "Set the ticket price by hand",
+      "why": "We were down about $260,000 at midseason, so I chose the price the game projected would earn the most.",
+      "importance": 5
+    },
+    {
+      "type": "game",
+      "headline": "Lose at home to Los Angeles",
+      "why": "We were the top seed, and we had beaten the Rams 28 to 3 in the regular season.",
+      "importance": 10,
+      "data": {
+        "score": [
+          [
+            "Chicago Bears",
+            9
+          ],
+          [
+            "Los Angeles Rams",
+            17
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lose another $260,000",
+      "why": "The owner sent the same message as last year. The savings were not enough.",
+      "importance": 7,
+      "mood": "worried"
+    }
+  ]
+}

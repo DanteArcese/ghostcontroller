@@ -1,0 +1,212 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 6,
+    "label": "1972"
+  },
+  "team": "San Diego Chargers",
+  "result": {
+    "wins": 11,
+    "losses": 3,
+    "ties": 0,
+    "playoffs": "champion"
+  },
+  "summary": "The Chargers won their third title in five years. Then the owner fired the coach for losing money.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "trophy",
+      "say": "We just won the *title*.",
+      "label": "3 titles in 5 years"
+    },
+    {
+      "scene": "fired",
+      "say": "And I just got *fired*.",
+      "label": "Right after"
+    },
+    {
+      "scene": "talk",
+      "say": "Let's go back a *little*.",
+      "mood": "shocked"
+    },
+    {
+      "scene": "team",
+      "say": "I opened the preseason rated *minus 180*.",
+      "label": "Team rating: -180"
+    },
+    {
+      "scene": "player",
+      "say": "My quarterback was rated *53*.",
+      "label": "Bill Munson: 53",
+      "mood": "worried"
+    },
+    {
+      "scene": "tackle",
+      "say": "The Jets beat us *42 to nothing*.",
+      "label": "42-0"
+    },
+    {
+      "scene": "signing",
+      "say": "So I signed *seven* free agents for the minimum.",
+      "label": "$15,000 each"
+    },
+    {
+      "scene": "run",
+      "say": "And we went *11 and 3*.",
+      "label": "11-3"
+    },
+    {
+      "scene": "celebrate",
+      "say": "We upset *Baltimore*, who were 13 and 1.",
+      "label": "24-20"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Then won the final *34 to 7*.",
+      "score": [
+        [
+          "San Diego",
+          34
+        ],
+        [
+          "Philadelphia",
+          7
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "win",
+      "say": "Finals MVP? The *53*.",
+      "label": "Bill Munson"
+    },
+    {
+      "scene": "broke",
+      "say": "But we lost *736 thousand dollars*.",
+      "label": "-$736,000"
+    },
+    {
+      "scene": "talk",
+      "say": "The owner had warned me. *Twice*.",
+      "mood": "sad"
+    },
+    {
+      "scene": "goodbye",
+      "say": "Next time, I'll read my *mail*.",
+      "label": "Now hiring?"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Rebuild from minus 180",
+      "why": "I sold twelve veterans, so the roster opened with my worst rating yet. Preseason trades brought it to 65, just behind Kansas City.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Add two star linemen",
+      "why": "Bill Curry and Jim Otto, both rated 76, cost mostly future picks. Otto was 34.",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for quarterback Bill Munson",
+      "why": "He came from Los Angeles in a package with four others. At 53, he was the lowest-rated starter on the team.",
+      "importance": 7
+    },
+    {
+      "type": "game",
+      "headline": "Lose 42 to 0 to the Jets",
+      "why": "It showed exactly where the weak spots were. We were still 5 and 2.",
+      "importance": 7,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            0
+          ],
+          [
+            "New York Jets",
+            42
+          ]
+        ]
+      }
+    },
+    {
+      "type": "signing",
+      "headline": "Sign seven free agents for the minimum",
+      "why": "Receiver Bob Grim, rated 73, and tight end Marlin McKeever, rated 69, led the group. The team rating jumped from 65 to 81.",
+      "importance": 8
+    },
+    {
+      "type": "game",
+      "headline": "Beat Cleveland in round one",
+      "why": "We had won the division by one game over Kansas City.",
+      "importance": 5,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            27
+          ],
+          [
+            "Cleveland Browns",
+            17
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Upset 13 and 1 Baltimore",
+      "why": "The top seed had league MVP Roger Staubach, and we were on the road.",
+      "importance": 8,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            24
+          ],
+          [
+            "Baltimore Colts",
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Rout Philadelphia for the title",
+      "why": "Bill Munson, the lowest-rated starter, threw for 234 yards and 3 touchdowns and was finals MVP.",
+      "importance": 10,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            34
+          ],
+          [
+            "Philadelphia Eagles",
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "type": "fired",
+      "headline": "Fired right after the title",
+      "why": "We lost $736,000, our third loss in a row. The owner wrote that it's not all about wins and losses, dollars matter too.",
+      "importance": 10
+    }
+  ]
+}

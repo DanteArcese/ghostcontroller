@@ -1,0 +1,212 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 2,
+    "label": "1968"
+  },
+  "team": "San Diego Chargers",
+  "result": {
+    "wins": 14,
+    "losses": 0,
+    "ties": 0,
+    "playoffs": "champion"
+  },
+  "summary": "A perfect season. The Chargers went 14 and 0, then beat Kansas City, Buffalo and Green Bay for the title.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "scoreboard",
+      "say": "The final. We beat Green Bay, *31 to 24*.",
+      "score": [
+        [
+          "San Diego",
+          31
+        ],
+        [
+          "Green Bay",
+          24
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "trophy",
+      "say": "*Perfect season*. 17 and 0.",
+      "label": "17-0"
+    },
+    {
+      "scene": "talk",
+      "say": "In preseason, this team was rated *one*.",
+      "label": "Team rating: 1",
+      "mood": "shocked"
+    },
+    {
+      "scene": "think",
+      "say": "Not number one. Just... *one*."
+    },
+    {
+      "scene": "draft",
+      "say": "I had drafted *five* first-rounders."
+    },
+    {
+      "scene": "practice",
+      "say": "Three of them *collapsed* before the season.",
+      "label": "Oops"
+    },
+    {
+      "scene": "rookie",
+      "say": "But George Webster jumped to *78*.",
+      "label": "Webster: 78"
+    },
+    {
+      "scene": "trade",
+      "say": "So I traded him for *three linemen*, a star and a pick.",
+      "label": "Washington said yes"
+    },
+    {
+      "scene": "herd",
+      "say": "We went *14 and 0*.",
+      "label": "14-0"
+    },
+    {
+      "scene": "rivals",
+      "say": "Then came *Kansas City*. Again.",
+      "label": "Remember them?",
+      "rival": [
+        "#E31837",
+        "#FFB612"
+      ]
+    },
+    {
+      "scene": "celebrate",
+      "say": "*42 to 17*. I remembered.",
+      "label": "42-17"
+    },
+    {
+      "scene": "tackle",
+      "say": "Buffalo scored *three* points. We scored 56.",
+      "label": "56-3"
+    },
+    {
+      "scene": "player",
+      "say": "Our quarterback was MVP *twice*.",
+      "label": "Hadl: MVP x2"
+    },
+    {
+      "scene": "goodbye",
+      "say": "So naturally, I *traded* him.",
+      "label": "John Hadl: sold"
+    }
+  ],
+  "events": [
+    {
+      "type": "draft_pick",
+      "headline": "Make five first-round picks",
+      "why": "I sold the aging linemen for picks. George Webster, Mel Farr, Bob Hyland, Clint Jones and Arnie Simkus all came in round one.",
+      "importance": 6
+    },
+    {
+      "type": "plan",
+      "headline": "Three first-rounders collapse",
+      "why": "Ratings swing hard every preseason. Hyland, Jones and Simkus fell apart, and the team rating dropped to 1.",
+      "importance": 7,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade George Webster for a haul",
+      "why": "Webster jumped to a 78 rating. Washington gave three linemen, receiver Charley Taylor, another player and a first-round pick for him and Sam Huff.",
+      "importance": 9
+    },
+    {
+      "type": "trade",
+      "headline": "Flip Charley Taylor to New York",
+      "why": "Taylor brought Willie Richardson, rated 80, plus lineman Winston Hill, two more players and two second-round picks.",
+      "importance": 7
+    },
+    {
+      "type": "standings",
+      "headline": "Seven and zero at the deadline",
+      "why": "We had outscored opponents 305 to 65. The closest game was a 28 to 27 win at Oakland.",
+      "importance": 5
+    },
+    {
+      "type": "trade",
+      "headline": "Buy depth for the playoffs",
+      "why": "Bernie Casey, Paul Dickson and Don Shinnick arrived for backups and spare picks. We kept our own first-round picks through 1970.",
+      "importance": 5
+    },
+    {
+      "type": "game",
+      "headline": "Beat Kansas City in round one",
+      "why": "The rival that kept us out a year ago went out 42 to 17.",
+      "importance": 8,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            42
+          ],
+          [
+            "Kansas City Chiefs",
+            17
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Buffalo 56 to 3",
+      "why": "That sent us to the championship game against 13 and 1 Green Bay.",
+      "importance": 7,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            56
+          ],
+          [
+            "Buffalo Bills",
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Win the championship over Green Bay",
+      "why": "John Hadl was league MVP and finals MVP. Two of our best defensive linemen, Fred Miller and Bill Glass, had picked up injuries before the game.",
+      "importance": 10,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.388,
+          0.355,
+          0.134,
+          0.08
+        ]
+      },
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            31
+          ],
+          [
+            "Green Bay Packers",
+            24
+          ]
+        ]
+      }
+    }
+  ]
+}

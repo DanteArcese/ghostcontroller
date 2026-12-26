@@ -1,0 +1,171 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 19,
+    "label": "1985"
+  },
+  "team": "San Diego Chargers",
+  "result": {
+    "wins": 6,
+    "losses": 10,
+    "ties": 0,
+    "playoffs": "missed"
+  },
+  "summary": "The coach cut costs and brought back his old MVP at age 39. Injuries never let up, and the owner sent another final warning.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "fired",
+      "say": "I got a *final warning*. My second one.",
+      "label": "Final warning no. 2"
+    },
+    {
+      "scene": "talk",
+      "say": "How *final* are these, exactly?",
+      "mood": "smile"
+    },
+    {
+      "scene": "veteran",
+      "say": "My quarterback was *39*.",
+      "label": "Greg Landry, 39"
+    },
+    {
+      "scene": "trophy",
+      "say": "He was MVP for me in *1973*.",
+      "label": "12 years ago"
+    },
+    {
+      "scene": "talk",
+      "say": "It was *not* 1973.",
+      "label": "It was 1985",
+      "mood": "sad"
+    },
+    {
+      "scene": "drop",
+      "say": "He threw *six touchdowns* all year.",
+      "label": "6 TDs"
+    },
+    {
+      "scene": "injury",
+      "say": "Then everyone got *hurt*."
+    },
+    {
+      "scene": "tackle",
+      "say": "Chicago beat us *33 to 17*.",
+      "label": "33-17"
+    },
+    {
+      "scene": "broke",
+      "say": "We make the *least money* in the league.",
+      "label": "Revenue: last"
+    },
+    {
+      "scene": "goodbye",
+      "say": "So I swapped good players for *cheap* ones."
+    },
+    {
+      "scene": "celebrate",
+      "say": "Somehow we *shut out* the champions.",
+      "label": "23-0 Pittsburgh"
+    },
+    {
+      "scene": "lose",
+      "say": "We still finished *6 and 10*.",
+      "label": "6-10"
+    },
+    {
+      "scene": "think",
+      "say": "Next year I need wins *and* money.",
+      "options": [
+        {
+          "label": "Wins"
+        },
+        {
+          "label": "Money"
+        },
+        {
+          "label": "Both, please",
+          "chosen": true
+        }
+      ]
+    },
+    {
+      "scene": "talk",
+      "say": "No *pressure*.",
+      "label": "1986: do or die",
+      "mood": "bold"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell the expensive veterans",
+      "why": "Philadelphia paid two first-round picks for Joe DeLamielleure and Pittsburgh gave a first and two seconds for Lee Roy Selmon.",
+      "importance": 7
+    },
+    {
+      "type": "plan",
+      "headline": "Cut payroll to $7.7 million",
+      "why": "It was $9.2 million a year earlier. I expected a clear profit this time.",
+      "importance": 6
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Greg Landry at 39",
+      "why": "He was my league MVP in Chicago in 1973. Better quarterbacks cost too much, and he was rated 55.",
+      "importance": 9
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for lineman Joe Klecko",
+      "why": "He joined Gary Dunn on a strong defensive line. The cost was five second-round picks and a guard.",
+      "importance": 5
+    },
+    {
+      "type": "standings",
+      "headline": "Three and five, and losing money again",
+      "why": "Several starters were hurt and we were down $520,000. San Diego had the lowest revenue in the league last season.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Swap pricey players for cheaper ones",
+      "why": "Fixed costs were higher than I had figured, so even the reduced payroll was too much. The losses stopped in the second half.",
+      "importance": 5
+    },
+    {
+      "type": "game",
+      "headline": "Shut out Pittsburgh 23 to 0",
+      "why": "The Steelers went on to win their second straight title.",
+      "importance": 7,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            23
+          ],
+          [
+            "Pittsburgh Steelers",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Get a second final warning",
+      "why": "We finished 6 and 10 and lost $499,000. The owner promised to fire me after another season like it.",
+      "importance": 10,
+      "mood": "worried"
+    }
+  ]
+}

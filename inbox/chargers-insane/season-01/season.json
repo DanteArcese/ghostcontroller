@@ -1,0 +1,200 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 1,
+    "label": "1967"
+  },
+  "team": "San Diego Chargers",
+  "result": {
+    "wins": 12,
+    "losses": 2,
+    "ties": 0,
+    "playoffs": "missed"
+  },
+  "summary": "The Chargers went 12 and 2 and outscored everyone by 402 points. Only division winners made the playoffs, and Kansas City went 13 and 1.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "scoreboard",
+      "say": "Last week of the season. We lose, *27 to 19*.",
+      "mood": "sad",
+      "score": [
+        [
+          "Kansas City",
+          27
+        ],
+        [
+          "San Diego",
+          19
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "talk",
+      "say": "But we're 12 and 2. *Surely* that's fine.",
+      "label": "12-2",
+      "mood": "smile"
+    },
+    {
+      "scene": "lose",
+      "say": "It was *not* fine.",
+      "label": "Playoffs: missed"
+    },
+    {
+      "scene": "talk",
+      "say": "Let me *explain*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "team",
+      "say": "I took over a team rated *18*.",
+      "label": "Team rating: 18"
+    },
+    {
+      "scene": "goodbye",
+      "say": "So I traded our star, *Lance Alworth*.",
+      "label": "Bye, Lance"
+    },
+    {
+      "scene": "veteran",
+      "say": "For *old linemen*. Everybody undervalues old linemen.",
+      "label": "Jim Parker, 33"
+    },
+    {
+      "scene": "signing",
+      "say": "Then I signed prospects for *12 thousand dollars* each.",
+      "label": "$12,000"
+    },
+    {
+      "scene": "trade",
+      "say": "And swapped six of them for *two stars*.",
+      "label": "6 for 2 stars"
+    },
+    {
+      "scene": "herd",
+      "say": "We outscored the league by *402 points*.",
+      "label": "+402"
+    },
+    {
+      "scene": "rival",
+      "say": "Kansas City went *13 and 1*.",
+      "label": "Kansas City: 13-1",
+      "rival": [
+        "#E31837",
+        "#FFB612"
+      ]
+    },
+    {
+      "scene": "flag",
+      "say": "Only *division winners* get in.",
+      "label": "Rules are rules"
+    },
+    {
+      "scene": "talk",
+      "say": "The owner called it *horrible*.",
+      "label": "Owner: Horrible!",
+      "mood": "shocked"
+    },
+    {
+      "scene": "rivals",
+      "say": "Next year, I'm building a team to beat *Kansas City*."
+    }
+  ],
+  "events": [
+    {
+      "type": "plan",
+      "headline": "Trade youth for old linemen",
+      "why": "Other teams overpay for youth and big names, and sell older linemen cheaply. The two lines move the team rating most.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Lance Alworth to Baltimore",
+      "why": "The star receiver brought back five players, including 76-rated lineman Jim Parker and 64-rated Fred Miller, plus a third-round pick.",
+      "importance": 9
+    },
+    {
+      "type": "trade",
+      "headline": "Rebuild with ten preseason trades",
+      "why": "Speedy Duncan and Walt Sweeney went too. The team rating climbed from 18 to 93, second only to Green Bay at 129.",
+      "importance": 7
+    },
+    {
+      "type": "signing",
+      "headline": "Sign young free agents for $12,000",
+      "why": "Other teams value potential, so I signed cheap prospects, waited out the two-week rule, and traded them for veterans.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Turn six prospects into two star linemen",
+      "why": "Six cheap youngsters went to St. Louis for Joe Robb and Bob DeMarco, both rated 76, two backups and two draft picks.",
+      "importance": 8
+    },
+    {
+      "type": "trade",
+      "headline": "Raid Kansas City's defense",
+      "why": "Johnny Robinson and Jerry Mays joined us from our main rival. Kansas City's rating fell from 71 to 39.",
+      "importance": 7
+    },
+    {
+      "type": "standings",
+      "headline": "Six and one at the deadline",
+      "why": "We had outscored opponents 274 to 46, but Kansas City was still unbeaten at 7 and 0.",
+      "importance": 5
+    },
+    {
+      "type": "game",
+      "headline": "Beat Kansas City 48 to 20",
+      "why": "The first meeting with our main rival was not close.",
+      "importance": 6,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            48
+          ],
+          [
+            "Kansas City Chiefs",
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the last-week rematch",
+      "why": "The division came down to the final week. Several of our linemen were hurt, and Kansas City won.",
+      "importance": 9,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            19
+          ],
+          [
+            "Kansas City Chiefs",
+            27
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Miss the playoffs at 12 and 2",
+      "why": "Only two AFL teams qualified, and each had to win its division. The owner called the year horrible.",
+      "importance": 10,
+      "mood": "shocked"
+    }
+  ]
+}

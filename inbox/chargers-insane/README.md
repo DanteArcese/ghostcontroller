@@ -1,0 +1,42 @@
+# Season reports: Save the Chargers (Insane)
+
+One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season to come is the game's 2027, which will be marked `final`.
+
+| # | Season | Team | Record | Finish | Summary |
+|---|---|---|---|---|---|
+| 1 | 1967 | San Diego Chargers | 12-2 | Missed the playoffs | The Chargers went 12 and 2 and outscored everyone by 402 points. Only division winners made the playoffs, and Kansas City went 13 and 1. |
+| 2 | 1968 | San Diego Chargers | 14-0 | **Champions** | A perfect season. The Chargers went 14 and 0, then beat Kansas City, Buffalo and Green Bay for the title. |
+| 3 | 1969 | San Diego Chargers | 12-2 | Lost the final | The Chargers sold their MVP, rebuilt, won 11 in a row and reached the final again. Dallas beat them 17 to 13. |
+| 4 | 1970 | San Diego Chargers | 8-6 | **Champions** | The Chargers started 2 and 5, traded for half a team at the deadline, and won the title as the last seed. |
+| 5 | 1971 | San Diego Chargers | 12-2 | Lost the final | The Chargers won ten in a row and reached a fourth straight final. Dallas won it 17 to 10. |
+| 6 | 1972 | San Diego Chargers | 11-3 | **Champions** | The Chargers won their third title in five years. Then the owner fired the coach for losing money. |
+| 7 | 1973 | Chicago Bears | 10-4 | Lost the conference final | Fired by San Diego, the coach took over Chicago. The Bears went 10 and 4 and lost one game short of the Super Bowl. |
+| 8 | 1974 | Chicago Bears | 11-2-1 | Lost in round 1 | The Bears had the best record in the league at 11, 2 and 1, then lost their first playoff game at home. |
+| 9 | 1975 | Chicago Bears | 10-4 | Lost the conference final | The Bears finally made money, upset top seed Philadelphia, and lost the NFC final in Minnesota. |
+| 10 | 1976 | Chicago Bears | 11-3 | Lost the final | Chicago won its last seven games and reached the Super Bowl, but Cleveland won it 19 to 10. |
+| 11 | 1977 | Chicago Bears | 9-5 | Missed the playoffs | Injuries sank the Bears at 9 and 5. Then the Chargers called with a job offer. |
+| 12 | 1978 | San Diego Chargers | 10-4 | Lost in round 1 | Back in San Diego, the coach turned a 4 and 10 team into a 10 and 4 one. Kansas City ended it in the first round. |
+| 13 | 1979 | San Diego Chargers | 11-5 | **Champions** | Rated only 43 on a tight budget, the Chargers won three playoff games away from home and took the title. |
+| 14 | 1980 | San Diego Chargers | 7-9 | Missed the playoffs | The bill for all those trades came due. The defending champions finished 7 and 9, the first losing season of the run. |
+| 15 | 1981 | San Diego Chargers | 5-11 | Missed the playoffs | The worst season of the run. A 2 and 0 start turned into 5 and 11, and the owner gave a final warning. |
+| 16 | 1982 | San Diego Chargers | 9-7 | Missed the playoffs | The job was on the line and the Chargers started 0 and 5. They finished 9 and 7, and the coach survived. |
+| 17 | 1983 | San Diego Chargers | 6-3 | Lost the final | In a nine-game season, one free agent became five starters and the Chargers reached the Super Bowl. New Orleans won it 31 to 17. |
+| 18 | 1984 | San Diego Chargers | 10-6 | Lost in round 2 | The Chargers were the best team on paper all year. They lost their first playoff game and two million dollars. |
+| 19 | 1985 | San Diego Chargers | 6-10 | Missed the playoffs | The coach cut costs and brought back his old MVP at age 39. Injuries never let up, and the owner sent another final warning. |
+| 20 | 1986 | San Diego Chargers | 9-7 | **Champions** | One season from being fired, the Chargers got in as the last seed, won four straight playoff games and took their fifth title. |
+| 21 | 1987 | San Diego Chargers | 5-11 | Missed the playoffs | The defending champions had one of the best ratings in the league and still went 5 and 11. |
+| 22 | 1988 | San Diego Chargers | 8-7 | Missed the playoffs | The Chargers had the highest rating in the league at 93 and missed the playoffs again. |
+| 23 | 1989 | San Diego Chargers | 13-3 | Lost the conference final | The best record since the perfect season, 13 and 3. The Jets ended it one game short of the Super Bowl. |
+| 24 | 1990 | San Diego Chargers | 10-6 | Lost in round 1 | The Chargers weakened their rivals with trades and went 10 and 6. Seattle beat them for a third time to end it. |
+| 25 | 1991 | San Diego Chargers | 10-6 | Lost in round 1 | The Chargers made a record five million dollars and won the division. Then they lost their first playoff game at home. |
+| 26 | 1992 | San Diego Chargers | 10-6 | Lost the conference final | The preseason favorites reached the AFC title game. Cincinnati, with two stars the Chargers gave away, won it 34 to 14. |
+
+## Good to know
+
+- The game names a season after the year its Super Bowl is played, and the reports use that name. Offseason sales and drafts count toward the next season.
+- Records, playoff results and game scores were checked against the league save. Four regular-season scores (two against Kansas City in 1967, Denver in 1980, Oakland in 1982) could only be checked against the two-game totals, which fit.
+- Reasons come from the notes and updates written during play. Choices considered were rarely written down before 1993, so most earlier events have no `options`.
+- Before 1993, only 1968, 1970, 1979 and 1986 have screenshots. Other events will get drawn cards.
+- Dates of some regular-season games before 1990 were not kept, so the 1981 win over Washington and the 1985 win over Pittsburgh may be out of order among that season's events.
+- Ratings are the ones shown on screen at the time where they were written down, and otherwise come from the save. The two can differ by a few points.
+- Colors are San Diego's, except in 1973 to 1977, which use Chicago's.

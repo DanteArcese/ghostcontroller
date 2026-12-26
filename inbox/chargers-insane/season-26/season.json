@@ -1,0 +1,223 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 26,
+    "label": "1992"
+  },
+  "team": "San Diego Chargers",
+  "result": {
+    "wins": 10,
+    "losses": 6,
+    "ties": 0,
+    "playoffs": "semifinal"
+  },
+  "summary": "The preseason favorites reached the AFC title game. Cincinnati, with two stars the Chargers gave away, won it 34 to 14.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "rivals",
+      "say": "One game from the Super Bowl. *Cincinnati*.",
+      "label": "AFC title game",
+      "rival": [
+        "#FB4F14",
+        "#000000"
+      ]
+    },
+    {
+      "scene": "rival",
+      "say": "Their quarterback: *Warren Moon*.",
+      "label": "League MVP"
+    },
+    {
+      "scene": "talk",
+      "say": "I traded him there. By *accident*.",
+      "label": "1989",
+      "mood": "worried"
+    },
+    {
+      "scene": "run",
+      "say": "Their running back: *Emmitt Smith*.",
+      "label": "Emmitt Smith"
+    },
+    {
+      "scene": "talk",
+      "say": "I traded him there *on purpose*.",
+      "label": "1990",
+      "mood": "shocked"
+    },
+    {
+      "scene": "team",
+      "say": "We were the *best team* on paper.",
+      "label": "Our rating: 81"
+    },
+    {
+      "scene": "trade",
+      "say": "I'd turned one linebacker into *five players*.",
+      "label": "1 for 5"
+    },
+    {
+      "scene": "celebrate",
+      "say": "We beat Denver *48 to 7*.",
+      "label": "48-7"
+    },
+    {
+      "scene": "catch",
+      "say": "We beat Pittsburgh by *two*.",
+      "label": "21-19"
+    },
+    {
+      "scene": "herd",
+      "say": "We beat *Indianapolis*.",
+      "label": "35-27"
+    },
+    {
+      "scene": "talk",
+      "say": "And then we met *my old players*.",
+      "mood": "sad"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "*34 to 14*.",
+      "mood": "sad",
+      "score": [
+        [
+          "Cincinnati",
+          34
+        ],
+        [
+          "San Diego",
+          14
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "lose",
+      "say": "I basically *built* that team."
+    },
+    {
+      "scene": "trophy",
+      "say": "They won the title *49 to nothing*.",
+      "label": "Cincinnati 49-0"
+    },
+    {
+      "scene": "talk",
+      "say": "Emmitt scored *five touchdowns*. You're welcome.",
+      "label": "Emmitt: 5 TDs",
+      "mood": "angry"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Turn one linebacker into five starters",
+      "why": "Green Bay sent Kevin Mack, Mark Jackson, Jesse Sapolu, Jacob Green and Joel Hilgenberg for young Mo Lewis.",
+      "importance": 9
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Bennie Blades for a new line",
+      "why": "Miami sent William Fuller, rated 73, and two offensive linemen for the 26-year-old safety.",
+      "importance": 7
+    },
+    {
+      "type": "standings",
+      "headline": "Open as the clear favorite",
+      "why": "We were rated 77 with Minnesota next at 63. Payroll was $19.3 million, up from $13.5 million.",
+      "importance": 6
+    },
+    {
+      "type": "standings",
+      "headline": "Five and four with the best team",
+      "why": "Atlanta beat us 13 to 10 and Kansas City beat us 27 to 26. Cheap trades filled the last holes and took us to 81.",
+      "importance": 6
+    },
+    {
+      "type": "game",
+      "headline": "Finish by beating Denver 48 to 7",
+      "why": "That made us 10 and 6 and the fourth seed. We allowed only 253 points all season.",
+      "importance": 6,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            48
+          ],
+          [
+            "Denver Broncos",
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Edge Pittsburgh in round one",
+      "why": "The Steelers were 8 and 8, and it was still close.",
+      "importance": 6,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            21
+          ],
+          [
+            "Pittsburgh Steelers",
+            19
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Win at Indianapolis",
+      "why": "We were one game from the Super Bowl.",
+      "importance": 7,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            35
+          ],
+          [
+            "Indianapolis Colts",
+            27
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the AFC title game in Cincinnati",
+      "why": "The Bengals had league MVP Warren Moon and Emmitt Smith. We had traded both of them to Cincinnati.",
+      "importance": 10,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            14
+          ],
+          [
+            "Cincinnati Bengals",
+            34
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Make $4.79 million",
+      "why": "That came even with a payroll above $21 million, so I'll push spending further next year.",
+      "importance": 5
+    }
+  ]
+}

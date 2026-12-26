@@ -1,0 +1,198 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 16,
+    "label": "1982"
+  },
+  "team": "San Diego Chargers",
+  "result": {
+    "wins": 9,
+    "losses": 7,
+    "ties": 0,
+    "playoffs": "missed"
+  },
+  "summary": "The job was on the line and the Chargers started 0 and 5. They finished 9 and 7, and the coach survived.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "scoreboard",
+      "say": "The record is *0 and 5*.",
+      "score": [
+        [
+          "Wins",
+          0
+        ],
+        [
+          "Losses",
+          5
+        ]
+      ],
+      "note": "Uh oh"
+    },
+    {
+      "scene": "fired",
+      "say": "And I'm on my *final warning*.",
+      "label": "Job: in danger"
+    },
+    {
+      "scene": "draft",
+      "say": "In the draft, I took *Lawrence Taylor*.",
+      "label": "Lawrence Taylor"
+    },
+    {
+      "scene": "goodbye",
+      "say": "And *sold* him to Miami.",
+      "label": "For a kicker, too"
+    },
+    {
+      "scene": "money",
+      "say": "I gave a cornerback *367 thousand dollars* a year.",
+      "label": "$367,000"
+    },
+    {
+      "scene": "drop",
+      "say": "His rating fell *17 points*.",
+      "label": "72 to 55"
+    },
+    {
+      "scene": "talk",
+      "say": "I may be the *problem*.",
+      "label": "Self-awareness",
+      "mood": "worried"
+    },
+    {
+      "scene": "think",
+      "say": "Then I noticed something *beautiful*.",
+      "options": [
+        {
+          "label": "Pay full price"
+        },
+        {
+          "label": "Wait for bargains",
+          "chosen": true
+        }
+      ]
+    },
+    {
+      "scene": "signing",
+      "say": "Free agents get *cheaper* every week.",
+      "label": "Minimum salary"
+    },
+    {
+      "scene": "herd",
+      "say": "I signed *eight* of them."
+    },
+    {
+      "scene": "tackle",
+      "say": "We beat Chicago *31 to 7*.",
+      "label": "31-7"
+    },
+    {
+      "scene": "run",
+      "say": "We won our last *six* games.",
+      "label": "9-7"
+    },
+    {
+      "scene": "lose",
+      "say": "And missed the playoffs on a *tiebreaker*.",
+      "label": "Seattle: also 9-7"
+    },
+    {
+      "scene": "talk",
+      "say": "But I still have a *job*.",
+      "label": "Employed!",
+      "mood": "happy"
+    }
+  ],
+  "events": [
+    {
+      "type": "draft_pick",
+      "headline": "Draft and sell Lawrence Taylor",
+      "why": "I keep picks, not prospects, because ratings swing every preseason. Miami gave a 1984 first, a fourth and a kicker for the 23rd pick.",
+      "importance": 9
+    },
+    {
+      "type": "re_sign",
+      "headline": "Overpay cornerback Greg Stemrick",
+      "why": "He signed for $367,000 a year, then his rating dropped from 72 to 55. Newly re-signed players can't be traded.",
+      "importance": 8,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Bet the last high picks on Louie Kelcher",
+      "why": "The lineman was rated 79. Chicago got the last of our first and second-round picks.",
+      "importance": 6
+    },
+    {
+      "type": "standings",
+      "headline": "Start zero and five",
+      "why": "We were rated 23, about 20th in the league.",
+      "importance": 8,
+      "mood": "sad"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign bargains every week",
+      "why": "Asking prices fall as the season goes on. Eight additions, most at the minimum salary, raised the rating from 23 to 38.",
+      "importance": 8
+    },
+    {
+      "type": "game",
+      "headline": "Beat Chicago 31 to 7",
+      "why": "It was our third straight win after the awful start.",
+      "importance": 5,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            31
+          ],
+          [
+            "Chicago Bears",
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Dump the Stemrick contract",
+      "why": "New England took it, which saved $367,000 a year.",
+      "importance": 6
+    },
+    {
+      "type": "game",
+      "headline": "Crush Oakland on the final day",
+      "why": "It was our sixth win in a row. Seattle took the last playoff spot with the same 9 and 7 record.",
+      "importance": 7,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            38
+          ],
+          [
+            "Oakland Raiders",
+            6
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Keep the job",
+      "why": "We made $508,000. The owner still called the year bad, and wants more wins.",
+      "importance": 9
+    }
+  ]
+}

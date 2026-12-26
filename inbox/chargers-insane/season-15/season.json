@@ -1,0 +1,176 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 15,
+    "label": "1981"
+  },
+  "team": "San Diego Chargers",
+  "result": {
+    "wins": 5,
+    "losses": 11,
+    "ties": 0,
+    "playoffs": "missed"
+  },
+  "summary": "The worst season of the run. A 2 and 0 start turned into 5 and 11, and the owner gave a final warning.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "talk",
+      "say": "I got a *letter* from the owner.",
+      "label": "Uh oh",
+      "mood": "worried"
+    },
+    {
+      "scene": "fired",
+      "say": "Another season like that and I'm *fired*.",
+      "label": "Final warning"
+    },
+    {
+      "scene": "talk",
+      "say": "This time, I *read* it.",
+      "label": "Growth",
+      "mood": "smile"
+    },
+    {
+      "scene": "run",
+      "say": "The season started *so well*.",
+      "label": "2-0"
+    },
+    {
+      "scene": "lose",
+      "say": "Then we lost *six in a row*.",
+      "label": "2-6"
+    },
+    {
+      "scene": "kick",
+      "say": "The Giants beat us by *one point*.",
+      "label": "10-9",
+      "mood": "sad"
+    },
+    {
+      "scene": "practice",
+      "say": "On paper, we were *ninth best*.",
+      "label": "Rating: 35"
+    },
+    {
+      "scene": "player",
+      "say": "Our *defensive lineman* threw passes.",
+      "label": "Tom Beasley",
+      "mood": "shocked"
+    },
+    {
+      "scene": "drop",
+      "say": "Two touchdowns. *Eight* interceptions.",
+      "label": "2 TDs, 8 INTs"
+    },
+    {
+      "scene": "signing",
+      "say": "So I signed *seven* new players.",
+      "label": "Free agents"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We beat Washington *35 to 10*!",
+      "score": [
+        [
+          "San Diego",
+          35
+        ],
+        [
+          "Washington",
+          10
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "tackle",
+      "say": "And lost almost *everything else*.",
+      "label": "5-11"
+    },
+    {
+      "scene": "broke",
+      "say": "The profit was *157 thousand dollars*.",
+      "label": "+$157,000"
+    },
+    {
+      "scene": "talk",
+      "say": "Next year, I win or I'm *gone*.",
+      "label": "1982: win or else",
+      "mood": "bold"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell Lyle Alzado to Cincinnati",
+      "why": "He was 31 on a big contract. He brought a first-round pick, a second and a fifth.",
+      "importance": 6
+    },
+    {
+      "type": "signing",
+      "headline": "Look to free agency for talent",
+      "why": "I was short of draft picks and needed another way to add players. Lineman Andy Dorris signed for $262,000 a year.",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "headline": "Trade a future first for a runner",
+      "why": "Paul Hofer, rated 65, came from Tampa Bay with three others. He ran for 1,015 yards.",
+      "importance": 5
+    },
+    {
+      "type": "standings",
+      "headline": "Lose six games in a row",
+      "why": "We won our first two, then fell to 2 and 6. Two of the losses were by a single point.",
+      "importance": 8,
+      "mood": "sad"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign seven free agents at the deadline",
+      "why": "With the owner already unhappy, I needed a better second half and didn't want to write the season off.",
+      "importance": 6
+    },
+    {
+      "type": "game",
+      "headline": "Beat Washington 35 to 10",
+      "why": "It was one of only five wins all year.",
+      "importance": 4,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            35
+          ],
+          [
+            "Washington Redskins",
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Finish five and eleven",
+      "why": "We lost the last two games. It was the worst season of the whole run.",
+      "importance": 8
+    },
+    {
+      "type": "standings",
+      "headline": "Get a final warning",
+      "why": "The owner wrote: Another season like that and you're fired. We made only $157,000.",
+      "importance": 10,
+      "mood": "worried"
+    }
+  ]
+}
