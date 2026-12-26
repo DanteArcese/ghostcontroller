@@ -1,0 +1,298 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 37,
+    "label": "2003"
+  },
+  "team": "New York Jets",
+  "result": {
+    "wins": 15,
+    "losses": 1,
+    "ties": 0,
+    "playoffs": "champion"
+  },
+  "summary": "The Jets finally got Brett Favre, who became league MVP. They went 15 and 1, scored 70 in one game and won the Super Bowl.",
+  "colors": [
+    "#125740",
+    "#FFFFFF"
+  ],
+  "script": [
+    {
+      "scene": "celebrate",
+      "say": "We just scored *seventy points*.",
+      "label": "70-21"
+    },
+    {
+      "scene": "run",
+      "say": "We're *eleven and oh*.",
+      "label": "11-0"
+    },
+    {
+      "scene": "talk",
+      "say": "What could go *wrong*?",
+      "mood": "smug"
+    },
+    {
+      "scene": "lose",
+      "say": "The next game, we scored *seven*.",
+      "label": "Oakland 12-7"
+    },
+    {
+      "scene": "talk",
+      "say": "*Oh*.",
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "But this season was about *one man*."
+    },
+    {
+      "scene": "player",
+      "say": "*Brett Favre*.",
+      "label": "Brett Favre: 79"
+    },
+    {
+      "scene": "flag",
+      "say": "Years ago, his team told me *no*. Twice.",
+      "label": "1994 and 1995"
+    },
+    {
+      "scene": "trade",
+      "say": "This time I *got* him.",
+      "label": "From Washington",
+      "mood": "happy"
+    },
+    {
+      "scene": "trophy",
+      "say": "And he was league *MVP*.",
+      "label": "31 touchdowns"
+    },
+    {
+      "scene": "tackle",
+      "say": "We finished *15 and 1*.",
+      "label": "15-1"
+    },
+    {
+      "scene": "rivals",
+      "say": "Then the Super Bowl. *Seattle* again.",
+      "label": "They beat us in 2002",
+      "rival": [
+        "#002244",
+        "#69BE28"
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "*Champions*.",
+      "mood": "happy",
+      "score": [
+        [
+          "New York",
+          35
+        ],
+        [
+          "Seattle",
+          10
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "rookie",
+      "say": "The hero? A *third-round pick*.",
+      "label": "Andre Davis"
+    },
+    {
+      "scene": "talk",
+      "say": "Now I have to *sell* them all.",
+      "label": "It's a system",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell the veterans for picks again",
+      "why": "Hugh Douglas brought two firsts from Arizona, and five others brought a first each.",
+      "importance": 7
+    },
+    {
+      "type": "draft_pick",
+      "headline": "Draft Jeremy Shockey 26th",
+      "why": "He jumped from 56 to 82 over the summer, with 100 potential. My first pick, Quentin Jammer at 18, fell from 58 to 46.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Turn the rookies into a roster",
+      "why": "Shockey alone brought Chris Hovan, Simeon Rice, Adam Timmerman and Hardy Nickerson from Jacksonville. The team rating went from minus 45 to 21.",
+      "importance": 8
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for Brett Favre",
+      "why": "He was rated 79, my first quarterback above 74 with the Jets. Washington took young Chris Hovan, two other players and two seconds for him.",
+      "importance": 10,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.53,
+          0.635,
+          0.026
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for Warren Sapp",
+      "why": "Arizona's lineman was rated 83. We opened as the best team in the league, and he finished with 15 sacks.",
+      "importance": 8
+    },
+    {
+      "type": "trade",
+      "headline": "Flip a free agent after four games",
+      "why": "Tight end Billy Miller, signed for $5.2 million a year, became lineman Mike Newell. Two more linemen took the rating from 101 to 107.",
+      "importance": 5
+    },
+    {
+      "type": "standings",
+      "headline": "Reach the deadline at 8 and 0",
+      "why": "I made no trade. The payroll was at the cap and the rating was 107.",
+      "importance": 6,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.227,
+          0.52,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Score 70 points on Buffalo",
+      "why": "That made us 11 and 0.",
+      "importance": 9,
+      "mood": "shocked",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            70
+          ],
+          [
+            "Buffalo Bills",
+            21
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose for the only time all year",
+      "why": "One game after scoring 70, we scored 7 in Oakland.",
+      "importance": 8,
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            7
+          ],
+          [
+            "Oakland Raiders",
+            12
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Hold off Buffalo in the playoffs",
+      "why": "The team we beat by 49 lost by only six this time. Donald Driver had 185 receiving yards.",
+      "importance": 7,
+      "media": {
+        "file": "playoff-bracket.png",
+        "focus": [
+          0.742,
+          0.305,
+          0.102,
+          0.038
+        ]
+      },
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            23
+          ],
+          [
+            "Buffalo Bills",
+            17
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat 14 and 2 Indianapolis",
+      "why": "The Colts did not score until the fourth quarter.",
+      "importance": 7,
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            23
+          ],
+          [
+            "Indianapolis Colts",
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Win the Super Bowl over Seattle",
+      "why": "We led by four after three quarters, then scored 21 in the fourth. Third-round pick Andre Davis had 144 yards, two touchdowns and finals MVP.",
+      "importance": 10,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.08,
+          0.283,
+          0.145,
+          0.056
+        ]
+      },
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            35
+          ],
+          [
+            "Seattle Seahawks",
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Make $115.6 million",
+      "why": "The owner called the year excellent. San Diego finished 5 and 11 and did not offer me a job.",
+      "importance": 6
+    }
+  ]
+}
