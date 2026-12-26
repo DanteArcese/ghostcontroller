@@ -30,6 +30,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 24 | 1990 | San Diego Chargers | 10-6 | Lost in round 1 | The Chargers weakened their rivals with trades and went 10 and 6. Seattle beat them for a third time to end it. |
 | 25 | 1991 | San Diego Chargers | 10-6 | Lost in round 1 | The Chargers made a record five million dollars and won the division. Then they lost their first playoff game at home. |
 | 26 | 1992 | San Diego Chargers | 10-6 | Lost the conference final | The preseason favorites reached the AFC title game. Cincinnati, with two stars the Chargers gave away, won it 34 to 14. |
+| 27 | 1993 | San Diego Chargers | 8-8 | Missed the playoffs | The Chargers went 8 and 8, lost money and missed the playoffs by one game. A quarterback they traded away won the Super Bowl for Atlanta. |
 
 ## Good to know
 
