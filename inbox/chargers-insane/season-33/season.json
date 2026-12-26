@@ -79,7 +79,7 @@
       "mood": "smug"
     },
     {
-      "scene": "standings",
+      "scene": "celebrate",
       "say": "We got the *top seed*.",
       "label": "13-3"
     },
@@ -227,7 +227,7 @@
     {
       "type": "game",
       "headline": "Lose at home to Denver in round two",
-      "why": "It was our first playoff game after a week off. Beuerlein and Warner threw no touchdowns.",
+      "why": "It was our first playoff game after a week off. Beuerlein cut his eyelid, Warner took over, and neither threw a touchdown.",
       "importance": 10,
       "mood": "sad",
       "data": {
