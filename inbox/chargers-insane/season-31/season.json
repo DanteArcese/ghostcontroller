@@ -1,0 +1,248 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 31,
+    "label": "1997"
+  },
+  "team": "San Diego Chargers",
+  "result": {
+    "wins": 8,
+    "losses": 8,
+    "ties": 0,
+    "playoffs": "missed"
+  },
+  "summary": "The Chargers went 8 and 8 and lost a playoff tiebreaker to Kansas City. A tight end they sold to Dallas at the deadline won Super Bowl MVP.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "money",
+      "say": "I signed a *tight end* with spare cash.",
+      "label": "Robert Williams"
+    },
+    {
+      "scene": "talk",
+      "say": "Great plan. I'd sell him in *October*.",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "Dallas gave me a *first-round pick*.",
+      "label": "Sold!"
+    },
+    {
+      "scene": "celebrate",
+      "say": "I am a *genius*."
+    },
+    {
+      "scene": "run",
+      "say": "And we won five of our last *eight*.",
+      "label": "8-8"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We beat Denver in *overtime*.",
+      "score": [
+        [
+          "San Diego",
+          29
+        ],
+        [
+          "Denver",
+          26
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "rivals",
+      "say": "Kansas City was *8 and 8* too.",
+      "label": "One spot left",
+      "rival": [
+        "#E31837",
+        "#FFB81C"
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "They won the *tiebreaker*.",
+      "label": "We're out",
+      "mood": "sad"
+    },
+    {
+      "scene": "talk",
+      "say": "Fine. Who won the *Super Bowl*?"
+    },
+    {
+      "scene": "trophy",
+      "say": "*Dallas*. Again.",
+      "label": "Dallas 28-21"
+    },
+    {
+      "scene": "think",
+      "say": "And the *MVP*?",
+      "options": [
+        {
+          "label": "The quarterback"
+        },
+        {
+          "label": "Robert Williams",
+          "chosen": true
+        }
+      ]
+    },
+    {
+      "scene": "goodbye",
+      "say": "My *tight end*.",
+      "label": "Sold in October",
+      "mood": "shocked"
+    },
+    {
+      "scene": "broke",
+      "say": "Also, we lost *three million dollars*.",
+      "label": "-$3.08M"
+    },
+    {
+      "scene": "talk",
+      "say": "The owner says one more like this and I'm *fired*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "player",
+      "say": "Maybe *Dallas* is hiring.",
+      "label": "They like my guys"
+    }
+  ],
+  "events": [
+    {
+      "type": "plan",
+      "headline": "Spend cash instead of draft picks",
+      "why": "I had only three high picks, but almost $20 million of room below the minimum payroll. Last year, a back signed this way brought a first-round pick.",
+      "importance": 9
+    },
+    {
+      "type": "signing",
+      "headline": "Sign six free agents in preseason",
+      "why": "Jimmy Smith, Robert Williams, Jerris McPhail, Tim Denton, Corey Widmer and Scott Otis joined. Long deals keep most of them easy to sell.",
+      "importance": 8
+    },
+    {
+      "type": "signing",
+      "headline": "Get refused by another star back",
+      "why": "Running back al-Jabbar was rated 79 with 99 potential. He would not sign with us.",
+      "importance": 6,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade a 2000 first for Sean Jones",
+      "why": "New England's 35-year-old lineman was rated 72. He took the team rating from 4 to 17 and became our best player.",
+      "importance": 8
+    },
+    {
+      "type": "trade",
+      "headline": "Swap Jason Sehorn for three linemen",
+      "why": "Miami sent Zefross Moss, Ray Childress and Antone Davis. The rating went from 17 to 25.",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "headline": "Pick Steve Beuerlein at quarterback",
+      "why": "He was rated 54 and cost only backup lineman Travis Hall. Nobody better was affordable.",
+      "importance": 7,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.588,
+          0.624,
+          0.026
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Sell Robert Williams to Dallas",
+      "why": "We were 3 and 5 at the deadline. Dallas gave a first-round pick and more for a tight end I had signed for cash.",
+      "importance": 9,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.494,
+          0.54,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Cash in three more summer signings",
+      "why": "Otis, McPhail and Denton each brought a 1997 second-round pick. I kept all three for next year.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Spend the Dallas first on two linemen",
+      "why": "Ray Donaldson and Doug Widell moved the rating from 32 to 41, the largest jump I could find.",
+      "importance": 7
+    },
+    {
+      "type": "game",
+      "headline": "Beat Denver 29 to 26 in overtime",
+      "why": "It was our last game of the season and got us to 8 and 8.",
+      "importance": 7,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            29
+          ],
+          [
+            "Denver Broncos",
+            26
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Miss the playoffs on a tiebreaker",
+      "why": "Kansas City also finished 8 and 8 and took the last spot. The Chiefs then won two playoff games.",
+      "importance": 10,
+      "media": {
+        "file": "playoff-bracket.png",
+        "focus": [
+          0.742,
+          0.483,
+          0.102,
+          0.042
+        ]
+      },
+      "mood": "sad"
+    },
+    {
+      "type": "standings",
+      "headline": "Watch Robert Williams win Super Bowl MVP",
+      "why": "Dallas beat Buffalo 28 to 21. It is the second year in a row that a Dallas player I missed out on or sold has won it.",
+      "importance": 9,
+      "mood": "shocked"
+    },
+    {
+      "type": "standings",
+      "headline": "Get a warning from the owner",
+      "why": "We lost $3.08 million. The owner said another season like that and I'm fired.",
+      "importance": 10,
+      "mood": "worried"
+    }
+  ]
+}
