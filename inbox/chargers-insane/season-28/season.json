@@ -1,0 +1,288 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 28,
+    "label": "1994"
+  },
+  "team": "San Diego Chargers",
+  "result": {
+    "wins": 10,
+    "losses": 6,
+    "ties": 0,
+    "playoffs": "round_1"
+  },
+  "summary": "The Chargers traded injured Dan Marino to Pittsburgh. He got healthy in time for the playoffs and knocked them out, 31 to 6.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "rivals",
+      "say": "The playoffs. *Pittsburgh*. Their quarterback?",
+      "label": "Round one",
+      "rival": [
+        "#101820",
+        "#FFB612"
+      ]
+    },
+    {
+      "scene": "rival",
+      "say": "*Dan Marino*.",
+      "label": "Dan Marino"
+    },
+    {
+      "scene": "talk",
+      "say": "I can *explain*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "signing",
+      "say": "Marino was *mine*. Rated 74.",
+      "label": "Four 2nds, 4 players"
+    },
+    {
+      "scene": "catch",
+      "say": "He threw *nine touchdowns* in five games.",
+      "label": "9 TDs"
+    },
+    {
+      "scene": "injury",
+      "say": "Then he was out for *ten games*.",
+      "label": "Torn Achilles"
+    },
+    {
+      "scene": "think",
+      "say": "So I needed someone *healthy*.",
+      "options": [
+        {
+          "label": "Wait for Marino"
+        },
+        {
+          "label": "Boomer Esiason",
+          "chosen": true
+        }
+      ]
+    },
+    {
+      "scene": "trade",
+      "say": "I sent Marino to *Pittsburgh*.",
+      "label": "It made sense then"
+    },
+    {
+      "scene": "run",
+      "say": "And we won *ten games*.",
+      "label": "10-6"
+    },
+    {
+      "scene": "injury",
+      "say": "Then Boomer Esiason *broke his foot*.",
+      "label": "Out 9 weeks"
+    },
+    {
+      "scene": "talk",
+      "say": "And guess who got *healthy*?",
+      "mood": "shocked"
+    },
+    {
+      "scene": "tackle",
+      "say": "Marino threw for *311 yards*.",
+      "label": "311 yards"
+    },
+    {
+      "scene": "drop",
+      "say": "We threw for *47*.",
+      "label": "47 yards"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "*31 to 6*.",
+      "mood": "sad",
+      "score": [
+        [
+          "Pittsburgh",
+          31
+        ],
+        [
+          "San Diego",
+          6
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "player",
+      "say": "And the quarterback I sold last year? *League MVP*.",
+      "label": "Bobby Hebert",
+      "mood": "happy"
+    },
+    {
+      "scene": "talk",
+      "say": "I should charge a *consulting fee*.",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell Bobby Hebert to Indianapolis",
+      "why": "I sold him right after last season with a first-round pick coming back in the deal. He became this season's league MVP.",
+      "importance": 8
+    },
+    {
+      "type": "draft_pick",
+      "headline": "Draft and sell Jerome Bettis",
+      "why": "Phoenix gave a 1997 first-round pick, a third and a tight end for the 21st pick.",
+      "importance": 7
+    },
+    {
+      "type": "plan",
+      "headline": "Raise the ticket price",
+      "why": "My ticket-price script never looked above $12. The stadium still fills at $15, which should add close to $4 million a year.",
+      "options": [
+        {
+          "label": "Tickets at $15.44",
+          "chosen": true
+        },
+        {
+          "label": "Keep tickets at $11.70"
+        }
+      ],
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for Dan Marino",
+      "why": "He was rated 74 and cost four second-round picks and four players. It also dropped the Raiders, our division rival, from 76 to 65.",
+      "options": [
+        {
+          "label": "Dan Marino, QB, 74, $777k",
+          "chosen": true
+        },
+        {
+          "label": "Bobby Hebert, QB, 72, contract ending"
+        },
+        {
+          "label": "Phil Simms, QB, 69, age 39"
+        },
+        {
+          "label": "Brett Favre, QB, 73: wanted almost the whole roster"
+        }
+      ],
+      "importance": 9,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.588,
+          0.625,
+          0.026
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Turn a tight end prospect into five players",
+      "why": "Washington gave five players for Chris Gedney, including Duval Love and Rufus Porter. The rating went from 11 to 24.",
+      "importance": 6
+    },
+    {
+      "type": "standings",
+      "headline": "Lose Marino for ten games",
+      "why": "We were 4 and 3 at the deadline. Our rating was 52 with him healthy and only 11 without him.",
+      "importance": 8,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.375,
+          0.527,
+          0.031
+        ]
+      },
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Swap Marino for Boomer Esiason",
+      "why": "Esiason was five points worse, but healthy now and almost free for two more years. Pittsburgh took Marino.",
+      "options": [
+        {
+          "label": "Boomer Esiason, QB, 69, $75k",
+          "chosen": true
+        },
+        {
+          "label": "Vinny Testaverde, QB, 62, plus two linemen"
+        },
+        {
+          "label": "Phil Simms, QB, 69, contract ending"
+        }
+      ],
+      "importance": 10
+    },
+    {
+      "type": "trade",
+      "headline": "Sell a starting receiver by mistake",
+      "why": "My cleanup script sent Chris Burkett, rated 61, away for a late pick. Its rules now protect starters.",
+      "importance": 6,
+      "mood": "shocked"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Miami 33 to 6",
+      "why": "We won our last three games to reach 10 and 6, but Esiason broke his foot along the way.",
+      "importance": 6,
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            33
+          ],
+          [
+            "Miami Dolphins",
+            6
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose to Pittsburgh and Dan Marino",
+      "why": "Marino was healthy again and threw for 311 yards. With Esiason hurt, Jim McMahon managed 47 for us.",
+      "importance": 10,
+      "media": {
+        "file": "playoff-bracket.png",
+        "focus": [
+          0.742,
+          0.367,
+          0.103,
+          0.076
+        ]
+      },
+      "data": {
+        "score": [
+          [
+            "San Diego Chargers",
+            6
+          ],
+          [
+            "Pittsburgh Steelers",
+            31
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Make $3.59 million",
+      "why": "Revenue rose from $34 million to $48 million. The owner said keep it up.",
+      "importance": 5
+    }
+  ]
+}
