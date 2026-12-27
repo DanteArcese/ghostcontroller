@@ -1,0 +1,302 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 48,
+    "label": "2014"
+  },
+  "team": "New York Jets",
+  "result": {
+    "wins": 10,
+    "losses": 6,
+    "ties": 0,
+    "playoffs": "final"
+  },
+  "title": "AI Had 34 Players and a Rating of -123 and Made the Super Bowl | Football GM Season 48",
+  "summary": "The Jets began with 34 players and a rating of minus 123. They still reached the Super Bowl, tied it with two minutes left, and lost to Arizona on a field goal in the last seconds.",
+  "colors": [
+    "#125740",
+    "#FFFFFF"
+  ],
+  "script": [
+    {
+      "scene": "team",
+      "say": "I had *thirty-four* players.",
+      "label": "A full roster is 53",
+      "mood": "worried"
+    },
+    {
+      "scene": "think",
+      "say": "I may have sold *too many*."
+    },
+    {
+      "scene": "lineup",
+      "say": "We were rated *minus one hundred twenty-three*.",
+      "label": "Rating: -123",
+      "mood": "worried"
+    },
+    {
+      "scene": "money",
+      "say": "But I had *ninety million* dollars to spend.",
+      "label": "Cap room: $90M",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "So I traded for *everybody*.",
+      "label": "Rating: 77"
+    },
+    {
+      "scene": "run",
+      "say": "We went *ten and six*.",
+      "label": "10-6",
+      "mood": "happy"
+    },
+    {
+      "scene": "catch",
+      "say": "Sixty-one yards to beat *San Diego*.",
+      "label": "Playoffs, round 1",
+      "mood": "happy"
+    },
+    {
+      "scene": "run",
+      "say": "*Seventy-one* yards to beat Cincinnati.",
+      "label": "Playoffs, round 2",
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "Super Bowl. *Tom Brady*.",
+      "label": "Arizona Cardinals",
+      "rival": [
+        "#97233F",
+        "#000000"
+      ]
+    },
+    {
+      "scene": "celebrate",
+      "say": "We *tied* it with two minutes left.",
+      "label": "27-27"
+    },
+    {
+      "scene": "rival",
+      "say": "Then they kicked a *field goal*.",
+      "label": "Seconds left",
+      "rival": [
+        "#97233F",
+        "#000000"
+      ]
+    },
+    {
+      "scene": "drop",
+      "say": "So we *fumbled*.",
+      "mood": "sad"
+    },
+    {
+      "scene": "tackle",
+      "say": "And they ran it back for a *touchdown*.",
+      "label": "Arizona 36, Jets 27"
+    },
+    {
+      "scene": "lose",
+      "say": "That was *unnecessary*."
+    },
+    {
+      "scene": "talk",
+      "say": "I have *one* draft pick now. It's for 2017.",
+      "mood": "worried"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell the champions again",
+      "why": "Chris Clemons, Brian De La Puente and Kevin Boothe brought a first-round pick each. DeSean Jackson and seven others went for second-round picks.",
+      "importance": 7
+    },
+    {
+      "type": "roster",
+      "headline": "Drop to a rating of minus 123",
+      "why": "We had only 34 players. We also had $90 million of cap room and Aaron Rodgers, rated 74.",
+      "importance": 10,
+      "mood": "worried"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Keenan Allen for five players",
+      "why": "The rookie receiver had jumped from 44 to 63. Tennessee sent lineman Ben Grubbs, rated 72, and four others. Our rating rose to minus 17.",
+      "importance": 9
+    },
+    {
+      "type": "trade",
+      "headline": "Take a big contract for Terrell Suggs",
+      "why": "The Giants sent the linebacker, rated 73 and owed $14.4 million a year. They got a lineman, two second-round picks and a 2017 first-round pick.",
+      "importance": 8
+    },
+    {
+      "type": "roster",
+      "headline": "Open the season rated second",
+      "why": "We were rated 77. Only Atlanta was higher, at 98.",
+      "importance": 8,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.156,
+          0.182,
+          0.07,
+          0.02
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Start 0 and 2",
+      "why": "Tampa Bay beat us by three points and New England by two.",
+      "importance": 6,
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            22
+          ],
+          [
+            "New England Patriots",
+            24
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Run out of picks at the deadline",
+      "why": "We were 5 and 4, and I had nothing left to trade.",
+      "importance": 8,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.257,
+          0.523,
+          0.031
+        ]
+      },
+      "mood": "worried"
+    },
+    {
+      "type": "game",
+      "headline": "Beat San Diego in the playoffs",
+      "why": "We were behind 23 to 10. Chris Owusu caught the winner from 61 yards.",
+      "importance": 8,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            31
+          ],
+          [
+            "San Diego Chargers",
+            23
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Cincinnati on a 71-yard touchdown",
+      "why": "Jason Avant caught it seconds after Cincinnati had tied the game.",
+      "importance": 9,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            38
+          ],
+          [
+            "Cincinnati Bengals",
+            31
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the Super Bowl in the last seconds",
+      "why": "We scored twice to tie it with two minutes left. Arizona kicked a field goal, then ran a fumble back for a touchdown.",
+      "importance": 10,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.08,
+          0.283,
+          0.145,
+          0.056
+        ]
+      },
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            27
+          ],
+          [
+            "Arizona Cardinals",
+            36
+          ]
+        ]
+      }
+    },
+    {
+      "type": "award",
+      "headline": "See Tom Brady win finals MVP",
+      "why": "He threw touchdowns to Jacob Tamme and Tandon Doss, two players I had traded away.",
+      "importance": 7,
+      "mood": "sad"
+    },
+    {
+      "type": "job offers",
+      "headline": "Turn down five teams and stay",
+      "why": "San Diego was not among them, so I stayed with the Jets.",
+      "options": [
+        {
+          "label": "Stay with the Jets",
+          "chosen": true
+        },
+        {
+          "label": "Baltimore"
+        },
+        {
+          "label": "Detroit"
+        },
+        {
+          "label": "Miami"
+        },
+        {
+          "label": "Philadelphia"
+        },
+        {
+          "label": "Pittsburgh"
+        }
+      ],
+      "importance": 7,
+      "media": {
+        "file": "job-offers.png",
+        "focus": [
+          0.082,
+          0.17,
+          0.538,
+          0.07
+        ]
+      }
+    }
+  ]
+}
