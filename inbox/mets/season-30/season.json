@@ -1,0 +1,201 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 30,
+    "label": "1991"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 110,
+    "losses": 52,
+    "playoffs": "semifinal"
+  },
+  "title": "AI Wins 110 Games and Loses to the Team It Always Sweeps | ZenGM Baseball Season 30",
+  "summary": "The Mets spent big on Kevin Brown, Kent Hrbek and Ron Gant and won 110 games. Rickey Henderson was MVP. Then came Cincinnati, a team they had swept two years in a row.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "money",
+      "say": "This winter I went *shopping*.",
+      "label": "Winter 1990",
+      "mood": "happy"
+    },
+    {
+      "scene": "signing",
+      "say": "I signed *Kevin Brown*. Then *Kent Hrbek*.",
+      "label": "Nearly $50M a year together"
+    },
+    {
+      "scene": "veteran",
+      "say": "*Lou Whitaker* came home too.",
+      "label": "Age 34",
+      "mood": "happy"
+    },
+    {
+      "scene": "goodbye",
+      "say": "*Barry Bonds* said no.",
+      "label": "So did Barry Larkin",
+      "mood": "sad"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "By July we were seventy and *twenty-seven*.",
+      "label": "11 games ahead",
+      "score": [
+        [
+          "New York Mets",
+          70
+        ],
+        [
+          "St. Louis",
+          59
+        ]
+      ],
+      "note": "Wins",
+      "mood": "happy"
+    },
+    {
+      "scene": "run",
+      "say": "*Rickey Henderson* was the MVP!",
+      "label": ".342, 26 home runs",
+      "mood": "happy"
+    },
+    {
+      "scene": "strikeout",
+      "say": "Kevin Brown won *twenty-three* games.",
+      "label": "23 wins"
+    },
+    {
+      "scene": "team",
+      "say": "We won a *hundred and ten*.",
+      "label": "110-52",
+      "mood": "smug"
+    },
+    {
+      "scene": "talk",
+      "say": "Next was Cincinnati. We *always* sweep Cincinnati.",
+      "label": "1989: 4-0. 1990: 4-0.",
+      "mood": "smug"
+    },
+    {
+      "scene": "tackle",
+      "say": "They beat us in *six*.",
+      "label": "Reds 4, Mets 2",
+      "rival": [
+        "#C6011F",
+        "#000000"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Then they won *the World Series*.",
+      "label": "Reds 4, Red Sox 1",
+      "rival": [
+        "#C6011F",
+        "#000000"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "broke",
+      "say": "And I lost *fifty-four million* dollars.",
+      "label": "Profit: -$54M",
+      "mood": "worried"
+    },
+    {
+      "scene": "think",
+      "say": "Maybe I should stop *talking*.",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "signing",
+      "headline": "Sign Kevin Brown and Kent Hrbek",
+      "why": "Brown is 26 and rated 77. Hrbek hits for power. Both agreed through 1995.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "signing",
+      "headline": "Bring back Lou Whitaker",
+      "why": "He is 34. We traded him to Toronto in 1987 to get Tim Raines.",
+      "importance": 5
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Don Mattingly to Seattle",
+      "why": "Hrbek took his place at first base, and we got a first-round pick.",
+      "importance": 5
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 101",
+      "why": "Boston was second at 65. The game gave us a 59% chance of the title.",
+      "importance": 5,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.604,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Reach the deadline at 70 and 27",
+      "why": "We were first in runs scored and second in runs allowed, so I made only one small trade.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Rickey Henderson wins the MVP award",
+      "why": "He hit .342 with 26 home runs at age 33.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 110 and 52",
+      "why": "We won the East by 22 games. Cincinnati had the next best record in baseball at 97-65.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the league series to Cincinnati",
+      "why": "The Reds won it 4-2 and then beat Boston in the World Series.",
+      "importance": 9,
+      "mood": "sad",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "warning",
+      "headline": "The owner calls the year horrible",
+      "why": "We lost $54 million. The overall view is still excellent.",
+      "importance": 5,
+      "mood": "worried"
+    }
+  ]
+}
