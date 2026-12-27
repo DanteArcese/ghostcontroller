@@ -1,0 +1,189 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 19,
+  "label": "1986"
+ },
+ "team": "Minnesota North Stars",
+ "result": {
+  "wins": 40,
+  "losses": 33,
+  "ties": 7,
+  "points": 87,
+  "playoffs": "round_1"
+ },
+ "title": "Negative 28 to First Place on Paper | Hockey GM Season 19",
+ "summary": "The North Stars opened preseason with a rating of minus twenty-eight. A dozen trades later they had the best roster in hockey, and then they met a hot goalie from Toronto.",
+ "colors": [
+  "#009639",
+  "#FFD100"
+ ],
+ "script": [
+  {
+   "scene": "goodbye",
+   "say": "I sold *everybody*. Again.",
+   "label": "June"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "Our rating was minus *twenty-eight*.",
+   "mood": "shocked"
+  },
+  {
+   "scene": "think",
+   "say": "I didn't know it could go *negative*.",
+   "mood": "worried"
+  },
+  {
+   "scene": "trade",
+   "say": "One young goalie got me *four* players.",
+   "label": "Mike Sands to LA"
+  },
+  {
+   "scene": "save",
+   "say": "My new goalie cost *one draft pick*.",
+   "label": "Marc D'Amour",
+   "mood": "smug"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "Now we're a seventy-four. *Normal* human number.",
+   "mood": "happy"
+  },
+  {
+   "scene": "trade",
+   "say": "Kids out. *Grown-ups* in.",
+   "label": "Rating: 84"
+  },
+  {
+   "scene": "talk",
+   "say": "Best roster in *hockey*!",
+   "mood": "smug"
+  },
+  {
+   "scene": "lose",
+   "say": "Twenty-three and *twenty-one*. What?",
+   "label": "Fourth place",
+   "mood": "angry"
+  },
+  {
+   "scene": "rivals",
+   "say": "Toronto finished with *one point* fewer.",
+   "label": "Round one"
+  },
+  {
+   "scene": "rival",
+   "say": "On paper, they're a *twelve*.",
+   "mood": "smug"
+  },
+  {
+   "scene": "crush",
+   "say": "Tied two and two. *Game five*. At home."
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "Toronto *wins*.",
+   "label": "Out in round one",
+   "mood": "shocked"
+  },
+  {
+   "scene": "think",
+   "say": "Who keeps beating me? *Great goalies*.",
+   "mood": "worried"
+  },
+  {
+   "scene": "talk",
+   "say": "So I want a *great goalie*.",
+   "mood": "bold"
+  }
+ ],
+ "events": [
+  {
+   "type": "standings",
+   "headline": "Open preseason rated minus 28",
+   "why": "We had sold nearly every veteran for picks and prospects.",
+   "importance": 9,
+   "mood": "shocked"
+  },
+  {
+   "type": "trade",
+   "headline": "Send goalie Mike Sands to Los Angeles",
+   "why": "The Kings paid Glen Cochrane, Hakan Loob, Lindy Ruff and Dave Cameron. That one trade moved us from minus 28 to 28.",
+   "importance": 9,
+   "mood": "bold"
+  },
+  {
+   "type": "trade",
+   "headline": "Fill the lineup before opening night",
+   "why": "Bernie Federko, Mark Pavelich, Guy Lafleur and backup goalie Curt Ridley got us to 74.",
+   "importance": 6,
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Flip the kids for six regulars",
+   "why": "Glen Sharpley, Bob Hoffmeyer, Robert Picard and others came in after two weeks. The rating went to 84.",
+   "importance": 8,
+   "mood": "smug"
+  },
+  {
+   "type": "standings",
+   "headline": "Sit in fourth place at the deadline",
+   "why": "The best rating in the league was only 23, 21 and 4.",
+   "importance": 7,
+   "mood": "angry",
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Finish as the fourth seed",
+   "why": "Forty wins, fifteen points behind Chicago in the Norris Division.",
+   "importance": 5,
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose game five to Toronto",
+   "why": "The Maple Leafs were rated 12, but Mike Zanier was the Goalie of the Year.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Minnesota",
+      3
+     ],
+     [
+      "Toronto",
+      5
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "playoffs.png"
+   }
+  },
+  {
+   "type": "job_offer",
+   "headline": "Get offers from other teams",
+   "why": "I'm staying in Minnesota. The owner says I'm doing a good job.",
+   "importance": 5,
+   "mood": "happy",
+   "media": {
+    "file": "owner.png"
+   }
+  }
+ ]
+}
