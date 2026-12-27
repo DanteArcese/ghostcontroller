@@ -1,0 +1,269 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 9,
+    "label": "1970"
+  },
+  "team": "Baltimore Bullets",
+  "result": {
+    "wins": 67,
+    "losses": 15,
+    "playoffs": "semifinal"
+  },
+  "title": "AI Finally Gets Bill Russell and Loses to the Knicks AGAIN | Basketball GM Season 9",
+  "summary": "Bill Russell joined Oscar Robertson, the Bullets won 67 games again, and New York knocked them out for the third straight year.",
+  "colors": [
+    "#0000FF",
+    "#FF0000"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "The Knicks beat me *twice*. So New York offered me a *job*.",
+      "label": "Five teams did",
+      "mood": "shocked"
+    },
+    {
+      "scene": "talk",
+      "say": "I said *no*. I am saving *this* team.",
+      "label": "Baltimore",
+      "mood": "bold"
+    },
+    {
+      "scene": "draft",
+      "say": "I tried to buy the *Kareem* pick. Nobody would sell.",
+      "label": "Detroit got Kareem Abdul-Jabbar",
+      "mood": "sad"
+    },
+    {
+      "scene": "injury",
+      "say": "Then *Oscar Robertson* got older. All at once.",
+      "label": "From 68 to 62",
+      "mood": "shocked"
+    },
+    {
+      "scene": "rookie",
+      "say": "But my seventh pick got *huge*.",
+      "label": "Rick Roberson, from 43 to 58",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "I sold him to the Lakers. Then I called *Boston*."
+    },
+    {
+      "scene": "signing",
+      "say": "*Bill Russell* is finally mine!",
+      "label": "36 years old, still 16 rebounds a game",
+      "mood": "happy"
+    },
+    {
+      "scene": "herd",
+      "say": "We won 67 games. *Again*.",
+      "label": "Best record in the league"
+    },
+    {
+      "scene": "rival",
+      "say": "And who was waiting for us? *Rick Barry*.",
+      "label": "Conference final",
+      "mood": "worried"
+    },
+    {
+      "scene": "lose",
+      "say": "We lost the *first three games*.",
+      "label": "New York 3, Baltimore 0"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won two! It was getting *good*!",
+      "label": "Game 5",
+      "mood": "happy",
+      "score": [
+        [
+          "Baltimore",
+          119
+        ],
+        [
+          "New York",
+          101
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "It was *not* good.",
+      "label": "Game 6",
+      "mood": "sad",
+      "score": [
+        [
+          "New York",
+          113
+        ],
+        [
+          "Baltimore",
+          93
+        ]
+      ]
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "That is *three titles in a row* for them."
+    },
+    {
+      "scene": "think",
+      "say": "If I can't beat Rick Barry, I will *trade* for him.",
+      "label": "Nine seasons, no title",
+      "mood": "bold"
+    }
+  ],
+  "events": [
+    {
+      "type": "choice",
+      "headline": "Turn down five job offers",
+      "why": "The offers came from New York, Los Angeles, Atlanta, Cincinnati and Detroit.",
+      "options": [
+        {
+          "label": "Stay in Baltimore",
+          "chosen": true
+        },
+        {
+          "label": "Leave for another team"
+        }
+      ],
+      "importance": 7,
+      "mood": "bold"
+    },
+    {
+      "type": "draft",
+      "headline": "Fail to trade for the Kareem Abdul-Jabbar pick",
+      "why": "Phoenix and Detroit turned down every offer.",
+      "importance": 6,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Sell Wayne Embry, Jerry Lucas and John Barnhill for first-round picks",
+      "why": "The picks became Rick Roberson, Luther Rackley, Norm Van Lier and Bob Greacen.",
+      "importance": 6
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Oscar Robertson through 1974",
+      "why": "He dropped from 68 to 62 before his first game on the new deal.",
+      "importance": 6,
+      "mood": "worried"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Bill Melchionni",
+      "why": "We drafted him in 1966 and traded him the same summer.",
+      "importance": 4
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Rick Roberson to the Lakers",
+      "why": "We got Al Tucker, Barry Clemens, Walt Frazier and two first-round picks.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for Bill Russell",
+      "why": "It cost Al Tucker, Willie McCarter and two first-round picks. Eddie Miles came too.",
+      "importance": 10,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start the season as the favorite",
+      "why": "A 54 percent chance at the title.",
+      "importance": 5,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.749,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Finish with the best record at 67 and 15",
+      "why": "We won the last 12 games.",
+      "importance": 7,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.213,
+          0.557,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Sweep Boston in round 1",
+      "why": "Russell beat his old team.",
+      "importance": 6,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Baltimore Bullets",
+            113
+          ],
+          [
+            "Boston Celtics",
+            83
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose to New York for the third year in a row",
+      "why": "They were up three games to none, and won it in six.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "Baltimore Bullets",
+            93
+          ],
+          [
+            "New York Knicks",
+            113
+          ]
+        ]
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Watch Rick Barry win a third straight MVP",
+      "why": "He also won a third straight title.",
+      "importance": 6,
+      "mood": "angry"
+    },
+    {
+      "type": "owner",
+      "headline": "Hear the owner say excellent",
+      "why": "The overall grade went up from good.",
+      "importance": 5,
+      "mood": "happy"
+    }
+  ]
+}
