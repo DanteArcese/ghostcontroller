@@ -1,0 +1,204 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 39,
+  "label": "2006"
+ },
+ "team": "Nashville Predators",
+ "result": {
+  "wins": 39,
+  "losses": 28,
+  "ties": 0,
+  "otl": 15,
+  "points": 93,
+  "playoffs": "round_2"
+ },
+ "title": "My Best Draft Class Got Worse in One Summer | Hockey GM Season 39",
+ "summary": "Nashville sold everyone for the 2005 draft, the rookies fell apart by fall, and the team opened in last place.",
+ "colors": [
+  "#041E42",
+  "#FFB81C"
+ ],
+ "script": [
+  {
+   "scene": "draft",
+   "say": "Crosby. Ovechkin. What a *draft class*!",
+   "label": "Summer 2005",
+   "mood": "happy"
+  },
+  {
+   "scene": "trade",
+   "say": "So I sold my whole team for *draft picks*.",
+   "label": "The team that made the final",
+   "mood": "smug"
+  },
+  {
+   "scene": "think",
+   "say": "Crosby and Ovechkin went *before* my turn.",
+   "label": "First pick: number 17",
+   "mood": "sad"
+  },
+  {
+   "scene": "rookie",
+   "say": "But I got a goalie rated *sixty-two*! Nolan Schaefer.",
+   "label": "Nolan Schaefer",
+   "mood": "happy"
+  },
+  {
+   "scene": "injury",
+   "say": "By fall, he was *fifty-six*. Almost everyone got worse!",
+   "label": "Nolan Schaefer: 62 to 56",
+   "mood": "shocked"
+  },
+  {
+   "scene": "money",
+   "say": "And there's a brand new *salary cap*.",
+   "label": "Cap: $105 million",
+   "mood": "worried"
+  },
+  {
+   "scene": "lose",
+   "say": "We started three and eight. *Last place*!",
+   "label": "3-8-3",
+   "mood": "sad"
+  },
+  {
+   "scene": "trade",
+   "say": "So I traded. And *traded*. And traded.",
+   "label": "Gratton, Somik, Cajanek",
+   "mood": "bold"
+  },
+  {
+   "scene": "run",
+   "say": "From last place to the *playoffs*!",
+   "label": "39-28-15",
+   "mood": "happy"
+  },
+  {
+   "scene": "lose",
+   "say": "Los Angeles beat us four-nothing. Then *seven to three*.",
+   "label": "Down 2-0",
+   "mood": "worried"
+  },
+  {
+   "scene": "win",
+   "say": "Then we won *four in a row*!",
+   "label": "Nashville wins 4-2",
+   "mood": "happy"
+  },
+  {
+   "scene": "rival",
+   "say": "Vancouver took us to *game seven*.",
+   "label": "Round two",
+   "mood": "worried"
+  },
+  {
+   "scene": "lose",
+   "say": "Five to nothing. *Ouch*.",
+   "label": "Vancouver wins 4-3",
+   "mood": "sad"
+  },
+  {
+   "scene": "flag",
+   "say": "No job offers either. Dallas? *Hello*?",
+   "label": "Still waiting",
+   "mood": "bold"
+  }
+ ],
+ "events": [
+  {
+   "type": "plan",
+   "headline": "Sell the team for the 2005 draft",
+   "why": "The regulars from last year's final became six picks in the first two rounds. The first one was number 17, long after Sidney Crosby and Alex Ovechkin were gone.",
+   "importance": 7,
+   "mood": "smug"
+  },
+  {
+   "type": "draft_pick",
+   "headline": "Draft three goalies and Mike Richards",
+   "why": "Nolan Schaefer was rated 62, Mike Morrison 60 and Jordan Sigalet 57. By preseason Schaefer and Morrison were both 56, and Richards had dropped from 51 to 47.",
+   "importance": 8,
+   "mood": "shocked"
+  },
+  {
+   "type": "standings",
+   "headline": "Open 3-8-3, last in the West",
+   "why": "The first season with a $105 million salary cap and with shootouts instead of ties.",
+   "importance": 7,
+   "mood": "sad",
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Rebuild the roster in one day",
+   "why": "Keith Aucoin and two spare players became Chris Gratton, Marco Sturm and Duvie Westcott. Six young free agents and draft picks became Radovan Somik, Petr Cajanek, Andrei Zyuzin and others. The rating went from 47 to 60.",
+   "importance": 8,
+   "mood": "bold",
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Climb from last to fifth",
+   "why": "39-28-15. After the 3-8-3 start the team went 36-20-12.",
+   "importance": 7,
+   "mood": "happy",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Come back to beat Los Angeles",
+   "why": "Nashville lost the first two games 4-0 and 7-3, then won four straight.",
+   "importance": 8,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      2
+     ],
+     [
+      "Los Angeles",
+      1
+     ]
+    ]
+   },
+   "mood": "happy",
+   "media": {
+    "file": "playoffs-r1.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose game seven to Vancouver",
+   "why": "Nashville won game five 7-1 and led the series 3-2, but Vancouver won the last two games.",
+   "importance": 9,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      0
+     ],
+     [
+      "Vancouver",
+      5
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "playoffs-r2.png"
+   }
+  }
+ ]
+}
