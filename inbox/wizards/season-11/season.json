@@ -1,0 +1,275 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 11,
+    "label": "1972"
+  },
+  "team": "Baltimore Bullets",
+  "result": {
+    "wins": 62,
+    "losses": 20,
+    "playoffs": "round_1"
+  },
+  "title": "AI Is the Defending Champion. It Lasts Six Games | Basketball GM Season 11",
+  "summary": "The defending champions traded nine draft picks for starters, won 62 games, then blew a 2-0 lead against Boston in round 1.",
+  "colors": [
+    "#0000FF",
+    "#FF0000"
+  ],
+  "script": [
+    {
+      "scene": "trophy",
+      "say": "We are the *champions*! So I traded everybody.",
+      "label": "Every summer",
+      "mood": "smug"
+    },
+    {
+      "scene": "draft",
+      "say": "I had *nine* first-round picks.",
+      "label": "In one draft",
+      "mood": "happy"
+    },
+    {
+      "scene": "rookie",
+      "say": "One of them was *Jackie Dinkins*. Rated 36.",
+      "label": "Pick 13",
+      "mood": "smug"
+    },
+    {
+      "scene": "practice",
+      "say": "Two months later he was a *46*."
+    },
+    {
+      "scene": "trade",
+      "say": "And Houston gave me *Jerry Lucas* for him.",
+      "label": "Rated 60",
+      "mood": "shocked"
+    },
+    {
+      "scene": "team",
+      "say": "I had just traded Lucas away. In *June*.",
+      "label": "He was gone for one summer",
+      "mood": "smug"
+    },
+    {
+      "scene": "herd",
+      "say": "We won *62 games*. Everything was fine.",
+      "label": "One game behind Philadelphia",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We beat Boston by *27* in the playoffs.",
+      "label": "Round 1, game 2",
+      "mood": "happy",
+      "score": [
+        [
+          "Baltimore",
+          128
+        ],
+        [
+          "Boston",
+          101
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Up two games to *none*.",
+      "label": "Round 1",
+      "mood": "smug",
+      "score": [
+        [
+          "Baltimore",
+          2
+        ],
+        [
+          "Boston",
+          0
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Then we lost by *one*.",
+      "label": "Game 3",
+      "mood": "worried",
+      "score": [
+        [
+          "Boston",
+          103
+        ],
+        [
+          "Baltimore",
+          102
+        ]
+      ]
+    },
+    {
+      "scene": "drop",
+      "say": "And then we lost *three more*.",
+      "label": "79 points in game 5",
+      "mood": "shocked"
+    },
+    {
+      "scene": "lose",
+      "say": "Out in *round one*.",
+      "label": "Boston won it 4-2"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "*Philadelphia* won it all."
+    },
+    {
+      "scene": "think",
+      "say": "Fine. *Everybody* gets traded again.",
+      "label": "One title in eleven seasons",
+      "mood": "bold"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade the champions for nine first-round picks",
+      "why": "Lucas, Walker, Miles, Bellamy, Bradds and Marin all left.",
+      "importance": 9,
+      "mood": "bold"
+    },
+    {
+      "type": "draft",
+      "headline": "Draft Austin Carr, Randy Smith and seven more first-rounders",
+      "why": "Carr went fifth.",
+      "importance": 7
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Wayne Embry again at 35",
+      "why": "He dropped from 56 to 47 before the season. I should have let him go.",
+      "importance": 4,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Jackie Dinkins for Jerry Lucas",
+      "why": "Dinkins was a 46 with room to grow. Lucas was a 60 right now.",
+      "importance": 9,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Turn rookies into Bob Rule, Lou Hudson, Jo Jo White and Jack Marin",
+      "why": "Three teams wanted younger players.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Start as the favorite",
+      "why": "A 37 percent chance at the title.",
+      "importance": 5,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.745,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Take Chet Walker and Gary Bradds from Boston",
+      "why": "It cost Rick Adelman. Then Boston beat us anyway.",
+      "importance": 7
+    },
+    {
+      "type": "standings",
+      "headline": "Win 62 games",
+      "why": "One game behind Philadelphia.",
+      "importance": 6,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.244,
+          0.553,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Go up two games to none on Boston",
+      "why": "We won game two by 27.",
+      "importance": 6,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Baltimore Bullets",
+            128
+          ],
+          [
+            "Boston Celtics",
+            101
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose game three by one point",
+      "why": "It was the first of four straight losses.",
+      "importance": 9,
+      "mood": "shocked",
+      "data": {
+        "score": [
+          [
+            "Baltimore Bullets",
+            102
+          ],
+          [
+            "Boston Celtics",
+            103
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Get knocked out in round 1",
+      "why": "The title defense was over in six games.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "Baltimore Bullets",
+            93
+          ],
+          [
+            "Boston Celtics",
+            104
+          ]
+        ]
+      }
+    },
+    {
+      "type": "owner",
+      "headline": "Hear the owner say good",
+      "why": "Still excellent overall.",
+      "importance": 3
+    }
+  ]
+}

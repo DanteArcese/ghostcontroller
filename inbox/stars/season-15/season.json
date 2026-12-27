@@ -1,0 +1,213 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 15,
+  "label": "1982"
+ },
+ "team": "Minnesota North Stars",
+ "result": {
+  "wins": 29,
+  "losses": 29,
+  "ties": 22,
+  "points": 80,
+  "playoffs": "final"
+ },
+ "title": "Nobody Wanted These Kids | Hockey GM Season 15",
+ "summary": "With the job at risk, the coach signed young free agents nobody wanted and swapped them for real players two weeks later. An average team then went on a run nobody saw coming.",
+ "colors": [
+  "#009639",
+  "#FFD100"
+ ],
+ "script": [
+  {
+   "scene": "warning",
+   "say": "The owner thinks I'm *bad* at this.",
+   "label": "Overall grade: Bad"
+  },
+  {
+   "scene": "broke",
+   "say": "And I had almost *nothing* to trade.",
+   "label": "Rated 30",
+   "mood": "worried"
+  },
+  {
+   "scene": "signing",
+   "say": "So I signed *kids* nobody wanted.",
+   "label": "Free agents, age 19 to 22"
+  },
+  {
+   "scene": "think",
+   "say": "Two weeks later, *everybody* wanted them.",
+   "mood": "smug"
+  },
+  {
+   "scene": "trade",
+   "say": "Five kids became *eight* real players.",
+   "label": "Rating: 47 to 60"
+  },
+  {
+   "scene": "signing",
+   "say": "Then I got Marcel Dionne. A real *star*.",
+   "label": "From Edmonton"
+  },
+  {
+   "scene": "talk",
+   "say": "I offered ten players for one goalie. *No*.",
+   "label": "Curt Ridley, Calgary",
+   "mood": "shocked"
+  },
+  {
+   "scene": "run",
+   "say": "We won as many games as we *lost*.",
+   "label": "29-29-22"
+  },
+  {
+   "scene": "goal",
+   "say": "But we got in. And beat *Boston*.",
+   "label": "Round one, 3-1"
+  },
+  {
+   "scene": "rivals",
+   "say": "Then *Toronto*. First place. Again.",
+   "mood": "worried"
+  },
+  {
+   "scene": "crush",
+   "say": "We beat them in *six*!",
+   "label": "Last year's revenge",
+   "mood": "happy"
+  },
+  {
+   "scene": "win",
+   "say": "And Edmonton in six. We're in the *final*!"
+  },
+  {
+   "scene": "lose",
+   "say": "Philadelphia won three *one-goal* games.",
+   "label": "Two in overtime",
+   "mood": "sad"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "So close. The Flyers are *champions*.",
+   "label": "Lost in six"
+  },
+  {
+   "scene": "money",
+   "say": "But the owner? *Pretty good*!",
+   "label": "$39.9 million profit",
+   "mood": "happy"
+  }
+ ],
+ "events": [
+  {
+   "type": "signing",
+   "headline": "Sign the kids nobody wanted",
+   "why": "Steve Bozek, Jim Benning, Gaetan Duchesne, Randy Turnbull and Lindy Ruff all signed as free agents. None was older than 22.",
+   "importance": 8,
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Turn five kids into eight players",
+   "why": "Two weeks into the season, five teams wanted them. Mikko Leinonen, Derek Smith, Peter Folco and Vitezslav Duris were among the players who came back.",
+   "importance": 10,
+   "mood": "smug"
+  },
+  {
+   "type": "trade",
+   "headline": "Bring in Marcel Dionne",
+   "why": "Edmonton gave up the star center for Mark Pavelich, Jim Walsh and Duris. He makes 20 million dollars a year.",
+   "importance": 8,
+   "mood": "happy"
+  },
+  {
+   "type": "standings",
+   "headline": "Finish ninth with 29 wins and 29 losses",
+   "why": "We were seventh at the deadline, then went 10, 15 and 9.",
+   "importance": 5,
+   "mood": "worried",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Knock out first-place Toronto",
+   "why": "The Leafs beat us in five games last year. This time we won in six, and the last one was 4 to 2.",
+   "importance": 9,
+   "score": {
+    "score": [
+     [
+      "Minnesota",
+      4
+     ],
+     [
+      "Toronto",
+      2
+     ]
+    ]
+   },
+   "mood": "happy"
+  },
+  {
+   "type": "game",
+   "headline": "Beat Edmonton to reach the final",
+   "why": "We lost the first two games, then won four straight.",
+   "importance": 9,
+   "score": {
+    "score": [
+     [
+      "Minnesota",
+      6
+     ],
+     [
+      "Edmonton",
+      5
+     ]
+    ]
+   },
+   "mood": "happy"
+  },
+  {
+   "type": "game",
+   "headline": "Lose the final to Philadelphia",
+   "why": "The Flyers won the first three games by one goal each, two of them in overtime. We won two in a row, then lost game six 6 to 2.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Minnesota",
+      2
+     ],
+     [
+      "Philadelphia",
+      6
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "playoffs.png"
+   }
+  },
+  {
+   "type": "award",
+   "headline": "Get a good grade from the owner",
+   "why": "The team made 39.9 million dollars. The overall grade went from bad to pretty good.",
+   "importance": 7,
+   "mood": "happy",
+   "media": {
+    "file": "owner.png"
+   }
+  }
+ ]
+}
