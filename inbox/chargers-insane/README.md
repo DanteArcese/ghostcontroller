@@ -58,6 +58,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 52 | 2018 | New York Jets | 11-4-1 | Lost the conference final | The Jets lost the AFC final to the Chargers, the team that fired me twice and moved to Los Angeles this season. Three players I had traded to them did much of the damage. |
 | 53 | 2019 | New York Jets | 11-5 | Lost the conference final | Cleveland knocked the Jets out in 2017 with touchdowns from Trumaine Johnson and Dion Lewis. I traded for both of them, and Cleveland beat us by three in the AFC final anyway. |
 | 54 | 2020 | New York Jets | 10-6 | Lost in round 1 | The Jets lost to Cleveland in the playoffs for the third time in four years. Then the Chargers, who fired me twice, offered me my old job, and I took it. |
+| 55 | 2021 | Los Angeles Chargers | 10-6 | Lost in round 2 | In my first season back with the Chargers, the Jets knocked us out by two points. Players I had brought to the Jets scored all 37 of their points, and they went on to win the Super Bowl. |
 
 ## Good to know
 
