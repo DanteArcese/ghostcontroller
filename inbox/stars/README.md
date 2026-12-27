@@ -9,6 +9,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The franchise i
 | 3 | 1970 | Minnesota North Stars | 31-31-14 | Lost the final | The North Stars rebuilt through trades, bought goalie Eddie Johnston from Boston and swept Philadelphia. They lost the final to Boston, and the owner warned about losing money. |
 | 4 | 1971 | Minnesota North Stars | 38-23-17 | Lost in the first round | Three starters refused to re-sign and the rating fell to minus sixty. The North Stars traded their way back to first place in the West, then lost to Los Angeles in six games. |
 | 5 | 1972 | Minnesota North Stars | 28-38-12 | Missed the playoffs | The North Stars sold their veterans for three first-round picks and cut the payroll. They made $33.3M but missed the playoffs by five points, and the owner told me to win more games. |
+| 6 | 1973 | Minnesota North Stars | 29-37-12 | Missed the playoffs | Free agents including Bobby Clarke refused to sign because of all the trades. The North Stars missed the playoffs by five points again, and the owner said another year like it means I'm fired. |
 
 ## Good to know
 

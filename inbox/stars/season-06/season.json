@@ -1,0 +1,176 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 6,
+  "label": "1973"
+ },
+ "team": "Minnesota North Stars",
+ "result": {
+  "wins": 29,
+  "losses": 37,
+  "ties": 12,
+  "points": 70,
+  "playoffs": "missed"
+ },
+ "title": "One More Season Like This and I'm Fired | Hockey GM Season 6",
+ "summary": "Bobby Clarke was a free agent, and he refused to talk to the North Stars. They patched together a team from bargain free agents and draft picks, missed the playoffs again, and the owner gave a final warning.",
+ "colors": [
+  "#009639",
+  "#FFD100"
+ ],
+ "script": [
+  {
+   "scene": "rival",
+   "say": "*Bobby Clarke* was a free agent.",
+   "label": "Center, 69 overall"
+  },
+  {
+   "scene": "talk",
+   "say": "I had *plenty* of money. So I called him.",
+   "mood": "happy"
+  },
+  {
+   "scene": "goodbye",
+   "say": "He *refused* to talk to us.",
+   "label": "Refuses!",
+   "mood": "sad"
+  },
+  {
+   "scene": "talk",
+   "say": "Players are scared I'll *trade* them.",
+   "label": "Mood: terrible",
+   "mood": "worried"
+  },
+  {
+   "scene": "think",
+   "say": "So this year, I made a *promise*.",
+   "label": "Trade picks, not people"
+  },
+  {
+   "scene": "draft",
+   "say": "I traded *draft picks* instead of players."
+  },
+  {
+   "scene": "signing",
+   "say": "And I signed anyone who would take *seven hundred thousand*.",
+   "label": "Bargain bin"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "Our rating went from *minus eighty-eight* to seven.",
+   "label": "Rating: 7"
+  },
+  {
+   "scene": "celebrate",
+   "say": "And at the deadline, we were in a *playoff spot*!",
+   "label": "17-22-9"
+  },
+  {
+   "scene": "run",
+   "say": "So I went for it. I traded for *more help*."
+  },
+  {
+   "scene": "tackle",
+   "say": "And we fell *apart*.",
+   "label": "12-15-3 finish",
+   "mood": "sad"
+  },
+  {
+   "scene": "lose",
+   "say": "We missed the playoffs by *five points*. Again.",
+   "label": "29-37-12"
+  },
+  {
+   "scene": "warning",
+   "say": "The owner says, one more like that and I'm *fired*.",
+   "label": "Horrible!"
+  },
+  {
+   "scene": "talk",
+   "say": "But the players *trust* me again. A little.",
+   "mood": "bold"
+  }
+ ],
+ "events": [
+  {
+   "type": "signing",
+   "headline": "Get turned down by Bobby Clarke",
+   "why": "He was a free agent at 23, rated 69 with a potential of 78. Goalie Gilles Gilbert was free too. Both refused to negotiate because of all my trades and all our losses.",
+   "importance": 9,
+   "mood": "sad"
+  },
+  {
+   "type": "draft_pick",
+   "headline": "Draft a 35-year-old goalie",
+   "why": "I sold Bobby Taylor, Stan Mikita and four others for two first-round picks, and took goalies Ross Brooks and John Adams. Brooks was rated 65 on draft day and 55 by the next season.",
+   "importance": 8,
+   "mood": "shocked"
+  },
+  {
+   "type": "plan",
+   "headline": "Stop trading players away",
+   "why": "Free agents were worried about being traded, so this year I mostly paid with draft picks.",
+   "importance": 7
+  },
+  {
+   "type": "signing",
+   "headline": "Sign seven bargain free agents",
+   "why": "Players like Brian Conacher and Billy Inglis took 700 thousand dollars each. They and a few trades lifted the rating from minus 88 to 7.",
+   "importance": 7,
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Go for it at the deadline",
+   "why": "We were third in the West at 17, 22 and 9. I sent Danny Gruen to Detroit for Bob Charlebois and Brian Perry, and two picks to Vancouver for Carol Vadnais.",
+   "importance": 8,
+   "options": [
+    {
+     "label": "Add help and chase the playoffs",
+     "chosen": true
+    },
+    {
+     "label": "Trade a forward for Bobby Hull"
+    },
+    {
+     "label": "Keep the young players and wait"
+    }
+   ]
+  },
+  {
+   "type": "standings",
+   "headline": "Miss the playoffs by five points again",
+   "why": "We went 12, 15 and 3 after the deadline and finished with 70 points.",
+   "importance": 9,
+   "mood": "sad",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "warning",
+   "headline": "Get a final warning from the owner",
+   "why": "The review said Horrible, and that another season like that means I'm fired.",
+   "importance": 10,
+   "mood": "worried",
+   "media": {
+    "file": "owner.png"
+   }
+  },
+  {
+   "type": "plan",
+   "headline": "See the trade worries fade",
+   "why": "After a year of trading fewer players, the penalty for being traded away dropped to minus 2. A year earlier it was minus 16 for Stan Mikita.",
+   "importance": 6,
+   "mood": "happy"
+  }
+ ]
+}
