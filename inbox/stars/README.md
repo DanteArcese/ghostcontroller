@@ -37,6 +37,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The franchise i
 | 31 | 1998 | Dallas Stars | 31-47-4 | Missed the playoffs, fired | The worst-rated team in the league got within four points of a playoff spot, then lost 21 of its last 33 games. The owner fired me after four years without playoffs, and the new Nashville Predators were the only job on offer. |
 | 32 | 1999 | Nashville Predators | 46-26-10 | First in the West, lost in round 1 | The expansion Predators had the best rating in the league and won the West in their first season. Eighth-seeded Chicago knocked them out in six games, and the owner lost 19 million dollars. Anaheim won the title. |
 | 33 | 2000 | Nashville Predators | 27-32-16-7 | Eighth in the West, lost in round 1 | Nashville had one of the best ratings in the league and still made the playoffs by one point. Anaheim, the best team in the West, won a close series in six games. The New York Rangers won the title. |
+| 34 | 2001 | Nashville Predators | 50-23-9 | Lost the Stanley Cup Final | Rookie goalie Mathieu Garon and the players bought with the other rookie goalie won 50 games. Nashville beat Chicago, Edmonton and Anaheim, then lost a six-game final to New Jersey. The team also made about 18 million dollars. |
 
 ## Good to know
 
