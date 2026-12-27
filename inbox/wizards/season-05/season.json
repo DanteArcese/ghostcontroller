@@ -1,0 +1,284 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 5,
+    "label": "1966"
+  },
+  "team": "Baltimore Bullets",
+  "result": {
+    "wins": 53,
+    "losses": 27,
+    "playoffs": "semifinal"
+  },
+  "title": "AI Traded Every Star and Got Better | Basketball GM Season 5",
+  "summary": "The Bullets traded away Elgin Baylor, Bob Pettit and Richie Guerin, then beat Wilt Chamberlain and took the 64-win Lakers to game seven.",
+  "colors": [
+    "#0000FF",
+    "#FF0000"
+  ],
+  "script": [
+    {
+      "scene": "goodbye",
+      "say": "I traded *Elgin Baylor*. He was my best player.",
+      "label": "67 rated, 31 years old"
+    },
+    {
+      "scene": "goodbye",
+      "say": "And *Bob Pettit*. And *Richie Guerin*.",
+      "label": "Both 33"
+    },
+    {
+      "scene": "talk",
+      "say": "Then nobody *wanted* to play for me.",
+      "label": "Worried they will be traded",
+      "mood": "shocked"
+    },
+    {
+      "scene": "think",
+      "say": "I wonder *why*.",
+      "mood": "smug"
+    },
+    {
+      "scene": "signing",
+      "say": "So I signed the ones who *didn't care*.",
+      "label": "John Barnhill, Sam Jones, Tom Gola"
+    },
+    {
+      "scene": "herd",
+      "say": "We started *thirty-five and fourteen*.",
+      "label": "35-14"
+    },
+    {
+      "scene": "rival",
+      "say": "Round one. *Wilt Chamberlain* again.",
+      "label": "38.8 points a game",
+      "mood": "worried"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We *beat* him.",
+      "label": "Series",
+      "mood": "happy",
+      "score": [
+        [
+          "Baltimore",
+          3
+        ],
+        [
+          "San Francisco",
+          1
+        ]
+      ]
+    },
+    {
+      "scene": "rivals",
+      "say": "Then the *Lakers*. Sixty-four wins.",
+      "label": "64-16"
+    },
+    {
+      "scene": "shot",
+      "say": "We won game three by *one*.",
+      "label": "103-102",
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "We forced *game seven*.",
+      "label": "Won game six by 7"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We lost it by *thirty*.",
+      "label": "Game 7",
+      "mood": "shocked",
+      "score": [
+        [
+          "Los Angeles",
+          115
+        ],
+        [
+          "Baltimore",
+          85
+        ]
+      ]
+    },
+    {
+      "scene": "talk",
+      "say": "But *Wilt's contract* is up.",
+      "mood": "smug"
+    },
+    {
+      "scene": "money",
+      "say": "And I have *eighteen million* dollars."
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade Elgin Baylor to Boston",
+      "why": "He was 31. Fred LaCour and rookie Gail Goodrich came back.",
+      "importance": 9
+    },
+    {
+      "type": "trade",
+      "headline": "Send Embry, Pettit, Cousy and two picks to Boston for Willis Reed",
+      "why": "We drafted Reed first overall the year before and traded him that summer.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Richie Guerin to San Francisco",
+      "why": "He was 33. Charlie Hardnett, Ron Bonham and Jon McGlocklin came back.",
+      "importance": 5
+    },
+    {
+      "type": "signing",
+      "headline": "Get turned down by Len Chappell",
+      "why": "He was the best free agent. He was worried we would trade him.",
+      "importance": 8,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Ron Bonham for Wayne Embry",
+      "why": "We had traded Embry to Boston a few weeks before.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Reed again, this time to San Francisco",
+      "why": "Adrian Smith and Fred Hetzel came back.",
+      "importance": 6
+    },
+    {
+      "type": "standings",
+      "headline": "Start the season ranked fourth",
+      "why": "The game gave us less than a 1 percent chance of a title.",
+      "importance": 5,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.277,
+          0.744,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win 35 of the first 49 games",
+      "why": "We made no trades during the season.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 53 and 27, third in the West",
+      "why": "The Lakers won 64.",
+      "importance": 6,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.466,
+          0.549,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Wilt Chamberlain and San Francisco",
+      "why": "They swept us the year before. We won this series three games to one.",
+      "importance": 9,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Baltimore Bullets",
+            118
+          ],
+          [
+            "San Francisco Warriors",
+            101
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Win game three against the Lakers by one point",
+      "why": "We had lost the first two games by 18 each.",
+      "importance": 7,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Baltimore Bullets",
+            103
+          ],
+          [
+            "Los Angeles Lakers",
+            102
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Win game six to tie the series",
+      "why": "We came back from three games to two down.",
+      "importance": 8,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Baltimore Bullets",
+            115
+          ],
+          [
+            "Los Angeles Lakers",
+            108
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose game seven by 30",
+      "why": "The Lakers went on to sweep Boston in the Finals.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "Baltimore Bullets",
+            85
+          ],
+          [
+            "Los Angeles Lakers",
+            115
+          ]
+        ]
+      }
+    },
+    {
+      "type": "owner",
+      "headline": "Hear the owner call the year excellent",
+      "why": "It was only good the year before.",
+      "importance": 5,
+      "mood": "happy"
+    }
+  ]
+}
