@@ -24,6 +24,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 18 | 1979 | New York Mets | 96-66 | Lost the World Series | The Mets drafted Rickey Henderson and traded him before he played a game. They stole Houston's ace, ran out of pitchers, beat San Diego for a ninth pennant and lost game seven to Cleveland. |
 | 19 | 1980 | New York Mets | 109-53 | **Champions** | J.R. Richard said no to the Mets, so the Mets traded for him anyway. They won 109 games, swept Houston and beat the White Sox in game seven, with Paul Molitor as the hero. |
 | 20 | 1981 | New York Mets | 71-35 | **Champions** | A strike cut the season to 106 games, and the Mets won 71 of them. Paul Molitor was World Series MVP again, and Kent Hrbek became the third Rookie of the Year the Mets drafted and traded. |
+| 21 | 1982 | New York Mets | 113-49 | **Champions** | The Mets bought Fred Lynn from Houston, won 113 games and beat the White Sox in the World Series for the third straight year. Oscar Gamble, a Met since 1971, was the hero at 33. |
 
 ## Good to know
 
