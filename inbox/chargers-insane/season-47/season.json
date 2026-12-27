@@ -69,6 +69,7 @@
     {
       "scene": "crush",
       "say": "We scored *sixty* on Houston.",
+      "rival": ["#03202F", "#FFFFFF"],
       "label": "60-16"
     },
     {

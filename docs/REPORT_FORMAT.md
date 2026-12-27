@@ -81,7 +81,7 @@ Each event:
 | `mood` | no | How the coach reacts in the corner of the full video. Same moods as in the script. |
 | `data` | no | Extra facts the game module understands. |
 
-Screenshots work best at 1920x1080 or larger. Events without media get a drawn card instead.
+Screenshots work best at 1920x1080 or larger. Without media, a game score gets a scoreboard, and any other event is acted out by the cartoon.
 
 ## The Short's script
 

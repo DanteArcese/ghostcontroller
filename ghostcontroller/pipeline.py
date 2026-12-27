@@ -7,7 +7,7 @@ from .cartoon import Story
 from .config import Config, GhostError
 from .games import Beat, Game
 from .render import WIDE, Scene
-from .report import Season
+from .report import Event, Media, Season
 from .script import Line
 from .store import Store, Video
 from .voice import Narrator, Speech
@@ -55,11 +55,13 @@ def short_story(voice: Narrator, game: Game, season: Season, limit: float) -> tu
 def long_scenes(voice: Narrator, game: Game, seasons: list[Season]) -> tuple[list[Scene], list[int]]:
     """Everything, in order. Also returns which scene starts each season."""
     n = len(seasons)
+    one_team = len({s.team for s in seasons}) == 1
+    who = game.intro(seasons[0]) if one_team else game.thumb_line(None)
     scenes = [
         _scene(
             voice,
             game,
-            Beat("FULL SERIES", f"{game.intro(seasons[0])} for {n} season{'s' if n != 1 else ''}", "Every decision here was made by AI."),
+            Beat("FULL SERIES", f"{who} for {n} season{'s' if n != 1 else ''}", "Every decision here was made by AI."),
             style="title",
         )
     ]
@@ -73,8 +75,18 @@ def long_scenes(voice: Narrator, game: Game, seasons: list[Season]) -> tuple[lis
             said = f"Last season: {game.spoken_outcome(seasons[i - 1])}."
         title = Beat(f"SEASON {season.number} OF {n}", season.label, before, say=f"Season {season.number}. {said}")
         scenes.append(_scene(voice, game, title, style="title"))
-        scenes += [_scene(voice, game, game.beat(e), footer, mood=game.mood(e) if e.media else "") for e in season.events]
+        for e in season.events:
+            scene = _scene(voice, game, game.beat(e), footer, mood=game.mood(e) if e.media else "")
+            if not (scene.beat.media or scene.beat.card or scene.beat.options):
+                scene.cartoon = _cartoon(game, season, e, scene, len(scenes))
+            scenes.append(scene)
         scenes.append(_scene(voice, game, game.result_beat(season), footer))
+    if n > 15:  # too many to go through one by one again
+        titles = _titles(game, seasons)
+        won = f"{titles} championship{'s' if titles != 1 else ''}"
+        card = ("stats", [("Seasons", str(n)), ("Championships", str(titles))])
+        scenes.append(_scene(voice, game, Beat("THE WHOLE RUN", f"{n} seasons, {won}", card=card)))
+        return scenes, starts
     for i in range(0, n, 5):
         some = seasons[i : i + 5]
         recap = Beat(
@@ -87,6 +99,29 @@ def long_scenes(voice: Narrator, game: Game, seasons: list[Season]) -> tuple[lis
     return scenes, starts
 
 
+def _cartoon(game: Game, season: Season, event: Event, scene: Scene, version: int) -> dict:
+    """An event without a picture is acted out: its scene, then the coach on why, if we know how they felt."""
+    lines, seconds = [Line(game.scene(event), "", mood=game.mood(event))], [scene.seconds()]
+    beat = scene.beat
+    if beat.why and (event.mood or event.type in game.moods):
+        first = max(1.8, seconds[0] * len(beat.headline) / len(beat.script))
+        if seconds[0] - first > 1.5:
+            lines.append(Line("talk", "", mood=game.mood(event)))
+            seconds = [first, seconds[0] - first]
+    story = Story(season.team, lines, lines[0], season.colors, season.number, game.sport)
+    return cartoon.clip_spec(story, seconds, version)
+
+
+def _titles(game: Game, seasons: list[Season]) -> int:
+    return sum(game.big_text(s) == "CHAMPIONS" for s in seasons)
+
+
+def _clock(t: float) -> str:
+    """YouTube reads 1:02:03 in a chapter list, but not 62:03."""
+    h, m, s = int(t) // 3600, int(t) // 60 % 60, int(t) % 60
+    return f"{h}:{m:02d}:{s:02d}" if h else f"{m:02d}:{s:02d}"
+
+
 def describe(cfg: Config, game: Game, seasons: list[Season], chapters: list[tuple[float, str]]) -> str:
     parts = []
     if len(seasons) == 1 and seasons[0].summary:
@@ -95,7 +130,7 @@ def describe(cfg: Config, game: Game, seasons: list[Season], chapters: list[tupl
     # YouTube only shows chapters when there are three or more, each at least 10 seconds long.
     gaps = [b[0] - a[0] for a, b in zip(chapters, chapters[1:], strict=False)]
     if len(chapters) >= 3 and min(gaps) >= 10:
-        parts.append("\n".join(f"{int(t) // 60:02d}:{int(t) % 60:02d} {name}" for t, name in chapters))
+        parts.append("\n".join(f"{_clock(t)} {name}" for t, name in chapters))
     if game.link:
         parts.append(f"Game: {game.name}, {game.link}")
     parts.append(f"{cfg.channel_name} {cfg.handle}\n#AI #gaming #{game.key.replace('_', '')}")
@@ -229,16 +264,20 @@ def _long(cfg: Config, store: Store, voice: Narrator, name: str, group: list[Sea
     for scene in scenes:
         if scene.ghost:
             scene.ghost = cartoon.sprites(scene.ghost.name, store.library / "ghosts" / VERSION)
+    drawn = [s for s in scenes if s.cartoon]
+    for scene, clip in zip(drawn, cartoon.clips([s.cartoon for s in drawn], store.library / "clips" / VERSION), strict=True):
+        scene.beat.media = Media(clip)
     starts = render.render(scenes, WIDE, store.library / folder / "long.mp4", cfg.music)
     # Chapters must begin at 0:00, so the first season's chapter includes the opening.
     chapters = [
         (0.0 if i == 0 else starts[at], f"Season {s.number}: {game.outcome(s)}")
         for i, (at, s) in enumerate(zip(season_scenes, group, strict=True))
     ]
-    best = max(group, key=lambda s: (game.big_text(s) == "CHAMPIONS", s.number))
     thumb = folder / "long.jpg"
-    big = game.big_text(best) if game.big_text(best) == "CHAMPIONS" else f"{len(group)} seasons"
-    thumbs.make(store.library / thumb, big=big, small=game.thumb_line(None), media=thumbs.pick_media(group))
+    n, titles = len(group), _titles(game, group)
+    big = f"{titles} titles" if titles > 1 else "CHAMPIONS" if titles else f"{n} seasons"
+    small = f"{game.thumb_line(None)} for {n} seasons" if titles > 1 else game.thumb_line(None)
+    thumbs.make(store.library / thumb, big=big, small=small, media=thumbs.pick_media(group))
     store.put(
         Video(
             key=f"{name}/long",

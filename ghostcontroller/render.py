@@ -50,6 +50,7 @@ class Scene:
     style: str = "beat"  # "beat" or "title"
     speech: Speech | None = None
     ghost: Path | None = None  # folder of pictures of the coach reacting
+    cartoon: dict | None = None  # drawn when the report has no picture; see cartoon.clip_spec
 
     def seconds(self) -> float:
         need = 2.4 if self.style == "title" else 3.4

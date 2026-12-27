@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 from . import config, pipeline, report, youtube
 from .config import Config, GhostError
 from .schedule import next_free
-from .store import Store
+from .store import Store, Video
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -90,11 +90,11 @@ def do_upload(cfg: Config, store: Store, private: bool, limit: int | None, dry_r
         return
 
     if dry_run:
-        taken = {k: store.taken(k) for k in ("short", "long")}
+        taken = _taken(store)
         for v in waiting:
-            when = None if private else _slot(cfg, v.kind, taken[v.kind])
+            when = None if private else _slot(cfg, v, taken)
             if when:
-                taken[v.kind].add(when)
+                taken[v.kind][v.key] = when
             print(f"{v.title}\n  {_when(cfg, when)}")
         return
 
@@ -102,7 +102,7 @@ def do_upload(cfg: Config, store: Store, private: bool, limit: int | None, dry_r
     playlist = youtube.check_channel(yt, cfg.handle)
     for v in waiting:
         print(f"Uploading {v.title}")
-        youtube.upload(yt, store, cfg, v, playlist, lambda v=v: None if private else _slot(cfg, v.kind, store.taken(v.kind)))
+        youtube.upload(yt, store, cfg, v, playlist, lambda v=v: None if private else _slot(cfg, v, _taken(store)))
         print(f"  {v.url}  {_when(cfg, datetime.fromisoformat(v.publish_at) if v.publish_at else None)}")
     for v in [*thumbs, *waiting]:
         if not v.thumbnail_set:
@@ -111,14 +111,34 @@ def do_upload(cfg: Config, store: Store, private: bool, limit: int | None, dry_r
 
 
 def queue(cfg: Config, videos: list) -> list:
-    """Videos in posting order: series by [series] order in ghost.toml, then the order they were made."""
+    """Videos in posting order: series by [series] order in ghost.toml, then the order they were made.
+
+    A series' full video always comes after its Shorts.
+    """
     rank = {name: i for i, name in enumerate(cfg.series_order)}
-    return sorted(videos, key=lambda v: rank.get("/".join(v.key.split("/")[:2]), len(rank)))
+    return sorted(videos, key=lambda v: (rank.get(_series(v.key), len(rank)), v.kind == "long"))
 
 
-def _slot(cfg: Config, kind: str, taken: set[datetime]) -> datetime:
-    times = cfg.short_times if kind == "short" else cfg.long_times
-    return next_free(times, cfg.timezone, taken, datetime.now(timezone.utc))
+def _series(key: str) -> str:
+    return "/".join(key.split("/")[:2])
+
+
+def _taken(store: Store) -> dict[str, dict[str, datetime]]:
+    """Publish times in use: kind -> video key -> time."""
+    out = {"short": {}, "long": {}}
+    for v in store.videos.values():
+        if v.publish_at:
+            out[v.kind][v.key] = datetime.fromisoformat(v.publish_at)
+    return out
+
+
+def _slot(cfg: Config, video: Video, taken: dict[str, dict[str, datetime]]) -> datetime:
+    """The next free time. A full video waits until every Short of its series is out."""
+    after = datetime.now(timezone.utc)
+    if video.kind == "long":
+        after = max([after, *(t for key, t in taken["short"].items() if _series(key) == _series(video.key))])
+    times = cfg.short_times if video.kind == "short" else cfg.long_times
+    return next_free(times, cfg.timezone, set(taken[video.kind].values()), after)
 
 
 def _when(cfg: Config, when: datetime | None) -> str:

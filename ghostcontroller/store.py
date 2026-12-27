@@ -3,7 +3,6 @@
 import json
 import os
 from dataclasses import asdict, dataclass
-from datetime import datetime
 from pathlib import Path
 
 from .config import GhostError
@@ -48,6 +47,3 @@ class Store:
         tmp = self.path.with_suffix(".tmp")
         tmp.write_text(json.dumps([asdict(v) for v in self.videos.values()], indent=2), encoding="utf-8")
         os.replace(tmp, self.path)
-
-    def taken(self, kind: str) -> set[datetime]:
-        return {datetime.fromisoformat(v.publish_at) for v in self.videos.values() if v.kind == kind and v.publish_at}

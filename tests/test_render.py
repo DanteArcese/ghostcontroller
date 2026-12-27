@@ -5,12 +5,12 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from ghostcontroller import cartoon, draw, pipeline, render, report
+from ghostcontroller import cartoon, draw, games, pipeline, render, report
 from ghostcontroller.games import Beat
 from ghostcontroller.render import WIDE, Scene
 from ghostcontroller.report import Media
 from ghostcontroller.store import Store
-from ghostcontroller.voice import Narrator
+from ghostcontroller.voice import Narrator, Speech
 
 
 def probe(path):
@@ -35,9 +35,16 @@ def quick(monkeypatch):
         subprocess.check_call([*cmd, "-pix_fmt", "yuv420p", str(out)])
         Image.new("RGB", (1080, 1920)).save(still)
 
+    def clips(specs, folder):
+        folder.mkdir(parents=True, exist_ok=True)
+        cmd = ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "color=s=1280x560:r=15:d=0.4", "-pix_fmt", "yuv420p"]
+        subprocess.check_call([*cmd, str(folder / "c.mp4")])
+        return [folder / "c.mp4" for _ in specs]
+
     # test_cartoon.py covers the real ones, which need Chrome.
     monkeypatch.setattr(cartoon, "sprites", sprites)
     monkeypatch.setattr(cartoon, "film", film)
+    monkeypatch.setattr(cartoon, "clips", clips)
     monkeypatch.setattr(Narrator, "_speak", lambda self, text, speed: np.sin(np.arange(2400, dtype=np.float32) / 9))
 
 
@@ -139,3 +146,36 @@ def test_clip_plays_then_holds(tmp_path):
 def test_emoji_and_accents():
     assert draw.clean("José 🏈 wins", draw.body(30)) == "José wins"
     assert draw.clean("José 🏈 wins", draw.display(30)) == "José wins"
+
+
+def test_full_video_draws_a_cartoon_only_where_there_is_no_picture(cfg, write_season):
+    events = [
+        {"type": "trade", "headline": "Trade a star", "why": "He was getting old and his contract was much too long for us."},
+        {"type": "standings", "headline": "Start two and five", "why": "Everyone was hurt."},
+        {"type": "game", "headline": "Beat Dallas", "data": {"score": [["Atlanta", 24], ["Dallas", 17]]}},
+    ]
+    season = report.load(write_season(events=events))
+    voice = type("Voice", (), {"say": lambda self, text, words=None: Speech(None, len(text) / 15)})()
+    scenes = [s for s in pipeline.long_scenes(voice, games.get("football_gm"), [season])[0] if s.style == "beat"]
+    assert [bool(s.cartoon) for s in scenes[:3]] == [True, True, False]
+    trade, standings = scenes[0].cartoon, scenes[1].cartoon
+    assert [x["scene"] for x in trade["lines"]] == ["trade", "talk"]
+    # No mood in the report, so the coach does not pretend to be happy about it.
+    assert [x["scene"] for x in standings["lines"]] == ["scoreboard"]
+    assert trade["seconds"] == pytest.approx(scenes[0].seconds())
+
+
+def test_long_runs_end_with_totals_and_name_no_single_team(cfg, write_season):
+    seasons = []
+    for n in range(1, 17):
+        s = report.load(write_season(n, playoffs="champion" if n % 2 else "missed"))
+        s.team = "Bears" if n < 9 else "Jets"
+        seasons.append(s)
+    voice = type("Voice", (), {"say": lambda self, text, words=None: Speech(None, 3)})()
+    scenes, _ = pipeline.long_scenes(voice, games.get("football_gm"), seasons)
+    assert scenes[0].beat.headline == "AI runs a team for 16 seasons"
+    assert scenes[-1].beat.headline == "16 seasons, 8 championships"
+
+
+def test_chapter_times():
+    assert [pipeline._clock(t) for t in (0, 65, 3599.9, 3600, 3723)] == ["00:00", "01:05", "59:59", "1:00:00", "1:02:03"]

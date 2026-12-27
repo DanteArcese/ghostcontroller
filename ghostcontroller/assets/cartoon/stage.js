@@ -1071,11 +1071,12 @@ function draw(L, t) {
   });
   crowd.instanceMatrix.needsUpdate = true;
   R.render(S, cam);
-  g2.drawImage(R.domElement, 0, 0, W, H);
+  g2.drawImage(R.domElement, 0, 0, width, height);
 }
 const GROUND = { football: 0x1d5c28, basketball: 0x2a2320, baseball: 0x1d5c28, hockey: 0x23262f };
 window.setup = (s) => {
   spec = s;
+  if (s.wide) widen(...s.wide);
   sport = s.sport in venues ? s.sport : "football";
   for (const k in venues) venues[k].visible = k === sport;
   for (const k in balls) balls[k].forEach((m) => (m.visible = k === sport));
@@ -1095,6 +1096,24 @@ window.frame = (time) => {
   if (L.scene === "think" && L.options?.length) options(L.options, t / L.dur, t);
   if (L.label && t > min(0.35, L.dur * 0.25)) label(L.label);
   captions(time, L);
+  return out.toDataURL("image/jpeg", 0.93);
+};
+// The scenes are framed for a tall picture. For a wide one, move in so the ghosts fill it.
+let width = W, height = H;
+function widen(w, h) {
+  [width, height] = [w, h];
+  out.width = w;
+  out.height = h;
+  R.setPixelRatio(1);
+  R.setSize(w, h);
+  cam.aspect = w / h;
+  cam.zoom = 1.6;
+}
+// One frame without words, for full videos.
+window.plain = (time) => {
+  let L = spec.lines[0];
+  for (const l of spec.lines) if (l.start <= time + 1e-6) L = l;
+  draw(L, time - L.start);
   return out.toDataURL("image/jpeg", 0.93);
 };
 // A picture without words, for thumbnails.

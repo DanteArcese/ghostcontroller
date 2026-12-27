@@ -1,4 +1,4 @@
-"""Shorts: ghosts act out a script while the coach tells the story.
+"""Shorts, and cartoon pieces for full videos: ghosts act out a script while the coach tells the story.
 
 The drawing happens in assets/cartoon/stage.js (three.js) inside a hidden Chrome window.
 This file plans the timing, asks Chrome for each frame and hands them to ffmpeg.
@@ -6,6 +6,8 @@ This file plans the timing, asks Chrome for each frame and hands them to ffmpeg.
 
 import base64
 import colorsys
+import hashlib
+import json
 import multiprocessing
 import os
 import re
@@ -141,6 +143,47 @@ def plan(story: Story, speech: list[Speech]) -> tuple[dict, np.ndarray]:
     return spec, mix / max(1, np.abs(mix).max())
 
 
+CLIP_FPS, CLIP_SIZE = 15, (1280, 560)  # the shape of the picture area in full videos; it is scaled up there
+
+
+def clip_spec(story: Story, seconds: list[float], version: int) -> dict:
+    """What a silent, wordless piece of cartoon for a full video shows: each line's scene, for that long."""
+    ours = story.colors or team_colors(story.name)
+    lines, start = [], 0.0
+    for i, (line, dur) in enumerate(zip(story.lines, seconds, strict=True)):
+        look = {"scene": line.scene, "mood": line.mood, "rival": line.rival or rival_colors(ours), "version": version + i}
+        lines.append({**look, "start": start, "dur": dur})
+        start += dur
+    sky = "arena" if story.sport in INDOORS else ("day", "sunset", "night")[(story.number - 1) % 3]
+    return {"name": story.name.upper(), "colors": ours, "sport": story.sport, "sky": sky, "seconds": start, "lines": lines, "wide": CLIP_SIZE}
+
+
+def clips(specs: list[dict], folder: Path) -> list[Path]:
+    """Draw every clip that is not in the folder yet, several at a time."""
+    render.need_ffmpeg()
+    folder.mkdir(parents=True, exist_ok=True)
+    paths = [folder / f"{hashlib.sha256(json.dumps(s, sort_keys=True).encode()).hexdigest()[:24]}.mp4" for s in specs]
+    todo = [(s, p) for p, s in dict(zip(paths, specs, strict=True)).items() if not p.exists()]
+    if todo:
+        workers = max(1, min(4, os.cpu_count() or 1, len(todo)))
+        with ProcessPoolExecutor(workers, multiprocessing.get_context("spawn")) as pool:
+            list(pool.map(_shoot_clips, [todo[i::workers] for i in range(workers)]))
+    return paths
+
+
+def _shoot_clips(todo: list[tuple[dict, Path]]) -> None:
+    with _Stage() as stage:
+        for spec, out in todo:
+            stage.page.evaluate("s => setup(s)", spec)
+            count = max(1, round(spec["seconds"] * CLIP_FPS))
+            part = out.with_suffix(".part.mp4")
+            render.pipe_to_ffmpeg(
+                [*_from_pictures(CLIP_FPS), *render.H264, str(part)],
+                (_image(stage.page.evaluate("t => plain(t)", i / CLIP_FPS)) for i in range(count)),
+            )
+            os.replace(part, out)
+
+
 def film(story: Story, speech: list[Speech], out: Path, still: Path, music: Path | None = None) -> float:
     """Write the Short and a wordless picture for its thumbnail. Returns the length."""
     render.need_ffmpeg()
@@ -158,15 +201,18 @@ def film(story: Story, speech: list[Speech], out: Path, still: Path, music: Path
     return count / FPS
 
 
+def _from_pictures(fps: int) -> list[str]:
+    cmd = ["ffmpeg", "-y", "-v", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", str(fps), "-i", "-"]
+    return [*cmd, "-vf", "scale=in_range=pc:in_color_matrix=bt601:out_range=tv:out_color_matrix=bt709,format=yuv420p"]
+
+
 def _shoot(spec: dict, first: int, last: int, out: Path, still: Path | None) -> None:
-    cmd = ["ffmpeg", "-y", "-v", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", str(FPS), "-i", "-"]
-    cmd += ["-vf", "scale=in_range=pc:in_color_matrix=bt601:out_range=tv:out_color_matrix=bt709,format=yuv420p"]
     with _Stage() as stage:
         stage.page.evaluate("s => setup(s)", spec)
         if still:
             still.write_bytes(_image(stage.page.evaluate("still(0.6)")))
         render.pipe_to_ffmpeg(
-            [*cmd, *render.H264, str(out)], (_image(stage.page.evaluate("t => frame(t)", i / FPS)) for i in range(first, last))
+            [*_from_pictures(FPS), *render.H264, str(out)], (_image(stage.page.evaluate("t => frame(t)", i / FPS)) for i in range(first, last))
         )
 
 

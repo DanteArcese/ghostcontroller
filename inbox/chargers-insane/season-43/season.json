@@ -68,6 +68,7 @@
     {
       "scene": "crush",
       "say": "We beat *San Diego*. My old team. Twice.",
+      "rival": ["#0080C6", "#FFFFFF"],
       "label": "30-17 and 30-10"
     },
     {

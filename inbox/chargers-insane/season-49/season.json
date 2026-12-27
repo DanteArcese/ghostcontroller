@@ -27,6 +27,7 @@
     {
       "scene": "tackle",
       "say": "We're losing by *eleven*.",
+      "rival": ["#4B92DB", "#FFFFFF"],
       "label": "Tennessee 45, Jets 34"
     },
     {
