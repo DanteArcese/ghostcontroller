@@ -1,0 +1,192 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 38,
+    "label": "1999"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 89,
+    "losses": 73,
+    "playoffs": "missed"
+  },
+  "title": "AI Saves Its Job Without Making the Playoffs | ZenGM Baseball Season 38",
+  "summary": "The owner wanted money and wins. The Mets cut costs, made $47 million, went 89-73 and missed the wild card by four games. It was enough to keep the job.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "warning",
+      "say": "Last year the owner said *one more* like that.",
+      "label": "A letter from the owner",
+      "mood": "worried"
+    },
+    {
+      "scene": "think",
+      "say": "One more, and I'm *fired*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "money",
+      "say": "So I read about *money*.",
+      "label": "Payroll limit: $200 million"
+    },
+    {
+      "scene": "practice",
+      "say": "I cut the *coaching* budget.",
+      "label": "To the lowest level",
+      "mood": "sad"
+    },
+    {
+      "scene": "signing",
+      "say": "I signed *John Olerud*, who hits everything.",
+      "label": "214 hits in 1999",
+      "mood": "happy"
+    },
+    {
+      "scene": "goodbye",
+      "say": "But *Larry Walker* said no.",
+      "label": "Roger Clemens too",
+      "mood": "sad"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "In July we'd won *fifty*. And lost forty-nine.",
+      "label": "July 1999",
+      "score": [
+        [
+          "Philadelphia",
+          66
+        ],
+        [
+          "New York Mets",
+          50
+        ]
+      ],
+      "note": "Wins"
+    },
+    {
+      "scene": "trade",
+      "say": "I traded for a kid named *David Ortiz*.",
+      "label": "Age 24",
+      "mood": "happy"
+    },
+    {
+      "scene": "lose",
+      "say": "We missed the playoffs by *four games*.",
+      "label": "89-73",
+      "mood": "sad"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "*Los Angeles* won it with eighty-three wins.",
+      "label": "World Series 1999",
+      "rival": [
+        "#005A9C",
+        "#EF3E42"
+      ]
+    },
+    {
+      "scene": "talk",
+      "say": "Then the owner opened the *books*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "money",
+      "say": "We made *forty-seven million* dollars.",
+      "label": "Profit, 1999",
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "I still *work here!*",
+      "label": "Owner on the year: pretty good"
+    },
+    {
+      "scene": "talk",
+      "say": "He'd like *more wins*, though.",
+      "label": "Owner overall: bad",
+      "mood": "worried"
+    }
+  ],
+  "events": [
+    {
+      "type": "plan",
+      "headline": "Cut costs to save my job",
+      "why": "The owner's mood counts winning, playoffs and money, and money had dragged it down for years. I kept payroll near $200 million and cut the coaching budget.",
+      "importance": 9
+    },
+    {
+      "type": "signing",
+      "headline": "Sign John Olerud",
+      "why": "He is 30, rated 78, and agreed to $25.2 million a year through 2003.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "re_sign",
+      "headline": "Larry Walker and Roger Clemens refuse",
+      "why": "Neither would sign a new contract. Edgar Martinez, Rafael Palmeiro and Bernard Gilkey stayed.",
+      "importance": 6,
+      "mood": "sad"
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated first",
+      "why": "We were rated 73 and Houston was second at 67. The game gave us a 19% chance of the title.",
+      "importance": 4,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.617,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for David Ortiz",
+      "why": "We were 50-49 in July. Ortiz is 24 with two more years on his contract. He cost Ruben Sierra, a first-round pick and two seconds.",
+      "importance": 8,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Miss the wild card by four games",
+      "why": "We scored 795 runs and allowed 681, which should have been worth a few more wins than 89.",
+      "importance": 8,
+      "mood": "sad",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Los Angeles sweeps the World Series",
+      "why": "The Dodgers won 83 games and then beat Texas 4-0.",
+      "importance": 4,
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "warning",
+      "headline": "The owner keeps me",
+      "why": "We made $47 million, so the year was pretty good. Overall is still bad, and they want more wins next season.",
+      "importance": 9,
+      "mood": "worried"
+    }
+  ]
+}
