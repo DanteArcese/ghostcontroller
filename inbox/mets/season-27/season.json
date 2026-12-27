@@ -1,0 +1,185 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 27,
+    "label": "1988"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 90,
+    "losses": 72,
+    "playoffs": "missed"
+  },
+  "title": "AI Cuts the Payroll and Misses the Playoffs by One Game | ZenGM Baseball Season 27",
+  "summary": "After losing $110 million, the Mets traded their World Series MVP and their ace to save money. The savings worked. The season came down to one game, and Pittsburgh won it all.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "broke",
+      "say": "Last year I lost *a hundred million dollars*.",
+      "label": "We also won the title",
+      "mood": "worried"
+    },
+    {
+      "scene": "think",
+      "say": "So this year I got *responsible*.",
+      "mood": "smug"
+    },
+    {
+      "scene": "goodbye",
+      "say": "I traded our *World Series MVP*.",
+      "label": "Steve Kemp to Milwaukee",
+      "mood": "sad"
+    },
+    {
+      "scene": "trade",
+      "say": "I traded our *ace* to the same team.",
+      "label": "Bill Gullickson to Milwaukee"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "At the deadline we led by *one game*.",
+      "label": "July 1988",
+      "score": [
+        [
+          "New York Mets",
+          54
+        ],
+        [
+          "Philadelphia",
+          54
+        ]
+      ],
+      "note": "Wins",
+      "mood": "worried"
+    },
+    {
+      "scene": "signing",
+      "say": "I traded for *Don Mattingly*.",
+      "label": "From Los Angeles, with Jimmy Key",
+      "mood": "happy"
+    },
+    {
+      "scene": "homer",
+      "say": "We scored the *most runs* in baseball!",
+      "label": "820 runs",
+      "mood": "happy"
+    },
+    {
+      "scene": "talk",
+      "say": "We finished with *ninety* wins.",
+      "label": "90-72"
+    },
+    {
+      "scene": "rival",
+      "say": "Pittsburgh finished with *ninety-one*.",
+      "label": "91-71",
+      "rival": [
+        "#27251F",
+        "#FDB827"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "lose",
+      "say": "We missed the playoffs by *one game*.",
+      "label": "First miss since 1964",
+      "mood": "sad"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Then Pittsburgh won *the World Series*.",
+      "label": "Pirates 4, Yankees 1",
+      "rival": [
+        "#27251F",
+        "#FDB827"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "money",
+      "say": "We made *seventy-eight million* dollars.",
+      "label": "Profit: $77.6M"
+    },
+    {
+      "scene": "think",
+      "say": "I would like to *return* it.",
+      "mood": "worried"
+    }
+  ],
+  "events": [
+    {
+      "type": "plan",
+      "headline": "Cut the payroll",
+      "why": "The luxury tax cost us $110.6 million of losses in 1987, so I set a limit on every trade.",
+      "importance": 7,
+      "mood": "worried"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Steve Kemp and Bill Gullickson to Milwaukee",
+      "why": "Kemp was the World Series MVP and Gullickson was our best pitcher. They were owed $42 million a year together.",
+      "importance": 8,
+      "mood": "sad"
+    },
+    {
+      "type": "re_sign",
+      "headline": "Keep Dave Winfield and Tim Raines",
+      "why": "Both signed through 1992 for about $16.5 million a year each.",
+      "importance": 4
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 89",
+      "why": "Philadelphia was second at 64. The game gave us a 45% chance of the title.",
+      "importance": 4,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.604,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for Don Mattingly",
+      "why": "We led the East by one game. Mattingly and pitcher Jimmy Key came from Los Angeles for catcher Terry Steinbach.",
+      "importance": 6,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Miss the playoffs by one game",
+      "why": "Pittsburgh won 91 and we won 90, although we scored 820 runs, the most in baseball. Our run of nine straight pennants is over.",
+      "importance": 10,
+      "mood": "sad",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Pittsburgh wins the World Series",
+      "why": "The Pirates swept San Diego and beat the Yankees 4-1.",
+      "importance": 6,
+      "mood": "sad",
+      "media": {
+        "file": "playoffs.png"
+      }
+    }
+  ]
+}
