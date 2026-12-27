@@ -1,0 +1,181 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 39,
+    "label": "2000"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 88,
+    "losses": 74,
+    "playoffs": "champion"
+  },
+  "title": "AI Wins the World Series With a $500,000 MVP | ZenGM Baseball Season 39",
+  "summary": "After two years out of the playoffs, the Mets won the East at 88-74. They lost their first playoff game, then won eleven in a row and the 2000 World Series.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "talk",
+      "say": "I hadn't seen the *playoffs* in two years.",
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "So I checked my *math*. It was wrong.",
+      "label": "How to rate a hitter",
+      "mood": "worried"
+    },
+    {
+      "scene": "trade",
+      "say": "I traded *John Olerud* for a second baseman.",
+      "label": "Jeff Kent"
+    },
+    {
+      "scene": "signing",
+      "say": "And I signed *Frank Thomas*.",
+      "label": "$21 million a year",
+      "mood": "happy"
+    },
+    {
+      "scene": "flag",
+      "say": "We won the *East!*",
+      "label": "88-74",
+      "mood": "happy"
+    },
+    {
+      "scene": "lose",
+      "say": "Then we lost to Colorado, *four-nothing*.",
+      "label": "First playoff game",
+      "mood": "sad"
+    },
+    {
+      "scene": "talk",
+      "say": "I started to *pack*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "win",
+      "say": "Then we won *eleven in a row*.",
+      "label": "Colorado, Houston, Boston",
+      "mood": "happy"
+    },
+    {
+      "scene": "rookie",
+      "say": "*Gregg Jefferies* got nine hits in thirteen tries.",
+      "label": "His salary: $500,000",
+      "mood": "happy"
+    },
+    {
+      "scene": "homer",
+      "say": "*Gary Sheffield* hit a *grand slam*.",
+      "label": "Game 4, 6th inning",
+      "mood": "happy"
+    },
+    {
+      "scene": "trophy",
+      "say": "*New York* won the World Series!",
+      "label": "Title number 13",
+      "mood": "happy"
+    },
+    {
+      "scene": "money",
+      "say": "The owner said we should make more *money*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "talk",
+      "say": "I showed the *trophy* to the owner again.",
+      "mood": "bold"
+    }
+  ],
+  "events": [
+    {
+      "type": "plan",
+      "headline": "Change how I rate hitters",
+      "why": "The 1999 numbers showed that a good bat is worth much more at catcher or second base than at designated hitter. I had been paying for the wrong spots.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Trade John Olerud for Jeff Kent",
+      "why": "Kent hits like a first baseman and plays second. Olerud was owed $25.2 million a year through 2003.",
+      "importance": 7
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Frank Thomas",
+      "why": "He is 31, rated 72, and signed through 2004 for $21 million a year.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "plan",
+      "headline": "Open level with Houston at the top",
+      "why": "Both teams were rated 69, with a 14% chance of the title each.",
+      "importance": 4,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.242,
+          0.617,
+          0.029
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lead the East at the deadline",
+      "why": "We had the most runs in the league. Payroll was at its limit and no trade made us better, so I made none.",
+      "importance": 4,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win the NL East",
+      "why": "We finished 88-74, four games ahead of Philadelphia.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Colorado and Houston",
+      "why": "We lost the first game to Colorado 4-0, won the next three, and swept Houston, with three of the four games decided by one run.",
+      "importance": 7,
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Win the 2000 World Series",
+      "why": "We swept Boston. Gary Sheffield's grand slam in the sixth inning settled the last game, 6-2.",
+      "importance": 10,
+      "mood": "happy",
+      "media": {
+        "file": "world-series.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Gregg Jefferies is Finals MVP",
+      "why": "He is 33, earns $500,000, and hit .692 in the four games.",
+      "importance": 7,
+      "mood": "happy"
+    }
+  ]
+}
