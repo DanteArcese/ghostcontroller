@@ -1,0 +1,207 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 44,
+  "label": "2011"
+ },
+ "team": "Nashville Predators",
+ "result": {
+  "wins": 44,
+  "losses": 29,
+  "ties": 0,
+  "otl": 9,
+  "points": 97,
+  "playoffs": "semifinal"
+ },
+ "title": "Beaten By My Old Team | Hockey GM Season 44",
+ "summary": "Nashville bounced back, went deep in the playoffs, and met the Dallas Stars with a trip to the final on the line.",
+ "colors": [
+  "#041E42",
+  "#FFB81C"
+ ],
+ "script": [
+  {
+   "scene": "warning",
+   "say": "The owner is *mad*. We missed the playoffs.",
+   "label": "Nashville Predators",
+   "mood": "worried"
+  },
+  {
+   "scene": "think",
+   "say": "But I learned something. *Wingers* matter!",
+   "label": "Not just the goalie",
+   "mood": "bold"
+  },
+  {
+   "scene": "draft",
+   "say": "So I drafted *six* goalies again.",
+   "label": "To trade them",
+   "mood": "smug"
+  },
+  {
+   "scene": "trade",
+   "say": "*Dallas* gave me three players for one of them.",
+   "label": "Sutherby, Hiller, Zubrus",
+   "mood": "happy"
+  },
+  {
+   "scene": "team",
+   "say": "I got better wingers. And better *defensemen*.",
+   "label": "Rated 84",
+   "mood": "happy"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "And it *worked*!",
+   "label": "First in the Central",
+   "mood": "happy"
+  },
+  {
+   "scene": "win",
+   "say": "We beat Colorado in *seven*.",
+   "label": "Round one",
+   "mood": "happy"
+  },
+  {
+   "scene": "goal",
+   "say": "We beat Detroit in *six*. One game was seven to six!",
+   "label": "Round two",
+   "mood": "shocked"
+  },
+  {
+   "scene": "rival",
+   "say": "Next came *Dallas*. My old team!",
+   "label": "One step from the final",
+   "mood": "worried"
+  },
+  {
+   "scene": "run",
+   "say": "Game five took *three* overtimes. And we won!",
+   "label": "Up 3-2",
+   "mood": "shocked"
+  },
+  {
+   "scene": "lose",
+   "say": "Then Dallas won game *six*.",
+   "label": "3-1",
+   "mood": "worried"
+  },
+  {
+   "scene": "broke",
+   "say": "And game *seven*.",
+   "label": "4-0",
+   "mood": "sad"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "Then the Stars won the whole *thing*.",
+   "label": "Dallas wins the title",
+   "mood": "sad"
+  },
+  {
+   "scene": "money",
+   "say": "And the owner says I spend too *much*.",
+   "label": "Coming up: season 45",
+   "mood": "worried"
+  }
+ ],
+ "events": [
+  {
+   "type": "draft_pick",
+   "headline": "Draft six more goalies",
+   "why": "Richard Bachman went 8th and improved from 55 to 61 before the season. Lindback, Koskinen, Desjardins, Dekanich and Lawson followed.",
+   "importance": 7,
+   "mood": "smug",
+   "media": {
+    "file": "draft.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Send Richard Bachman to Dallas",
+   "why": "The Stars gave up center Brian Sutherby, goalie Jonas Hiller and winger Dainius Zubrus.",
+   "importance": 9,
+   "mood": "bold"
+  },
+  {
+   "type": "trade",
+   "headline": "Build a deeper team",
+   "why": "Ron Hainsey, Luke Sellars, Mikhail Yakubov, Rich Peverley, Jared Ross and P.A. Parenteau all came for young players. The rating went from 43 to 84.",
+   "importance": 7,
+   "mood": "happy",
+   "media": {
+    "file": "rankings-november.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Win the Central Division",
+   "why": "44-29-9 for 97 points and the third seed in the West, one year after missing the playoffs.",
+   "importance": 7,
+   "mood": "happy",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Win Game 5 in triple overtime",
+   "why": "Nashville took a 3-2 lead on Dallas in the conference final.",
+   "importance": 9,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      6
+     ],
+     [
+      "Dallas",
+      5
+     ]
+    ]
+   },
+   "mood": "shocked",
+   "media": {
+    "file": "r3-game5.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose Game 7 to Dallas",
+   "why": "The Stars won the last two games of the series and then the title.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      0
+     ],
+     [
+      "Dallas",
+      4
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "r3-game7.png"
+   }
+  },
+  {
+   "type": "warning",
+   "headline": "The owner worries about money",
+   "why": "The team lost about 6.8 million dollars. The owner called the season bad and warned me about losing too much.",
+   "importance": 7,
+   "mood": "worried",
+   "media": {
+    "file": "owner.png"
+   }
+  }
+ ]
+}
