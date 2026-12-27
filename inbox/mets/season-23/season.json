@@ -1,0 +1,200 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 23,
+    "label": "1984"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 114,
+    "losses": 48,
+    "playoffs": "champion"
+  },
+  "title": "AI Mets Win Their Fifth World Series in a Row | ZenGM Baseball Season 23",
+  "summary": "The Mets started 75 and 22, traded for Frank Tanana and swept the Dodgers. Harold Baines was league MVP, and Oscar Gamble won his third straight World Series MVP award at 35.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "signing",
+      "say": "*Fernando Valenzuela*! Age twenty-three!",
+      "label": "$29.21M a year",
+      "mood": "happy"
+    },
+    {
+      "scene": "player",
+      "say": "And *Robin Yount* at shortstop.",
+      "label": "From Detroit"
+    },
+    {
+      "scene": "veteran",
+      "say": "*Amos Otis* is back too.",
+      "label": "Age 37, traded for him again"
+    },
+    {
+      "scene": "run",
+      "say": "We started *seventy-five and twenty-two*.",
+      "label": "Up by 21.5 games",
+      "mood": "happy"
+    },
+    {
+      "scene": "think",
+      "say": "I got bored. So I *made a trade*.",
+      "label": "July 1984",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "Goodbye, Fernando. Hello, *Frank Tanana*.",
+      "label": "Four Pitcher of the Year awards"
+    },
+    {
+      "scene": "homer",
+      "say": "*Harold Baines* was the league MVP.",
+      "label": ".364, 39 homers",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We scored *nine hundred and sixty-five* runs.",
+      "label": "114-48",
+      "score": [
+        [
+          "New York Mets",
+          965
+        ],
+        [
+          "California",
+          760
+        ]
+      ],
+      "note": "First and second in runs"
+    },
+    {
+      "scene": "crush",
+      "say": "We *swept* the Dodgers.",
+      "label": "Mets 3, Dodgers 0",
+      "rival": [
+        "#005A9C",
+        "#EF3E42"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "Then *George Brett* and Seattle.",
+      "label": "99-63",
+      "rival": [
+        "#003087",
+        "#FFC72C"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "celebrate",
+      "say": "*Oscar Gamble*. Series MVP. Third year in a row!",
+      "label": ".455, three homers",
+      "mood": "happy"
+    },
+    {
+      "scene": "trophy",
+      "say": "*Five* titles in a row!",
+      "label": "Eight in all",
+      "mood": "happy"
+    },
+    {
+      "scene": "talk",
+      "say": "I traded for him in 1971. *Best trade ever*.",
+      "label": "Oscar Gamble, age 35",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "signing",
+      "headline": "Sign Fernando Valenzuela and Len Barker",
+      "why": "Valenzuela is 23 and could reach 86. Barker, 28, went on to win 19 games.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for Robin Yount",
+      "why": "Detroit took draft pick Eric Davis and Jerry Reuss. Yount is rated 71, and we also got two first-round picks.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Bring Amos Otis back from Toronto",
+      "why": "He is 37 and still rated 71. We traded him away a year ago.",
+      "importance": 4,
+      "mood": "happy"
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 104",
+      "why": "Montreal was second at 73. The game gave us a 56% chance of the title.",
+      "importance": 5,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.604,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Valenzuela for Frank Tanana",
+      "why": "We were 75 and 22. Tanana was the American League Pitcher of the Year from 1980 to 1983, and the White Sox added a reliever and a first-round pick.",
+      "importance": 8,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 114 and 48",
+      "why": "We scored 965 runs, about 200 more than any other team.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Harold Baines is MVP",
+      "why": "He hit .364 with 39 home runs. We signed him in 1980 for the minimum.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Sweep the Dodgers",
+      "why": "They won 96 games. It was our first playoff series against them since 1975.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Seattle for a fifth straight title",
+      "why": "Oscar Gamble hit .455 and was the series MVP for the third year in a row. We have eight titles.",
+      "importance": 10,
+      "mood": "happy",
+      "media": {
+        "file": "playoffs.png"
+      }
+    }
+  ]
+}
