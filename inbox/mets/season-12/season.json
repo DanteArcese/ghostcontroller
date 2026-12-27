@@ -1,0 +1,210 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 12,
+    "label": "1973"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 112,
+    "losses": 50,
+    "playoffs": "champion"
+  },
+  "title": "AI Mets Win It All With a 35-Year-Old MVP | ZenGM Baseball Season 12",
+  "summary": "The Mets scored 993 runs, won 112 games and finally got past the Dodgers. Tom Tresh was MVP at 35, a 34-year-old pitcher won the World Series MVP, and the owner made 102 million dollars.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "Two years. Two losses to the *Dodgers*.",
+      "label": "1971 and 1972"
+    },
+    {
+      "scene": "signing",
+      "say": "So I traded for *Dick Allen*.",
+      "label": "From Houston"
+    },
+    {
+      "scene": "homer",
+      "say": "And *Oscar Gamble* hit forty-four homers.",
+      "label": "Age 24",
+      "mood": "happy"
+    },
+    {
+      "scene": "veteran",
+      "say": "Meet the MVP, *Tom Tresh*. He is thirty-five.",
+      "label": ".341, 37 homers"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We scored nine hundred and *ninety-three* runs.",
+      "label": "Runs, 1973",
+      "score": [
+        [
+          "New York Mets",
+          993
+        ],
+        [
+          "Chicago White Sox",
+          862
+        ]
+      ],
+      "note": "First and second in runs"
+    },
+    {
+      "scene": "flag",
+      "say": "We won the East by *twenty-one*.",
+      "label": "112-50",
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "And of course: *the Dodgers*.",
+      "label": "Fourth year in a row",
+      "rival": [
+        "#005A9C",
+        "#EF3E42"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "crush",
+      "say": "Not this time! We won in *four*.",
+      "label": "Mets 3, Dodgers 1",
+      "rival": [
+        "#005A9C",
+        "#EF3E42"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "Next, *Baltimore*. They had a losing record.",
+      "label": "80-82",
+      "rival": [
+        "#DF4601",
+        "#000000"
+      ]
+    },
+    {
+      "scene": "run",
+      "say": "Yes, really. They won their *division*.",
+      "label": "The AL East, 1973",
+      "rival": [
+        "#DF4601",
+        "#000000"
+      ]
+    },
+    {
+      "scene": "strikeout",
+      "say": "*Dennis Bennett* gave up almost nothing.",
+      "label": "0.64 ERA, age 34"
+    },
+    {
+      "scene": "trophy",
+      "say": "We are the *champions*!",
+      "label": "Title number three",
+      "mood": "happy"
+    },
+    {
+      "scene": "money",
+      "say": "The owner made *a hundred million* dollars.",
+      "label": "Profit: $102.02M",
+      "mood": "happy"
+    },
+    {
+      "scene": "talk",
+      "say": "So I am *excellent* again.",
+      "label": "Overall: Excellent!",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade for Dick Allen",
+      "why": "Houston took outfielder Al Luplow and a first-round pick for a first baseman rated 72 who is signed through 1976.",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Al Kaline to the Dodgers",
+      "why": "Kaline is 38. The Dodgers gave us pitcher Tommie Sisk and a first-round pick.",
+      "importance": 5
+    },
+    {
+      "type": "re_sign",
+      "headline": "Keep center fielder Brian McCall",
+      "why": "He signed through 1977 for $15.09 million a year, which is $7 million less than before.",
+      "importance": 4
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 106",
+      "why": "The Dodgers were second at 74. The game gave us a 55% chance of the title.",
+      "importance": 5,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.604,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lead by 15 and a half in July",
+      "why": "At 70 and 27 we had the best record in baseball, and no trade offer made us better.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 112 and 50",
+      "why": "We scored 993 runs and allowed the second fewest.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat the Dodgers in four",
+      "why": "They had knocked us out two years in a row. This was our seventh pennant.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Baltimore 4-1 to win the World Series",
+      "why": "Dennis Bennett pitched 14 innings with a 0.64 earned run average and was the series MVP. It is our third title, after 1967 and 1968.",
+      "importance": 10,
+      "mood": "happy",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Tom Tresh is MVP at 35",
+      "why": "He hit .341 with 37 home runs while playing shortstop and third base.",
+      "importance": 7,
+      "mood": "happy"
+    }
+  ]
+}

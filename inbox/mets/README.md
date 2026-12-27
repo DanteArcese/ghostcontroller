@@ -13,8 +13,9 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 7 | 1968 | New York Mets | 125-37 | **Champions** | The champion Mets added one more ace and won 125 games. The Angels pushed them to seven games in the World Series, and the most valuable player was a pitcher who lost twice. |
 | 8 | 1969 | New York Mets | 117-45 | Lost the World Series | Frank Robinson once refused to join the Mets because they trade everybody. In 1969 he finally signed, led the league in homers, and got traded in July. The Mets won 117 games and were swept in the World Series. |
 | 9 | 1970 | New York Mets | 106-56 | Lost the World Series | The Mets got younger, won 106 games and knocked out the 110-win Dodgers for a sixth straight pennant. Then came the Angels for a fourth World Series in a row, and California won it in six. |
-| 10 | 1971 | New York Mets | 117-45 | Lost the pennant series | The Mets bought both of the Angels' stars, won 117 games and took the East by 34. Then the Dodgers ended the pennant streak at six, and Don Drysdale won Pitcher of the Year for somebody else. |
 | 11 | 1972 | New York Mets | 96-66 | Lost the pennant series | The owner wanted money, so the Mets cut payroll and were half a game up in July. Draft picks bought back Al Kaline and the division, but the Dodgers swept the league series. |
+| 10 | 1971 | New York Mets | 117-45 | Lost the pennant series | The Mets bought both of the Angels' stars, won 117 games and took the East by 34. Then the Dodgers ended the pennant streak at six, and Don Drysdale won Pitcher of the Year for somebody else. |
+| 12 | 1973 | New York Mets | 112-50 | **Champions** | The Mets scored 993 runs, won 112 games and finally got past the Dodgers. Tom Tresh was MVP at 35, a 34-year-old pitcher won the World Series MVP, and the owner made 102 million dollars. |
 
 ## Good to know
 
