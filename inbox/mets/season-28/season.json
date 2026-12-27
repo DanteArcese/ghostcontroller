@@ -1,0 +1,199 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 28,
+    "label": "1989"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 96,
+    "losses": 66,
+    "playoffs": "champion"
+  },
+  "title": "AI Loses the Star, Then Trades for Him in July | ZenGM Baseball Season 28",
+  "summary": "Rickey Henderson refused to sign with the Mets, so they got him in a seven-player trade instead. They caught Pittsburgh late, then beat two 99-win teams for title number eleven.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "talk",
+      "say": "I asked *Rickey Henderson* to join us.",
+      "label": "Free agent, winter 1988"
+    },
+    {
+      "scene": "goodbye",
+      "say": "He said *no*.",
+      "label": "He signed with Kansas City",
+      "mood": "sad"
+    },
+    {
+      "scene": "signing",
+      "say": "So I signed *Ruben Sierra* instead.",
+      "label": "Age 23, $27.6M a year",
+      "mood": "happy"
+    },
+    {
+      "scene": "think",
+      "say": "But I kept *thinking* about Rickey.",
+      "mood": "worried"
+    },
+    {
+      "scene": "trade",
+      "say": "In July I traded Sierra for *Rickey*.",
+      "label": "A seven-player trade",
+      "mood": "smug"
+    },
+    {
+      "scene": "run",
+      "say": "He hit *three fifty-four* for us!",
+      "label": "49 games",
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "We were still behind *Pittsburgh*.",
+      "label": "2.5 games back in the final weeks",
+      "rival": [
+        "#27251F",
+        "#FDB827"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We caught them and won by *two*.",
+      "label": "96-66",
+      "score": [
+        [
+          "New York Mets",
+          96
+        ],
+        [
+          "Pittsburgh",
+          94
+        ]
+      ],
+      "note": "Wins",
+      "mood": "happy"
+    },
+    {
+      "scene": "crush",
+      "say": "Cincinnati had ninety-nine wins. We *swept* them.",
+      "label": "Mets 4, Reds 0",
+      "rival": [
+        "#C6011F",
+        "#000000"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "Detroit had *ninety-nine* wins too.",
+      "label": "World Series 1989",
+      "rival": [
+        "#0C2340",
+        "#FA4616"
+      ]
+    },
+    {
+      "scene": "homer",
+      "say": "*Harold Baines* hit five hundred!",
+      "label": "Mets 4, Tigers 1",
+      "rival": [
+        "#0C2340",
+        "#FA4616"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "That is championship number *eleven*!",
+      "label": "1989",
+      "mood": "happy"
+    },
+    {
+      "scene": "trophy",
+      "say": "*Eight* titles in ten years.",
+      "label": "The 1980s",
+      "mood": "smug"
+    },
+    {
+      "scene": "talk",
+      "say": "Goodbye, eighties. I will *miss* you.",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "signing",
+      "headline": "Sign Ruben Sierra through 1993",
+      "why": "He is 23 and his potential is 87. He costs $27.6 million a year.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Dave Winfield to Baltimore",
+      "why": "He is 37. Pitcher Jim Clancy went too, and we got a 1989 first-round pick.",
+      "importance": 5,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Alan Trammell for Cal Ripken",
+      "why": "Steve Finley, our first-round pick, went to Los Angeles in the same deal. He won Rookie of the Year there, and Ripken hit .312 for us.",
+      "importance": 7
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 86",
+      "why": "Cincinnati was second at 64. The game gave us a 37% chance of the title.",
+      "importance": 4,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.604,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Ruben Sierra for Rickey Henderson",
+      "why": "We led Pittsburgh by half a game. Kansas City also sent pitcher Frank Tanana and two first-round picks.",
+      "importance": 9,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win the East by two games",
+      "why": "We scored 913 runs, the most in baseball, and passed Pittsburgh in the closing weeks.",
+      "importance": 8,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Detroit for an eleventh title",
+      "why": "We swept the Reds and lost only one game to the Tigers. Harold Baines was the series MVP at .500.",
+      "importance": 10,
+      "mood": "happy",
+      "media": {
+        "file": "playoffs.png"
+      }
+    }
+  ]
+}
