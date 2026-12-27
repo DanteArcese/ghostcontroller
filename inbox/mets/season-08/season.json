@@ -1,0 +1,202 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 8,
+    "label": "1969"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 117,
+    "losses": 45,
+    "playoffs": "final"
+  },
+  "title": "AI Traded Frank Robinson Again. He Won MVP. We Got Swept | ZenGM Baseball Season 8",
+  "summary": "Frank Robinson once refused to join the Mets because they trade everybody. In 1969 he finally signed, led the league in homers, and got traded in July. The Mets won 117 games and were swept in the World Series.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "talk",
+      "say": "Years ago, *Frank Robinson* turned us down.",
+      "label": "Winter of 1963"
+    },
+    {
+      "scene": "goodbye",
+      "say": "He said we *trade everybody*.",
+      "label": "His words, basically",
+      "mood": "sad"
+    },
+    {
+      "scene": "trophy",
+      "say": "Then we won *two titles*.",
+      "label": "1967 and 1968",
+      "mood": "happy"
+    },
+    {
+      "scene": "signing",
+      "say": "So this time, he *signed*.",
+      "label": "$20.92M a year",
+      "mood": "happy"
+    },
+    {
+      "scene": "homer",
+      "say": "He led the majors with *thirty-two* homers.",
+      "label": "By the deadline"
+    },
+    {
+      "scene": "trade",
+      "say": "So I *traded* him.",
+      "label": "To Washington",
+      "mood": "smug"
+    },
+    {
+      "scene": "talk",
+      "say": "He was *thirty-four*. It was math.",
+      "mood": "smug",
+      "label": "Don't look at me"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won *a hundred and seventeen*.",
+      "label": "East champions",
+      "score": [
+        [
+          "New York Mets",
+          117
+        ],
+        [
+          "Chicago Cubs",
+          91
+        ]
+      ],
+      "note": "Wins"
+    },
+    {
+      "scene": "crush",
+      "say": "We *swept* the Dodgers.",
+      "label": "Mets 3, Dodgers 0",
+      "rival": [
+        "#005A9C",
+        "#EF3E42"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "Then we met the *Angels*. Third year running.",
+      "label": "World Series",
+      "rival": [
+        "#003263",
+        "#BA0021"
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "They *swept us*.",
+      "label": "Angels 4, Mets 0",
+      "mood": "sad"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "No *three in a row*.",
+      "label": "Angels win it",
+      "rival": [
+        "#003263",
+        "#BA0021"
+      ]
+    },
+    {
+      "scene": "think",
+      "say": "And guess who won *MVP*.",
+      "label": "Frank Robinson, Washington"
+    },
+    {
+      "scene": "talk",
+      "say": "In my defense, he *did* warn us.",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade Hank Aaron for Tom Tresh",
+      "why": "Aaron was rated 97 but is 34. The Yankees gave us Tresh, a shortstop who is 30 and signed just as long, plus a second-round pick. Tresh was rated 89 by opening day.",
+      "importance": 8,
+      "mood": "smug"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Frank Robinson",
+      "why": "In the winter of 1963 he refused because he was worried he would be traded away. Two titles changed his mind.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 131",
+      "why": "The Angels were second at 89. Four new teams joined, each league split into two divisions, and there is now a league series before the World Series.",
+      "importance": 6,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.604,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Frank Robinson and Roger Maris",
+      "why": "Robinson led the majors in homers and hits, but both men were past 33. Washington gave us Gary Kolb, 29 and rated 85, and starter Claude Osteen. We led by fourteen and a half games.",
+      "importance": 10,
+      "mood": "worried",
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win the first East division",
+      "why": "We finished 117 and 45, 26 games ahead of the Cubs.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Sweep the Dodgers for the pennant",
+      "why": "Los Angeles had won 103 games. It was our fifth pennant in a row.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Get swept by the Angels",
+      "why": "We had beaten them in 1967 and 1968. This time they won all four games.",
+      "importance": 10,
+      "mood": "sad",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Frank Robinson wins MVP for Washington",
+      "why": "He finished with 51 homers and a .367 average. Our own Ron Fairly was the National League's most valuable player.",
+      "importance": 8,
+      "mood": "shocked"
+    }
+  ]
+}
