@@ -1,0 +1,182 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 5,
+  "label": "1972"
+ },
+ "team": "Minnesota North Stars",
+ "result": {
+  "wins": 28,
+  "losses": 38,
+  "ties": 12,
+  "points": 68,
+  "playoffs": "missed"
+ },
+ "title": "I Saved Money and Missed the Playoffs | Hockey GM Season 5",
+ "summary": "The North Stars sold their veterans for three first-round picks and slashed the payroll to keep the owner happy. They made thirty-three million dollars and missed the playoffs for the first time. The owner was still not happy.",
+ "colors": [
+  "#009639",
+  "#FFD100"
+ ],
+ "script": [
+  {
+   "scene": "talk",
+   "say": "The owner said I was *losing money*.",
+   "label": "Owner: Bad",
+   "mood": "worried"
+  },
+  {
+   "scene": "think",
+   "say": "So I decided to run the *cheapest* team I could."
+  },
+  {
+   "scene": "goodbye",
+   "say": "I sold Jean Ratelle. I sold Jean Beliveau. I sold *everyone*."
+  },
+  {
+   "scene": "draft",
+   "say": "And I got *three* first-round picks!",
+   "label": "Picks 8, 10 and 12",
+   "mood": "happy"
+  },
+  {
+   "scene": "save",
+   "say": "I used all three on *goalies*.",
+   "label": "Three goalies"
+  },
+  {
+   "scene": "talk",
+   "say": "You can only play *one* goalie.",
+   "mood": "smug"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "Then I looked at our *team rating*.",
+   "label": "Rating: -105"
+  },
+  {
+   "scene": "run",
+   "say": "I traded kids for *anyone* who could skate.",
+   "label": "Rating: 25"
+  },
+  {
+   "scene": "tackle",
+   "say": "It wasn't enough. We were *terrible*.",
+   "label": "14-27-7",
+   "mood": "sad"
+  },
+  {
+   "scene": "lose",
+   "say": "We missed the *playoffs*. First time ever.",
+   "label": "28-38-12"
+  },
+  {
+   "scene": "money",
+   "say": "But I made *thirty-three million dollars*!",
+   "label": "Profit: $33.3M",
+   "mood": "happy"
+  },
+  {
+   "scene": "talk",
+   "say": "So the owner must be *thrilled*, right?",
+   "options": [
+    {
+     "label": "Happy"
+    },
+    {
+     "label": "Bad. Win some more games",
+     "chosen": true
+    }
+   ]
+  },
+  {
+   "scene": "talk",
+   "say": "I can't *win* with this guy.",
+   "mood": "angry"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "And Los Angeles won the *title*.",
+   "label": "1972",
+   "rival": [
+    "#552583",
+    "#FDB927"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "type": "trade",
+   "headline": "Sell the veterans for three first-round picks",
+   "why": "New York, Boston and Toronto gave us picks 8, 10 and 12 for Jean Ratelle, Jean Beliveau, John Bucyk, Bruce Gamble, Bob Nevin and Mike McMahon, among others. The owner wanted more profit, and older players lose value every year.",
+   "importance": 10,
+   "mood": "smug"
+  },
+  {
+   "type": "draft_pick",
+   "headline": "Draft three goalies in the first round",
+   "why": "We took Bobby Taylor, Gary Kurt and Ed Dyck. Taylor was rated 60 and could start right away.",
+   "importance": 7
+  },
+  {
+   "type": "re_sign",
+   "headline": "Watch the veterans say no again",
+   "why": "Barclay Plager, Pat Stapleton, Pat Quinn, Gary Dineen and Arnie Brown all refused to negotiate a new contract.",
+   "importance": 6,
+   "mood": "sad"
+  },
+  {
+   "type": "plan",
+   "headline": "Open the preseason rated minus 105",
+   "why": "We had only 15 players under contract, and two of our three rookie goalies got worse before playing a game.",
+   "importance": 7,
+   "mood": "shocked"
+  },
+  {
+   "type": "trade",
+   "headline": "Turn young players into a lineup",
+   "why": "Gary Geldart had jumped from 40 to 56 in one summer, so I traded him to Buffalo for four players. Trades with Montreal, St. Louis, Philadelphia and Chicago filled the rest, including Stan Mikita. The rating reached 25.",
+   "importance": 9,
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "plan",
+   "headline": "Stand still at the deadline",
+   "why": "We were 14, 27 and 7, fifteen points out of a playoff spot. Buffalo turned down my one offer, and better goalies cost too much.",
+   "importance": 7,
+   "mood": "sad"
+  },
+  {
+   "type": "standings",
+   "headline": "Miss the playoffs by five points",
+   "why": "We went 14, 11 and 5 after the deadline, but finished at 28, 38 and 12, five points behind St. Louis.",
+   "importance": 9,
+   "mood": "sad",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "finances",
+   "headline": "Make 33 million dollars",
+   "why": "Payroll was about 72 million, down from 94 million the year before.",
+   "importance": 7,
+   "mood": "happy"
+  },
+  {
+   "type": "warning",
+   "headline": "Get told to win more games",
+   "why": "The owner rated the year Bad for the third time in a row. This time the complaint was about winning, not money.",
+   "importance": 8,
+   "mood": "worried"
+  }
+ ]
+}
