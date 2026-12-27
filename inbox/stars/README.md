@@ -41,6 +41,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The franchise i
 | 35 | 2002 | Nashville Predators | 53-21-7-1 | **Champions** | Nashville had the best record and the best rating in the league, beat Dallas in the first round, and won a seven-game final against the Islanders in overtime after blowing a 3-0 series lead. It is the fourth title of the series. |
 | 36 | 2003 | Nashville Predators | 49-18-11-4 | First in the West, lost the conference final | Nashville had the best rating in the league and the best record in the West, then lost a seven-game conference final to Anaheim. Five teams offered the coach a job, but Dallas did not, so the coach stayed. Florida won the title. |
 | 37 | 2004 | Nashville Predators | 39-26-15-2 | Fourth in the West, lost the conference final | Nashville climbed from eighth to fourth after rebuilding through trades, then lost a seven-game conference final to Anaheim for the second year in a row. Anaheim won the title. Five teams offered the coach a job, but Dallas did not, so the coach stayed. |
+| 38 | 2005 | Nashville Predators | 43-25-14 | 100 points, lost the final to Toronto | The real NHL did not play in 2004-05 because of a lockout, but the game did. Nashville finished fourth in the West, beat Dallas, Columbus and Anaheim, and lost the final to Toronto in five games. The league file showed wrong abbreviations for Atlanta and Phoenix this season, which were corrected in Manage Teams. |
 
 ## Good to know
 
