@@ -1,0 +1,266 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 59,
+    "label": "2025"
+  },
+  "team": "Los Angeles Chargers",
+  "result": {
+    "wins": 14,
+    "losses": 3,
+    "ties": 0,
+    "playoffs": "round_2"
+  },
+  "title": "AI Lost Its Best Season in Years to the Quarterback It Couldn't Buy | Football GM Season 59",
+  "summary": "Las Vegas would not sell me quarterback Josh Allen, so I got Baker Mayfield, who was named Most Valuable Player. We had the top seed, then Allen's team beat us on a 56-yard kick with four seconds left.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "signing",
+      "say": "Can I buy *Josh Allen*?",
+      "label": "Las Vegas quarterback"
+    },
+    {
+      "scene": "rival",
+      "say": "Las Vegas says *no*.",
+      "label": "Raiders",
+      "rival": [
+        "#000000",
+        "#A5ACAF"
+      ]
+    },
+    {
+      "scene": "trade",
+      "say": "Fine. I'll take *Baker Mayfield*.",
+      "label": "From Miami"
+    },
+    {
+      "scene": "money",
+      "say": "I dump *$139 million* of bad contracts.",
+      "label": "Twelve players"
+    },
+    {
+      "scene": "crush",
+      "say": "We crush Las Vegas by *thirty-seven*.",
+      "label": "Opening day",
+      "score": [
+        [
+          "Los Angeles Chargers",
+          50
+        ],
+        [
+          "Las Vegas Raiders",
+          13
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "trophy",
+      "say": "And Mayfield is the league's *MVP*!",
+      "label": "Baker Mayfield",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We're the *top seed*.",
+      "label": "14-3",
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "Guess who comes to *visit*.",
+      "label": "Allen and Las Vegas",
+      "rival": [
+        "#000000",
+        "#A5ACAF"
+      ]
+    },
+    {
+      "scene": "tackle",
+      "say": "We're down *thirteen* late.",
+      "label": "14-27"
+    },
+    {
+      "scene": "catch",
+      "say": "Touchdown! And *another* one!",
+      "label": "28-27",
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "We *lead* with 38 seconds left!",
+      "label": "28-27",
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "They try a kick from *56 yards*.",
+      "label": "Jason Sanders",
+      "rival": [
+        "#000000",
+        "#A5ACAF"
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "It's *good*.",
+      "label": "4 seconds left",
+      "score": [
+        [
+          "Los Angeles Chargers",
+          28
+        ],
+        [
+          "Las Vegas Raiders",
+          30
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "talk",
+      "say": "I should have asked for their *kicker*.",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell Patrick Mahomes to Baltimore",
+      "why": "Baltimore gave two first-rounders and three second-rounders, and took on his whole $42.6 million salary.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Collect thirteen first-round picks in one draft",
+      "why": "I spent picks from later years to get them. I only have three seasons left, and first-year players are my best trade goods.",
+      "importance": 9
+    },
+    {
+      "type": "trade",
+      "headline": "Ask Las Vegas for quarterback Josh Allen",
+      "why": "He was rated 84. They refused receiver Brian Thomas plus others. Jacksonville and Minnesota refused to sell me their quarterbacks too.",
+      "importance": 9,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Get quarterback Baker Mayfield from Miami",
+      "why": "He was rated 71 and came with pass rusher Rashan Gary for Brian Thomas and a linebacker. This time I checked every rating first.",
+      "importance": 9,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.53,
+          0.646,
+          0.026
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Dump twelve bad contracts worth $139 million",
+      "why": "Teams with room under the salary cap took each one along with a late draft pick.",
+      "importance": 8
+    },
+    {
+      "type": "signing",
+      "headline": "Sign four free agents with the savings",
+      "why": "Blocker Scott Daly cost $32.1 million a year and made the All-League first team. Our rating rose from 75 to 88.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start 7-1",
+      "why": "We beat Las Vegas 50-13 in the opener and won seven in a row.",
+      "importance": 7,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.711,
+          0.526,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Patrick Mahomes and Baltimore",
+      "why": "He threw for 139 yards and no touchdowns in his first game against us since we sold him.",
+      "importance": 7,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Los Angeles Chargers",
+            41
+          ],
+          [
+            "Baltimore Ravens",
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Baker Mayfield is Most Valuable Player",
+      "why": "He threw for 5,186 yards and 37 touchdowns. Kalif Raymond caught passes for 2,042 yards.",
+      "importance": 9,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.08,
+          0.484,
+          0.15,
+          0.063
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Lose to Las Vegas on a last-second kick",
+      "why": "We trailed 27-14 and scored twice to lead 28-27 with 38 seconds left. Then Jason Sanders made a 56-yard kick.",
+      "importance": 10,
+      "media": {
+        "file": "playoff-bracket.png",
+        "focus": [
+          0.742,
+          0.305,
+          0.102,
+          0.038
+        ]
+      },
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "Los Angeles Chargers",
+            28
+          ],
+          [
+            "Las Vegas Raiders",
+            30
+          ]
+        ]
+      }
+    }
+  ]
+}
