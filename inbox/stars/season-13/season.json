@@ -1,0 +1,176 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 13,
+  "label": "1980"
+ },
+ "team": "Minnesota North Stars",
+ "result": {
+  "wins": 38,
+  "losses": 22,
+  "ties": 20,
+  "points": 96,
+  "playoffs": "round_1"
+ },
+ "title": "The Best Team Lost in Round One | Hockey GM Season 13",
+ "summary": "Four new teams joined the league, and Wayne Gretzky went first in the draft. The champions started 2, 7 and 5, traded their way to the best rating in hockey, and then met Washington.",
+ "colors": [
+  "#009639",
+  "#FFD100"
+ ],
+ "script": [
+  {
+   "scene": "trophy",
+   "say": "We're the *champions*. Easy, right?",
+   "label": "Minnesota North Stars"
+  },
+  {
+   "scene": "draft",
+   "say": "Wayne Gretzky was in the draft. I *begged* for him.",
+   "label": "Pick 1: Quebec"
+  },
+  {
+   "scene": "talk",
+   "say": "I offered *fourteen* things. They said no.",
+   "mood": "sad"
+  },
+  {
+   "scene": "injury",
+   "say": "Then my champions got *old* in one summer.",
+   "label": "Rating: 63 to 41"
+  },
+  {
+   "scene": "trade",
+   "say": "So I traded all preseason to fix it.",
+   "label": "Back up to 62"
+  },
+  {
+   "scene": "lose",
+   "say": "And we won *two* of our first fourteen.",
+   "label": "2-7-5"
+  },
+  {
+   "scene": "money",
+   "say": "I swapped my twenty million dollar star for a *goalie*.",
+   "label": "Hardy Astrom"
+  },
+  {
+   "scene": "save",
+   "say": "Suddenly we *couldn't lose*.",
+   "mood": "shocked"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "We were the *best team* in hockey. By a lot.",
+   "label": "70. Next best: 60",
+   "mood": "smug"
+  },
+  {
+   "scene": "run",
+   "say": "We lost fifteen of the last *sixty-six*.",
+   "label": "38-22-20"
+  },
+  {
+   "scene": "rivals",
+   "say": "First round. Washington. Thirteenth place.",
+   "label": "Best of five"
+  },
+  {
+   "scene": "lose",
+   "say": "They beat us.",
+   "label": "3 games to 2"
+  },
+  {
+   "scene": "crush",
+   "say": "Game five. Two to one. *Washington*.",
+   "mood": "sad"
+  },
+  {
+   "scene": "warning",
+   "say": "The owner's grade? *Bad*.",
+   "label": "We made $6.6 million"
+  },
+  {
+   "scene": "think",
+   "say": "One title buys you *one year*, I guess.",
+   "mood": "worried"
+  }
+ ],
+ "events": [
+  {
+   "type": "draft_pick",
+   "headline": "Miss out on Wayne Gretzky",
+   "why": "Quebec had the first pick and turned down every offer for it. The biggest one had ten players and four picks in it.",
+   "importance": 8,
+   "mood": "sad"
+  },
+  {
+   "type": "trade",
+   "headline": "Rebuild an old team in preseason",
+   "why": "The champions dropped from 63 to 41 over the summer. Trades for Greg Fox, Mike Korney, Gary Coalter and Chuck Lefley brought them back to 62.",
+   "importance": 7,
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Win two of the first fourteen games",
+   "why": "The team was 2, 7 and 5, which was nineteenth of twenty-one teams.",
+   "importance": 6,
+   "mood": "worried"
+  },
+  {
+   "type": "trade",
+   "headline": "Turn Stan Weir into a goalie",
+   "why": "The Rangers took Weir and a contract of 20 million dollars a year. They sent goalie Hardy Astrom and winger Dave Taylor, who made less than 3 million together.",
+   "importance": 9,
+   "mood": "happy"
+  },
+  {
+   "type": "standings",
+   "headline": "Climb to fourth with the best rating in the league",
+   "why": "We finished with 96 points. Only Philadelphia and Montreal had more, and Toronto had the same.",
+   "importance": 7,
+   "mood": "smug",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose to Washington in the first round",
+   "why": "The Capitals were thirteenth. They won the first two games, we won the next two, and they won the last one 2 to 1.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Minnesota",
+      1
+     ],
+     [
+      "Washington",
+      2
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "playoffs.png"
+   }
+  },
+  {
+   "type": "warning",
+   "headline": "Get a bad grade from the owner",
+   "why": "The team made 6.6 million dollars.",
+   "importance": 6,
+   "mood": "worried"
+  }
+ ]
+}
