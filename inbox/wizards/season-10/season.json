@@ -1,0 +1,276 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 10,
+    "label": "1971"
+  },
+  "team": "Baltimore Bullets",
+  "result": {
+    "wins": 59,
+    "losses": 23,
+    "playoffs": "champion"
+  },
+  "title": "AI Fires the Whole Team and Finally WINS IT ALL | Basketball GM Season 10",
+  "summary": "The Bullets sold Bill Russell and Oscar Robertson, rebuilt the team in one summer, beat New York at last and won their first championship.",
+  "colors": [
+    "#0000FF",
+    "#FF0000"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "The Knicks beat me *three years in a row*. Time for something *crazy*."
+    },
+    {
+      "scene": "goodbye",
+      "say": "I traded *Oscar Robertson*. And *Bill Russell*. And everybody else.",
+      "label": "The 1970 draft",
+      "mood": "shocked"
+    },
+    {
+      "scene": "draft",
+      "say": "All for *draft picks*.",
+      "label": "Pick 10 was John Johnson",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "Then I traded the *draft picks* for a star.",
+      "label": "Connie Hawkins, rated 64",
+      "mood": "happy"
+    },
+    {
+      "scene": "talk",
+      "say": "And at the deadline I traded the *star*.",
+      "label": "To our biggest rival",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "San Francisco gave me *three starters* for him.",
+      "label": "Marin, Lucas and Bradds",
+      "mood": "happy"
+    },
+    {
+      "scene": "herd",
+      "say": "We won *59 games*. First round: *New York*.",
+      "label": "Of course",
+      "mood": "worried"
+    },
+    {
+      "scene": "lose",
+      "say": "We lost the first two games. *At home*.",
+      "label": "New York 2, Baltimore 0"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Then we won *four in a row*!",
+      "label": "Goodbye, Rick Barry",
+      "mood": "happy",
+      "score": [
+        [
+          "Baltimore",
+          4
+        ],
+        [
+          "New York",
+          2
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "The Finals went to *game seven*.",
+      "label": "Against the Lakers",
+      "mood": "worried",
+      "score": [
+        [
+          "Baltimore",
+          3
+        ],
+        [
+          "Los Angeles",
+          3
+        ]
+      ]
+    },
+    {
+      "scene": "dunk",
+      "say": "Jack Marin was *everywhere*.",
+      "label": "18.5 points a game in the playoffs",
+      "mood": "bold"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "And... we...",
+      "label": "Game 7",
+      "mood": "shocked",
+      "score": [
+        [
+          "Baltimore",
+          107
+        ],
+        [
+          "Los Angeles",
+          97
+        ]
+      ]
+    },
+    {
+      "scene": "trophy",
+      "say": "*WON IT ALL!*",
+      "label": "First title in ten seasons",
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "Now let's do it *again*."
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell the old stars for first-round picks",
+      "why": "Russell went to Atlanta, Robertson to Los Angeles, Gary Bradds to San Francisco and Bill Melchionni to Philadelphia.",
+      "importance": 9,
+      "mood": "bold"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade four picks for the tenth pick",
+      "why": "The 1970 draft was the deepest one yet.",
+      "importance": 6
+    },
+    {
+      "type": "draft",
+      "headline": "Draft John Johnson and John Vallely",
+      "why": "Johnson started at 53 and jumped to 57 over the summer.",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "headline": "Trade John Johnson for Connie Hawkins",
+      "why": "Hawkins was rated 64. Phoenix wanted somebody younger.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Bring in Wayne Embry, Walt Bellamy and Chet Walker",
+      "why": "They cost five prospects. Embry is a Bullet for the third time.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Start as the top-rated team",
+      "why": "San Francisco still had better title odds.",
+      "importance": 5,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.749,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Connie Hawkins for Jack Marin, Jerry Lucas and Gary Bradds",
+      "why": "San Francisco dropped from second best to the middle of the league.",
+      "importance": 10,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Win the East by one game",
+      "why": "59 and 23.",
+      "importance": 6,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.213,
+          0.545,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Finally beat New York",
+      "why": "We lost the first two, then won four in a row.",
+      "importance": 10,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Baltimore Bullets",
+            107
+          ],
+          [
+            "New York Knicks",
+            103
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Boston in the conference final",
+      "why": "Four games to two.",
+      "importance": 7,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Baltimore Bullets",
+            111
+          ],
+          [
+            "Boston Celtics",
+            106
+          ]
+        ]
+      }
+    },
+    {
+      "type": "title",
+      "headline": "Win the championship in game seven",
+      "why": "The first title in franchise history.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Baltimore Bullets",
+            107
+          ],
+          [
+            "Los Angeles Lakers",
+            97
+          ]
+        ]
+      }
+    },
+    {
+      "type": "owner",
+      "headline": "Hear the owner say excellent twice",
+      "why": "For the year and overall.",
+      "importance": 5,
+      "mood": "happy"
+    }
+  ]
+}
