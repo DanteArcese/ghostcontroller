@@ -1,0 +1,207 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 37,
+  "label": "2004"
+ },
+ "team": "Nashville Predators",
+ "result": {
+  "wins": 39,
+  "losses": 26,
+  "ties": 15,
+  "otl": 2,
+  "points": 95,
+  "playoffs": "semifinal"
+ },
+ "title": "The Same Team Beat Us in Game Seven. Again. | Hockey GM Season 37",
+ "summary": "A rookie goalie nobody wanted became five new players, and Nashville got its rematch with Anaheim.",
+ "colors": [
+  "#041E42",
+  "#FFB81C"
+ ],
+ "script": [
+  {
+   "scene": "think",
+   "say": "Last year, *Anaheim* beat us in game seven.",
+   "label": "Nashville Predators",
+   "mood": "sad"
+  },
+  {
+   "scene": "trade",
+   "say": "So I sold most of the team. *Again*!",
+   "label": "Summer 2003",
+   "mood": "smug"
+  },
+  {
+   "scene": "rookie",
+   "say": "One of my last draft picks was a goalie named *Andy Chiodo*.",
+   "label": "Rated 44",
+   "mood": "worried"
+  },
+  {
+   "scene": "rookie",
+   "say": "By fall he was *fifty-nine*. And he could reach seventy-nine!",
+   "label": "44 to 59",
+   "mood": "shocked"
+  },
+  {
+   "scene": "lose",
+   "say": "But we won only *four* of our first fourteen games.",
+   "label": "4-6-4",
+   "mood": "worried"
+  },
+  {
+   "scene": "trade",
+   "say": "So I traded Chiodo. For *five players*!",
+   "label": "Brad Larsen, Paul Comrie",
+   "mood": "bold"
+  },
+  {
+   "scene": "signing",
+   "say": "And I got my old star *Demitra* back.",
+   "label": "Pavol Demitra",
+   "mood": "happy"
+  },
+  {
+   "scene": "team",
+   "say": "From rating fifty-four to *ninety-one*. Best in the league!",
+   "label": "Rating: 91",
+   "mood": "happy"
+  },
+  {
+   "scene": "run",
+   "say": "We climbed from eighth place to *fourth*.",
+   "label": "39-26-15",
+   "mood": "happy"
+  },
+  {
+   "scene": "win",
+   "say": "We beat Los Angeles. We beat *Minnesota*.",
+   "label": "4-1 and 4-1",
+   "mood": "happy"
+  },
+  {
+   "scene": "rival",
+   "say": "And look who's *next*.",
+   "label": "Anaheim. Again.",
+   "mood": "angry"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "We lost two. Then we won *three in a row*!",
+   "label": "Nashville leads 3-2",
+   "mood": "bold"
+  },
+  {
+   "scene": "lose",
+   "say": "Then we lost three to two. And *three to two*.",
+   "label": "Anaheim wins 4-3",
+   "mood": "sad"
+  },
+  {
+   "scene": "flag",
+   "say": "Five more teams want to hire me. Still *not Dallas*.",
+   "label": "I'm staying",
+   "mood": "bold"
+  }
+ ],
+ "events": [
+  {
+   "type": "draft_pick",
+   "headline": "Draft Andy Chiodo late in the first round",
+   "why": "The players I sold brought back nine first-round picks. Chiodo was one of the last ones used, and by preseason the goalie had jumped from 44 to 59.",
+   "importance": 7,
+   "mood": "shocked"
+  },
+  {
+   "type": "standings",
+   "headline": "Open 4-6-4 with a rating of 54",
+   "why": "A payroll of only $45 million.",
+   "importance": 5,
+   "mood": "worried",
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Send Andy Chiodo to Los Angeles",
+   "why": "Chiodo and four spare players became Brad Larsen, Paul Comrie, Denis Hamel, Karl Dykhuis and Pascal Dupuis. The rating went from 54 to 73.",
+   "importance": 9,
+   "mood": "bold"
+  },
+  {
+   "type": "trade",
+   "headline": "Bring back Pavol Demitra",
+   "why": "Goalie prospect Matthew Yeats and Gavin Morgan went to Carolina for Demitra, Marek Zidlicky and Curtis Murphy. Zidlicky was named Rookie of the Year.",
+   "importance": 8,
+   "mood": "smug",
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Climb from eighth to fourth",
+   "why": "20-19-10 at the deadline, 39-26-15 with two overtime losses at the end.",
+   "importance": 7,
+   "mood": "happy",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose game seven to Anaheim again",
+   "why": "Nashville lost the first two games, won the next three, and then lost the last two 3-2 each. Anaheim went on to win the title.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      2
+     ],
+     [
+      "Anaheim",
+      3
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "playoffs-r3.png"
+   }
+  },
+  {
+   "type": "job_offer",
+   "headline": "Turn down five more teams",
+   "why": "Buffalo, Edmonton, San Jose, Tampa Bay and Washington all wanted to hire me. I am waiting for Dallas.",
+   "importance": 8,
+   "mood": "bold",
+   "options": [
+    {
+     "label": "Stay in Nashville",
+     "chosen": true
+    },
+    {
+     "label": "Buffalo"
+    },
+    {
+     "label": "Edmonton"
+    },
+    {
+     "label": "San Jose"
+    }
+   ],
+   "media": {
+    "file": "job-offers.png"
+   }
+  }
+ ]
+}
