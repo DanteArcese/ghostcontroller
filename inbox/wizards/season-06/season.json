@@ -1,0 +1,273 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 6,
+    "label": "1967"
+  },
+  "team": "Baltimore Bullets",
+  "result": {
+    "wins": 53,
+    "losses": 28,
+    "playoffs": "final"
+  },
+  "title": "AI Reached the Finals Without a Single Star | Basketball GM Season 6",
+  "summary": "The Bullets moved to the East, won it with 53 wins and no player rated above 60, and lost the Finals to the Lakers in four games.",
+  "colors": [
+    "#0000FF",
+    "#FF0000"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "A new team joined the league. I got *robbed*.",
+      "label": "The expansion draft"
+    },
+    {
+      "scene": "goodbye",
+      "say": "Chicago took *Sam Jones* and *Don Nelson*.",
+      "label": "Two players per team",
+      "mood": "sad"
+    },
+    {
+      "scene": "talk",
+      "say": "But they also moved us to the *East*.",
+      "label": "Away from the Lakers",
+      "mood": "smug"
+    },
+    {
+      "scene": "rival",
+      "say": "*Wilt* never even hit free agency.",
+      "label": "He stayed in San Francisco",
+      "mood": "sad"
+    },
+    {
+      "scene": "team",
+      "say": "So my best player was *Al Butler*.",
+      "label": "Rated 60"
+    },
+    {
+      "scene": "money",
+      "say": "My other best player made *fifty thousand*.",
+      "label": "John Barnhill, also 60",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "I took Boston's *whole bench*.",
+      "label": "Caldwell, Imhoff, Stallworth",
+      "mood": "smug"
+    },
+    {
+      "scene": "herd",
+      "say": "We won the East by a *tiebreaker*.",
+      "label": "53-28"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We beat Philadelphia by *fifty-two*.",
+      "label": "Round 1, game 1",
+      "mood": "happy",
+      "score": [
+        [
+          "Baltimore",
+          142
+        ],
+        [
+          "Philadelphia",
+          90
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Then *seven games* with New York.",
+      "label": "Conference final",
+      "mood": "happy",
+      "score": [
+        [
+          "Baltimore",
+          4
+        ],
+        [
+          "New York",
+          3
+        ]
+      ]
+    },
+    {
+      "scene": "celebrate",
+      "say": "The *Finals*! For the third time!",
+      "label": "1962, 1963, 1967"
+    },
+    {
+      "scene": "rival",
+      "say": "The *Lakers* had three stars.",
+      "label": "West, Bellamy, LaRusso"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Four games. *Zero* wins.",
+      "label": "The Finals",
+      "mood": "sad",
+      "score": [
+        [
+          "Los Angeles",
+          4
+        ],
+        [
+          "Baltimore",
+          0
+        ]
+      ]
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Bellamy got a *ring*. I traded him *twice*."
+    }
+  ],
+  "events": [
+    {
+      "type": "draft",
+      "headline": "Lose Sam Jones and Don Nelson to the new Chicago Bulls",
+      "why": "Each team could protect nine players. The new team also moved us to the East.",
+      "importance": 7,
+      "mood": "worried"
+    },
+    {
+      "type": "signing",
+      "headline": "Miss out on Wilt Chamberlain",
+      "why": "He signed again with San Francisco before free agency opened.",
+      "importance": 7,
+      "mood": "sad"
+    },
+    {
+      "type": "draft",
+      "headline": "Draft Bill Melchionni and Dave Schellhase",
+      "why": "We used four picks. Only Melchionni and Schellhase looked useful.",
+      "importance": 4
+    },
+    {
+      "type": "trade",
+      "headline": "Trade three prospects for Al Butler",
+      "why": "St. Louis took Melchionni, Schellhase and Fred Hetzel. Butler was rated 60.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start second in the league",
+      "why": "The Lakers were the clear favorites.",
+      "importance": 5,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.248,
+          0.749,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Take Joe Caldwell, Darrall Imhoff and Dave Stallworth from Boston",
+      "why": "It cost a first-round pick in 1970.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Win the East at 53 and 28",
+      "why": "New York had the same record. We won the tiebreaker.",
+      "importance": 8,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.213,
+          0.557,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Philadelphia by 52 in the first playoff game",
+      "why": "We won the series three games to none.",
+      "importance": 7,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Baltimore Bullets",
+            142
+          ],
+          [
+            "Philadelphia 76ers",
+            90
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat New York in seven games",
+      "why": "The home team won every game.",
+      "importance": 9,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Baltimore Bullets",
+            112
+          ],
+          [
+            "New York Knicks",
+            92
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Get swept in the Finals",
+      "why": "It is our third Finals loss in six years. The Lakers had three players better than anyone we had.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "Baltimore Bullets",
+            102
+          ],
+          [
+            "Los Angeles Lakers",
+            110
+          ]
+        ]
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Watch Jack Twyman lead the team at 33",
+      "why": "He averaged 15.9 points.",
+      "importance": 4
+    },
+    {
+      "type": "owner",
+      "headline": "Hear the owner say good",
+      "why": "Same grade overall as last year.",
+      "importance": 4
+    }
+  ]
+}
