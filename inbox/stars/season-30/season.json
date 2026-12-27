@@ -1,0 +1,190 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 30,
+  "label": "1997"
+ },
+ "team": "Dallas Stars",
+ "result": {
+  "wins": 25,
+  "losses": 50,
+  "ties": 7,
+  "points": 57,
+  "playoffs": "missed"
+ },
+ "title": "We Forgot To Get A Goalie | Hockey GM Season 30",
+ "summary": "The preseason opened with no goalie at all and a team rating of minus 142. After a third year without playoffs, the owner gave me one last chance.",
+ "colors": [
+  "#006847",
+  "#8F8F8C"
+ ],
+ "script": [
+  {
+   "scene": "think",
+   "say": "New season. Who's our *goalie*?",
+   "label": "Preseason"
+  },
+  {
+   "scene": "team",
+   "say": "We don't have one. We have *zero goalies*.",
+   "label": "Team rating: minus 142",
+   "mood": "shocked"
+  },
+  {
+   "scene": "trade",
+   "say": "So I traded for *Mario Gosselin*.",
+   "label": "Mario Gosselin",
+   "mood": "bold"
+  },
+  {
+   "scene": "trade",
+   "say": "It cost all four of our picks... *from 2000*.",
+   "label": "It is 1996",
+   "mood": "smug"
+  },
+  {
+   "scene": "win",
+   "say": "And we started *seven and six*?!",
+   "label": "7-6",
+   "mood": "happy"
+  },
+  {
+   "scene": "flag",
+   "say": "Winnipeg moved, too. Hello, *Phoenix Coyotes*.",
+   "label": "Phoenix Coyotes"
+  },
+  {
+   "scene": "lose",
+   "say": "Then we won only *eight* of the next thirty-six.",
+   "label": "15-30-4",
+   "mood": "shocked"
+  },
+  {
+   "scene": "money",
+   "say": "So I sold everyone. Even *the goalie*.",
+   "label": "Payroll $88 to $53 million",
+   "mood": "worried"
+  },
+  {
+   "scene": "goal",
+   "say": "The leftovers beat St. Louis *six to one*!",
+   "mood": "happy"
+  },
+  {
+   "scene": "run",
+   "say": "They even beat Montreal *in overtime*!",
+   "label": "Dallas 5, Montreal 4",
+   "mood": "happy"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "It was still a *fifty-loss* season.",
+   "label": "25-50-7",
+   "mood": "sad"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "The New York Rangers won the *title*.",
+   "mood": "sad"
+  },
+  {
+   "scene": "warning",
+   "say": "My boss said: another season like that and *you're fired*.",
+   "mood": "shocked"
+  },
+  {
+   "scene": "think",
+   "say": "Okay. *One more chance*.",
+   "label": "Next year: win or goodbye",
+   "mood": "bold"
+  }
+ ],
+ "events": [
+  {
+   "type": "plan",
+   "headline": "Open the preseason without a goalie",
+   "why": "The team rating was minus 142 out of 100, with no goalies and two centers on the roster.",
+   "importance": 8,
+   "mood": "shocked"
+  },
+  {
+   "type": "trade",
+   "headline": "Trade for a goalie and three centers",
+   "why": "Mario Gosselin, Tom Fergus, Bruce Major and Robert Lang arrived. All four of the 2000 draft picks were part of the price.",
+   "importance": 7,
+   "mood": "bold",
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Start 7-6",
+   "why": "The best start in four years, even with the second-lowest rating in the league.",
+   "importance": 6,
+   "mood": "happy"
+  },
+  {
+   "type": "standings",
+   "headline": "Fall to 15-30-4 at the deadline",
+   "why": "Only 8 wins in 36 games, and nine points out of a playoff spot.",
+   "importance": 7,
+   "mood": "worried",
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Sell at the deadline",
+   "why": "Mario Gosselin, Tom Fergus, Bruce Major and Jack Capuano left for three second-round picks and a third-round pick.",
+   "importance": 7,
+   "mood": "sad"
+  },
+  {
+   "type": "game",
+   "headline": "Beat St. Louis 6-1",
+   "why": "The biggest win after the deadline.",
+   "importance": 4,
+   "score": {
+    "score": [
+     [
+      "Dallas",
+      6
+     ],
+     [
+      "St. Louis",
+      1
+     ]
+    ]
+   },
+   "mood": "happy"
+  },
+  {
+   "type": "standings",
+   "headline": "Finish 25-50-7",
+   "why": "57 points, twelfth of thirteen teams in the West.",
+   "importance": 8,
+   "mood": "sad",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "warning",
+   "headline": "The owner gives one last chance",
+   "why": "The message was that another season like this one means I'm fired.",
+   "importance": 10,
+   "mood": "shocked",
+   "media": {
+    "file": "owner.png"
+   }
+  }
+ ]
+}
