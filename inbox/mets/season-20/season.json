@@ -1,0 +1,201 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 20,
+    "label": "1981"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 71,
+    "losses": 35,
+    "playoffs": "champion"
+  },
+  "title": "AI Trades Another Future Rookie of the Year, Wins Anyway | ZenGM Baseball Season 20",
+  "summary": "A strike cut the season to 106 games, and the Mets won 71 of them. Paul Molitor was World Series MVP again, and Kent Hrbek became the third Rookie of the Year the Mets drafted and traded.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "draft",
+      "say": "I drafted *Kent Hrbek*. Age twenty.",
+      "label": "He could reach 79",
+      "mood": "happy"
+    },
+    {
+      "scene": "think",
+      "say": "Should I *keep* him?",
+      "label": "Think carefully"
+    },
+    {
+      "scene": "trade",
+      "say": "No. I traded him for a *pitcher*.",
+      "label": "Bert Blyleven, rated 77",
+      "mood": "smug"
+    },
+    {
+      "scene": "broke",
+      "say": "Then the season got *shorter*.",
+      "label": "1981: only 106 games"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We still had the *best record* in baseball.",
+      "label": "71-35",
+      "score": [
+        [
+          "New York Mets",
+          71
+        ],
+        [
+          "San Diego",
+          67
+        ]
+      ],
+      "note": "Wins in 106 games"
+    },
+    {
+      "scene": "tackle",
+      "say": "We beat *San Diego* in four.",
+      "label": "Mets 3, Padres 1",
+      "rival": [
+        "#2F241D",
+        "#FFC425"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "The *White Sox* wanted a rematch.",
+      "label": "They lost game seven last year",
+      "rival": [
+        "#27251F",
+        "#C4CED4"
+      ]
+    },
+    {
+      "scene": "homer",
+      "say": "But *Paul Molitor* hit four sixty-nine.",
+      "label": "Series MVP, again",
+      "mood": "happy"
+    },
+    {
+      "scene": "trophy",
+      "say": "Champions! *Two in a row*!",
+      "label": "Title number five",
+      "mood": "happy"
+    },
+    {
+      "scene": "rookie",
+      "say": "Now, who was *Rookie of the Year*?",
+      "label": "American League"
+    },
+    {
+      "scene": "rival",
+      "say": "*Kent Hrbek*. For Texas.",
+      "label": "14 homers in 106 games",
+      "rival": [
+        "#003278",
+        "#C0111F"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "lineup",
+      "say": "Guidry. Henderson. Hrbek. That is *three*.",
+      "label": "Drafted, traded, Rookie of the Year"
+    },
+    {
+      "scene": "talk",
+      "say": "I have two trophies in a row. I am *not sorry*.",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "draft_pick",
+      "headline": "Draft Kent Hrbek and Bob Brenly",
+      "why": "Hrbek is a 20-year-old first baseman who could reach 79. Brenly is a catcher who is ready now.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Hrbek, Brenly and John Mayberry to Texas",
+      "why": "We got Bert Blyleven, a starter rated 77 who is signed through 1983, and two first-round picks.",
+      "importance": 9
+    },
+    {
+      "type": "re_sign",
+      "headline": "Keep Amos Otis through 1985",
+      "why": "He is 33 and rated 86. He took a pay cut to $23 million a year.",
+      "importance": 5
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 91",
+      "why": "The White Sox were second at 71. The game gave us a 45% chance of the title.",
+      "importance": 5,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.604,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for Mike Easler",
+      "why": "Baltimore took center fielder Dominic Dixon for a left fielder rated 74. We led the East by seven games.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 71 and 35",
+      "why": "The 1981 season has only 106 games because of the strike. We won the East by ten.",
+      "importance": 7,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat San Diego for the pennant",
+      "why": "We won the series three games to one. It is our eleventh pennant.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat the White Sox in six",
+      "why": "Paul Molitor hit .469 with two home runs and was the series MVP for the second year in a row. It is our fifth title.",
+      "importance": 10,
+      "mood": "happy",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Kent Hrbek is Rookie of the Year for Texas",
+      "why": "Ron Guidry and Rickey Henderson also won it right after we traded them.",
+      "importance": 7,
+      "mood": "sad"
+    }
+  ]
+}
