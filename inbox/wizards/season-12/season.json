@@ -1,0 +1,285 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 12,
+    "label": "1973"
+  },
+  "team": "Baltimore Bullets",
+  "result": {
+    "wins": 62,
+    "losses": 20,
+    "playoffs": "champion"
+  },
+  "title": "AI Swept Kareem in the NBA Finals | Basketball GM Season 12",
+  "summary": "The Bullets turned a late draft pick into Connie Hawkins, survived a seven-game series with Cleveland and swept Detroit for their second title.",
+  "colors": [
+    "#0000FF",
+    "#FF0000"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "Last year we lost in *round one*. Never again."
+    },
+    {
+      "scene": "draft",
+      "say": "I picked a guy named *Steve Bracey*. Rated 39.",
+      "label": "A late pick",
+      "mood": "smug"
+    },
+    {
+      "scene": "practice",
+      "say": "He came back from summer as a *55*.",
+      "label": "Sixteen points better",
+      "mood": "shocked"
+    },
+    {
+      "scene": "trade",
+      "say": "So I traded him for *two good players*.",
+      "label": "Lucius Allen and Joe Cooke",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "Then I traded *them* for *Connie Hawkins*.",
+      "label": "He was a Bullet in 1970",
+      "mood": "happy"
+    },
+    {
+      "scene": "money",
+      "say": "I also gave up a first-round pick. In *1976*.",
+      "label": "That is somebody else's problem",
+      "mood": "smug"
+    },
+    {
+      "scene": "herd",
+      "say": "We won *62 games*. Best in the league."
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Then Cleveland had us down *three games to two*.",
+      "label": "Conference final",
+      "mood": "worried",
+      "score": [
+        [
+          "Cleveland",
+          3
+        ],
+        [
+          "Baltimore",
+          2
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won game six *in Cleveland*.",
+      "label": "Game 6",
+      "mood": "bold",
+      "score": [
+        [
+          "Baltimore",
+          117
+        ],
+        [
+          "Cleveland",
+          103
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "And then *game seven*!",
+      "label": "Game 7",
+      "mood": "happy",
+      "score": [
+        [
+          "Baltimore",
+          123
+        ],
+        [
+          "Cleveland",
+          116
+        ]
+      ]
+    },
+    {
+      "scene": "rival",
+      "say": "The Finals. Against *Kareem*. 39 points a game.",
+      "label": "Kareem Abdul-Jabbar, MVP",
+      "mood": "worried"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won one of the games by *forty-four*.",
+      "label": "Finals, game 2",
+      "mood": "shocked",
+      "score": [
+        [
+          "Baltimore",
+          121
+        ],
+        [
+          "Detroit",
+          77
+        ]
+      ]
+    },
+    {
+      "scene": "trophy",
+      "say": "*Four games. Four wins.* CHAMPIONS!",
+      "label": "Second title in three seasons",
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "Sorry, Kareem."
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade seven future first-round picks by accident",
+      "why": "I offered far too much for the third pick and Seattle said yes. I got the players back but not the picks.",
+      "importance": 8,
+      "mood": "shocked"
+    },
+    {
+      "type": "draft",
+      "headline": "Draft Dwight Davis, Steve Bracey and Paul Westphal",
+      "why": "Nine first-round picks for the second year in a row.",
+      "importance": 6
+    },
+    {
+      "type": "signing",
+      "headline": "Keep Lou Hudson and Jo Jo White",
+      "why": "Hudson signed through 1976 and White through 1975.",
+      "importance": 5,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Dwight Davis for Earl Monroe and Dave Bing",
+      "why": "Atlanta wanted a rookie. Monroe averaged 14 points for us.",
+      "importance": 8,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Start second to New York",
+      "why": "They had a 45 percent chance at the title. We had 17.",
+      "importance": 5,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.248,
+          0.76,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Steve Bracey for Lucius Allen and Joe Cooke",
+      "why": "Two bench players went with him.",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "headline": "Bring back Connie Hawkins",
+      "why": "It cost Allen, Cooke, John Vallely and a first-round pick in 1976.",
+      "importance": 10,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish with the best record in the league",
+      "why": "62 and 20.",
+      "importance": 6,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.213,
+          0.553,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat the defending champions in round 1",
+      "why": "Philadelphia went down in five games.",
+      "importance": 6,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Baltimore Bullets",
+            96
+          ],
+          [
+            "Philadelphia 76ers",
+            73
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Come back from 3-2 down against Cleveland",
+      "why": "We won game six on the road and game seven at home.",
+      "importance": 10,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Baltimore Bullets",
+            123
+          ],
+          [
+            "Cleveland Cavaliers",
+            116
+          ]
+        ]
+      }
+    },
+    {
+      "type": "title",
+      "headline": "Sweep Detroit in the Finals",
+      "why": "Our second championship.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Baltimore Bullets",
+            110
+          ],
+          [
+            "Detroit Pistons",
+            98
+          ]
+        ]
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Watch Connie Hawkins make the all-league first team",
+      "why": "He played only 31 games for us in the regular season.",
+      "importance": 5,
+      "mood": "happy"
+    }
+  ]
+}

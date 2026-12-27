@@ -1,0 +1,206 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 17,
+  "label": "1984"
+ },
+ "team": "Minnesota North Stars",
+ "result": {
+  "wins": 41,
+  "losses": 34,
+  "ties": 5,
+  "points": 87,
+  "playoffs": "final"
+ },
+ "title": "Champions Ranked Dead Last | Hockey GM Season 17",
+ "summary": "Every champion gets old. The North Stars got old in one summer, dropped to the worst rating in hockey, and still traded their way back to the Cup final.",
+ "colors": [
+  "#009639",
+  "#FFD100"
+ ],
+ "script": [
+  {
+   "scene": "trophy",
+   "say": "We won it *all* last year.",
+   "label": "Defending champions",
+   "mood": "smug"
+  },
+  {
+   "scene": "veteran",
+   "say": "Then everybody got *old*. In one summer.",
+   "mood": "shocked"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "Our rating? *Thirteen*. Dead last.",
+   "mood": "worried"
+  },
+  {
+   "scene": "trade",
+   "say": "So I traded. And *traded*. And traded.",
+   "label": "13 up to 62",
+   "mood": "bold"
+  },
+  {
+   "scene": "rookie",
+   "say": "I signed kids nobody *wanted*.",
+   "label": "Free agents under 24"
+  },
+  {
+   "scene": "trade",
+   "say": "Two weeks later, everybody *wanted* them.",
+   "label": "62 up to 74",
+   "mood": "smug"
+  },
+  {
+   "scene": "lose",
+   "say": "Best team in hockey. *Seventh place*. What?",
+   "label": "23-21-3",
+   "mood": "angry"
+  },
+  {
+   "scene": "save",
+   "say": "Time for a *new goalie*.",
+   "label": "Steve Janaszak"
+  },
+  {
+   "scene": "run",
+   "say": "In as the *fifth seed*. That'll do.",
+   "label": "41-34-5"
+  },
+  {
+   "scene": "goal",
+   "say": "Edmonton is gone in *five*.",
+   "label": "Round one"
+  },
+  {
+   "scene": "crush",
+   "say": "So is St. Louis. So is *Los Angeles*.",
+   "label": "Rounds two and three",
+   "mood": "happy"
+  },
+  {
+   "scene": "talk",
+   "say": "Third final *in a row*!",
+   "mood": "happy"
+  },
+  {
+   "scene": "rival",
+   "say": "New Jersey. They were rated *fifty-two*.",
+   "label": "The Devils",
+   "mood": "smug"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "We scored *eight goals* in five games.",
+   "label": "Lost 4-1",
+   "mood": "sad"
+  },
+  {
+   "scene": "money",
+   "say": "At least we made *fifty million* dollars.",
+   "mood": "smug"
+  }
+ ],
+ "events": [
+  {
+   "type": "standings",
+   "headline": "Open preseason rated last in the league",
+   "why": "The summer ratings update hit our veterans hard. The team that had just won the title was rated 13.",
+   "importance": 9,
+   "mood": "shocked"
+  },
+  {
+   "type": "trade",
+   "headline": "Rebuild the lineup in preseason",
+   "why": "Bob Carpenter, James Patrick and Scott Stevens each brought back two or more regulars. Goalie Robbie Moore came from Vancouver.",
+   "importance": 8,
+   "mood": "bold",
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Sell the young free agents",
+   "why": "Tom O'Regan, Perry Pelensky, Tom Thornbury and others became Bill Barber, Rick Adduono, Doug Halward and Mike Rogers. The rating went from 62 to 74.",
+   "importance": 8,
+   "mood": "smug"
+  },
+  {
+   "type": "trade",
+   "headline": "Trade for goalie Steve Janaszak",
+   "why": "We were 23, 21 and 3 with the best rating in the league. Defenseman Gerry McDonald went to Detroit for a better goalie.",
+   "importance": 8,
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Finish as the fifth seed",
+   "why": "Forty one wins, and third place in the Norris Division.",
+   "importance": 6,
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Beat Los Angeles to reach a third straight final",
+   "why": "Two of the four wins came in overtime.",
+   "importance": 9,
+   "score": {
+    "score": [
+     [
+      "Minnesota",
+      3
+     ],
+     [
+      "Los Angeles",
+      2
+     ]
+    ]
+   },
+   "mood": "happy"
+  },
+  {
+   "type": "game",
+   "headline": "Lose the final to New Jersey",
+   "why": "The Devils won in five games. We lost one to nothing and three to two in overtime along the way.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Minnesota",
+      1
+     ],
+     [
+      "New Jersey",
+      3
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "playoffs.png"
+   }
+  },
+  {
+   "type": "award",
+   "headline": "Get a good grade from the owner",
+   "why": "The team made 50.4 million dollars and the owner is happy overall.",
+   "importance": 5,
+   "mood": "happy",
+   "media": {
+    "file": "owner.png"
+   }
+  }
+ ]
+}

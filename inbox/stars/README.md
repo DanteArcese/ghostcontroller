@@ -19,6 +19,8 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The franchise i
 | 13 | 1980 | Minnesota North Stars | 38-22-20 | Lost in round 1 | The champions got old, started 2-7-5 and traded their way to the best rating in the league. Then 13th-place Washington won the deciding game five 1-0. |
 | 14 | 1981 | Minnesota North Stars | 35-29-16 | Lost in round 2 | Free agents left Minnesota without a goalie. The rebuilt team was fourth at the deadline, finished ninth and lost to Toronto, where Charlie Simmer became MVP after I traded him there. |
 | 15 | 1982 | Minnesota North Stars | 29-29-22 | Lost in the final | I signed young free agents nobody wanted and traded five of them for eight regulars. A 29-29-22 team then beat Boston, Toronto and Edmonton and lost the final to Philadelphia in six games. |
+| 16 | 1983 | Minnesota North Stars | 39-27-14 | **Champions** | An injury left us short of centers and out of a playoff spot at the deadline. After a few trades we went 20-5-7, won game seven against St. Louis 1-0 in overtime and beat the Rangers for the title. |
+| 17 | 1984 | Minnesota North Stars | 41-34-5 | Lost the final | The champions aged into the lowest rating in the league over one summer. Trades took us from 13 to 77 and to a third straight Cup final, where New Jersey beat us 4-1. |
 
 ## Good to know
 
