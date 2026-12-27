@@ -31,6 +31,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The franchise i
 | 25 | 1992 | Minnesota North Stars | 39-30-11 | Lost in round 1 | Went from last in the league to Norris Division champions after getting four regulars from expansion San Jose, then lost to a 30-win Vancouver team in six games. |
 | 26 | 1993 | Minnesota North Stars | 36-40-8 | Lost in round 2 | The last year in Minnesota. We beat Detroit for our first series win in six years and lost to Edmonton, but a big financial loss dropped the owner's rating to Bad. |
 | 27 | 1994 | Dallas Stars | 33-39-12 | Lost in round 1 | The first year as the Dallas Stars. A cheap roster took the last playoff spot by one point, lost to Winnipeg, the eventual champion, and made $30.9 million. The owner's overall rating is still Bad. |
+| 28 | 1995 | Dallas Stars | 19-27-2 | Missed the playoffs | A 48-game season and a 4-9 start. A rebuilt lineup came too late to make the playoffs, and Rob Dopson, sold in June, was Goalie of the Year for Calgary. The owner's rating stayed at Bad. |
 
 ## Good to know
 
