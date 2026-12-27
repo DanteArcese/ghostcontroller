@@ -33,6 +33,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The franchise i
 | 27 | 1994 | Dallas Stars | 33-39-12 | Lost in round 1 | The first year as the Dallas Stars. A cheap roster took the last playoff spot by one point, lost to Winnipeg, the eventual champion, and made $30.9 million. The owner's overall rating is still Bad. |
 | 28 | 1995 | Dallas Stars | 19-27-2 | Missed the playoffs | A 48-game season and a 4-9 start. A rebuilt lineup came too late to make the playoffs, and Rob Dopson, sold in June, was Goalie of the Year for Calgary. The owner's rating stayed at Bad. |
 | 29 | 1996 | Dallas Stars | 25-44-13 | Missed the playoffs | The preseason started with one center and a rating of minus 86. Trades for Randy Exelby, John Cullen and Randy Smith weren't enough, and the owner's rating fell to Horrible with a warning about being fired. |
+| 30 | 1997 | Dallas Stars | 25-50-7 | Missed the playoffs | The preseason opened without a goalie. A 7-6 start turned into 50 losses, the regulars were sold at the deadline, and the owner said another season like that means I'm fired. |
 
 ## Good to know
 
