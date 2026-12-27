@@ -81,6 +81,7 @@
   },
   {
    "scene": "win",
+   "rival": ["#F47D30", "#FFFFFF"],
    "say": "We won the first *three* games of the final. All in overtime!",
    "label": "Nashville 3, Islanders 0",
    "mood": "shocked"
