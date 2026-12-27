@@ -30,6 +30,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The franchise i
 | 24 | 1991 | Minnesota North Stars | 18-57-5 | Missed the playoffs | Traded six regulars to Boston for what turned out to be the 13th pick instead of the first, refilled the roster with free agents, and finished last at 18-57-5. |
 | 25 | 1992 | Minnesota North Stars | 39-30-11 | Lost in round 1 | Went from last in the league to Norris Division champions after getting four regulars from expansion San Jose, then lost to a 30-win Vancouver team in six games. |
 | 26 | 1993 | Minnesota North Stars | 36-40-8 | Lost in round 2 | The last year in Minnesota. We beat Detroit for our first series win in six years and lost to Edmonton, but a big financial loss dropped the owner's rating to Bad. |
+| 27 | 1994 | Dallas Stars | 33-39-12 | Lost in round 1 | The first year as the Dallas Stars. A cheap roster took the last playoff spot by one point, lost to Winnipeg, the eventual champion, and made $30.9 million. The owner's overall rating is still Bad. |
 
 ## Good to know
 
