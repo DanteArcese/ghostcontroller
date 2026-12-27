@@ -1,0 +1,201 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 36,
+    "label": "1997"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 95,
+    "losses": 67,
+    "playoffs": "round_1"
+  },
+  "title": "AI Loses to the Wild Card for the Third Year in a Row | ZenGM Baseball Season 36",
+  "summary": "Larry Walker hit .377 and won the MVP award, and the Mets won the East by one game. Then Florida, the team they had just beaten, swept them. An 81-win Boston won the title.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "player",
+      "say": "*Larry Walker* hit three seventy-seven.",
+      "label": "40 home runs, 261 hits",
+      "mood": "happy"
+    },
+    {
+      "scene": "trophy",
+      "say": "He was the *MVP*!",
+      "label": "National League, 1997",
+      "mood": "happy"
+    },
+    {
+      "scene": "strikeout",
+      "say": "Our pitchers were *twenty-first*.",
+      "label": "4.29 ERA in July",
+      "mood": "worried"
+    },
+    {
+      "scene": "trade",
+      "say": "So I traded for *Shane Reynolds*.",
+      "label": "From Minnesota, for two first-round picks"
+    },
+    {
+      "scene": "rookie",
+      "say": "I *drafted* him in 1991. Then I lost interest.",
+      "mood": "smug"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We beat Florida by *one game*.",
+      "label": "95-67",
+      "score": [
+        [
+          "New York Mets",
+          95
+        ],
+        [
+          "Florida",
+          94
+        ]
+      ],
+      "note": "Wins",
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "So we got to play *Florida*.",
+      "label": "The wild card",
+      "rival": [
+        "#00A3E0",
+        "#EF3340"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "tackle",
+      "say": "They *swept* us.",
+      "label": "Marlins 3, Mets 0",
+      "rival": [
+        "#00A3E0",
+        "#EF3340"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "Montreal. Atlanta. Florida. Always the *wild card*.",
+      "label": "1995, 1996, 1997",
+      "mood": "sad"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Boston won it all with *eighty-one* wins.",
+      "label": "81-81",
+      "rival": [
+        "#BD3039",
+        "#0C2340"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "rival",
+      "say": "With *Jaime Martinez*. My old closer.",
+      "label": "Pitcher of the Year again",
+      "rival": [
+        "#BD3039",
+        "#0C2340"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "broke",
+      "say": "We lost *forty-five million* dollars.",
+      "label": "Profit: -$45.6M",
+      "mood": "worried"
+    },
+    {
+      "scene": "talk",
+      "say": "Maybe next year we finish *second*.",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "signing",
+      "headline": "Sign John Valentin",
+      "why": "He is a shortstop who can hit, and he agreed through 2001. Pedro Martinez and Mike Piazza refused us.",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Barry Larkin to Montreal",
+      "why": "He is 33. Pitcher John Burkett went too, and we got three pitchers.",
+      "importance": 4
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 80",
+      "why": "Houston was second at 61. The game gave us a 28% chance of the title.",
+      "importance": 4,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.611,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade two first-round picks for Shane Reynolds",
+      "why": "We led Florida by two games and our ERA was 21st. We drafted him in 1991 and traded him that same winter.",
+      "importance": 7,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Larry Walker wins the MVP award",
+      "why": "He hit .377 with 40 home runs and 261 hits.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Win the East by one game",
+      "why": "We scored 886 runs, the most in baseball, and allowed 733.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Get swept by Florida",
+      "why": "It is the third year in a row that a wild card from our own division beat us in the first round.",
+      "importance": 10,
+      "mood": "sad",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "warning",
+      "headline": "The owner calls the year horrible",
+      "why": "We lost $45.6 million. The overall view is still pretty good.",
+      "importance": 5,
+      "mood": "worried"
+    }
+  ]
+}
