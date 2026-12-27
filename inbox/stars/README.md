@@ -35,6 +35,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The franchise i
 | 29 | 1996 | Dallas Stars | 25-44-13 | Missed the playoffs | The preseason started with one center and a rating of minus 86. Trades for Randy Exelby, John Cullen and Randy Smith weren't enough, and the owner's rating fell to Horrible with a warning about being fired. |
 | 30 | 1997 | Dallas Stars | 25-50-7 | Missed the playoffs | The preseason opened without a goalie. A 7-6 start turned into 50 losses, the regulars were sold at the deadline, and the owner said another season like that means I'm fired. |
 | 31 | 1998 | Dallas Stars | 31-47-4 | Missed the playoffs, fired | The worst-rated team in the league got within four points of a playoff spot, then lost 21 of its last 33 games. The owner fired me after four years without playoffs, and the new Nashville Predators were the only job on offer. |
+| 32 | 1999 | Nashville Predators | 46-26-10 | First in the West, lost in round 1 | The expansion Predators had the best rating in the league and won the West in their first season. Eighth-seeded Chicago knocked them out in six games, and the owner lost 19 million dollars. Anaheim won the title. |
 
 ## Good to know
 

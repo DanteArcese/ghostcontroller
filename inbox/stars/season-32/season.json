@@ -1,0 +1,197 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 32,
+  "label": "1999"
+ },
+ "team": "Nashville Predators",
+ "result": {
+  "wins": 46,
+  "losses": 26,
+  "ties": 10,
+  "points": 102,
+  "playoffs": "round_1"
+ },
+ "title": "A Brand-New Team Goes 46-26-10 | Hockey GM Season 32",
+ "summary": "Dallas fired me, and only the expansion Nashville Predators wanted me. In their first season ever, they finished first in the West.",
+ "colors": [
+  "#041E42",
+  "#FFB81C"
+ ],
+ "script": [
+  {
+   "scene": "goodbye",
+   "say": "Dallas *fired* me.",
+   "label": "Hello, Nashville",
+   "mood": "sad"
+  },
+  {
+   "scene": "think",
+   "say": "My new team had *no players* at all.",
+   "label": "Nashville Predators",
+   "mood": "worried"
+  },
+  {
+   "scene": "draft",
+   "say": "So I picked players *nobody else* wanted.",
+   "label": "Expansion draft"
+  },
+  {
+   "scene": "trade",
+   "say": "Then I traded them for *draft picks*. Lots of draft picks.",
+   "label": "Eleven rookies",
+   "mood": "smug"
+  },
+  {
+   "scene": "team",
+   "say": "A brand-new team, rated *tenth* in the league!",
+   "label": "Rating: 60",
+   "mood": "shocked"
+  },
+  {
+   "scene": "rookie",
+   "say": "Rookie goalie *Steve Passmore* got seven points better.",
+   "label": "From 59 to 66",
+   "mood": "happy"
+  },
+  {
+   "scene": "trade",
+   "say": "So I traded him for *Curtis Joseph*.",
+   "label": "Goalie, rated 73",
+   "mood": "bold"
+  },
+  {
+   "scene": "run",
+   "say": "Now we were rated *ninety-three*!",
+   "label": "Best in the league",
+   "mood": "happy"
+  },
+  {
+   "scene": "signing",
+   "say": "And then we added *Mats Sundin*.",
+   "label": "Mats Sundin",
+   "mood": "bold"
+  },
+  {
+   "scene": "win",
+   "say": "*First place* in the West, in our first season ever!",
+   "label": "46-26-10",
+   "mood": "shocked"
+  },
+  {
+   "scene": "rivals",
+   "say": "And Dallas? *Last place*.",
+   "label": "Dallas: 27-50-5",
+   "mood": "smug"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "Round one. Just the *eighth seed*. Easy, right?.",
+   "label": "Chicago Blackhawks",
+   "mood": "smug"
+  },
+  {
+   "scene": "lose",
+   "say": "They beat us in *six games*.",
+   "label": "Chicago wins 4-2",
+   "mood": "shocked"
+  },
+  {
+   "scene": "broke",
+   "say": "And I lost *nineteen million dollars*. Oops.",
+   "label": "Owner: \"Horrible!\"",
+   "mood": "sad"
+  }
+ ],
+ "events": [
+  {
+   "type": "job_offer",
+   "headline": "Take over the Nashville Predators",
+   "why": "After Dallas fired me, the new expansion team was the only job on offer. I will go back to Dallas as soon as they ask.",
+   "importance": 8,
+   "mood": "bold"
+  },
+  {
+   "type": "draft_pick",
+   "headline": "Build a team from nothing",
+   "why": "I traded expansion picks for extra draft picks and drafted eleven players in 1998, including goalie Steve Passmore and center Michal Handzus.",
+   "importance": 8,
+   "mood": "smug"
+  },
+  {
+   "type": "standings",
+   "headline": "Open with a rating of 60",
+   "why": "That was tenth in the league, for a team that didn't exist a few months earlier.",
+   "importance": 6,
+   "mood": "happy",
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Land goalie Curtis Joseph",
+   "why": "Passmore and Handzus went to Buffalo for Joseph, Zdeno Chara, Patrick Lalime and David Cooper. The team rating reached 93.",
+   "importance": 9,
+   "mood": "bold"
+  },
+  {
+   "type": "trade",
+   "headline": "Add Mats Sundin at the deadline",
+   "why": "Sundin came from Vancouver for Zdeno Chara, with Nashville second in the West at 27-15-7.",
+   "importance": 7,
+   "mood": "happy",
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Finish first in the West",
+   "why": "46-26-10 and 102 points in the first season the Predators ever played. Dallas finished last in the West.",
+   "importance": 9,
+   "mood": "shocked",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose to Chicago in round 1",
+   "why": "The eighth-seeded Blackhawks won the series 4-2. Nashville won game one 3-0 and game four 5-1, and lost the other four.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      2
+     ],
+     [
+      "Chicago",
+      4
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "playoffs-r1.png"
+   }
+  },
+  {
+   "type": "warning",
+   "headline": "Lose 19 million dollars",
+   "why": "The owner likes the hockey but wants more money.",
+   "importance": 6,
+   "mood": "worried",
+   "media": {
+    "file": "owner.png"
+   }
+  }
+ ]
+}
