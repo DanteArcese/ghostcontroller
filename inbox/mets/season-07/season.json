@@ -1,0 +1,242 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 7,
+    "label": "1968"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 125,
+    "losses": 37,
+    "playoffs": "champion"
+  },
+  "title": "AI Won 125 Games and the Series MVP Went 0-2 | ZenGM Baseball Season 7",
+  "summary": "The champion Mets added one more ace and won 125 games. The Angels pushed them to seven games in the World Series, and the most valuable player was a pitcher who lost twice.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "trophy",
+      "say": "We are the *champions*. For now.",
+      "label": "1967 title"
+    },
+    {
+      "scene": "talk",
+      "say": "The owner wants *profit*.",
+      "mood": "worried",
+      "label": "Sigh"
+    },
+    {
+      "scene": "signing",
+      "say": "So I bought *one more ace*.",
+      "label": "Camilo Pascual, $19.74M",
+      "mood": "smug"
+    },
+    {
+      "scene": "strikeout",
+      "say": "He won *twenty-six* and lost *two*.",
+      "label": "26-2, 1.74 ERA",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "By July, the race was *over*.",
+      "label": "Trade deadline",
+      "score": [
+        [
+          "New York Mets",
+          73
+        ],
+        [
+          "Chicago Cubs",
+          53
+        ]
+      ],
+      "note": "Wins"
+    },
+    {
+      "scene": "goodbye",
+      "say": "So I traded our *best hitter* from last year.",
+      "label": "Bye, Al Kaline",
+      "mood": "sad"
+    },
+    {
+      "scene": "rookie",
+      "say": "I got a *younger* slugger.",
+      "label": "Don Mincher, age 30"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won *a hundred twenty-five*.",
+      "label": "125-37",
+      "score": [
+        [
+          "New York Mets",
+          125
+        ],
+        [
+          "Chicago Cubs",
+          96
+        ]
+      ],
+      "note": "Wins",
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "The *Angels* wanted a rematch.",
+      "label": "World Series",
+      "rival": [
+        "#003263",
+        "#BA0021"
+      ]
+    },
+    {
+      "scene": "tackle",
+      "say": "They took it to *seven* games.",
+      "label": "3-3",
+      "rival": [
+        "#003263",
+        "#BA0021"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won the last one *eleven to eight*.",
+      "label": "Game 7",
+      "score": [
+        [
+          "New York Mets",
+          11
+        ],
+        [
+          "California",
+          8
+        ]
+      ],
+      "note": "11 innings"
+    },
+    {
+      "scene": "trophy",
+      "say": "That's *two in a row*!",
+      "label": "Back to back",
+      "mood": "happy"
+    },
+    {
+      "scene": "think",
+      "say": "The series MVP was *Pascual*. He lost both games.",
+      "label": "0-2, 0.69 ERA"
+    },
+    {
+      "scene": "talk",
+      "say": "I should try *losing* more often.",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "signing",
+      "headline": "Sign Camilo Pascual",
+      "why": "He was rated 86 at age 33 and asked for 19.74 million dollars a year. In spring his rating rose to 90. He went 26 and 2 and was Pitcher of the Year.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 136",
+      "why": "The Angels were second at 96. The game gave us a 79 percent chance to repeat.",
+      "importance": 6,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.634,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lead by nineteen and a half at the deadline",
+      "why": "We were 73 and 25 and led the majors in runs scored and fewest allowed.",
+      "importance": 6,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.54,
+          0.54,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Al Kaline for Don Mincher",
+      "why": "Kaline was last year's most valuable player, but he is 34. Mincher is four years younger, rated 83 and signed through 1971. The pennant race was already decided.",
+      "importance": 9,
+      "mood": "sad"
+    },
+    {
+      "type": "standings",
+      "headline": "Win the pennant by 29 games",
+      "why": "We finished 125 and 37. The Cubs won 96 games and never got close.",
+      "importance": 7,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png",
+        "focus": [
+          0.082,
+          0.54,
+          0.559,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Win Game 7 in eleven innings",
+      "why": "The Angels took three of the first six games. We won the last one 11 to 8.",
+      "importance": 10,
+      "mood": "happy",
+      "media": {
+        "file": "world-series.png"
+      },
+      "data": {
+        "score": [
+          [
+            "New York Mets",
+            11
+          ],
+          [
+            "California Angels",
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Camilo Pascual is series MVP at 0 and 2",
+      "why": "He allowed one earned run in 13 innings and lost twice.",
+      "importance": 7,
+      "mood": "shocked"
+    },
+    {
+      "type": "plan",
+      "headline": "Protect fifteen players",
+      "why": "Four new teams join next season and draft from everyone else's rosters. We kept our eight best hitters and our rotation, so they only took players we could spare.",
+      "importance": 5
+    }
+  ]
+}
