@@ -1,0 +1,276 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 22,
+    "label": "1983"
+  },
+  "team": "Washington Bullets",
+  "result": {
+    "wins": 68,
+    "losses": 14,
+    "playoffs": "round_2"
+  },
+  "title": "AI Gets Moses Malone and It Still Isn't Enough | Basketball GM Season 22",
+  "summary": "Washington traded four rookies for Moses Malone, won 68 games and lost game seven at home to Boston.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "veteran",
+      "say": "Julius Erving is 33 now. He dropped *six points* over the summer.",
+      "label": "From 69 to 63",
+      "mood": "sad"
+    },
+    {
+      "scene": "goodbye",
+      "say": "Bill Walton said no and went to Dallas.",
+      "mood": "sad"
+    },
+    {
+      "scene": "trade",
+      "say": "So I called Atlanta. *Four rookies* for *Moses Malone*.",
+      "label": "And a bench player",
+      "mood": "bold"
+    },
+    {
+      "scene": "signing",
+      "say": "They said *yes*!",
+      "label": "28 years old, our best player",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "I also got *George Gervin* back. I had just sold him.",
+      "label": "From San Diego",
+      "mood": "smug"
+    },
+    {
+      "scene": "veteran",
+      "say": "In winter even *Bill Walton* came back.",
+      "label": "From Detroit",
+      "mood": "happy"
+    },
+    {
+      "scene": "run",
+      "say": "*Sixty-eight wins!* And second place. *Again.*",
+      "label": "Milwaukee won 69",
+      "mood": "worried"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won the first two against Boston.",
+      "label": "Game 1, round two",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          119
+        ],
+        [
+          "Boston",
+          94
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Then came overtime.",
+      "label": "Game 4",
+      "mood": "worried",
+      "score": [
+        [
+          "Boston",
+          133
+        ],
+        [
+          "Washington",
+          129
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "And *more* overtime! We lead three games to two.",
+      "label": "Game 5",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          128
+        ],
+        [
+          "Boston",
+          126
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Three points short.",
+      "label": "Game 6",
+      "mood": "worried",
+      "score": [
+        [
+          "Boston",
+          110
+        ],
+        [
+          "Washington",
+          107
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Game seven at home. We *lost*.",
+      "label": "Game 7",
+      "mood": "shocked",
+      "score": [
+        [
+          "Boston",
+          122
+        ],
+        [
+          "Washington",
+          109
+        ]
+      ]
+    },
+    {
+      "scene": "warning",
+      "say": "The owner says *horrible* two years in a row.",
+      "label": "Overall rating down to good",
+      "mood": "worried"
+    },
+    {
+      "scene": "money",
+      "say": "I should probably look at the *money*.",
+      "mood": "worried"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell veterans for first-round picks again",
+      "why": "George Gervin, Billy Knight and Kyle Macy were among the players sold.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "draft",
+      "headline": "Draft Rod Higgins, Sleepy Floyd and Lester Conner",
+      "why": "We made 22 picks in all.",
+      "importance": 6
+    },
+    {
+      "type": "loss",
+      "headline": "Lose Bill Walton in free agency",
+      "why": "He refused our offer and signed with Dallas.",
+      "importance": 5,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Moses Malone from Atlanta",
+      "why": "The price was four rookies and Tom Abernethy.",
+      "importance": 10,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get George Gervin back from San Diego",
+      "why": "It cost two rookies, John Greig and Walker Russell.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Add John Long, Junior Bridgeman and Bernard King",
+      "why": "Three more trades, three more starters.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start as the favorite",
+      "why": "48 percent, with Milwaukee at 29.",
+      "importance": 5,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.745,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Bring Bill Walton back at the deadline",
+      "why": "Detroit took Calvin Natt for him.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 68 and 14, one game behind Milwaukee",
+      "why": "It was the second year in a row like that.",
+      "importance": 7,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.244,
+          0.545,
+          0.03
+        ]
+      },
+      "mood": "worried"
+    },
+    {
+      "type": "award",
+      "headline": "See Moses Malone win Defensive Player of the Year",
+      "why": "He led us with 11.1 rebounds a game.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "loss",
+      "headline": "Lose game seven to Boston at home",
+      "why": "Boston had won 47 games. We had won 68.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            109
+          ],
+          [
+            "Boston Celtics",
+            122
+          ]
+        ]
+      }
+    },
+    {
+      "type": "money",
+      "headline": "Read a worried message from the owner",
+      "why": "Two horrible years in a row pulled our overall rating down.",
+      "importance": 6,
+      "mood": "worried"
+    }
+  ]
+}
