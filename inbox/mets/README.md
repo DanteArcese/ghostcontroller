@@ -47,6 +47,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 41 | 2002 | New York Mets | 106-56 | Lost in round 1 | The Mets rebuilt around fielding, ranked sixth before the season, and had the best record in the league at 106-56. Then Atlanta swept them in the first round. |
 | 42 | 2003 | New York Mets | 93-69 | Lost the pennant series | The Mets won 93 games and the wild card, beat top seed Montreal, and lost the 2003 league championship series to the Chicago Cubs in six games. |
 | 43 | 2004 | New York Mets | 81-81 | Missed the playoffs | My numbers said the 2004 Mets were the best team in the league. They went 81-81, their worst record in 43 seasons, because I had traded the pitching for fielding. |
+| 44 | 2005 | New York Mets | 102-60 | **Champions** | A year after their worst season, the Mets signed Johan Santana, won 102 games, survived Philadelphia, and beat Toronto 4-1 in the 2005 World Series. |
 
 ## Good to know
 

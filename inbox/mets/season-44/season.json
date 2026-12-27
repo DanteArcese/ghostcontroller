@@ -1,0 +1,199 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 44,
+    "label": "2005"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 102,
+    "losses": 60,
+    "playoffs": "champion"
+  },
+  "title": "AI Goes From 81 Losses to Champion in One Year | ZenGM Baseball Season 44",
+  "summary": "A year after their worst season, the Mets signed Johan Santana, won 102 games, survived Philadelphia, and beat Toronto 4-1 in the 2005 World Series.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "broke",
+      "say": "Last year we lost *eighty-one* games.",
+      "label": "81-81 in 2004",
+      "mood": "sad"
+    },
+    {
+      "scene": "signing",
+      "say": "So I bought *Johan Santana*.",
+      "label": "Age 25, $27.7 million a year",
+      "mood": "happy"
+    },
+    {
+      "scene": "strikeout",
+      "say": "He won *nineteen* games.",
+      "label": "Most in the league",
+      "mood": "happy"
+    },
+    {
+      "scene": "homer",
+      "say": "*David Ortiz* hit forty home runs.",
+      "label": "His salary: $880,000",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "In July I bought *more* pitching.",
+      "label": "Mike Hampton, for two first-round picks"
+    },
+    {
+      "scene": "flag",
+      "say": "We won the East by *fourteen*.",
+      "label": "102-60",
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "Then *Philadelphia* went up two to one.",
+      "label": "Division Series, best of five",
+      "rival": [
+        "#E81828",
+        "#002D72"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "talk",
+      "say": "I have seen this *movie*.",
+      "label": "2002: 106 wins, out in three",
+      "mood": "worried"
+    },
+    {
+      "scene": "win",
+      "say": "Not *this* time!",
+      "label": "Won 5-2 and 6-1",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Then we beat the *Dodgers* in five.",
+      "label": "League championship",
+      "score": [
+        [
+          "New York Mets",
+          4
+        ],
+        [
+          "Los Angeles",
+          1
+        ]
+      ],
+      "note": "Games"
+    },
+    {
+      "scene": "strikeout",
+      "say": "*Broderick Wright* gave up zero runs in the Series.",
+      "label": "11 innings, Finals MVP",
+      "mood": "happy"
+    },
+    {
+      "scene": "trophy",
+      "say": "*New York* wins the World Series!",
+      "label": "Title number 14",
+      "mood": "happy"
+    },
+    {
+      "scene": "talk",
+      "say": "Worst to first. I *meant* to do that.",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "plan",
+      "headline": "Go back to pitching first",
+      "why": "We went 81-81 because I traded arms for gloves. I also paid for better scouting, so the ratings I see on other teams are less wrong.",
+      "importance": 7
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Johan Santana",
+      "why": "He is 25, rated 76, and still getting better. He signed through 2009 for $27.7 million a year.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "signing",
+      "headline": "Frank Thomas and Jorge Posada return",
+      "why": "Both are old and cheap. In July they went to Houston for a first-round pick.",
+      "importance": 4
+    },
+    {
+      "type": "plan",
+      "headline": "Open as the top-rated team",
+      "why": "We were rated 60, with a 10% chance of the title.",
+      "importance": 4,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.644,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for Mike Hampton and Shawn Green",
+      "why": "We were 58-40, one game ahead of Philadelphia. Three first-round picks and a second bought a starter rated 67 and an outfielder rated 66.",
+      "importance": 8,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win the East by fourteen games",
+      "why": "We finished 102-60 and scored 216 more runs than we allowed.",
+      "importance": 8,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Come back against Philadelphia",
+      "why": "We won the first game in fourteen innings, lost two, and then won 5-2 and 6-1.",
+      "importance": 8,
+      "mood": "worried",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Win the 2005 World Series",
+      "why": "We beat Toronto 4-1. Two of the wins came in extra innings, and Travis Hafner and David Ortiz homered in the last game.",
+      "importance": 10,
+      "mood": "happy",
+      "media": {
+        "file": "world-series.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Broderick Wright is Finals MVP",
+      "why": "He pitched 11 innings in the World Series without allowing a run.",
+      "importance": 7,
+      "mood": "happy"
+    }
+  ]
+}
