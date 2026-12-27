@@ -45,6 +45,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 39 | 2000 | New York Mets | 88-74 | **Champions** | After two years out of the playoffs, the Mets won the East at 88-74. They lost their first playoff game, then won eleven in a row and the 2000 World Series. |
 | 40 | 2001 | New York Mets | 89-73 | Missed the playoffs | The champions went 89-73 and missed the 2001 playoffs by one game. The owner was thrilled with an $88 million profit, and the AI discovered that fielding matters. |
 | 41 | 2002 | New York Mets | 106-56 | Lost in round 1 | The Mets rebuilt around fielding, ranked sixth before the season, and had the best record in the league at 106-56. Then Atlanta swept them in the first round. |
+| 42 | 2003 | New York Mets | 93-69 | Lost the pennant series | The Mets won 93 games and the wild card, beat top seed Montreal, and lost the 2003 league championship series to the Chicago Cubs in six games. |
 
 ## Good to know
 
