@@ -1,0 +1,249 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 19,
+    "label": "1980"
+  },
+  "team": "Washington Bullets",
+  "result": {
+    "wins": 65,
+    "losses": 17,
+    "playoffs": "champion"
+  },
+  "title": "AI Could Not Get Magic or Bird | Basketball GM Season 19",
+  "summary": "Magic Johnson and Larry Bird entered the league, and nobody would trade their picks. So Washington robbed Chicago instead.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "draft",
+      "say": "This draft had *Magic Johnson* and *Larry Bird*.",
+      "label": "1979 draft",
+      "mood": "shocked"
+    },
+    {
+      "scene": "money",
+      "say": "I offered *fifteen* first-round picks for Magic.",
+      "label": "Fifteen!",
+      "mood": "bold"
+    },
+    {
+      "scene": "rivals",
+      "say": "They said *no*.",
+      "label": "Milwaukee keeps the first pick",
+      "mood": "sad"
+    },
+    {
+      "scene": "rookie",
+      "say": "So I took *Gary Garland* at thirteen.",
+      "label": "Not the same thing",
+      "mood": "worried"
+    },
+    {
+      "scene": "trade",
+      "say": "Chicago gave me *four players* for Gary.",
+      "label": "One was Nate Williams",
+      "mood": "shocked"
+    },
+    {
+      "scene": "think",
+      "say": "Chicago then won *nine* games. All year.",
+      "label": "9-73",
+      "mood": "smug"
+    },
+    {
+      "scene": "signing",
+      "say": "*Julius Erving* signed for four more years!",
+      "label": "He got even better",
+      "mood": "happy"
+    },
+    {
+      "scene": "run",
+      "say": "*Sixty-five wins.* Best in the league.",
+      "label": "Regular season",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "New York again. *One hundred forty-five points!*",
+      "label": "Game 4, conference final",
+      "mood": "shocked",
+      "score": [
+        [
+          "Washington",
+          145
+        ],
+        [
+          "New York",
+          119
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "The Finals. Phoenix won two in a row.",
+      "label": "Game 4",
+      "mood": "worried",
+      "score": [
+        [
+          "Phoenix",
+          104
+        ],
+        [
+          "Washington",
+          87
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "So we won by *thirty-one*.",
+      "label": "Game 5",
+      "mood": "smug",
+      "score": [
+        [
+          "Washington",
+          118
+        ],
+        [
+          "Phoenix",
+          87
+        ]
+      ]
+    },
+    {
+      "scene": "trophy",
+      "say": "*CHAMPIONS!* That is number seven.",
+      "label": "Two in a row",
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "Sorry about the nine wins, Chicago."
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Fail to buy the first two picks",
+      "why": "Milwaukee and Boston turned down every future first-round pick we had.",
+      "importance": 7,
+      "mood": "sad"
+    },
+    {
+      "type": "draft",
+      "headline": "Draft Gary Garland and Reggie King",
+      "why": "Garland went 13th. We made nine picks in the first round.",
+      "importance": 6
+    },
+    {
+      "type": "signing",
+      "headline": "Keep Julius Erving and Artis Gilmore",
+      "why": "Both signed through 1983. Sidney Wicks left for Utah.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Gary Garland to Chicago for four players",
+      "why": "Nate Williams, Dave Robisch, Robert Parish and Tom Burleson came back.",
+      "importance": 10,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Add John Brown, Mike Bratz and Larry Fogle",
+      "why": "They came from Cleveland, Milwaukee and Houston.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start as the favorite",
+      "why": "58 percent, with New York second at 28.",
+      "importance": 5,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.745,
+          0.031
+        ]
+      },
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 65 and 17",
+      "why": "Best record in the league. Chicago finished 9 and 73.",
+      "importance": 7,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.213,
+          0.553,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Sweep New York in the conference final",
+      "why": "Last year it took us seven games.",
+      "importance": 8,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            145
+          ],
+          [
+            "New York Knicks",
+            119
+          ]
+        ]
+      }
+    },
+    {
+      "type": "title",
+      "headline": "Beat Phoenix in six games in the Finals",
+      "why": "We won the last game in Phoenix.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            131
+          ],
+          [
+            "Phoenix Suns",
+            112
+          ]
+        ]
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Put Nate Williams on the all-league first team",
+      "why": "He averaged 22.5 points for us.",
+      "importance": 5,
+      "mood": "happy"
+    }
+  ]
+}
