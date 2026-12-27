@@ -1,0 +1,180 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 43,
+  "label": "2010"
+ },
+ "team": "Nashville Predators",
+ "result": {
+  "wins": 35,
+  "losses": 34,
+  "ties": 0,
+  "otl": 13,
+  "points": 83,
+  "playoffs": "missed"
+ },
+ "title": "From Champions To Nothing | Hockey GM Season 43",
+ "summary": "The game said Nashville was the second best team in the league. The standings said something else.",
+ "colors": [
+  "#041E42",
+  "#FFB81C"
+ ],
+ "script": [
+  {
+   "scene": "trophy",
+   "say": "We are the *champions*!",
+   "label": "Nashville Predators",
+   "mood": "happy"
+  },
+  {
+   "scene": "goodbye",
+   "say": "So I sold *everybody*.",
+   "label": "Nine first-round picks",
+   "mood": "smug"
+  },
+  {
+   "scene": "think",
+   "say": "Our seventy-six goalie fell to *sixty-six*. After I sold him!",
+   "label": "Tyrone Garner, now in Atlanta",
+   "mood": "shocked"
+  },
+  {
+   "scene": "draft",
+   "say": "I drafted a goalie named *Dustin Tokarski*.",
+   "label": "8th pick",
+   "mood": "happy"
+  },
+  {
+   "scene": "trade",
+   "say": "Pittsburgh gave me *three* stars for him.",
+   "label": "Whitney, Hilbert, Sutherby",
+   "mood": "bold"
+  },
+  {
+   "scene": "team",
+   "say": "Now we're rated *second* in the whole league!",
+   "label": "From 39 to 87",
+   "mood": "smug"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "So why are we *tenth*?",
+   "label": "21-22-6",
+   "mood": "worried"
+  },
+  {
+   "scene": "lose",
+   "say": "We lost *thirteen* games in overtime.",
+   "label": "35-34-13",
+   "mood": "sad"
+  },
+  {
+   "scene": "broke",
+   "say": "We *missed* the playoffs.",
+   "label": "Four points short",
+   "mood": "sad"
+  },
+  {
+   "scene": "warning",
+   "say": "The owner called it *horrible*.",
+   "label": "Overall: Bad",
+   "mood": "shocked"
+  },
+  {
+   "scene": "think",
+   "say": "So I checked every team we ever *played*.",
+   "label": "25 seasons",
+   "mood": "bold"
+  },
+  {
+   "scene": "goal",
+   "say": "Wingers matter as much as *centers*! Mine were bad.",
+   "label": "Oops",
+   "mood": "shocked"
+  },
+  {
+   "scene": "flag",
+   "say": "And we took way too many *penalties*.",
+   "label": "90 power play goals against us",
+   "mood": "sad"
+  },
+  {
+   "scene": "practice",
+   "say": "Next year, I build it *right*.",
+   "label": "Coming up: season 44",
+   "mood": "bold"
+  }
+ ],
+ "events": [
+  {
+   "type": "trade",
+   "headline": "Sell the champions for draft picks",
+   "why": "Tyrone Garner went to Atlanta and Johan Franzen to the Rangers. Garner dropped from 76 to 66 before the next season.",
+   "importance": 7,
+   "mood": "smug",
+   "media": {
+    "file": "draft.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Turn Dustin Tokarski into three regulars",
+   "why": "Pittsburgh gave up defenseman Ryan Whitney and centers Andy Hilbert and Brian Sutherby for the young goalie, and took a 9 million dollar contract too.",
+   "importance": 9,
+   "mood": "bold",
+   "media": {
+    "file": "rankings-november.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Trade John Tavares",
+   "why": "I drafted him 13th and sent him to Montreal for defensemen Fedor Tyutin and Derek Meech.",
+   "importance": 7,
+   "mood": "happy"
+  },
+  {
+   "type": "standings",
+   "headline": "Sit tenth at the deadline",
+   "why": "Nashville was 21-22-6 with the second-best rating in the league.",
+   "importance": 7,
+   "mood": "worried",
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Miss the playoffs",
+   "why": "35-34-13 for 83 points, 11th in the West and four points behind Phoenix. Thirteen losses came in overtime or shootouts.",
+   "importance": 10,
+   "mood": "sad",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "warning",
+   "headline": "The owner calls it horrible",
+   "why": "A couple more seasons like that and I am fired. The team lost about 9.7 million dollars.",
+   "importance": 9,
+   "mood": "shocked",
+   "media": {
+    "file": "owner.png"
+   }
+  },
+  {
+   "type": "lesson",
+   "headline": "Find out what really wins",
+   "why": "In 25 seasons of our own results, better wingers and defensemen helped as much as better centers, and more than a better goalie. Nashville also gave up 90 power-play goals and scored 52.",
+   "importance": 8,
+   "mood": "bold"
+  }
+ ]
+}
