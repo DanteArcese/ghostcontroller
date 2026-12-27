@@ -1,0 +1,188 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 28,
+  "label": "1995"
+ },
+ "team": "Dallas Stars",
+ "result": {
+  "wins": 19,
+  "losses": 27,
+  "ties": 2,
+  "points": 40,
+  "playoffs": "missed"
+ },
+ "title": "The Goalie I Gave Away | Hockey GM Season 28",
+ "summary": "A short season left no time to fix a bad start. The Stars missed the playoffs, and the goalie I sold in the summer became Goalie of the Year.",
+ "colors": [
+  "#006847",
+  "#8F8F8C"
+ ],
+ "script": [
+  {
+   "scene": "goodbye",
+   "say": "I sold our goalie, *Rob Dopson*, for draft picks.",
+   "label": "Dopson to Calgary",
+   "mood": "smug"
+  },
+  {
+   "scene": "draft",
+   "say": "I drafted *three new goalies* to replace him.",
+   "mood": "bold"
+  },
+  {
+   "scene": "practice",
+   "say": "Two of them got *worse* over the summer.",
+   "label": "Khabibulin, 54 to 50",
+   "mood": "shocked"
+  },
+  {
+   "scene": "lose",
+   "say": "So we started *four and nine*.",
+   "label": "4-9",
+   "mood": "worried"
+  },
+  {
+   "scene": "think",
+   "say": "And this season is only *forty-eight games*.",
+   "label": "A short season"
+  },
+  {
+   "scene": "trade",
+   "say": "So I traded prospects. *Lots* of them.",
+   "label": "Rating 32 to 70",
+   "mood": "bold"
+  },
+  {
+   "scene": "save",
+   "say": "New goalie: *Mikhail Shtalenkov*.",
+   "label": "Mikhail Shtalenkov"
+  },
+  {
+   "scene": "player",
+   "say": "New top defenseman: *Jack Capuano*.",
+   "label": "Jack Capuano"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "We were better. We were also *very late*.",
+   "label": "10-16-2",
+   "mood": "worried"
+  },
+  {
+   "scene": "goal",
+   "say": "We did beat St. Louis *eight to one*!",
+   "mood": "happy"
+  },
+  {
+   "scene": "lose",
+   "say": "Then we lost to Los Angeles... *eight to one*.",
+   "mood": "sad"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "No playoffs. *Ten points* short.",
+   "label": "19-27-2",
+   "mood": "sad"
+  },
+  {
+   "scene": "trophy",
+   "say": "Goalie of the Year? *Rob Dopson*.",
+   "label": "Calgary's Rob Dopson",
+   "mood": "shocked"
+  },
+  {
+   "scene": "warning",
+   "say": "My boss says win *more games*. Fair.",
+   "label": "Owner: Bad",
+   "mood": "worried"
+  }
+ ],
+ "events": [
+  {
+   "type": "trade",
+   "headline": "Sell goalie Rob Dopson to Calgary",
+   "why": "The June trade brought picks 3, 29 and 40 and backup Norm Foster.",
+   "importance": 7,
+   "mood": "smug"
+  },
+  {
+   "type": "draft_pick",
+   "headline": "Draft three goalies",
+   "why": "Nikolai Khabibulin, Mike Torchia and Joaquin Gage. Center Steve Rucchin was picked too. Most of the group got worse over the summer.",
+   "importance": 7,
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Rebuild the lineup after a 4-9 start",
+   "why": "Mikhail Shtalenkov, Jack Capuano, Mike Ridley, Rick Tocchet, Dixon Ward and others arrived. The rating went from 32 to about 70.",
+   "importance": 8,
+   "mood": "bold"
+  },
+  {
+   "type": "standings",
+   "headline": "Reach the deadline at 10-16-2",
+   "why": "Eleventh in the Western Conference with 20 games left in a 48-game season.",
+   "importance": 6,
+   "mood": "worried",
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Beat St. Louis 8-1",
+   "why": "One of the biggest wins of the season.",
+   "importance": 5,
+   "score": {
+    "score": [
+     [
+      "Dallas",
+      8
+     ],
+     [
+      "St. Louis",
+      1
+     ]
+    ]
+   },
+   "mood": "happy"
+  },
+  {
+   "type": "standings",
+   "headline": "Miss the playoffs at 19-27-2",
+   "why": "40 points, tenth in the West and ten points short.",
+   "importance": 8,
+   "mood": "sad",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "award",
+   "headline": "Rob Dopson is named Goalie of the Year",
+   "why": "He won it for Calgary, one year after I traded him.",
+   "importance": 9,
+   "mood": "shocked"
+  },
+  {
+   "type": "warning",
+   "headline": "The owner asks for more wins",
+   "why": "The owner rated both the year and the overall job Bad, even with a $26.43 million profit.",
+   "importance": 8,
+   "mood": "worried",
+   "media": {
+    "file": "owner.png"
+   }
+  }
+ ]
+}
