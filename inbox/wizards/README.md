@@ -16,6 +16,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 10 | 1971 | Baltimore Bullets | 59-23 | **Champions** | The first championship in franchise history, won in seven games over the Lakers. |
 | 11 | 1972 | Baltimore Bullets | 62-20 | Lost in round 1 | The defending champions traded nine draft picks for starters, won 62 games, then blew a 2-0 lead against Boston in round 1. |
 | 12 | 1973 | Baltimore Bullets | 62-20 | **Champions** | The second championship, with a sweep of Kareem Abdul-Jabbar and Detroit in the Finals. |
+| 13 | 1974 | Capital Bullets | 62-20 | Lost the final | The champions sold almost everybody, rebuilt in a summer and blew a 2-0 lead in the Finals. |
 
 ## Good to know
 
