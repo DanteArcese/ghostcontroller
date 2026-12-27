@@ -94,7 +94,7 @@
   },
   {
    "scene": "trophy",
-   "say": "And we *won* it! It's a sweep!",
+   "rival": ["#F74902", "#000000"], "say": "And we *won* it! It's a sweep!",
    "label": "Champions",
    "mood": "happy"
   },

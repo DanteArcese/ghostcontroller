@@ -28,7 +28,7 @@
  "script": [
   {
    "scene": "think",
-   "say": "In June, I *sold* my goalie to Buffalo.",
+   "rival": ["#002654", "#FFB81C"], "say": "In June, I *sold* my goalie to Buffalo.",
    "label": "Nashville Predators",
    "mood": "smug"
   },
@@ -58,7 +58,7 @@
   },
   {
    "scene": "trade",
-   "say": "Chicago gave me *three* players for him.",
+   "rival": ["#CF0A2C", "#000000"], "say": "Chicago gave me *three* players for him.",
    "label": "Gauthier, Kostopoulos, Guren",
    "mood": "bold"
   },
@@ -88,7 +88,7 @@
   },
   {
    "scene": "rival",
-   "say": "Colorado took us to game *seven*.",
+   "rival": ["#6F263D", "#236192"], "say": "Colorado took us to game *seven*.",
    "label": "Series tied 3-3",
    "mood": "worried"
   },
@@ -99,7 +99,7 @@
    "mood": "sad"
   },
   {
-   "scene": "broke",
+   "scene": "talk",
    "say": "All four losses were by *one* goal.",
    "label": "Three in overtime",
    "mood": "sad"

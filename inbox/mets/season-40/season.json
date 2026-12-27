@@ -70,7 +70,7 @@
     },
     {
       "scene": "rival_trophy",
-      "say": "The *Cubs* won it. From fourth place.",
+      "rival": ["#1F4FB0", "#CC3433"], "say": "The *Cubs* won it. From fourth place.",
       "label": "World Series 2001",
       "rival": [
         "#0E3386",

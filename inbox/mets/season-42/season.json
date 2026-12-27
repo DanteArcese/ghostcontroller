@@ -70,7 +70,7 @@
     },
     {
       "scene": "win",
-      "say": "We beat *Montreal* first.",
+      "rival": ["#67ABE5", "#E4002B"], "say": "We beat *Montreal* first.",
       "label": "Division Series, 3-1",
       "rival": [
         "#003087",
@@ -80,7 +80,7 @@
     },
     {
       "scene": "rival",
-      "say": "Then the *Cubs* came to town.",
+      "rival": ["#1F4FB0", "#CC3433"], "say": "Then the *Cubs* came to town.",
       "label": "League championship",
       "rival": [
         "#0E3386",

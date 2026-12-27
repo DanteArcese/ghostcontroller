@@ -80,7 +80,7 @@
     },
     {
       "scene": "rival",
-      "say": "Then came *Atlanta*.",
+      "rival": ["#CE1141", "#FFFFFF"], "say": "Then came *Atlanta*.",
       "label": "93-69",
       "rival": [
         "#CE1141",

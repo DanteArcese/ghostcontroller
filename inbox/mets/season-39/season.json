@@ -53,7 +53,7 @@
     },
     {
       "scene": "lose",
-      "say": "Then we lost to Colorado, *four-nothing*.",
+      "rival": ["#4B3A8C", "#C4CED4"], "say": "Then we lost to Colorado, *four-nothing*.",
       "label": "First playoff game",
       "mood": "sad"
     },
@@ -64,7 +64,7 @@
     },
     {
       "scene": "win",
-      "say": "Then we won *eleven in a row*.",
+      "rival": ["#EB6E1F", "#002D62"], "say": "Then we won *eleven in a row*.",
       "label": "Colorado, Houston, Boston",
       "mood": "happy"
     },
@@ -87,7 +87,7 @@
       "mood": "happy"
     },
     {
-      "scene": "money",
+      "scene": "warning",
       "say": "The owner said we should make more *money*.",
       "mood": "worried"
     },

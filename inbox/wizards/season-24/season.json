@@ -31,24 +31,24 @@
     },
     {
       "scene": "trade",
-      "say": "I offered Phoenix *everything* for the first pick.",
+      "rival": ["#E56020", "#1D1160"], "say": "I offered Phoenix *everything* for the first pick.",
       "label": "Eight first-round picks",
       "mood": "bold"
     },
     {
-      "scene": "broke",
-      "say": "Phoenix said *no*. Then Cleveland won him. They said no *too*.",
+      "scene": "talk",
+      "rival": ["#860038", "#FDBB30"], "say": "Phoenix said *no*. Then Cleveland won him. They said no *too*.",
       "mood": "angry"
     },
     {
-      "scene": "money",
+      "scene": "warning",
       "say": "And now there is a *salary cap*.",
       "label": "3.6 million dollars",
       "mood": "worried"
     },
     {
       "scene": "trade",
-      "say": "So I traded one rookie for *Dudley Bradley*.",
+      "rival": ["#C8102E", "#1D428A"], "say": "So I traded one rookie for *Dudley Bradley*.",
       "label": "Rated 70, from the Clippers",
       "mood": "happy"
     },
@@ -60,7 +60,7 @@
     },
     {
       "scene": "rivals",
-      "say": "But look at *Atlanta*. Half of them used to be mine.",
+      "rival": ["#E03A3E", "#FFFFFF"], "say": "But look at *Atlanta*. Half of them used to be mine.",
       "label": "I traded them for Moses Malone",
       "mood": "worried"
     },
@@ -72,13 +72,13 @@
     },
     {
       "scene": "rival",
-      "say": "In round one we met *Jordan*. He won one game.",
+      "rival": ["#860038", "#FDBB30"], "say": "In round one we met *Jordan*. He won one game.",
       "label": "Cleveland, 3 to 1",
       "mood": "smug"
     },
     {
       "scene": "scoreboard",
-      "say": "Then we *swept* Boston.",
+      "rival": ["#007A33", "#FFFFFF"], "say": "Then we *swept* Boston.",
       "label": "Game 4, round two",
       "mood": "happy",
       "score": [
@@ -94,7 +94,7 @@
     },
     {
       "scene": "scoreboard",
-      "say": "And then came Atlanta.",
+      "rival": ["#E03A3E", "#FFFFFF"], "say": "And then came Atlanta.",
       "label": "Game 3, conference final",
       "mood": "worried",
       "score": [
