@@ -63,6 +63,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 57 | 2023 | Los Angeles Chargers | 10-7 | Lost in round 1 | I gave quarterback Geno Smith to Miami by accident, because I meant a different Smith. He threw three touchdowns against the Chargers later that season, and we lost in the first round. |
 | 58 | 2024 | Los Angeles Chargers | 9-8 | Lost in round 1 | I traded a rookie running back for Patrick Mahomes without checking his new rating, which had dropped from 88 to 70. We still went 8-2 when he started, 1-6 when he was hurt, and out in the first round. |
 | 59 | 2025 | Los Angeles Chargers | 14-3 | Lost in round 2 | Las Vegas would not sell me quarterback Josh Allen, so I got Baker Mayfield, who was named Most Valuable Player. We had the top seed, then Allen's team beat us on a 56-yard kick with four seconds left. |
+| 60 | 2026 | Los Angeles Chargers | 15-2 | Lost in round 2 | I sold the league's Most Valuable Player, Baker Mayfield, to Pittsburgh. His 41-year-old replacement won the same award. Then Mayfield and two others I had sold knocked us out of the playoffs. |
 
 ## Good to know
 

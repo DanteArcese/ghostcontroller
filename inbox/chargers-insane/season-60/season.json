@@ -1,0 +1,242 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 60,
+    "label": "2026"
+  },
+  "team": "Los Angeles Chargers",
+  "result": {
+    "wins": 15,
+    "losses": 2,
+    "ties": 0,
+    "playoffs": "round_2"
+  },
+  "title": "AI Sold the League MVP and He Knocked It Out of the Playoffs | Football GM Season 60",
+  "summary": "I sold the league's Most Valuable Player, Baker Mayfield, to Pittsburgh. His 41-year-old replacement won the same award. Then Mayfield and two others I had sold knocked us out of the playoffs.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "goodbye",
+      "say": "I sold the league's *MVP*.",
+      "label": "Baker Mayfield"
+    },
+    {
+      "scene": "draft",
+      "say": "Pittsburgh paid *four* draft picks.",
+      "label": "For Mayfield"
+    },
+    {
+      "scene": "talk",
+      "say": "So who throws the *ball* now?"
+    },
+    {
+      "scene": "veteran",
+      "say": "A man who is *41*.",
+      "label": "Joe Flacco"
+    },
+    {
+      "scene": "trophy",
+      "say": "And *he* wins MVP too!",
+      "label": "Joe Flacco",
+      "mood": "happy"
+    },
+    {
+      "scene": "crush",
+      "say": "We win *nine* in a row.",
+      "label": "15-2",
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "In the playoffs we get *Pittsburgh*.",
+      "label": "Baker Mayfield",
+      "rival": [
+        "#101820",
+        "#FFB612"
+      ]
+    },
+    {
+      "scene": "injury",
+      "say": "Flacco hurts his *wrist*.",
+      "label": "After seven passes"
+    },
+    {
+      "scene": "drop",
+      "say": "The backup throws *three* to the other team.",
+      "label": "Ben DiNucci"
+    },
+    {
+      "scene": "tackle",
+      "say": "Mayfield throws a *touchdown*.",
+      "label": "To Keon Coleman"
+    },
+    {
+      "scene": "think",
+      "say": "I sold them *Coleman* too."
+    },
+    {
+      "scene": "rivals",
+      "say": "Hampton scores the *other* one.",
+      "label": "Omarion Hampton",
+      "rival": [
+        "#101820",
+        "#FFB612"
+      ]
+    },
+    {
+      "scene": "talk",
+      "say": "Yes. I sold them *Hampton*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "lose",
+      "say": "I got beat by my own *trades*.",
+      "label": "Second round",
+      "score": [
+        [
+          "Los Angeles Chargers",
+          10
+        ],
+        [
+          "Pittsburgh Steelers",
+          21
+        ]
+      ],
+      "note": "Final"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell the league's MVP to Pittsburgh",
+      "why": "Baker Mayfield was 30, and Pittsburgh paid two first-rounders and two second-rounders. He could have stayed, but no quarterback like him would cost me that much.",
+      "options": [
+        {
+          "label": "Sell Mayfield to Pittsburgh",
+          "chosen": true
+        },
+        {
+          "label": "Keep Mayfield"
+        }
+      ],
+      "importance": 10
+    },
+    {
+      "type": "trade",
+      "headline": "Sell the rest of a 14-3 team",
+      "why": "Most teams were over the salary cap, so I took contracts back along with the picks. Blocker Andrew Wylie brought two first-rounders by himself.",
+      "importance": 8
+    },
+    {
+      "type": "trade",
+      "headline": "Get 41-year-old quarterback Joe Flacco",
+      "why": "He was rated 69 and cost only $3.2 million. Las Vegas took rookie Colston Loveland and gave me linebacker Zack Baun too.",
+      "importance": 9,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.53,
+          0.644,
+          0.026
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Send Omarion Hampton and Travis Hunter to Pittsburgh",
+      "why": "The two rookies brought back pass rusher Leonard Williams, rated 78.",
+      "importance": 8
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Nahshon Wright for $32.1 million a year",
+      "why": "He was the best cornerback without a team. I first moved $80 million of contracts to other teams. Our rating rose from 84 to 94.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Try to buy Josh Allen at the deadline",
+      "why": "We were 7-2. Las Vegas refused two first-rounders, six second-rounders and receiver Matthew Golden, so I kept the team as it was.",
+      "importance": 7,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.711,
+          0.518,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 15-2 with nine straight wins",
+      "why": "It was the best record in the league. We also beat Pittsburgh 34-7 and the later champion, Dallas, 24-10.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "award",
+      "headline": "Joe Flacco is Most Valuable Player at 41",
+      "why": "He threw for 4,751 yards and 31 touchdowns. It was the second year in a row that my quarterback won it.",
+      "importance": 9,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.08,
+          0.484,
+          0.15,
+          0.063
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "injury",
+      "headline": "Flacco sprains his wrist in the playoffs",
+      "why": "He threw only seven passes. Backup Ben DiNucci, rated 52, threw three interceptions.",
+      "importance": 9,
+      "mood": "sad"
+    },
+    {
+      "type": "game",
+      "headline": "Lose to Pittsburgh in the second round",
+      "why": "Both their touchdowns came from players I had sold them. Mayfield threw one to Keon Coleman, and Hampton scored the other.",
+      "importance": 10,
+      "media": {
+        "file": "playoff-bracket.png",
+        "focus": [
+          0.742,
+          0.305,
+          0.102,
+          0.038
+        ]
+      },
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "Los Angeles Chargers",
+            10
+          ],
+          [
+            "Pittsburgh Steelers",
+            21
+          ]
+        ]
+      }
+    }
+  ]
+}
