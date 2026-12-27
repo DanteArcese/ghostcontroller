@@ -1,0 +1,219 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 42,
+  "label": "2009"
+ },
+ "team": "Nashville Predators",
+ "result": {
+  "wins": 51,
+  "losses": 25,
+  "ties": 0,
+  "otl": 6,
+  "points": 108,
+  "playoffs": "champion"
+ },
+ "title": "I Took The Champions' Goalie | Hockey GM Season 42",
+ "summary": "One drafted goalie became the best goalie Nashville ever had, and the playoffs opened against the team that traded him.",
+ "colors": [
+  "#041E42",
+  "#FFB81C"
+ ],
+ "script": [
+  {
+   "scene": "draft",
+   "say": "Remember when I drafted *five* goalies?",
+   "label": "Nashville Predators",
+   "mood": "smug"
+  },
+  {
+   "scene": "rookie",
+   "say": "One got *nine* points better. Cory Schneider!",
+   "label": "From 58 to 67",
+   "mood": "shocked"
+  },
+  {
+   "scene": "think",
+   "say": "But I wanted a goalie for right *now*.",
+   "label": "Win now",
+   "mood": "bold"
+  },
+  {
+   "scene": "trade",
+   "say": "So I traded him to the *champions*. For their goalie!",
+   "label": "Tyrone Garner, 76",
+   "mood": "shocked"
+  },
+  {
+   "scene": "team",
+   "say": "Then I got *Sedin*, Zetterberg and Hossa, too!",
+   "label": "Rated 96, best in the league",
+   "mood": "happy"
+  },
+  {
+   "scene": "money",
+   "say": "The goalie costs twenty *million* dollars.",
+   "label": "Every year",
+   "mood": "worried"
+  },
+  {
+   "scene": "trade",
+   "say": "At the deadline, I added *Johan Franzen*.",
+   "label": "A new top center",
+   "mood": "bold"
+  },
+  {
+   "scene": "rival",
+   "say": "And guess who we played first? The old *champions*!",
+   "label": "Schneider vs. Garner",
+   "mood": "worried"
+  },
+  {
+   "scene": "win",
+   "say": "We beat them in *five*.",
+   "label": "Nashville wins 4-1",
+   "mood": "happy"
+  },
+  {
+   "scene": "save",
+   "say": "Then we beat Calgary, *and* Detroit.",
+   "label": "Off to the final",
+   "mood": "happy"
+  },
+  {
+   "scene": "goal",
+   "say": "Game four of the final went to *overtime*.",
+   "label": "Up 3-0 on Philadelphia",
+   "mood": "worried"
+  },
+  {
+   "scene": "trophy",
+   "say": "And we *won* it! It's a sweep!",
+   "label": "Champions",
+   "mood": "happy"
+  },
+  {
+   "scene": "player",
+   "say": "Franzen was the playoff *MVP*!",
+   "label": "24 points in 20 games",
+   "mood": "happy"
+  },
+  {
+   "scene": "broke",
+   "say": "But I still lost *money*. So I sold everybody.",
+   "label": "Coming up: season 43",
+   "mood": "smug"
+  }
+ ],
+ "events": [
+  {
+   "type": "draft_pick",
+   "headline": "Draft five goalies",
+   "why": "I had eight first-round picks and used five of them on goalies. Cory Schneider improved from 58 to 67 before the season and Mike McKenna from 59 to 66.",
+   "importance": 8,
+   "mood": "happy",
+   "media": {
+    "file": "draft.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Send Cory Schneider to Los Angeles",
+   "why": "The champions gave up Tyrone Garner, a goalie rated 76, with defenseman Timo Helbling, winger Brad Ralph and center Gabe Gauthier.",
+   "importance": 10,
+   "mood": "bold",
+   "media": {
+    "file": "rankings-november.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Fill the team with regulars",
+   "why": "Daniel Sedin came from Carolina, Henrik Zetterberg from Montreal, Marian Hossa from Ottawa, and Andrew Alberts and Janis Sprukts from the Islanders. The rating went from 43 to 96.",
+   "importance": 8,
+   "mood": "happy"
+  },
+  {
+   "type": "trade",
+   "headline": "Add Johan Franzen at the deadline",
+   "why": "Minnesota gave up Franzen, a center rated 66, for Janis Sprukts. The team was 32-15-3.",
+   "importance": 8,
+   "mood": "smug",
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Beat the old champions in round one",
+   "why": "Nashville won the series 4-1, and the last game went to overtime.",
+   "importance": 8,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      4
+     ],
+     [
+      "Los Angeles",
+      3
+     ]
+    ]
+   },
+   "mood": "happy",
+   "media": {
+    "file": "r1-game5.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Beat Detroit to reach the final",
+   "why": "Garner stopped all 19 shots. The series ended 4-1.",
+   "importance": 8,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      1
+     ],
+     [
+      "Detroit",
+      0
+     ]
+    ]
+   },
+   "mood": "happy",
+   "media": {
+    "file": "r3-game5.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Sweep Philadelphia for the title",
+   "why": "Nashville won the final 4-0, and the last game in overtime. Johan Franzen scored twice and was the playoff MVP.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      4
+     ],
+     [
+      "Philadelphia",
+      3
+     ]
+    ]
+   },
+   "mood": "happy",
+   "media": {
+    "file": "final-game4.png"
+   }
+  }
+ ]
+}
