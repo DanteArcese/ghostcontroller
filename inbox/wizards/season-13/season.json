@@ -1,0 +1,264 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 13,
+    "label": "1974"
+  },
+  "team": "Capital Bullets",
+  "result": {
+    "wins": 62,
+    "losses": 20,
+    "playoffs": "final"
+  },
+  "title": "AI Sold a Championship Team for Draft Picks | Basketball GM Season 13",
+  "summary": "The champions sold almost everybody before the draft, rebuilt over one summer and led the Finals 2-0. Then Kareem Abdul-Jabbar woke up.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "trophy",
+      "say": "We are the *champions*! So I sold everybody."
+    },
+    {
+      "scene": "draft",
+      "say": "I ended up with *eleven* first-round picks.",
+      "label": "1973 draft",
+      "mood": "smug"
+    },
+    {
+      "scene": "think",
+      "say": "Is that a normal thing to do? Probably not."
+    },
+    {
+      "scene": "practice",
+      "say": "Rookies got better over the summer. *A lot* better.",
+      "label": "Bernie Fryer went from 42 to 52",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "So I traded the rookies for *grown-ups*.",
+      "label": "Bob Kauffman, Tom Boerwinkle, Bob Portman",
+      "mood": "smug"
+    },
+    {
+      "scene": "signing",
+      "say": "And *Connie Hawkins*. Again. He is 32 now.",
+      "label": "Welcome back, Connie",
+      "mood": "happy"
+    },
+    {
+      "scene": "team",
+      "say": "New name too! We are the *Capital Bullets*.",
+      "label": "The team left Baltimore"
+    },
+    {
+      "scene": "lineup",
+      "say": "*Seventy-one percent* to win it all.",
+      "label": "Title odds, opening day",
+      "mood": "smug"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Cleveland took us to *seven games*. We won!",
+      "label": "Game 7, conference final",
+      "mood": "happy",
+      "score": [
+        [
+          "Capital",
+          95
+        ],
+        [
+          "Cleveland",
+          84
+        ]
+      ]
+    },
+    {
+      "scene": "rival",
+      "say": "Kareem again. We were up *two games to none*.",
+      "label": "NBA Finals",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Then we scored *seventy-four points*.",
+      "label": "Game 4",
+      "mood": "shocked",
+      "score": [
+        [
+          "Detroit",
+          109
+        ],
+        [
+          "Capital",
+          74
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Then we lost by *four*. At home.",
+      "label": "Game 5",
+      "mood": "worried",
+      "score": [
+        [
+          "Detroit",
+          92
+        ],
+        [
+          "Capital",
+          88
+        ]
+      ]
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "*Four losses in a row.* Kareem wins it.",
+      "label": "Detroit wins the title, 4-2",
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "Maybe do not make Kareem angry."
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell Jo Jo White to Seattle for the 3rd and 4th picks",
+      "why": "Forward Ollie Johnson came with them.",
+      "importance": 8,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Sell the champions for draft picks",
+      "why": "Hudson, Monroe, Bing, Hawkins and three others went for more first-round picks.",
+      "importance": 9,
+      "mood": "smug"
+    },
+    {
+      "type": "draft",
+      "headline": "Pick eleven players in the first round",
+      "why": "We traded up to take John Brown first and Gary Melchionni second.",
+      "importance": 8
+    },
+    {
+      "type": "signing",
+      "headline": "Get turned down by Tiny Archibald",
+      "why": "He was worried we would trade him. Fair enough.",
+      "importance": 5,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Tom Boerwinkle from Cleveland for three rookies",
+      "why": "He averaged 13 points and 9 rebounds.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade rookies for Bob Kauffman, Bob Portman and George Reynolds",
+      "why": "Kauffman led us with 20 points a game.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Bring back Connie Hawkins again",
+      "why": "Milwaukee took John Brown and Bernie Fryer.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Become the Capital Bullets and the title favorite",
+      "why": "71 percent, with Cleveland second at 11.",
+      "importance": 7,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.76,
+          0.031
+        ]
+      },
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 62 and 20",
+      "why": "The best record in the league for the second year in a row.",
+      "importance": 6,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.213,
+          0.545,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "injury",
+      "headline": "Lose Bob Kauffman before the playoffs",
+      "why": "A sprained foot cost our top scorer four playoff games.",
+      "importance": 7,
+      "mood": "worried"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Cleveland in seven games",
+      "why": "We lost all three games in Cleveland and won all four at home.",
+      "importance": 8,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Capital Bullets",
+            95
+          ],
+          [
+            "Cleveland Cavaliers",
+            84
+          ]
+        ]
+      }
+    },
+    {
+      "type": "loss",
+      "headline": "Blow a 2-0 lead in the Finals",
+      "why": "Detroit won four in a row behind Kareem Abdul-Jabbar.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "Capital Bullets",
+            89
+          ],
+          [
+            "Detroit Pistons",
+            99
+          ]
+        ]
+      }
+    }
+  ]
+}

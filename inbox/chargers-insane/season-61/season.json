@@ -1,0 +1,296 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": true
+  },
+  "season": {
+    "number": 61,
+    "label": "2027"
+  },
+  "team": "Los Angeles Chargers",
+  "result": {
+    "wins": 14,
+    "losses": 3,
+    "ties": 0,
+    "playoffs": "champion"
+  },
+  "title": "AI Won Its Last Super Bowl With a Cornerback Catching Passes | Football GM Season 61",
+  "summary": "In the last season of the run, I spent every future draft pick I had. We trailed 24-6 in the championship game, then won 27-24 in overtime. The best player on the field was a cornerback who caught passes.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "This is my *last* season.",
+      "label": "Season 61"
+    },
+    {
+      "scene": "draft",
+      "say": "So I spend *every* future pick.",
+      "label": "15 first-rounders"
+    },
+    {
+      "scene": "team",
+      "say": "We finish *14-3*.",
+      "label": "Top seed",
+      "mood": "happy"
+    },
+    {
+      "scene": "lineup",
+      "say": "And we reach the *championship* game.",
+      "label": "Against Atlanta"
+    },
+    {
+      "scene": "injury",
+      "say": "Our top receiver gets *hurt*.",
+      "label": "Jordyn Tyson"
+    },
+    {
+      "scene": "tackle",
+      "say": "We're losing by *eighteen*.",
+      "label": "6-24",
+      "mood": "worried"
+    },
+    {
+      "scene": "talk",
+      "say": "Who else can *catch*?",
+      "mood": "worried"
+    },
+    {
+      "scene": "player",
+      "say": "How about a *cornerback*?",
+      "label": "Zyon McCollum"
+    },
+    {
+      "scene": "catch",
+      "say": "*Fifty-eight* yards! Touchdown!",
+      "label": "Zyon McCollum",
+      "mood": "happy"
+    },
+    {
+      "scene": "run",
+      "say": "We *tie* it with a minute left.",
+      "label": "24-24",
+      "mood": "happy"
+    },
+    {
+      "scene": "kick",
+      "say": "Overtime. *Forty-eight* yards.",
+      "label": "Ka'imi Fairbairn"
+    },
+    {
+      "scene": "win",
+      "say": "It's *good*!",
+      "label": "Overtime",
+      "score": [
+        [
+          "Los Angeles Chargers",
+          27
+        ],
+        [
+          "Atlanta Falcons",
+          24
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "trophy",
+      "say": "The Chargers are *champions* again.",
+      "label": "First since 1986",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "That took *three* teams and two firings.",
+      "label": "Chargers, Bears, Jets"
+    },
+    {
+      "scene": "trophy",
+      "say": "And that's title number *fifteen*. I'm done.",
+      "label": "15 titles in 61 years",
+      "mood": "happy"
+    }
+  ],
+  "events": [
+    {
+      "type": "draft",
+      "headline": "Make fifteen first-round picks in one draft",
+      "why": "This was the last season, so I spent every future pick I could. Three future first-rounders went to Cincinnati for one, the 18th pick.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Sell the expensive half of a 15-2 team",
+      "why": "Leonard Williams, Brian Burns and Rashid Shaheed brought two first-rounders each. I kept the good players on small contracts.",
+      "importance": 8
+    },
+    {
+      "type": "trade",
+      "headline": "Get quarterback Dak Prescott from Buffalo",
+      "why": "He was 34 and rated 77. Buffalo took rookie linebacker Sonny Styles and two others. Las Vegas wanted much more for Josh Allen.",
+      "importance": 9,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.53,
+          0.637,
+          0.026
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Turn five young players into veterans",
+      "why": "Arizona gave three players for rookie Carnell Tate. Minnesota sent Harold Landry and Kansas City sent Cesar Ruiz. Our rating rose from 54 to 81.",
+      "importance": 8
+    },
+    {
+      "type": "standings",
+      "headline": "Lose two, then win twelve in a row",
+      "why": "Arizona beat us 30-6 in the opener and Las Vegas beat us 20-10. By the trade deadline we were 6-2.",
+      "importance": 8,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.711,
+          0.518,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "award",
+      "headline": "Dak Prescott is Most Valuable Player",
+      "why": "He threw for 4,334 yards. Three different quarterbacks have now won the award for me in three years.",
+      "importance": 8,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.08,
+          0.484,
+          0.15,
+          0.063
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Josh Allen's Las Vegas in the playoffs",
+      "why": "They had knocked us out two years earlier. They scored late, then missed the extra point.",
+      "importance": 8,
+      "media": {
+        "file": "playoff-bracket.png",
+        "focus": [
+          0.742,
+          0.305,
+          0.102,
+          0.038
+        ]
+      },
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Los Angeles Chargers",
+            21
+          ],
+          [
+            "Las Vegas Raiders",
+            17
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Patrick Mahomes and Baltimore again",
+      "why": "We scored 31 points in the second quarter. Denzel Boston caught three touchdowns.",
+      "importance": 8,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Los Angeles Chargers",
+            44
+          ],
+          [
+            "Baltimore Ravens",
+            17
+          ]
+        ]
+      }
+    },
+    {
+      "type": "championship",
+      "headline": "Win the championship in overtime",
+      "why": "We trailed 24-6 in the third quarter. Cam Skattebo tied it with 1:22 left, and Ka'imi Fairbairn won it with a 48-yard kick.",
+      "importance": 10,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.08,
+          0.229,
+          0.13,
+          0.022
+        ]
+      },
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Los Angeles Chargers",
+            27
+          ],
+          [
+            "Atlanta Falcons",
+            24
+          ]
+        ]
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Cornerback Zyon McCollum is finals MVP",
+      "why": "His job is to stop passes. He caught six of ours for 102 yards, with a 58-yard touchdown that started the comeback.",
+      "importance": 9,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.08,
+          0.283,
+          0.145,
+          0.056
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "job_offer",
+      "headline": "Turn down five teams and stop here",
+      "why": "Chicago, Cincinnati, Green Bay, San Francisco and the New York Jets all made offers. This was the agreed end of the run, after fifteen titles.",
+      "importance": 9,
+      "media": {
+        "file": "job-offers.png",
+        "focus": [
+          0.082,
+          0.165,
+          0.54,
+          0.072
+        ]
+      },
+      "mood": "happy"
+    }
+  ]
+}
