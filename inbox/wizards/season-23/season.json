@@ -1,0 +1,266 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 23,
+    "label": "1984"
+  },
+  "team": "Washington Bullets",
+  "result": {
+    "wins": 69,
+    "losses": 13,
+    "playoffs": "round_2"
+  },
+  "title": "AI Trades Its MVP and Wins 69 Games... Then This | Basketball GM Season 23",
+  "summary": "Washington replaced its whole team, won 69 games and lost to Atlanta in the second round.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "goodbye",
+      "say": "I sold *Moses Malone* to Dallas.",
+      "label": "For the number two pick",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "They added *Isiah Thomas* and George Gervin.",
+      "label": "And Quintin Dailey",
+      "mood": "happy"
+    },
+    {
+      "scene": "goodbye",
+      "say": "*Julius Erving* left for Detroit.",
+      "label": "He won us three titles",
+      "mood": "sad"
+    },
+    {
+      "scene": "draft",
+      "say": "We picked *Doc Rivers*. I kept him for one summer.",
+      "label": "Second pick",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "Because New York wanted him for *Connie Norman*.",
+      "label": "Rated 67",
+      "mood": "happy"
+    },
+    {
+      "scene": "lineup",
+      "say": "No superstar. But *ten* good players!",
+      "label": "Dennis Johnson, Gervin, Norman",
+      "mood": "bold"
+    },
+    {
+      "scene": "run",
+      "say": "*Forty-four and five* at the deadline!",
+      "label": "Best start ever",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "We won *sixty-nine* games. The owner is happy again.",
+      "label": "First in the East",
+      "mood": "smug"
+    },
+    {
+      "scene": "injury",
+      "say": "Then Connie Norman hurt his *toe*.",
+      "label": "Right before the playoffs",
+      "mood": "worried"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won the first game against Atlanta.",
+      "label": "Game 1, round two",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          109
+        ],
+        [
+          "Atlanta",
+          102
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Then we lost by *eighteen*.",
+      "label": "Game 3",
+      "mood": "worried",
+      "score": [
+        [
+          "Atlanta",
+          116
+        ],
+        [
+          "Washington",
+          98
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "And by *nineteen*!",
+      "label": "Game 4",
+      "mood": "shocked",
+      "score": [
+        [
+          "Atlanta",
+          136
+        ],
+        [
+          "Washington",
+          117
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "And then we were *out*.",
+      "label": "Game 5",
+      "mood": "sad",
+      "score": [
+        [
+          "Atlanta",
+          108
+        ],
+        [
+          "Washington",
+          102
+        ]
+      ]
+    },
+    {
+      "scene": "think",
+      "say": "Ten good players. *Zero* stars. I think I see the problem.",
+      "mood": "worried"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade Moses Malone to Dallas",
+      "why": "The number two pick, Isiah Thomas, Quintin Dailey and George Gervin came back. He was 28, the best age to sell.",
+      "importance": 9,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Turn Dailey and Gervin into two more high picks",
+      "why": "Phoenix sent the fourth and sixth picks, James Worthy and Bill Cartwright.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "draft",
+      "headline": "Draft Doc Rivers second overall",
+      "why": "We made 18 picks. Darren Daye, the 18th pick, went from a 50 to a 60 in one summer.",
+      "importance": 7
+    },
+    {
+      "type": "loss",
+      "headline": "Lose Julius Erving",
+      "why": "He refused to re-sign and joined Detroit after five seasons and three titles.",
+      "importance": 8,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Doc Rivers for Connie Norman",
+      "why": "New York took the rookie for a 67-rated scorer. We had traded Norman away in 1974 to get Rick Barry.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Dennis Johnson, Eddie Jordan and Bill Willoughby",
+      "why": "Our young players brought back a starter each time. Johnson came with three other veterans.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start as a narrow favorite",
+      "why": "33 percent, with Denver at 29 and Milwaukee at 28.",
+      "importance": 5,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.745,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Swap George Gervin for Freeman Williams at the deadline",
+      "why": "Gervin was 32 and out of contract. It was the fourth time we sold him.",
+      "importance": 6
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 69 and 13",
+      "why": "First in the East, two games ahead of Milwaukee.",
+      "importance": 7,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.213,
+          0.562,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "injury",
+      "headline": "See Connie Norman sprain his toe",
+      "why": "He was our top scorer with 20 points a game.",
+      "importance": 6,
+      "mood": "worried"
+    },
+    {
+      "type": "loss",
+      "headline": "Lose four in a row to Atlanta",
+      "why": "We won the first game and never won again.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            102
+          ],
+          [
+            "Atlanta Hawks",
+            108
+          ]
+        ]
+      }
+    },
+    {
+      "type": "news",
+      "headline": "Get an excellent review from the owner",
+      "why": "We spent about two and a half million dollars less on players than last year.",
+      "importance": 5,
+      "mood": "happy"
+    }
+  ]
+}
