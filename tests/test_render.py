@@ -159,7 +159,7 @@ def test_full_video_draws_a_cartoon_only_where_there_is_no_picture(cfg, write_se
     scenes = [s for s in pipeline.long_scenes(voice, games.get("football_gm"), [season])[0] if s.style == "beat"]
     assert [bool(s.cartoon) for s in scenes[:3]] == [True, True, False]
     trade, standings = scenes[0].cartoon, scenes[1].cartoon
-    assert [x["scene"] for x in trade["lines"]] == ["trade", "talk"]
+    assert {x["scene"] for x in trade["lines"][1:]} == {"talk"} and trade["lines"][0]["scene"] == "trade"
     # No mood in the report, so the coach does not pretend to be happy about it.
     assert [x["scene"] for x in standings["lines"]] == ["scoreboard"]
     assert trade["seconds"] == pytest.approx(scenes[0].seconds())

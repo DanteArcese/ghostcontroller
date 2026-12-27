@@ -104,10 +104,12 @@ def _cartoon(game: Game, season: Season, event: Event, scene: Scene, version: in
     lines, seconds = [Line(game.scene(event), "", mood=game.mood(event))], [scene.seconds()]
     beat = scene.beat
     if beat.why and (event.mood or event.type in game.moods):
-        first = max(1.8, seconds[0] * len(beat.headline) / len(beat.script))
-        if seconds[0] - first > 1.5:
-            lines.append(Line("talk", "", mood=game.mood(event)))
-            seconds = [first, seconds[0] - first]
+        first = max(2.6, seconds[0] * len(beat.headline) / len(beat.script))
+        rest = seconds[0] - first
+        if rest > 1.5:
+            cuts = max(1, round(rest / 4))  # a new camera angle every few seconds
+            lines += [Line("talk", "", mood=game.mood(event))] * cuts
+            seconds = [first] + [rest / cuts] * cuts
     story = Story(season.team, lines, lines[0], season.colors, season.number, game.sport)
     return cartoon.clip_spec(story, seconds, version)
 
