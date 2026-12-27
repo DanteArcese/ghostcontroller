@@ -1,0 +1,260 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 7,
+    "label": "1968"
+  },
+  "team": "Baltimore Bullets",
+  "result": {
+    "wins": 55,
+    "losses": 27,
+    "playoffs": "semifinal"
+  },
+  "title": "AI Pulls Off a 3-1 Comeback, Then Meets Rick Barry | Basketball GM Season 7",
+  "summary": "The Bullets won 55 games, came back from 3-1 down to beat Cincinnati, and lost the conference final to New York in five.",
+  "colors": [
+    "#0000FF",
+    "#FF0000"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "The league *swept* us last June. So I went shopping."
+    },
+    {
+      "scene": "goodbye",
+      "say": "Expansion took *Jack Twyman*. Again, no fair.",
+      "label": "Two more teams joined",
+      "mood": "sad"
+    },
+    {
+      "scene": "draft",
+      "say": "I turned *three* players into *three* first-round picks.",
+      "label": "Picks 3, 5 and 6",
+      "mood": "smug"
+    },
+    {
+      "scene": "rookie",
+      "say": "Pick three was *Al Tucker*.",
+      "label": "Rated 53"
+    },
+    {
+      "scene": "trade",
+      "say": "Then the Lakers gave me *five* players for him.",
+      "label": "Including Rudy LaRusso",
+      "mood": "shocked"
+    },
+    {
+      "scene": "trade",
+      "say": "One of those five became *Jerry Lucas*.",
+      "label": "From Philadelphia",
+      "mood": "happy"
+    },
+    {
+      "scene": "herd",
+      "say": "We won *55 games*.",
+      "label": "Second in the East"
+    },
+    {
+      "scene": "warning",
+      "say": "Then *Oscar Robertson* put us down three games to one.",
+      "label": "Round 1",
+      "mood": "worried"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won game six by *thirty-nine*.",
+      "label": "Round 1, game 6",
+      "mood": "bold",
+      "score": [
+        [
+          "Baltimore",
+          118
+        ],
+        [
+          "Cincinnati",
+          79
+        ]
+      ]
+    },
+    {
+      "scene": "celebrate",
+      "say": "And we *won the series*!",
+      "label": "Down 3-1, won in 7"
+    },
+    {
+      "scene": "rival",
+      "say": "Next up was *Rick Barry*.",
+      "label": "35 points a game, MVP",
+      "mood": "worried"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Game one. Lost by *one point*.",
+      "label": "Conference final",
+      "mood": "shocked",
+      "score": [
+        [
+          "New York",
+          123
+        ],
+        [
+          "Baltimore",
+          122
+        ]
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "It was over in *five*.",
+      "label": "New York won the title"
+    },
+    {
+      "scene": "think",
+      "say": "I need a *Rick Barry*.",
+      "label": "Seven seasons, no title",
+      "mood": "bold"
+    }
+  ],
+  "events": [
+    {
+      "type": "draft",
+      "headline": "Lose Jack Twyman and Dave DeBusschere in the expansion draft",
+      "why": "San Diego and Seattle joined the league.",
+      "importance": 6,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade three veterans for three first-round picks",
+      "why": "Bad teams give up their pick for an average player right before the draft. That gave us picks 3, 5 and 6.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "draft",
+      "headline": "Draft Al Tucker, Jimmy Walker and Sonny Dove",
+      "why": "Earl Monroe went first. We could not trade up for him.",
+      "importance": 5
+    },
+    {
+      "type": "signing",
+      "headline": "Lose Al Butler to free agency",
+      "why": "He was tired of us trading everybody and refused to talk.",
+      "importance": 5,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Al Tucker to the Lakers for five players",
+      "why": "Rudy LaRusso and Len Chappell were the best of them. It also hurt the champions.",
+      "importance": 9,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Len Chappell for Jerry Lucas",
+      "why": "Philadelphia added Dave Stallworth too.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start fourth in the league",
+      "why": "New York was the clear favorite.",
+      "importance": 5,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.307,
+          0.749,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Fail to get Bill Russell at the deadline",
+      "why": "Boston said no to Lucas, Gail Goodrich and two first-round picks.",
+      "importance": 5,
+      "mood": "sad"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish second in the East at 55 and 27",
+      "why": "We won nine of the last ten.",
+      "importance": 6,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.244,
+          0.557,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Come back from three games to one down against Cincinnati",
+      "why": "We won the last three games by 24, 39 and 30.",
+      "importance": 10,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Baltimore Bullets",
+            117
+          ],
+          [
+            "Cincinnati Royals",
+            87
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose game one in New York by a single point",
+      "why": "We lost the series four games to one.",
+      "importance": 8,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "Baltimore Bullets",
+            122
+          ],
+          [
+            "New York Knicks",
+            123
+          ]
+        ]
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Watch Rick Barry win MVP",
+      "why": "He averaged 35.1 points for New York and won the title.",
+      "importance": 6,
+      "mood": "worried"
+    },
+    {
+      "type": "owner",
+      "headline": "Hear the owner say good",
+      "why": "Good for the year and good overall.",
+      "importance": 4
+    }
+  ]
+}
