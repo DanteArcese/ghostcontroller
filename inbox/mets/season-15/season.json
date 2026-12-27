@@ -1,0 +1,205 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 15,
+    "label": "1976"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 111,
+    "losses": 51,
+    "playoffs": "semifinal"
+  },
+  "title": "AI Builds a 111-Win Team and Loses in Four Games | ZenGM Baseball Season 15",
+  "summary": "No Dodgers this year! The Mets won 111 games, traded for Cesar Cedeno and Catfish Hunter, and led baseball at everything. Then J.R. Richard and the Houston Astros beat them in four.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "goodbye",
+      "say": "We traded two *MVPs* in one winter.",
+      "label": "Tom Tresh and Ron Fairly",
+      "mood": "sad"
+    },
+    {
+      "scene": "veteran",
+      "say": "They were both *thirty-seven*.",
+      "label": "No regrets. Maybe one."
+    },
+    {
+      "scene": "signing",
+      "say": "*Gary Matthews* signed for five years.",
+      "label": "Through 1980"
+    },
+    {
+      "scene": "trade",
+      "say": "He lasted *four months*.",
+      "label": "Traded in July",
+      "mood": "smug"
+    },
+    {
+      "scene": "player",
+      "say": "But we got *César Cedeño*, age twenty-five.",
+      "label": "Could reach 84",
+      "mood": "happy"
+    },
+    {
+      "scene": "strikeout",
+      "say": "And *Catfish Hunter* came back.",
+      "label": "Traded away in 1972"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won the East by *twenty-three*.",
+      "label": "111-51",
+      "score": [
+        [
+          "New York Mets",
+          111
+        ],
+        [
+          "Pittsburgh",
+          88
+        ]
+      ],
+      "note": "Wins",
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "And *no Dodgers* in the playoffs!",
+      "label": "First time in seven years",
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "Just the little old *Houston Astros*.",
+      "label": "96-66",
+      "rival": [
+        "#002D62",
+        "#EB6E1F"
+      ]
+    },
+    {
+      "scene": "warning",
+      "say": "Oh no. They have *J.R. Richard*.",
+      "label": "16-4, 1.71 ERA",
+      "rival": [
+        "#002D62",
+        "#EB6E1F"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "lose",
+      "say": "We lost in *four* games.",
+      "label": "Astros 3, Mets 1",
+      "rival": [
+        "#002D62",
+        "#EB6E1F"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Houston won *everything*.",
+      "label": "Their first title",
+      "rival": [
+        "#002D62",
+        "#EB6E1F"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "team",
+      "say": "Now *Seattle* and *Toronto* join the league.",
+      "label": "New for 1977"
+    },
+    {
+      "scene": "talk",
+      "say": "Best team in baseball. *Again*. No trophy. Again.",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "signing",
+      "headline": "Sign Gary Matthews and keep Larry Hisle",
+      "why": "Matthews is 25 and rated 71. Both contracts run through 1980.",
+      "importance": 5
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Tom Tresh and Ron Fairly",
+      "why": "Both are 37 and former league MVPs. The Dodgers and St. Louis each gave us a first-round pick.",
+      "importance": 7,
+      "mood": "sad"
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 104",
+      "why": "The Dodgers were second at 70. The game gave us a 54% chance of the title.",
+      "importance": 5,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.604,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lead by twelve and a half in July",
+      "why": "We were 66 and 32, first in runs and first in earned run average.",
+      "importance": 5,
+      "mood": "happy",
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for César Cedeño",
+      "why": "Milwaukee sent Cedeño, pitcher Andy Messersmith and two more regulars. We gave up catcher Andy Etchebarren, Larry Hisle and Tug McGraw.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Bring Catfish Hunter back",
+      "why": "Kansas City took Dick Allen and Davey Johnson, who are both past 32. Hunter is signed through 1980.",
+      "importance": 6
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 111 and 51",
+      "why": "We led baseball with 935 runs scored and 601 allowed.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose to Houston in four",
+      "why": "J.R. Richard was the league MVP and Pitcher of the Year. The Astros then beat Kansas City in seven games for their first title.",
+      "importance": 10,
+      "mood": "sad",
+      "media": {
+        "file": "playoffs.png"
+      }
+    }
+  ]
+}

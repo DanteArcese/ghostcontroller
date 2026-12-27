@@ -18,6 +18,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 12 | 1973 | New York Mets | 112-50 | **Champions** | The Mets scored 993 runs, won 112 games and finally got past the Dodgers. Tom Tresh was MVP at 35, a 34-year-old pitcher won the World Series MVP, and the owner made 102 million dollars. |
 | 13 | 1974 | New York Mets | 103-59 | Lost the World Series | The Mets signed Darrell Evans, traded him for Rod Carew, won 103 games and swept the Dodgers. Then Mike Schmidt and the Kansas City Royals swept them in the World Series. |
 | 14 | 1975 | New York Mets | 105-57 | Lost the pennant series | The Mets drafted Ron Guidry and traded him before he threw a pitch. They still led baseball in runs scored and runs allowed, won 105 games, and lost to the Dodgers in five. |
+| 15 | 1976 | New York Mets | 111-51 | Lost the pennant series | No Dodgers this year! The Mets won 111 games, traded for Cesar Cedeno and Catfish Hunter, and led baseball at everything. Then J.R. Richard and the Houston Astros beat them in four. |
 
 ## Good to know
 
