@@ -22,6 +22,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The franchise i
 | 16 | 1983 | Minnesota North Stars | 39-27-14 | **Champions** | An injury left us short of centers and out of a playoff spot at the deadline. After a few trades we went 20-5-7, won game seven against St. Louis 1-0 in overtime and beat the Rangers for the title. |
 | 17 | 1984 | Minnesota North Stars | 41-34-5 | Lost the final | The champions aged into the lowest rating in the league over one summer. Trades took us from 13 to 77 and to a third straight Cup final, where New Jersey beat us 4-1. |
 | 18 | 1985 | Minnesota North Stars | 44-27-9 | Lost in round 2 | The best-rated team in the league won its division, then lost to sixth-seeded Vancouver. St. Louis won the title behind playoff MVP Scott Howson, whom we had traded there in October. |
+| 19 | 1986 | Minnesota North Stars | 40-33-7 | Lost in round 1 | We went from the worst rating in the league to the best through trades, but finished only fourth and lost to Toronto and Goalie of the Year Mike Zanier in five games. |
 
 ## Good to know
 
