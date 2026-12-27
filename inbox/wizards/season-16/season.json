@@ -1,0 +1,261 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 16,
+    "label": "1977"
+  },
+  "team": "Washington Bullets",
+  "result": {
+    "wins": 67,
+    "losses": 15,
+    "playoffs": "champion"
+  },
+  "title": "AI Traded One Rookie for Julius Erving and Four More | Basketball GM Season 16",
+  "summary": "Four new teams took three of our players and we were down to six. Then a rookie nobody was watching had the summer of his life.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "trophy",
+      "say": "Two titles in a row. *Can we get three?*"
+    },
+    {
+      "scene": "rivals",
+      "say": "Four new teams joined the league.",
+      "label": "Denver, Indiana, San Antonio, the Nets"
+    },
+    {
+      "scene": "goodbye",
+      "say": "They took *three* of my players. Rude.",
+      "label": "Ken Charles went first",
+      "mood": "sad"
+    },
+    {
+      "scene": "broke",
+      "say": "After the draft I had *six* players. Six!",
+      "label": "Summer 1976",
+      "mood": "worried"
+    },
+    {
+      "scene": "rookie",
+      "say": "One rookie was *Mark Olberding*. Rated 50.",
+      "label": "15th pick"
+    },
+    {
+      "scene": "practice",
+      "say": "He came back rated *sixty-four*.",
+      "label": "Fourteen points better",
+      "mood": "shocked"
+    },
+    {
+      "scene": "trade",
+      "say": "Houston gave me *five players* for him.",
+      "label": "One was Julius Erving",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "Then I traded *Doctor J*. To my biggest rival!",
+      "label": "For Randy Smith and Jamaal Wilkes",
+      "mood": "smug"
+    },
+    {
+      "scene": "run",
+      "say": "*Sixty-seven wins.* Ties our best ever.",
+      "label": "Regular season",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We beat New Orleans by *forty-nine*.",
+      "label": "Game 4, round 2",
+      "mood": "shocked",
+      "score": [
+        [
+          "Washington",
+          122
+        ],
+        [
+          "New Orleans",
+          73
+        ]
+      ]
+    },
+    {
+      "scene": "rival",
+      "say": "The Finals. *George Gervin* and Phoenix.",
+      "label": "Win, loss, win, loss, win, loss",
+      "mood": "worried"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Game *seven*. At home.",
+      "label": "Game 7, NBA Finals",
+      "mood": "bold",
+      "score": [
+        [
+          "Washington",
+          109
+        ],
+        [
+          "Phoenix",
+          101
+        ]
+      ]
+    },
+    {
+      "scene": "trophy",
+      "say": "*THREE IN A ROW!*",
+      "label": "Five titles in sixteen seasons",
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "Thank you, Mark Olberding. Wherever you are."
+    }
+  ],
+  "events": [
+    {
+      "type": "news",
+      "headline": "Welcome four new teams",
+      "why": "The expansion draft cost us Ken Charles, Rick Roberson and Dave Sorenson.",
+      "importance": 6,
+      "mood": "sad"
+    },
+    {
+      "type": "draft",
+      "headline": "Draft Mark Olberding, Lonnie Shelton, Dennis Johnson and Robert Parish",
+      "why": "We only had four picks and six other players.",
+      "importance": 7,
+      "mood": "worried"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Mark Olberding for five players",
+      "why": "Houston sent Julius Erving, Geoff Petrie, John Lucas, Joe Meriweather and Bruce Seals.",
+      "importance": 10,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Ron Boone for Dennis Johnson",
+      "why": "Golden State added center Tom Burleson. Boone became our top scorer in the playoffs.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Julius Erving to New York",
+      "why": "Randy Smith and Jamaal Wilkes came back.",
+      "importance": 9,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Go from six players to title favorite",
+      "why": "47 percent, with New York second at 23.",
+      "importance": 7,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.745,
+          0.031
+        ]
+      },
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Add Spencer Haywood at the deadline",
+      "why": "Portland wanted Jamaal Wilkes. We were already 39 and 9.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 67 and 15",
+      "why": "That ties the best record we have ever had.",
+      "importance": 7,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.213,
+          0.555,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Sweep New Orleans in round 2",
+      "why": "The last win was by 49 points.",
+      "importance": 6,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            122
+          ],
+          [
+            "New Orleans Jazz",
+            73
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat New York in the conference final",
+      "why": "It took six games.",
+      "importance": 7,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            97
+          ],
+          [
+            "New York Knicks",
+            89
+          ]
+        ]
+      }
+    },
+    {
+      "type": "title",
+      "headline": "Beat Phoenix in game seven of the Finals",
+      "why": "The two teams took turns winning until the last game.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            109
+          ],
+          [
+            "Phoenix Suns",
+            101
+          ]
+        ]
+      }
+    }
+  ]
+}
