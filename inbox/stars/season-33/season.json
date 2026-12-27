@@ -1,0 +1,197 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 33,
+  "label": "2000"
+ },
+ "team": "Nashville Predators",
+ "result": {
+  "wins": 27,
+  "losses": 32,
+  "ties": 16,
+  "otl": 7,
+  "points": 77,
+  "playoffs": "round_1"
+ },
+ "title": "The Best Rookie in the League Was Ours | Hockey GM Season 33",
+ "summary": "Rookie Eric Boguniecki became a star overnight and the team rating reached 93. So why did Nashville win only 27 games?",
+ "colors": [
+  "#041E42",
+  "#FFB81C"
+ ],
+ "script": [
+  {
+   "scene": "money",
+   "say": "The owner wants *more money*.",
+   "label": "Last year: lost $19 million",
+   "mood": "worried"
+  },
+  {
+   "scene": "draft",
+   "say": "So I sold the old players for *nine* first-round picks!",
+   "label": "1999 draft",
+   "mood": "smug"
+  },
+  {
+   "scene": "rookie",
+   "say": "Eric Boguniecki got *thirteen points better* in one summer!",
+   "label": "From 56 to 69",
+   "mood": "shocked"
+  },
+  {
+   "scene": "goodbye",
+   "say": "And goalie Curtis Joseph got *seven points worse*.",
+   "label": "From 73 to 66",
+   "mood": "sad"
+  },
+  {
+   "scene": "trade",
+   "say": "So I traded him for *five* players. And saved twenty million.",
+   "label": "Washington trade",
+   "mood": "smug"
+  },
+  {
+   "scene": "trade",
+   "say": "Then I swapped rookies for goalie *Jamie McLennan*.",
+   "label": "Goalie, rated 73",
+   "mood": "bold"
+  },
+  {
+   "scene": "team",
+   "say": "Our rating was *ninety-three*. This will be easy!",
+   "label": "Third best in the league",
+   "mood": "happy"
+  },
+  {
+   "scene": "lose",
+   "say": "It was *not* easy.",
+   "label": "18-19-9 at the deadline",
+   "mood": "shocked"
+  },
+  {
+   "scene": "think",
+   "say": "A great team that can't win. *Why*?!",
+   "mood": "worried"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "We got the *last* playoff spot.",
+   "label": "27-32-16",
+   "mood": "worried"
+  },
+  {
+   "scene": "win",
+   "say": "We beat first-place *Anaheim* in overtime. Twice!",
+   "label": "Games 1 and 3",
+   "mood": "happy"
+  },
+  {
+   "scene": "lose",
+   "say": "Then we lost three in a row. By *one goal* each.",
+   "label": "Anaheim wins 4-2",
+   "mood": "sad"
+  },
+  {
+   "scene": "celebrate",
+   "say": "But Boguniecki was *Rookie of the Year*!",
+   "label": "66 points",
+   "mood": "happy"
+  },
+  {
+   "scene": "money",
+   "say": "And we *made* seven million dollars. Happy now, boss?",
+   "label": "Owner: \"Bad\"",
+   "mood": "smug"
+  }
+ ],
+ "events": [
+  {
+   "type": "draft_pick",
+   "headline": "Draft with nine first-round picks",
+   "why": "I sold most of the older players in June. Center Eric Boguniecki, taken 17th, jumped from 56 to 69 before the season.",
+   "importance": 8,
+   "mood": "shocked"
+  },
+  {
+   "type": "trade",
+   "headline": "Send Curtis Joseph to Washington",
+   "why": "He dropped from 73 to 66 and cost 20 million dollars a year. Washington gave up five players for him.",
+   "importance": 7,
+   "mood": "smug",
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Swap a rookie for goalie Jamie McLennan",
+   "why": "Calgary took goalie Alfie Michaud, who had jumped from 54 to 61. Joe Juneau, Peter Ferraro and others followed, and the rating went from 64 to 93.",
+   "importance": 9,
+   "mood": "bold"
+  },
+  {
+   "type": "standings",
+   "headline": "Only 18-19-9 at the deadline",
+   "why": "The rating was third best in the league, but Nashville held the last playoff spot.",
+   "importance": 7,
+   "mood": "shocked",
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Finish eighth in the West",
+   "why": "27-32-16 with seven overtime losses. That was one point ahead of Edmonton.",
+   "importance": 7,
+   "mood": "worried",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose to Anaheim in round 1",
+   "why": "Nashville won games one and three in overtime. Then came losses of 2-1, 4-3 and 4-3.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      3
+     ],
+     [
+      "Anaheim",
+      4
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "playoffs-r1.png"
+   }
+  },
+  {
+   "type": "award",
+   "headline": "Eric Boguniecki is Rookie of the Year",
+   "why": "He had 20 goals and 46 assists.",
+   "importance": 8,
+   "mood": "happy"
+  },
+  {
+   "type": "standings",
+   "headline": "Turn a loss into a small profit",
+   "why": "A payroll below 90 million dollars gave the owner about 7 million in profit, after losing 19 million the year before.",
+   "importance": 5,
+   "media": {
+    "file": "owner.png"
+   }
+  }
+ ]
+}
