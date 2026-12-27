@@ -7,6 +7,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 1 | 1962 | Chicago Packers | 59-21 | Lost the final | The Packers went from the worst rating in the league to 59 and 21. Boston beat them in the Finals, led by Richie Guerin, the star the coach had sold them. |
 | 2 | 1963 | Chicago Zephyrs | 66-14 | Lost the final | The Packers became the Zephyrs, traded for Elgin Baylor and Bob Pettit, and went 66 and 14. Boston beat them in game seven of the Finals. |
 | 3 | 1964 | Baltimore Bullets | 56-24 | Lost in round 1 | The team moved to Baltimore, signed three veterans and won 56 games. The Lakers swept it in the first round. |
+| 4 | 1965 | Baltimore Bullets | 56-24 | Lost in round 1 | The Bullets drafted Willis Reed first overall, traded him the same summer, and went 56 and 24 with the oldest team in the league. San Francisco swept them in the first round. |
 
 ## Good to know
 

@@ -1,0 +1,246 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 4,
+    "label": "1965"
+  },
+  "team": "Baltimore Bullets",
+  "result": {
+    "wins": 56,
+    "losses": 24,
+    "playoffs": "round_1"
+  },
+  "title": "AI Had the First Pick and Traded It for a Retirement Home | Basketball GM Season 4",
+  "summary": "The Bullets drafted Willis Reed first overall, traded him the same summer, and went 56 and 24 with the oldest team in the league. San Francisco swept them in the first round.",
+  "colors": [
+    "#0000FF",
+    "#FF0000"
+  ],
+  "script": [
+    {
+      "scene": "draft",
+      "say": "I had the *first pick* in the draft.",
+      "label": "Willis Reed, 22"
+    },
+    {
+      "scene": "trade",
+      "say": "I *traded* him the same summer.",
+      "label": "To Boston",
+      "mood": "smug"
+    },
+    {
+      "scene": "signing",
+      "say": "Boston gave me *six* players and two picks.",
+      "label": "Including Richie Guerin",
+      "mood": "happy"
+    },
+    {
+      "scene": "veteran",
+      "say": "My team was the *oldest* in the league.",
+      "label": "Average age: 31.5"
+    },
+    {
+      "scene": "injury",
+      "say": "Everyone was a little *sore*.",
+      "label": "Bob Cousy, 37",
+      "mood": "worried"
+    },
+    {
+      "scene": "money",
+      "say": "So I gave away my *mistakes*.",
+      "label": "Three players for Dave DeBusschere"
+    },
+    {
+      "scene": "celebrate",
+      "say": "We went *thirty-four and fourteen*.",
+      "label": "34-14",
+      "mood": "happy"
+    },
+    {
+      "scene": "talk",
+      "say": "The computer *loved* us.",
+      "label": "Title odds: 47%",
+      "mood": "smug"
+    },
+    {
+      "scene": "herd",
+      "say": "Fifty-six wins. *Third* in the West.",
+      "label": "56-24"
+    },
+    {
+      "scene": "rival",
+      "say": "So we got *Wilt*. In round one.",
+      "label": "40 points a game",
+      "mood": "worried"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "It was *three to nothing*.",
+      "label": "Series",
+      "mood": "sad",
+      "score": [
+        [
+          "San Francisco",
+          3
+        ],
+        [
+          "Baltimore",
+          0
+        ]
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "Bob Cousy shot *fifteen percent*."
+    },
+    {
+      "scene": "think",
+      "say": "Old players win in *winter*."
+    },
+    {
+      "scene": "talk",
+      "say": "Stars win in *spring*.",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "draft",
+      "headline": "Draft Willis Reed first overall",
+      "why": "The pick came from New York, who went 7 and 73.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Reed to Boston for six players and two picks",
+      "why": "Richie Guerin, Al Butler, Lee Shaffer, Bob Boozer, Gary Bradds and Leroy Ellis came back. Our rating jumped from 66 to 75, and Boston fell from 62 to 40.",
+      "importance": 10,
+      "mood": "smug"
+    },
+    {
+      "type": "injury",
+      "headline": "Watch it all fade over the summer",
+      "why": "Guerin dropped from 65 to 61 and Red Kerr from 55 to 46. Our rating went from 75 to 64.",
+      "importance": 8,
+      "mood": "sad"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign two free agents and regret it",
+      "why": "John Rudometkin and Dave Fedor were supposed to improve. Both got worse.",
+      "importance": 5,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Get center Wayne Embry from St. Louis",
+      "why": "It cost Al Butler and Leroy Ellis.",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "headline": "Bring back Bob Cousy",
+      "why": "Lee Shaffer and Dick Barnett went to Detroit. Together they made $725,000 a year.",
+      "importance": 5
+    },
+    {
+      "type": "standings",
+      "headline": "Start the season as favorites",
+      "why": "The rating of 66 was the best in the league.",
+      "importance": 6,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.744,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Turn three bad contracts into Dave DeBusschere",
+      "why": "Philadelphia took Rudometkin, Fedor and Porter Meriwether.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Bring back Willie Naulls from New York",
+      "why": "Gary Bradds and a first-round pick went the other way.",
+      "importance": 5
+    },
+    {
+      "type": "standings",
+      "headline": "Finish third in the West with 56 wins",
+      "why": "The Lakers won 58 and San Francisco won 57. We had the best point difference in the league.",
+      "importance": 7,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.466,
+          0.549,
+          0.03
+        ]
+      },
+      "mood": "worried"
+    },
+    {
+      "type": "game",
+      "headline": "Lose game one in San Francisco",
+      "why": "It was the start of three straight losses.",
+      "importance": 6,
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "Baltimore Bullets",
+            97
+          ],
+          [
+            "San Francisco Warriors",
+            105
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Get swept in round one again",
+      "why": "Bob Cousy shot 15 percent in the series. Wilt Chamberlain averaged 40.1 points this season and won MVP.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "Baltimore Bullets",
+            94
+          ],
+          [
+            "San Francisco Warriors",
+            101
+          ]
+        ]
+      }
+    },
+    {
+      "type": "owner",
+      "headline": "Hear the owner say good instead of excellent",
+      "why": "It is the first time the grade went down.",
+      "importance": 5,
+      "mood": "worried"
+    }
+  ]
+}
