@@ -38,6 +38,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 32 | 1993 | New York Mets | 95-67 | Lost the pennant series | Colorado and Florida joined the league and took three expensive Mets. Gary Sheffield arrived for $30 million a year and lasted four months. Then came Cincinnati, again. |
 | 33 | 1994 | New York Mets | 68-46 | **Champions** | The 1994 season stopped at 114 games, but this league still played a World Series. The Mets had Barry Bonds, a cheaper payroll and the MVP, and ended a five-year wait. |
 | 34 | 1995 | New York Mets | 95-49 | Lost in round 1 | The Mets signed Frank Thomas and had the best record in baseball. A new playoff round gave second-place Montreal a chance, and Montreal used it to win everything. |
+| 35 | 1996 | New York Mets | 112-50 | Lost in round 1 | Larry Walker came in a trade for Frank Thomas and the Mets won 112 games. The wild card beat them in the first round again, and the pitcher they gave away won an award. |
 
 ## Good to know
 
