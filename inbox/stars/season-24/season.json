@@ -1,0 +1,187 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 24,
+  "label": "1991"
+ },
+ "team": "Minnesota North Stars",
+ "result": {
+  "wins": 18,
+  "losses": 57,
+  "ties": 5,
+  "points": 41,
+  "playoffs": "missed"
+ },
+ "title": "I Bought The Wrong Pick | Hockey GM Season 24",
+ "summary": "Dominik Hasek was in the draft, and the North Stars traded six regulars to go get him. They bought the wrong pick. What followed was the worst record in the league.",
+ "colors": [
+  "#009639",
+  "#FFD100"
+ ],
+ "script": [
+  {
+   "scene": "draft",
+   "say": "*Dominik Hasek* was in the draft.",
+   "label": "1990 draft",
+   "mood": "happy"
+  },
+  {
+   "scene": "think",
+   "say": "Boston had the *first pick*.",
+   "label": "Pick 1"
+  },
+  {
+   "scene": "trade",
+   "say": "So I sent them *six regulars* for their pick.",
+   "label": "Six for one",
+   "mood": "bold"
+  },
+  {
+   "scene": "draft",
+   "say": "But Boston had *two* first-round picks.",
+   "mood": "worried"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "I bought number *thirteen*.",
+   "label": "Pick 13",
+   "mood": "shocked"
+  },
+  {
+   "scene": "rival",
+   "say": "Pittsburgh took *Hasek*.",
+   "label": "Pick 3",
+   "mood": "sad"
+  },
+  {
+   "scene": "team",
+   "say": "We had *nine players* left in August.",
+   "label": "17 empty spots",
+   "mood": "worried"
+  },
+  {
+   "scene": "signing",
+   "say": "So I signed *seventeen* free agents.",
+   "mood": "bold"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "Last in the league. *By a lot*.",
+   "label": "Rating 14",
+   "mood": "worried"
+  },
+  {
+   "scene": "lose",
+   "say": "At the deadline: *thirteen and thirty-three*.",
+   "label": "13-33-3",
+   "mood": "sad"
+  },
+  {
+   "scene": "crush",
+   "say": "Winnipeg beat us *ten to three*.",
+   "label": "Winnipeg",
+   "mood": "shocked"
+  },
+  {
+   "scene": "crush",
+   "say": "Pittsburgh beat us *eight to nothing*.",
+   "label": "Pittsburgh",
+   "mood": "shocked"
+  },
+  {
+   "scene": "money",
+   "say": "Good news? We *made money*.",
+   "label": "+$21.8 million",
+   "mood": "smug"
+  },
+  {
+   "scene": "warning",
+   "say": "The owner still called it *horrible*.",
+   "label": "Owner",
+   "mood": "worried"
+  }
+ ],
+ "events": [
+  {
+   "type": "trade",
+   "headline": "Trade six regulars to Boston for the wrong pick",
+   "why": "I wanted Boston's first overall pick and got its other first-rounder, number 13. Craig Hartsburg, Randy Boyd, Mike Tomlak, Colin Chisholm, Hakan Loob and Thomas Rundqvist left.",
+   "importance": 10,
+   "mood": "shocked"
+  },
+  {
+   "type": "draft_pick",
+   "headline": "Draft goalie Norm Foster at number 13",
+   "why": "Pittsburgh took Dominik Hasek third. Foster fell from 59 to 56 by preseason, and Hasek fell from 67 to 62.",
+   "importance": 7,
+   "mood": "sad"
+  },
+  {
+   "type": "signing",
+   "headline": "Sign seventeen free agents in the preseason",
+   "why": "The best was Brian Benning, a 25-year-old defenseman rated 62.",
+   "importance": 7,
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Start 3-9 with the lowest rating in the league",
+   "why": "The roster was rated 14 out of 100.",
+   "importance": 6,
+   "mood": "worried"
+  },
+  {
+   "type": "trade",
+   "headline": "Trade for a goalie and five regulars",
+   "why": "Frank Pietrangelo came from Calgary, and Barry Pederson, Dave Christian, Hakan Loob and others arrived. The rating reached 47.",
+   "importance": 6
+  },
+  {
+   "type": "trade",
+   "headline": "Sell at the deadline",
+   "why": "At 13-33-3 I traded Christian, Mike Natyshak, Loob, Steve Kasper and Sergei Makarov for four younger players.",
+   "importance": 6,
+   "mood": "sad",
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose 8-0 in Pittsburgh",
+   "why": "It was the biggest loss of the final stretch, near the end of the season.",
+   "importance": 7,
+   "score": {
+    "score": [
+     [
+      "Minnesota",
+      0
+     ],
+     [
+      "Pittsburgh",
+      8
+     ]
+    ]
+   },
+   "mood": "shocked"
+  },
+  {
+   "type": "standings",
+   "headline": "Finish last in the league",
+   "why": "18-57-5 for 41 points, eighteen behind St. Louis.",
+   "importance": 8,
+   "mood": "sad",
+   "media": {
+    "file": "final-standings.png"
+   }
+  }
+ ]
+}
