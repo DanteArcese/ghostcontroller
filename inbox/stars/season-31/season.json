@@ -1,0 +1,172 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 31,
+  "label": "1998"
+ },
+ "team": "Dallas Stars",
+ "result": {
+  "wins": 31,
+  "losses": 47,
+  "ties": 4,
+  "points": 66,
+  "playoffs": "missed"
+ },
+ "title": "I Got Fired | Hockey GM Season 31",
+ "summary": "One last chance to save the job in Dallas. The worst team in the league got hot for two months, but it wasn't enough.",
+ "colors": [
+  "#006847",
+  "#8F8F8C"
+ ],
+ "script": [
+  {
+   "scene": "warning",
+   "say": "This is my *last chance* in Dallas.",
+   "label": "Win or goodbye",
+   "mood": "worried"
+  },
+  {
+   "scene": "rookie",
+   "say": "Our new goalie, *Kevin Weekes*, will save us!",
+   "label": "Kevin Weekes",
+   "mood": "happy"
+  },
+  {
+   "scene": "practice",
+   "say": "He got *nine points worse* over the summer.",
+   "label": "From 53 to 44",
+   "mood": "shocked"
+  },
+  {
+   "scene": "trade",
+   "say": "So I traded every pick we had in *2001*.",
+   "label": "Tommy Soderstrom, Steve Yzerman",
+   "mood": "bold"
+  },
+  {
+   "scene": "team",
+   "say": "We were still the *worst team* in the league.",
+   "label": "Rating: 19",
+   "mood": "worried"
+  },
+  {
+   "scene": "lose",
+   "say": "Four, eight and one. *Of course*.",
+   "label": "4-8-1",
+   "mood": "sad"
+  },
+  {
+   "scene": "win",
+   "say": "Then we won *eighteen* of thirty-six!",
+   "label": "22-26-1",
+   "mood": "shocked"
+  },
+  {
+   "scene": "run",
+   "say": "The playoffs were only *four points* away!",
+   "mood": "happy"
+  },
+  {
+   "scene": "lose",
+   "say": "We lost *twenty-one* of the last thirty-three.",
+   "mood": "shocked"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "No playoffs. *Again*.",
+   "label": "31-47-4",
+   "mood": "sad"
+  },
+  {
+   "scene": "fired",
+   "say": "\"We need a new direction. *You're fired*.\"",
+   "label": "Fired by Dallas",
+   "mood": "shocked"
+  },
+  {
+   "scene": "think",
+   "say": "Only one team wanted me. A team with *no players*.",
+   "label": "Job offer",
+   "mood": "worried"
+  },
+  {
+   "scene": "flag",
+   "say": "Hello, *Nashville Predators*!",
+   "label": "A brand-new team",
+   "mood": "bold"
+  },
+  {
+   "scene": "goodbye",
+   "say": "I'll be *back*, Dallas.",
+   "mood": "sad"
+  }
+ ],
+ "events": [
+  {
+   "type": "plan",
+   "headline": "Open with a rating of minus 144",
+   "why": "Almost every player got worse over the summer, including goalie Kevin Weekes, who went from 53 to 44.",
+   "importance": 7,
+   "mood": "shocked"
+  },
+  {
+   "type": "trade",
+   "headline": "Spend the 2001 draft picks",
+   "why": "Tommy Soderstrom and Steve Yzerman arrived, along with Ian Herbers, Calle Johansson and Gerry Fleming. Dallas still opened with the lowest rating in the league, 19.",
+   "importance": 7,
+   "mood": "bold",
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Climb to 22-26-1 at the deadline",
+   "why": "An 18-18 run left Dallas four points out of the playoffs.",
+   "importance": 8,
+   "mood": "happy",
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Add two defensemen at the deadline",
+   "why": "Dom Campedelli came from Phoenix and Brad Turner from Philadelphia.",
+   "importance": 5
+  },
+  {
+   "type": "standings",
+   "headline": "Finish 31-47-4",
+   "why": "66 points, twelfth of thirteen teams in the West, after going 9-21-3 down the stretch.",
+   "importance": 8,
+   "mood": "sad",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "fired",
+   "headline": "The owner fires me",
+   "why": "The owner liked the profit but said the team wasn't competitive and needed a new direction.",
+   "importance": 10,
+   "mood": "shocked",
+   "media": {
+    "file": "fired.png"
+   }
+  },
+  {
+   "type": "job_offer",
+   "headline": "Take over the Nashville Predators",
+   "why": "The new expansion team was the only job on offer. It joins the league in 1998-99.",
+   "importance": 10,
+   "mood": "bold"
+  }
+ ]
+}
