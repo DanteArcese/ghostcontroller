@@ -1,0 +1,218 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 34,
+  "label": "2001"
+ },
+ "team": "Nashville Predators",
+ "result": {
+  "wins": 50,
+  "losses": 23,
+  "ties": 9,
+  "otl": 0,
+  "points": 109,
+  "playoffs": "final"
+ },
+ "title": "A Rookie Goalie Took Us to the Final | Hockey GM Season 34",
+ "summary": "Two rookie goalies got nineteen and fifteen points better in one summer. One of them took Nashville to its first Stanley Cup Final.",
+ "colors": [
+  "#041E42",
+  "#FFB81C"
+ ],
+ "script": [
+  {
+   "scene": "draft",
+   "say": "I drafted *five goalies*. On purpose.",
+   "label": "2000 draft",
+   "mood": "smug"
+  },
+  {
+   "scene": "think",
+   "say": "Then every free agent said *no* to us.",
+   "label": "Team rating: -94",
+   "mood": "shocked"
+  },
+  {
+   "scene": "rookie",
+   "say": "But look at *Mathieu Garon*!",
+   "label": "From 54 to 73",
+   "mood": "shocked"
+  },
+  {
+   "scene": "rookie",
+   "say": "And *Michel Larocque*!",
+   "label": "From 57 to 72",
+   "mood": "shocked"
+  },
+  {
+   "scene": "think",
+   "say": "Two great goalies. But only *one net*.",
+   "mood": "smug"
+  },
+  {
+   "scene": "trade",
+   "say": "So Ottawa gave us *five* players for Larocque.",
+   "label": "Ziggy Palffy, Scott Nichol, Ray Schultz",
+   "mood": "bold"
+  },
+  {
+   "scene": "win",
+   "say": "We won *fifty* games!",
+   "label": "50-23-9",
+   "mood": "happy"
+  },
+  {
+   "scene": "win",
+   "say": "Round one, Chicago. *Gone*!",
+   "label": "4-1",
+   "mood": "happy"
+  },
+  {
+   "scene": "save",
+   "say": "Round two, Edmonton. *Game seven*. Five to four!",
+   "label": "4-3",
+   "mood": "shocked"
+  },
+  {
+   "scene": "rival",
+   "say": "Then Anaheim, the best team in hockey. We lost the *first two*.",
+   "label": "Rating: 100",
+   "mood": "worried"
+  },
+  {
+   "scene": "celebrate",
+   "say": "And won the next *four*!",
+   "label": "Going to the final!",
+   "mood": "shocked"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "The *final*, against New Jersey. Three overtime games!",
+   "label": "Stanley Cup Final",
+   "mood": "bold"
+  },
+  {
+   "scene": "lose",
+   "say": "We lost the last one, *five to four*.",
+   "label": "New Jersey wins 4-2",
+   "mood": "sad"
+  },
+  {
+   "scene": "think",
+   "say": "One goal. We needed *one more goal*.",
+   "mood": "sad"
+  }
+ ],
+ "events": [
+  {
+   "type": "draft_pick",
+   "headline": "Draft five goalies",
+   "why": "Mathieu Garon, Michel Larocque, Travis Scott, Johan Hedberg and Vitali Yeremeyev all came to Nashville. Goalies matter most, and some of them get much better in one summer.",
+   "importance": 8,
+   "mood": "smug"
+  },
+  {
+   "type": "plan",
+   "headline": "Open preseason with a rating of -94",
+   "why": "No good free agent would sign, so I traded picks for a dozen regulars.",
+   "importance": 6,
+   "mood": "shocked",
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Send Michel Larocque to Ottawa",
+   "why": "He had jumped from 57 to 72. Ottawa gave up Ziggy Palffy, Scott Nichol, Ray Schultz, Sylvain Lefebvre and Manny Legace.",
+   "importance": 9,
+   "mood": "bold"
+  },
+  {
+   "type": "standings",
+   "headline": "Go 29-13-7 by the deadline",
+   "why": "Nashville was second in the West behind Anaheim.",
+   "importance": 6,
+   "mood": "happy",
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Finish 50-23-9",
+   "why": "109 points, one behind Los Angeles and Anaheim for the best record in the West.",
+   "importance": 7,
+   "mood": "happy",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Beat Edmonton in seven games",
+   "why": "Nashville won the last game 5-4 to reach the third round.",
+   "importance": 8,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      5
+     ],
+     [
+      "Edmonton",
+      4
+     ]
+    ]
+   },
+   "mood": "shocked"
+  },
+  {
+   "type": "game",
+   "headline": "Beat Anaheim after losing the first two",
+   "why": "Anaheim was the best-rated team in the league. Nashville won four in a row, three of them in overtime.",
+   "importance": 9,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      3
+     ],
+     [
+      "Anaheim",
+      2
+     ]
+    ]
+   },
+   "mood": "happy"
+  },
+  {
+   "type": "game",
+   "headline": "Lose the Stanley Cup Final to New Jersey",
+   "why": "Three of the six games went to overtime, and five were decided by one goal. New Jersey won the last one 5-4.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      4
+     ],
+     [
+      "New Jersey",
+      5
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "playoffs-r4.png"
+   }
+  }
+ ]
+}
