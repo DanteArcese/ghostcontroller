@@ -1,0 +1,214 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 18,
+    "label": "1979"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 96,
+    "losses": 66,
+    "playoffs": "final"
+  },
+  "title": "AI Trades 20-Year-Old Rickey Henderson. Oh No. | ZenGM Baseball Season 18",
+  "summary": "The Mets drafted Rickey Henderson and traded him before he played a game. They stole Houston's ace, ran out of pitchers, beat San Diego for a ninth pennant and lost game seven to Cleveland.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "draft",
+      "say": "I drafted *Rickey Henderson*!",
+      "label": "Age 20, could reach 93",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "Then I *traded* Rickey Henderson.",
+      "label": "To Texas, for five players"
+    },
+    {
+      "scene": "think",
+      "say": "I have done this *before*.",
+      "label": "See Ron Guidry",
+      "mood": "worried"
+    },
+    {
+      "scene": "rival",
+      "say": "But I also took Houston's ace, *J.R. Richard*.",
+      "label": "Three years of pain",
+      "rival": [
+        "#002D62",
+        "#EB6E1F"
+      ],
+      "mood": "smug"
+    },
+    {
+      "scene": "strikeout",
+      "say": "In July I added *Larry Dierker*. Rated eighty-four.",
+      "label": "From Kansas City"
+    },
+    {
+      "scene": "injury",
+      "say": "Then our pitchers got *hurt*.",
+      "label": "33-29 after the deadline",
+      "mood": "worried"
+    },
+    {
+      "scene": "practice",
+      "say": "So an *outfielder* pitched. For eighteen innings.",
+      "label": "Dan Gonzales, 8.50 ERA",
+      "mood": "sad"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won the East by only *four*.",
+      "label": "96-66",
+      "score": [
+        [
+          "New York Mets",
+          96
+        ],
+        [
+          "Chicago Cubs",
+          92
+        ]
+      ],
+      "note": "Wins"
+    },
+    {
+      "scene": "celebrate",
+      "say": "We beat San Diego. A *ninth pennant*!",
+      "label": "First since 1974",
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "Then came *Cleveland*.",
+      "label": "107-55",
+      "rival": [
+        "#0C2340",
+        "#E31937"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "warning",
+      "say": "*George Brett* hit five thirty-one.",
+      "label": "World Series MVP",
+      "rival": [
+        "#0C2340",
+        "#E31937"
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "We lost in *game seven*.",
+      "label": "Cleveland 4, Mets 3",
+      "rival": [
+        "#0C2340",
+        "#E31937"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "rookie",
+      "say": "And the Rookie of the Year? *Rickey Henderson*.",
+      "label": "26 homers for Texas",
+      "mood": "sad"
+    },
+    {
+      "scene": "talk",
+      "say": "Next year I am hiring more *pitchers*.",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "draft_pick",
+      "headline": "Draft Rickey Henderson",
+      "why": "He was already rated 71 at 20 and could reach 93.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Henderson and Larry Hisle to Texas",
+      "why": "We got outfielder Steve Kemp, four other players and a first-round pick. It helped at once and it will hurt for years.",
+      "importance": 10,
+      "mood": "worried"
+    },
+    {
+      "type": "trade",
+      "headline": "Get J.R. Richard from Houston",
+      "why": "Steve Kemp, one of the players from the Henderson trade, brought back the ace who beat us in the playoffs.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 107",
+      "why": "Oakland was second at 70. The game gave us a 59% chance of the title.",
+      "importance": 5,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.604,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade four regulars for Larry Dierker",
+      "why": "Kansas City took Buddy Bell, Gene Garber, Ken Griffey and Bobby Grich. We led the Cubs by four at the time.",
+      "importance": 7,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 96 and 66",
+      "why": "We went 33 and 29 after the deadline and ran short of pitchers.",
+      "importance": 6,
+      "mood": "worried",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat San Diego for the pennant",
+      "why": "We won the series three games to one. It was our ninth pennant.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Lose game seven to Cleveland",
+      "why": "George Brett hit .531 for a team that won 107 games.",
+      "importance": 10,
+      "mood": "sad",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Rickey Henderson is Rookie of the Year",
+      "why": "He hit .305 with 26 home runs for Texas.",
+      "importance": 7,
+      "mood": "sad"
+    }
+  ]
+}
