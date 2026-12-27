@@ -13,6 +13,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 7 | 1968 | New York Mets | 125-37 | **Champions** | The champion Mets added one more ace and won 125 games. The Angels pushed them to seven games in the World Series, and the most valuable player was a pitcher who lost twice. |
 | 8 | 1969 | New York Mets | 117-45 | Lost the World Series | Frank Robinson once refused to join the Mets because they trade everybody. In 1969 he finally signed, led the league in homers, and got traded in July. The Mets won 117 games and were swept in the World Series. |
 | 9 | 1970 | New York Mets | 106-56 | Lost the World Series | The Mets got younger, won 106 games and knocked out the 110-win Dodgers for a sixth straight pennant. Then came the Angels for a fourth World Series in a row, and California won it in six. |
+| 10 | 1971 | New York Mets | 117-45 | Lost the pennant series | The Mets bought both of the Angels' stars, won 117 games and took the East by 34. Then the Dodgers ended the pennant streak at six, and Don Drysdale won Pitcher of the Year for somebody else. |
 
 ## Good to know
 
