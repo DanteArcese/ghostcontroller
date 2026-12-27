@@ -1,0 +1,202 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 11,
+    "label": "1972"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 96,
+    "losses": 66,
+    "playoffs": "semifinal"
+  },
+  "title": "AI Traded Draft Picks for Al Kaline to Save the Season | ZenGM Baseball Season 11",
+  "summary": "The owner wanted money, so the Mets cut payroll and were half a game up in July. Draft picks bought back Al Kaline and the division, but the Dodgers swept the league series.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "warning",
+      "say": "The owner wants *money*, so I cut payroll.",
+      "label": "Spring 1972"
+    },
+    {
+      "scene": "goodbye",
+      "say": "*Orlando Cepeda*, fifty homers? Goodbye.",
+      "label": "Age 34",
+      "mood": "sad"
+    },
+    {
+      "scene": "trade",
+      "say": "*Catfish Hunter*? Also goodbye.",
+      "label": "To Cincinnati"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "In July we led by *half a game*.",
+      "label": "53-43",
+      "score": [
+        [
+          "New York Mets",
+          53
+        ],
+        [
+          "Chicago Cubs",
+          54
+        ]
+      ],
+      "note": "Wins, with two fewer losses for us",
+      "mood": "worried"
+    },
+    {
+      "scene": "think",
+      "say": "I had a pile of *draft picks*.",
+      "label": "And no patience"
+    },
+    {
+      "scene": "trade",
+      "say": "I traded two of them for *Al Kaline*.",
+      "label": "Age 38, still rated 72",
+      "mood": "happy"
+    },
+    {
+      "scene": "veteran",
+      "say": "He played here in the sixties. *Welcome back*.",
+      "label": "Al Kaline"
+    },
+    {
+      "scene": "run",
+      "say": "We went *forty-three and twenty-three*.",
+      "label": "After the deadline",
+      "mood": "happy"
+    },
+    {
+      "scene": "flag",
+      "say": "We won the East by *eight*.",
+      "label": "96-66",
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "Then we met the *Dodgers*. Again.",
+      "label": "102-60",
+      "rival": [
+        "#005A9C",
+        "#EF3E42"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "tackle",
+      "say": "They *swept* us.",
+      "label": "Dodgers 3, Mets 0",
+      "rival": [
+        "#005A9C",
+        "#EF3E42"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "And they won it all, *again*.",
+      "label": "Two titles in a row",
+      "rival": [
+        "#005A9C",
+        "#EF3E42"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "broke",
+      "say": "We *lost money* too.",
+      "label": "Profit: -$5.56M",
+      "mood": "worried"
+    },
+    {
+      "scene": "talk",
+      "say": "The owner now calls me *good*. Not excellent.",
+      "label": "Overall: Good"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade Orlando Cepeda and Camilo Pascual",
+      "why": "Cepeda was 34 and Pascual was 37. We got young bat Oscar Gamble, reliever Roger Nelson and two first-round picks, and saved money.",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Catfish Hunter to Cincinnati",
+      "why": "The Reds gave us Masanori Murakami, a first-round pick and a second. Murakami became the National League relief pitcher of the year.",
+      "importance": 6
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 103",
+      "why": "It was our lowest rating in years, but the Dodgers were second at 78.",
+      "importance": 5,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.604,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lead the Cubs by half a game",
+      "why": "We were 53 and 43. We scored the second most runs, but the pitching was tenth in earned run average.",
+      "importance": 7,
+      "mood": "worried",
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Buy Al Kaline with draft picks",
+      "why": "Texas took a first-round pick and a second. Other picks brought pitchers Sam McDowell and Carl Bouldin and outfielder Al Luplow.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 96 and 66 and win the East",
+      "why": "We went 43 and 23 after the deadline and beat the Cubs by eight games.",
+      "importance": 7,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Get swept by the Dodgers",
+      "why": "Los Angeles won 102 games and had Frank Robinson. The Dodgers then beat the Yankees in seven games for a second straight title.",
+      "importance": 10,
+      "mood": "sad",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "warning",
+      "headline": "The owner's rating drops to good",
+      "why": "We lost $5.56 million. I cut the health budget to the minimum to save about $26 million a year.",
+      "importance": 6,
+      "mood": "worried"
+    }
+  ]
+}
