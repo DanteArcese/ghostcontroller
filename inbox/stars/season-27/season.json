@@ -1,0 +1,204 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 27,
+  "label": "1994"
+ },
+ "team": "Dallas Stars",
+ "result": {
+  "wins": 33,
+  "losses": 39,
+  "ties": 12,
+  "points": 78,
+  "playoffs": "round_1"
+ },
+ "title": "Hello, Dallas | Hockey GM Season 27",
+ "summary": "The team moved to Dallas and became the Stars. With a bad job rating, I built a cheap roster, made money again and got the last playoff spot by one point.",
+ "colors": [
+  "#006847",
+  "#8F8F8C"
+ ],
+ "script": [
+  {
+   "scene": "flag",
+   "say": "We moved! Say hello to the *Dallas Stars*!",
+   "label": "Dallas Stars",
+   "mood": "happy"
+  },
+  {
+   "scene": "warning",
+   "say": "But my job rating is still *bad*.",
+   "label": "Owner: Bad",
+   "mood": "worried"
+  },
+  {
+   "scene": "money",
+   "say": "So this year, we go *cheap*.",
+   "label": "Payroll: $56 million",
+   "mood": "smug"
+  },
+  {
+   "scene": "save",
+   "say": "Our goalie got *seven points* better over the summer.",
+   "label": "Rob Dopson, 60 to 67",
+   "mood": "happy"
+  },
+  {
+   "scene": "lose",
+   "say": "We still started *four, eight and two*.",
+   "label": "4-8-2",
+   "mood": "worried"
+  },
+  {
+   "scene": "trade",
+   "say": "So I traded kids for *grown-ups*.",
+   "label": "Rating 49 to 71",
+   "mood": "bold"
+  },
+  {
+   "scene": "player",
+   "say": "New top center: *John Cullen*.",
+   "label": "John Cullen"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "At the deadline we were exactly *even*.",
+   "label": "22-22-8"
+  },
+  {
+   "scene": "run",
+   "say": "It came down to *one point*.",
+   "label": "Dallas 78, Vancouver 77",
+   "mood": "shocked"
+  },
+  {
+   "scene": "celebrate",
+   "say": "And we *made the playoffs*!",
+   "label": "Last spot in the West",
+   "mood": "happy"
+  },
+  {
+   "scene": "rivals",
+   "say": "Round one: *Winnipeg*, the top seed.",
+   "mood": "worried"
+  },
+  {
+   "scene": "goal",
+   "say": "We won one of them, *four to one*!",
+   "mood": "happy"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "They won the other four. Then they won *the title*.",
+   "label": "Winnipeg wins, 4-1",
+   "mood": "sad"
+  },
+  {
+   "scene": "money",
+   "say": "But we made *thirty-one million* dollars. Happy now?",
+   "label": "Owner: pretty good year",
+   "mood": "smug"
+  }
+ ],
+ "events": [
+  {
+   "type": "plan",
+   "headline": "Move to Dallas",
+   "why": "The Minnesota North Stars became the Dallas Stars. Anaheim and Florida joined the league.",
+   "importance": 7,
+   "mood": "happy"
+  },
+  {
+   "type": "signing",
+   "headline": "Build a cheap roster in the preseason",
+   "why": "Payroll opened the season at $56.09 million, with Rob Dopson in goal at 67.",
+   "importance": 6,
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Trade young players for regulars",
+   "why": "John Cullen, Mike Ridley, John MacLean, Don Gibson, Ian Herbers and others arrived after a 4-8-2 start. The rating went from 49 to 71.",
+   "importance": 8,
+   "mood": "smug"
+  },
+  {
+   "type": "standings",
+   "headline": "Reach the deadline at 22-22-8",
+   "why": "Fifth in the Western Conference.",
+   "importance": 5,
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Take the last playoff spot by one point",
+   "why": "33-39-12 for 78 points. Vancouver finished with 77.",
+   "importance": 9,
+   "mood": "shocked",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Win game two in Winnipeg",
+   "why": "The only win of the series for Dallas.",
+   "importance": 6,
+   "score": {
+    "score": [
+     [
+      "Dallas",
+      4
+     ],
+     [
+      "Winnipeg",
+      1
+     ]
+    ]
+   },
+   "mood": "happy"
+  },
+  {
+   "type": "game",
+   "headline": "Lose the series to Winnipeg in game five",
+   "why": "The Jets won the series 4-1 and later won the title.",
+   "importance": 8,
+   "score": {
+    "score": [
+     [
+      "Dallas",
+      2
+     ],
+     [
+      "Winnipeg",
+      3
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "playoffs.png"
+   }
+  },
+  {
+   "type": "warning",
+   "headline": "The owner calls it a pretty good year",
+   "why": "A $30.9 million profit helped, but the overall rating is still Bad.",
+   "importance": 8,
+   "mood": "worried",
+   "media": {
+    "file": "owner.png"
+   }
+  }
+ ]
+}
