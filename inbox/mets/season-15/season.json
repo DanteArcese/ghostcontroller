@@ -83,39 +83,27 @@
       "scene": "rivals",
       "say": "Just the little old *Houston Astros*.",
       "label": "96-66",
-      "rival": [
-        "#002D62",
-        "#EB6E1F"
-      ]
+      "rival": ["#EB6E1F", "#002D62"]
     },
     {
-      "scene": "warning",
+      "scene": "rival",
       "say": "Oh no. They have *J.R. Richard*.",
       "label": "16-4, 1.71 ERA",
-      "rival": [
-        "#002D62",
-        "#EB6E1F"
-      ],
+      "rival": ["#EB6E1F", "#002D62"],
       "mood": "worried"
     },
     {
       "scene": "lose",
       "say": "We lost in *four* games.",
       "label": "Astros 3, Mets 1",
-      "rival": [
-        "#002D62",
-        "#EB6E1F"
-      ],
+      "rival": ["#EB6E1F", "#002D62"],
       "mood": "sad"
     },
     {
       "scene": "rival_trophy",
       "say": "Houston won *everything*.",
       "label": "Their first title",
-      "rival": [
-        "#002D62",
-        "#EB6E1F"
-      ],
+      "rival": ["#EB6E1F", "#002D62"],
       "mood": "sad"
     },
     {

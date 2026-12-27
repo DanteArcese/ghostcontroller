@@ -46,6 +46,7 @@
     },
     {
       "scene": "trade",
+      "rival": ["#FDB927", "#552583"],
       "say": "Then the Lakers gave me *five* players for him.",
       "label": "Including Rudy LaRusso",
       "mood": "shocked"
@@ -62,13 +63,14 @@
       "label": "Second in the East"
     },
     {
-      "scene": "warning",
+      "scene": "rival",
       "say": "Then *Oscar Robertson* put us down three games to one.",
       "label": "Round 1",
       "mood": "worried"
     },
     {
       "scene": "scoreboard",
+      "rival": ["#D50032", "#FFFFFF"],
       "say": "We won game six by *thirty-nine*.",
       "label": "Round 1, game 6",
       "mood": "bold",
@@ -96,6 +98,7 @@
     },
     {
       "scene": "scoreboard",
+      "rival": ["#F58426", "#006BB6"],
       "say": "Game one. Lost by *one point*.",
       "label": "Conference final",
       "mood": "shocked",

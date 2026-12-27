@@ -6,7 +6,7 @@ Games so far: [Football GM](#football-gm), [Basketball GM](#basketball-gm), [Zen
 
 You can paste this into the gameplay project:
 
-> After each season, write a season report in the format described in REPORT_FORMAT.md. Record decisions as they happen, with the real reason and the real alternatives considered. Take a screenshot at each important moment. Never invent events, numbers or reasons. The headline, reason and summary are read aloud, so write them the way a person would say them. Then write the season's `script`: a funny 30 to 45 second Short, told in first person by the AI coach.
+> After each season, write a season report in the format described in REPORT_FORMAT.md. Record decisions as they happen, with the real reason and the real alternatives considered. Take a screenshot at each important moment. Never invent events, numbers or reasons. The headline, reason and summary are read aloud, so write them the way a person would say them. Then write the season's `script`: a funny 30 to 45 second Short, told in first person by the AI coach. Also write the series file, `series.json`, now and again after the last season.
 
 ## Folder layout
 
@@ -81,7 +81,7 @@ Each event:
 | `mood` | no | How the coach reacts in the corner of the full video. Same moods as in the script. |
 | `data` | no | Extra facts the game module understands. |
 
-Screenshots work best at 1920x1080 or larger. Events without media get a drawn card instead.
+Screenshots work best at 1920x1080 or larger. Without media, a game score gets a scoreboard, and any other event is acted out by the cartoon.
 
 ## The Short's script
 
@@ -115,7 +115,7 @@ What makes a good one:
 | `mood` | no | `smile`, `happy`, `smug`, `worried`, `angry`, `shocked`, `sad`, `bold`. |
 | `score`, `note` | no | For `scoreboard`: up to 3 names with points, and a line under them such as the time left or `Final`. |
 | `options` | no | For `think`: up to 4 choices, with `"chosen": true` on one. |
-| `rival` | no | The opponent's two colours, from this line on. |
+| `rival` | no | The opponent's two colours, from this line on. Set it whenever a line names an opponent. If their main colour is close to ours, put their second colour first. |
 
 | Scene | What it shows |
 |---|---|
@@ -141,7 +141,7 @@ What makes a good one:
 | `practice` | A player loses to a practice dummy. |
 | `injury` | Our player is down, seeing stars. |
 | `rival_injury` | A rival player is down, seeing stars. |
-| `flag` | The referee is not happy. |
+| `flag` | The referee is not happy: a penalty or a rule against us. Not a pennant. |
 | `rivals` | Big opponents walk in and the lights go dark. |
 | `rival` | One opponent stares you down. |
 | `win` | The coach is carried off in confetti. |
@@ -167,6 +167,103 @@ Scenes for some sports only:
 | `save` | hockey | Our goalie snatches a rival shot out of the air. |
 
 A report that uses a scene from another sport is not made into a video; `ghost make` says which line to change.
+
+## The series file: series.json
+
+The full video tells the story of the whole run: the highs, the lows, the players' careers, and how those compare to real life. Season reports only cover one year at a time, so each series also writes one file with the long view, taken from the league save:
+
+```
+inbox/<series.id>/
+  series.json
+  series/            screenshots used in series.json
+  season-01/
+  ...
+```
+
+**When to write it:** once now, whatever season you are on, and again after the last season, replacing the old one. The early one shows what is missing while there is still time to fix it. A finished series writes it once.
+
+**Rules:** take every number from the save. Leave out anything the save no longer has, and list it in `missing`. Don't estimate, and don't fill gaps from memory or from real life. Don't look up the real careers: Ghost Controller does that when it writes the video. Names must be exactly as the game shows them.
+
+```json
+{
+  "format": 1,
+  "game": "football_gm",
+  "series_id": "gold-club",
+  "through_season": 24,
+  "seasons": [
+    { "number": 1, "label": "2026", "team": "Atlanta Gold Club",
+      "rating_start": 48, "rating_end": 55, "rating_rank": 6,
+      "payroll_m": 198.2, "profit_m": -4.1, "owner": "Good",
+      "points_for": 412, "points_against": 377,
+      "champion": "Dallas", "mvp": "Sam Example, Dallas" }
+  ],
+  "players": [
+    { "id": 1234, "name": "Sam Example", "pos": "QB", "real": true, "born": 2001,
+      "draft": { "label": "2023", "round": 1, "pick": 4, "team": "Dallas" },
+      "why_here": "We sold him, then he won two MVPs",
+      "with_us": [ { "from": "2026", "to": "2027", "arrived": "Free agent", "left": "Traded to Dallas for a 2028 first" } ],
+      "peak": { "rating": 81, "label": "2029" },
+      "by_season": [ { "label": "2026", "team": "Atlanta", "age": 25, "rating": 66, "games": 17, "stats": { "pssYds": 3911, "pssTD": 24, "pssInt": 11 } } ],
+      "career": { "games": 171, "stats": { "pssYds": 44120, "pssTD": 301, "pssInt": 122 } },
+      "playoffs": { "games": 14, "stats": { "pssYds": 3650, "pssTD": 27, "pssInt": 9 } },
+      "awards": [ { "label": "2029", "name": "Most Valuable Player", "team": "Dallas" } ],
+      "titles": [ { "label": "2029", "team": "Dallas" } ],
+      "retired": "2036", "hall_of_fame": true }
+  ],
+  "trades": [
+    { "season": 3, "with": "Dallas", "when": "Preseason",
+      "gave": ["Sam Example, QB, 66", "2029 second-round pick"],
+      "got": ["2028 first-round pick"],
+      "became": "The pick became Lee Sample, who played 9 games for us. Example won two MVPs.",
+      "why": "He wanted $40M a year.", "verdict": "worst" }
+  ],
+  "records": [
+    { "scope": "league", "span": "career", "stat": "Passing yards", "value": 44120, "holder": "Sam Example", "label": "2023-2036" }
+  ],
+  "games": [
+    { "season": 24, "round": "Final", "opponent": "Dallas", "score": [27, 24], "overtime": true,
+      "turning_points": ["Down 24-6 in the third quarter", "58-yard touchdown with 1:10 left", "Won on a 48-yard kick in overtime"],
+      "stars": ["Lee Sample, CB: 6 catches, 102 yards, 1 touchdown"] }
+  ],
+  "lessons": [
+    { "season": 4, "text": "Old players lose value every summer, so I started selling them a year early.", "result": "Won the title the next season." }
+  ],
+  "media": [ { "file": "series/hall-of-fame.png", "shows": "Hall of Fame, sorted by career value" } ],
+  "missing": ["Stats before 1975 for players who had retired by then"]
+}
+```
+
+What to put in each part:
+
+| Part | What to include |
+|---|---|
+| `seasons` | **Every** season, in order. These become charts, so use the same units throughout. Ratings are the team rating the game shows, before the first game and at the end of the regular season. Money is in millions, as the game showed it that year. `owner` is the owner's overall mood in words. `champion` and `mvp` are for the whole league. |
+| `players` | About 40 to 100. Everyone who won a major award, a finals award or a title as a starter with us, or made the Hall of Fame after playing for us; our leaders in games played and in the main career stats; everyone we traded, released or let go who then won a major award or a title, or beat us in the playoffs; and the league's ten best careers, even if they never played for us. Say which reason in `why_here`. |
+| `players[].real` | `true` for a real person, `false` for one the game made up. Only real people are compared with real life. |
+| `players[].by_season` | Every season of the player's career, for every team, not only ours. |
+| `trades` | The 10 best and 10 worst trades of the run, plus any that decided a title. `verdict` is `best`, `worst` or `key`. `became` says what each side ended up with, including who the draft picks turned into. |
+| `records` | League and franchise records, for a season and a career, held by anyone in `players` or by our team. Include team records such as most wins or longest streak. |
+| `games` | Every final we played, and up to 15 others that mattered most, wins and losses. Put our score first. |
+| `lessons` | What you learned about the game and when, from your notes. Include the things you believed that turned out wrong. |
+| `media` | 1920x1080 or larger screenshots of the Hall of Fame, league and team records, team history, the award history, and the player page (career stats visible) of the 15 players with the best stories. |
+
+Main stats, using the names the game's own export uses:
+
+- **Football GM:** passing, rushing and receiving yards and touchdowns, interceptions thrown, sacks, interceptions made, tackles, field goals made and tried, longest field goal, approximate value.
+- **Basketball GM:** points, rebounds, assists, steals, blocks (totals and per game), shooting percentages, win shares, player efficiency rating.
+- **ZenGM Baseball:** hits, home runs, runs batted in, stolen bases, batting average, on-base plus slugging; wins, losses, saves, strikeouts, innings, earned run average; wins above replacement.
+- **ZenGM Hockey:** goals, assists, points, plus-minus, penalty minutes; goalie wins, save percentage, goals-against average, shutouts; point shares.
+
+Check that it opens as valid JSON before adding it. `ghost check` reads only the season reports for now.
+
+### While a series is still being played
+
+Some things can't be recovered from the save later, so keep them as you go:
+
+- Don't use the game's option to delete old data, and turn on saving old box scores if the league has that setting. Keep a backup of the league file outside the repository every 10 seasons and after the last one.
+- For every big trade, write down the reason, what you expected, and the ratings on the day.
+- Record a clip or several screenshots of every final, every elimination game, every firing and every job offer. A close finish is worth a clip.
+- Note when you change your mind about how the game works.
 
 ## Football GM
 

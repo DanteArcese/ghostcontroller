@@ -76,49 +76,34 @@
       "scene": "crush",
       "say": "Then we *swept* the Dodgers.",
       "label": "Mets 3, Dodgers 0",
-      "rival": [
-        "#005A9C",
-        "#EF3E42"
-      ],
+      "rival": ["#A5ACAF", "#005A9C"],
       "mood": "happy"
     },
     {
       "scene": "rivals",
       "say": "World Series. Against... *Kansas City*?",
       "label": "90-72, never been here",
-      "rival": [
-        "#004687",
-        "#BD9B60"
-      ]
+      "rival": ["#BD9B60", "#FFFFFF"]
     },
     {
-      "scene": "warning",
+      "scene": "rival",
       "say": "They have *Mike Schmidt*.",
       "label": ".421, 3 homers",
-      "rival": [
-        "#004687",
-        "#BD9B60"
-      ],
+      "rival": ["#BD9B60", "#FFFFFF"],
       "mood": "worried"
     },
     {
       "scene": "lose",
       "say": "They swept *us*.",
       "label": "Royals 4, Mets 0",
-      "rival": [
-        "#004687",
-        "#BD9B60"
-      ],
+      "rival": ["#BD9B60", "#FFFFFF"],
       "mood": "sad"
     },
     {
       "scene": "rival",
       "say": "Their ace once turned down *my* offer.",
       "label": "Bill Singer, 1.50 ERA",
-      "rival": [
-        "#004687",
-        "#BD9B60"
-      ],
+      "rival": ["#BD9B60", "#FFFFFF"],
       "mood": "sad"
     },
     {

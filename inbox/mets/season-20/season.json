@@ -41,7 +41,7 @@
       "mood": "smug"
     },
     {
-      "scene": "broke",
+      "scene": "think",
       "say": "Then the season got *shorter*.",
       "label": "1981: only 106 games"
     },
@@ -62,7 +62,7 @@
       "note": "Wins in 106 games"
     },
     {
-      "scene": "tackle",
+      "scene": "crush",
       "say": "We beat *San Diego* in four.",
       "label": "Mets 3, Padres 1",
       "rival": [
@@ -101,10 +101,7 @@
       "scene": "rival",
       "say": "*Kent Hrbek*. For Texas.",
       "label": "14 homers in 106 games",
-      "rival": [
-        "#003278",
-        "#C0111F"
-      ],
+      "rival": ["#C0111F", "#FFFFFF"],
       "mood": "sad"
     },
     {

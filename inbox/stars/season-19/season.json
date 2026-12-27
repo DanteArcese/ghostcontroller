@@ -74,6 +74,7 @@
   },
   {
    "scene": "rivals",
+   "rival": ["#00205B", "#FFFFFF"],
    "say": "Toronto finished with *one point* fewer.",
    "label": "Round one"
   },
@@ -83,7 +84,7 @@
    "mood": "smug"
   },
   {
-   "scene": "crush",
+   "scene": "lineup",
    "say": "Tied two and two. *Game five*. At home."
   },
   {

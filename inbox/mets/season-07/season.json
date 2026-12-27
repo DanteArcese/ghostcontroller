@@ -94,19 +94,13 @@
       "scene": "rivals",
       "say": "The *Angels* wanted a rematch.",
       "label": "World Series",
-      "rival": [
-        "#003263",
-        "#BA0021"
-      ]
+      "rival": ["#BA0021", "#FFFFFF"]
     },
     {
       "scene": "tackle",
       "say": "They took it to *seven* games.",
       "label": "3-3",
-      "rival": [
-        "#003263",
-        "#BA0021"
-      ],
+      "rival": ["#BA0021", "#FFFFFF"],
       "mood": "worried"
     },
     {

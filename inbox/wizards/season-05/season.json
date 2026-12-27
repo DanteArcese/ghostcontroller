@@ -62,6 +62,7 @@
     },
     {
       "scene": "scoreboard",
+      "rival": ["#FFC72C", "#1D428A"],
       "say": "We *beat* him.",
       "label": "Series",
       "mood": "happy",
@@ -78,6 +79,7 @@
     },
     {
       "scene": "rivals",
+      "rival": ["#FDB927", "#552583"],
       "say": "Then the *Lakers*. Sixty-four wins.",
       "label": "64-16"
     },

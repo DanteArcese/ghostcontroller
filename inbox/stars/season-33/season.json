@@ -87,6 +87,7 @@
   },
   {
    "scene": "win",
+   "rival": ["#00685E", "#FFFFFF"],
    "say": "We beat first-place *Anaheim* in overtime. Twice!",
    "label": "Games 1 and 3",
    "mood": "happy"

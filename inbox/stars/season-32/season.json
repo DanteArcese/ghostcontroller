@@ -98,6 +98,7 @@
   },
   {
    "scene": "lose",
+   "rival": ["#CF0A2C", "#FFFFFF"],
    "say": "They beat us in *six games*.",
    "label": "Chicago wins 4-2",
    "mood": "shocked"

@@ -91,6 +91,39 @@ def test_scheduled_uploads_take_the_next_free_slots(cfg, store, monkeypatch):
     assert len(yt.inserted) == 2
 
 
+def published(out):
+    """What a dry run printed: title -> publish time."""
+    rows = out.splitlines()
+    return {t: datetime.strptime(w.strip()[:-4], "goes public %a %b %d %Y, %H:%M") for t, w in zip(rows[::2], rows[1::2], strict=True)}
+
+
+def test_full_video_goes_out_after_every_short_of_its_series(cfg, monkeypatch, capsys):
+    cfg.long_times = ["11:00"]
+    cfg.short_times = ["12:00"]
+    cfg.series_order = ["game/a", "game/b"]
+    store = Store(cfg.library)
+    cfg.library.mkdir()
+    # The full video was made before the last Short, and series b before a.
+    for key, kind in [("b/s1", "short"), ("a/s1", "short"), ("a/long", "long"), ("a/s2", "short"), ("b/long", "long")]:
+        name = key.replace("/", "-")
+        for ext in ("mp4", "jpg"):
+            (cfg.library / f"{name}.{ext}").write_bytes(b"x")
+        store.put(Video(f"game/{key}", kind, key, "d", ["t"], f"{name}.mp4", f"{name}.jpg", "f"))
+
+    cli.do_upload(cfg, store, private=False, limit=None, dry_run=True)
+    planned = published(capsys.readouterr().out)
+    assert planned["a/s1"] < planned["a/s2"] < planned["a/long"]
+    assert planned["b/s1"] < planned["b/long"]
+
+    monkeypatch.setattr(youtube, "connect", lambda c: FakeYouTube())
+    # A few at a time: the full video still knows about Shorts scheduled earlier.
+    for _ in range(5):
+        cli.do_upload(cfg, store, private=False, limit=1, dry_run=False)
+    real = {v.title: v.publish_at for v in Store(cfg.library).videos.values()}
+    assert max(real["a/s1"], real["a/s2"]) < real["a/long"] and real["b/s1"] < real["b/long"]
+    assert real["a/long"] != real["b/long"]
+
+
 def test_private_upload_has_no_publish_date(cfg, store):
     yt = FakeYouTube()
     send(yt, store, cfg)

@@ -98,19 +98,13 @@
       "scene": "rivals",
       "say": "Detroit had *ninety-nine* wins too.",
       "label": "World Series 1989",
-      "rival": [
-        "#0C2340",
-        "#FA4616"
-      ]
+      "rival": ["#C4CED3", "#0C2340"]
     },
     {
       "scene": "homer",
       "say": "*Harold Baines* hit five hundred!",
       "label": "Mets 4, Tigers 1",
-      "rival": [
-        "#0C2340",
-        "#FA4616"
-      ],
+      "rival": ["#C4CED3", "#0C2340"],
       "mood": "happy"
     },
     {

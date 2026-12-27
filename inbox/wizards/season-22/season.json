@@ -36,6 +36,7 @@
     },
     {
       "scene": "trade",
+      "rival": ["#E03A3E", "#FFFFFF"],
       "say": "So I called Atlanta. *Four rookies* for *Moses Malone*.",
       "label": "And a bench player",
       "mood": "bold"
@@ -66,6 +67,7 @@
     },
     {
       "scene": "scoreboard",
+      "rival": ["#007A33", "#FFFFFF"],
       "say": "We won the first two against Boston.",
       "label": "Game 1, round two",
       "mood": "happy",

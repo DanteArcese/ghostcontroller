@@ -66,20 +66,14 @@
       "scene": "rivals",
       "say": "Our reward was *Atlanta*, the wild card.",
       "label": "22 games behind us",
-      "rival": [
-        "#13274F",
-        "#CE1141"
-      ],
+      "rival": ["#CE1141", "#FFFFFF"],
       "mood": "worried"
     },
     {
       "scene": "tackle",
       "say": "They beat us in *five*.",
       "label": "Braves 3, Mets 2",
-      "rival": [
-        "#13274F",
-        "#CE1141"
-      ],
+      "rival": ["#CE1141", "#FFFFFF"],
       "mood": "sad"
     },
     {
@@ -92,14 +86,11 @@
       "scene": "rival_trophy",
       "say": "*Houston* won the World Series.",
       "label": "Astros 4, Yankees 1",
-      "rival": [
-        "#002D62",
-        "#EB6E1F"
-      ],
+      "rival": ["#EB6E1F", "#002D62"],
       "mood": "sad"
     },
     {
-      "scene": "strikeout",
+      "scene": "rival",
       "say": "And the closer I gave Boston? He *started*.",
       "label": "15-4, 1.34 ERA",
       "rival": [
@@ -109,7 +100,7 @@
       "mood": "worried"
     },
     {
-      "scene": "rival",
+      "scene": "rival_trophy",
       "say": "He was *Pitcher of the Year*.",
       "label": "American League, 1996",
       "rival": [
@@ -119,7 +110,7 @@
       "mood": "sad"
     },
     {
-      "scene": "warning",
+      "scene": "talk",
       "say": "I would like to *cancel* that trade.",
       "mood": "sad"
     }

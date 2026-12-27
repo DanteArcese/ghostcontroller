@@ -27,7 +27,7 @@
  ],
  "script": [
   {
-   "scene": "flag",
+   "scene": "talk",
    "say": "This season *never happened*.",
    "label": "2004-05",
    "mood": "worried"
@@ -88,12 +88,14 @@
   },
   {
    "scene": "crush",
+   "rival": ["#00685E", "#FFFFFF"],
    "say": "And we finally beat *Anaheim*!",
    "label": "Nashville wins 4-2",
    "mood": "happy"
   },
   {
    "scene": "rival",
+   "rival": ["#00205B", "#FFFFFF"],
    "say": "Then came the best team in the league. *Toronto*.",
    "label": "The final",
    "mood": "worried"

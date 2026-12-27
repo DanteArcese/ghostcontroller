@@ -113,10 +113,7 @@
       "scene": "rival_trophy",
       "say": "Minnesota won it all. *Again*.",
       "label": "Twins 4, Cardinals 0",
-      "rival": [
-        "#002B5C",
-        "#D31145"
-      ]
+      "rival": ["#D31145", "#FFFFFF"]
     },
     {
       "scene": "think",

@@ -53,6 +53,7 @@
     {
       "scene": "tackle",
       "say": "We're losing by *eighteen*.",
+      "rival": ["#A71930", "#FFFFFF"],
       "label": "6-24",
       "mood": "worried"
     },
@@ -106,7 +107,7 @@
       "mood": "happy"
     },
     {
-      "scene": "trade",
+      "scene": "fired",
       "say": "That took *three* teams and two firings.",
       "label": "Chargers, Bears, Jets"
     },

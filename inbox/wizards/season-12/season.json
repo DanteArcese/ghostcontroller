@@ -63,6 +63,7 @@
     },
     {
       "scene": "scoreboard",
+      "rival": ["#860038", "#FFFFFF"],
       "say": "Then Cleveland had us down *three games to two*.",
       "label": "Conference final",
       "mood": "worried",
@@ -117,6 +118,7 @@
     },
     {
       "scene": "scoreboard",
+      "rival": ["#C8102E", "#FFFFFF"],
       "say": "We won one of the games by *forty-four*.",
       "label": "Finals, game 2",
       "mood": "shocked",

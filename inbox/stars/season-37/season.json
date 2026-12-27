@@ -28,6 +28,7 @@
  "script": [
   {
    "scene": "think",
+   "rival": ["#00685E", "#FFFFFF"],
    "say": "Last year, *Anaheim* beat us in game seven.",
    "label": "Nashville Predators",
    "mood": "sad"
@@ -82,12 +83,14 @@
   },
   {
    "scene": "win",
+   "rival": ["#552583", "#FFFFFF"],
    "say": "We beat Los Angeles. We beat *Minnesota*.",
    "label": "4-1 and 4-1",
    "mood": "happy"
   },
   {
    "scene": "rival",
+   "rival": ["#00685E", "#FFFFFF"],
    "say": "And look who's *next*.",
    "label": "Anaheim. Again.",
    "mood": "angry"
@@ -105,7 +108,7 @@
    "mood": "sad"
   },
   {
-   "scene": "flag",
+   "scene": "talk",
    "say": "Five more teams want to hire me. Still *not Dallas*.",
    "label": "I'm staying",
    "mood": "bold"

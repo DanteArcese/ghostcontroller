@@ -148,3 +148,15 @@ def test_nothing_outside_the_stage_can_be_loaded(stage):
 def test_guide_lists_every_scene():
     guide = (cartoon.ASSETS.parents[1] / "docs" / "REPORT_FORMAT.md").read_text()
     assert all(f"| `{s}` |" in guide for s in SCENES)
+
+
+def test_clip_for_a_full_video(tmp_path):
+    lines = [Line("trade", ""), Line("talk", "", mood="smug")]
+    spec = cartoon.clip_spec(cartoon.Story("Atlanta", lines, lines[0]), [0.4, 0.4], 3)
+    first = cartoon.clips([spec, spec], tmp_path)
+    assert first[0] == first[1] and [p.name for p in tmp_path.iterdir()] == [first[0].name]
+    info = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-count_frames", "-of", "json", str(first[0])]))
+    video = info["streams"][0]
+    assert (video["width"], video["height"], int(video["nb_read_frames"])) == (*cartoon.CLIP_SIZE, 12)
+    stamp = first[0].stat().st_mtime_ns
+    assert cartoon.clips([spec], tmp_path)[0].stat().st_mtime_ns == stamp  # kept, not drawn again

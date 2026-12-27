@@ -69,6 +69,7 @@
   },
   {
    "scene": "signing",
+   "rival": ["#00205B", "#FFFFFF"],
    "say": "Found one in *Vancouver*.",
    "label": "Tim Kerr"
   },
@@ -80,11 +81,13 @@
   },
   {
    "scene": "crush",
+   "rival": ["#FF4C00", "#FFFFFF"],
    "say": "Edmonton lasted *five games*.",
    "label": "Round one"
   },
   {
    "scene": "rivals",
+   "rival": ["#CF0A2C", "#FFFFFF"],
    "say": "Then came *Chicago*.",
    "label": "Tied at two"
   },

@@ -88,6 +88,7 @@ From then on, `ghost run` does both steps: it makes anything new, then uploads a
 
 - **Nothing uploads twice.** `library/videos.json` records what's been posted. If an upload is interrupted, the next run checks the channel first. Keep that file.
 - **Uploaded videos aren't remade** if a report changes later. Videos not yet uploaded are.
+- **Full videos come last.** A series' full video gets the first `long_times` slot after the last of its Shorts, whichever was made first.
 - **Shorts thumbnails** can only be set once YouTube finishes processing. If that takes over 10 minutes, the next `ghost upload` sets it.
 - **Funnier Shorts** come from the `script` in each season report. Without one, a Short just tells the biggest events.
 - **Voice:** change `voice` in `ghost.toml`. Videos not yet uploaded are remade with the new voice.

@@ -76,6 +76,7 @@
   },
   {
    "scene": "goal",
+   "rival": ["#FF4C00", "#FFFFFF"],
    "say": "Edmonton is gone in *five*.",
    "label": "Round one"
   },
@@ -92,6 +93,7 @@
   },
   {
    "scene": "rival",
+   "rival": ["#CE1126", "#FFFFFF"],
    "say": "New Jersey. They were rated *fifty-two*.",
    "label": "The Devils",
    "mood": "smug"

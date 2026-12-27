@@ -30,7 +30,7 @@
       "mood": "sad"
     },
     {
-      "scene": "signing",
+      "scene": "rival",
       "say": "He signed with *Cincinnati*.",
       "label": "Through 1984",
       "mood": "sad"
@@ -73,20 +73,14 @@
       "scene": "rivals",
       "say": "First up, *Houston*. You know them.",
       "label": "Beat us three times",
-      "rival": [
-        "#002D62",
-        "#EB6E1F"
-      ],
+      "rival": ["#EB6E1F", "#002D62"],
       "mood": "worried"
     },
     {
       "scene": "crush",
       "say": "We *swept* them!",
       "label": "Mets 3, Astros 0",
-      "rival": [
-        "#002D62",
-        "#EB6E1F"
-      ],
+      "rival": ["#EB6E1F", "#002D62"],
       "mood": "happy"
     },
     {

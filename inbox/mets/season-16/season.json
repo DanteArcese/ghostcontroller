@@ -44,10 +44,7 @@
       "scene": "rival",
       "say": "He has beaten us *twice*.",
       "label": "1971 and 1975",
-      "rival": [
-        "#005A9C",
-        "#EF3E42"
-      ]
+      "rival": ["#A5ACAF", "#005A9C"]
     },
     {
       "scene": "trade",
@@ -56,7 +53,7 @@
       "mood": "smug"
     },
     {
-      "scene": "flag",
+      "scene": "celebrate",
       "say": "We won the East by *twelve*.",
       "label": "101-61",
       "mood": "happy"
@@ -81,24 +78,18 @@
       "scene": "rivals",
       "say": "Then, *Houston*. The team that beat us.",
       "label": "86-76",
-      "rival": [
-        "#002D62",
-        "#EB6E1F"
-      ],
+      "rival": ["#EB6E1F", "#002D62"],
       "mood": "worried"
     },
     {
       "scene": "lose",
       "say": "They beat us *again*. In five.",
       "label": "Astros 3, Mets 2",
-      "rival": [
-        "#002D62",
-        "#EB6E1F"
-      ],
+      "rival": ["#EB6E1F", "#002D62"],
       "mood": "sad"
     },
     {
-      "scene": "warning",
+      "scene": "think",
       "say": "Now guess who was *MVP*.",
       "label": "National League"
     },
@@ -109,7 +100,7 @@
       "mood": "sad"
     },
     {
-      "scene": "broke",
+      "scene": "lose",
       "say": "That is *three years* without a pennant.",
       "label": "1975, 1976, 1977",
       "mood": "sad"

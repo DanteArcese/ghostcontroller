@@ -67,6 +67,7 @@
   },
   {
    "scene": "rivals",
+   "rival": ["#CE1126", "#FFFFFF"],
    "say": "Round one: *Detroit*.",
    "label": "They had 14 more points"
   },
@@ -83,6 +84,7 @@
   },
   {
    "scene": "rivals",
+   "rival": ["#FF4C00", "#FFFFFF"],
    "say": "Next up: *Edmonton*.",
    "label": "Round 2"
   },

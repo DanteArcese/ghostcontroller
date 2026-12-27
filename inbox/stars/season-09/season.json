@@ -51,7 +51,7 @@
    "say": "So I made *four trades* at the deadline."
   },
   {
-   "scene": "tackle",
+   "scene": "crush",
    "say": "Mike Pelyk is a *monster* on defense.",
    "label": "66 overall"
   },
@@ -68,6 +68,7 @@
   },
   {
    "scene": "goal",
+   "rival": ["#C8102E", "#FFFFFF"],
    "say": "We led Atlanta *three games to two*.",
    "mood": "bold"
   },

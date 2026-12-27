@@ -62,7 +62,7 @@
       "mood": "happy"
     },
     {
-      "scene": "flag",
+      "scene": "celebrate",
       "say": "We won the East by *fifteen*.",
       "label": "105-57",
       "mood": "happy"
@@ -71,54 +71,39 @@
       "scene": "rivals",
       "say": "And there they were. *The Astros*.",
       "label": "89-73",
-      "rival": [
-        "#002D62",
-        "#EB6E1F"
-      ],
+      "rival": ["#EB6E1F", "#002D62"],
       "mood": "worried"
     },
     {
       "scene": "strikeout",
       "say": "Palmer *won his game*!",
       "label": "6 innings, 1 run",
-      "rival": [
-        "#002D62",
-        "#EB6E1F"
-      ],
+      "rival": ["#EB6E1F", "#002D62"],
       "mood": "happy"
     },
     {
       "scene": "lose",
       "say": "We lost the *other three*.",
       "label": "Astros 3, Mets 1",
-      "rival": [
-        "#002D62",
-        "#EB6E1F"
-      ],
+      "rival": ["#EB6E1F", "#002D62"],
       "mood": "sad"
     },
     {
-      "scene": "warning",
+      "scene": "lose",
       "say": "In the last game, we had *ten hits*.",
       "label": "And three runs",
-      "rival": [
-        "#002D62",
-        "#EB6E1F"
-      ],
+      "rival": ["#EB6E1F", "#002D62"],
       "mood": "sad"
     },
     {
       "scene": "rival_trophy",
       "say": "Then the *Yankees* won the World Series.",
       "label": "Yankees 4, Astros 3",
-      "rival": [
-        "#0C2340",
-        "#C4CED3"
-      ],
+      "rival": ["#C4CED3", "#0C2340"],
       "mood": "sad"
     },
     {
-      "scene": "broke",
+      "scene": "talk",
       "say": "There was a parade. It was *not ours*.",
       "label": "New York, October 1978",
       "mood": "sad"

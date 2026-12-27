@@ -61,7 +61,7 @@
       "note": "First and second in runs"
     },
     {
-      "scene": "flag",
+      "scene": "celebrate",
       "say": "We won the East by *twenty-one*.",
       "label": "112-50",
       "mood": "happy"
@@ -70,20 +70,14 @@
       "scene": "rivals",
       "say": "And of course: *the Dodgers*.",
       "label": "Fourth year in a row",
-      "rival": [
-        "#005A9C",
-        "#EF3E42"
-      ],
+      "rival": ["#A5ACAF", "#005A9C"],
       "mood": "worried"
     },
     {
       "scene": "crush",
       "say": "Not this time! We won in *four*.",
       "label": "Mets 3, Dodgers 1",
-      "rival": [
-        "#005A9C",
-        "#EF3E42"
-      ],
+      "rival": ["#A5ACAF", "#005A9C"],
       "mood": "happy"
     },
     {
@@ -96,7 +90,7 @@
       ]
     },
     {
-      "scene": "run",
+      "scene": "talk",
       "say": "Yes, really. They won their *division*.",
       "label": "The AL East, 1973",
       "rival": [

@@ -52,6 +52,7 @@
   },
   {
    "scene": "trade",
+   "rival": ["#002F87", "#FFFFFF"],
    "say": "I sent Scott Howson to *St. Louis*.",
    "label": "For Lafleur and Bossy",
    "mood": "smug"
@@ -68,11 +69,13 @@
   },
   {
    "scene": "goal",
+   "rival": ["#C8102E", "#FFFFFF"],
    "say": "We scored fifteen goals in three wins over *Calgary*.",
    "label": "Round one"
   },
   {
    "scene": "rival",
+   "rival": ["#00205B", "#FFFFFF"],
    "say": "Next up, Vancouver. The *sixth seed*.",
    "mood": "smug"
   },
@@ -84,11 +87,12 @@
   },
   {
    "scene": "rival_trophy",
+   "rival": ["#002F87", "#FFFFFF"],
    "say": "And who won it all? *St. Louis*.",
    "mood": "worried"
   },
   {
-   "scene": "player",
+   "scene": "rival",
    "say": "The playoff MVP? *Scott Howson*.",
    "label": "9 goals, 22 assists",
    "mood": "angry"

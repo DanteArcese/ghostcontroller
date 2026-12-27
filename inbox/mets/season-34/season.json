@@ -61,10 +61,7 @@
       "scene": "rival",
       "say": "*Montreal* would not go away.",
       "label": "1.5 games behind",
-      "rival": [
-        "#003087",
-        "#E4002B"
-      ],
+      "rival": ["#FFC425", "#003087"],
       "mood": "worried"
     },
     {
@@ -89,30 +86,21 @@
       "scene": "rivals",
       "say": "The wild card was *Montreal*.",
       "label": "90-54",
-      "rival": [
-        "#003087",
-        "#E4002B"
-      ],
+      "rival": ["#FFC425", "#003087"],
       "mood": "worried"
     },
     {
       "scene": "tackle",
       "say": "They beat us in *five* games.",
       "label": "Expos 3, Mets 2",
-      "rival": [
-        "#003087",
-        "#E4002B"
-      ],
+      "rival": ["#FFC425", "#003087"],
       "mood": "sad"
     },
     {
       "scene": "rival_trophy",
       "say": "Then they won *the World Series*.",
       "label": "Expos 4, Athletics 1",
-      "rival": [
-        "#003087",
-        "#E4002B"
-      ],
+      "rival": ["#FFC425", "#003087"],
       "mood": "sad"
     },
     {

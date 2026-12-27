@@ -30,6 +30,7 @@
     },
     {
       "scene": "goodbye",
+      "rival": ["#CE1141", "#FFFFFF"],
       "say": "Chicago took *Sam Jones* and *Don Nelson*.",
       "label": "Two players per team",
       "mood": "sad"
@@ -42,6 +43,7 @@
     },
     {
       "scene": "rival",
+      "rival": ["#FFC72C", "#1D428A"],
       "say": "*Wilt* never even hit free agency.",
       "label": "He stayed in San Francisco",
       "mood": "sad"
@@ -59,6 +61,7 @@
     },
     {
       "scene": "trade",
+      "rival": ["#007A33", "#FFFFFF"],
       "say": "I took Boston's *whole bench*.",
       "label": "Caldwell, Imhoff, Stallworth",
       "mood": "smug"
@@ -70,6 +73,7 @@
     },
     {
       "scene": "scoreboard",
+      "rival": ["#ED174C", "#FFFFFF"],
       "say": "We beat Philadelphia by *fifty-two*.",
       "label": "Round 1, game 1",
       "mood": "happy",
@@ -107,6 +111,7 @@
     },
     {
       "scene": "rival",
+      "rival": ["#FDB927", "#552583"],
       "say": "The *Lakers* had three stars.",
       "label": "West, Bellamy, LaRusso"
     },

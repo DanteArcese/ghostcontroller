@@ -60,10 +60,7 @@
       "scene": "rival",
       "say": "In August, the *Dodgers* passed us.",
       "label": "3 games back",
-      "rival": [
-        "#005A9C",
-        "#EF3E42"
-      ]
+      "rival": ["#A5ACAF", "#005A9C"]
     },
     {
       "scene": "think",
@@ -103,28 +100,19 @@
       "scene": "rivals",
       "say": "Against the *Yankees*. Of course.",
       "label": "103-59",
-      "rival": [
-        "#0C2340",
-        "#C4CED3"
-      ]
+      "rival": ["#C4CED3", "#0C2340"]
     },
     {
       "scene": "tackle",
       "say": "*Roger Maris* hit six hundred.",
       "label": ".600 / .652 / .900",
-      "rival": [
-        "#0C2340",
-        "#C4CED3"
-      ]
+      "rival": ["#C4CED3", "#0C2340"]
     },
     {
       "scene": "rival_trophy",
       "say": "We lost in *five*.",
       "label": "Yankees 4, Mets 1",
-      "rival": [
-        "#0C2340",
-        "#C4CED3"
-      ],
+      "rival": ["#C4CED3", "#0C2340"],
       "mood": "sad"
     },
     {

@@ -79,7 +79,7 @@
       "mood": "happy"
     },
     {
-      "scene": "flag",
+      "scene": "celebrate",
       "say": "We won the East by *eight*.",
       "label": "96-66",
       "mood": "happy"
@@ -88,30 +88,21 @@
       "scene": "rival",
       "say": "Then we met the *Dodgers*. Again.",
       "label": "102-60",
-      "rival": [
-        "#005A9C",
-        "#EF3E42"
-      ],
+      "rival": ["#A5ACAF", "#005A9C"],
       "mood": "worried"
     },
     {
       "scene": "tackle",
       "say": "They *swept* us.",
       "label": "Dodgers 3, Mets 0",
-      "rival": [
-        "#005A9C",
-        "#EF3E42"
-      ],
+      "rival": ["#A5ACAF", "#005A9C"],
       "mood": "sad"
     },
     {
       "scene": "rival_trophy",
       "say": "And they won it all, *again*.",
       "label": "Two titles in a row",
-      "rival": [
-        "#005A9C",
-        "#EF3E42"
-      ],
+      "rival": ["#A5ACAF", "#005A9C"],
       "mood": "sad"
     },
     {

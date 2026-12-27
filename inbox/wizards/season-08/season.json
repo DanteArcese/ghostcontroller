@@ -46,12 +46,14 @@
     },
     {
       "scene": "trade",
+      "rival": ["#D50032", "#FFFFFF"],
       "say": "Cincinnati gave me *Oscar Robertson* for him.",
       "label": "Plus Gary Bradds",
       "mood": "happy"
     },
     {
       "scene": "trade",
+      "rival": ["#007A33", "#FFFFFF"],
       "say": "Boston gave me *Elgin Baylor* for pick twelve.",
       "label": "And Lee Shaffer",
       "mood": "smug"
@@ -64,6 +66,7 @@
     },
     {
       "scene": "scoreboard",
+      "rival": ["#F58426", "#006BB6"],
       "say": "We won *67 games*. So did New York.",
       "label": "Best record we have ever had",
       "mood": "bold",
@@ -80,6 +83,7 @@
     },
     {
       "scene": "scoreboard",
+      "rival": ["#007A33", "#FFFFFF"],
       "say": "We gave up *68 points* in a playoff game.",
       "label": "Round 1, game 1",
       "mood": "happy",
@@ -102,6 +106,7 @@
     },
     {
       "scene": "scoreboard",
+      "rival": ["#F58426", "#006BB6"],
       "say": "Game two. *One point*.",
       "label": "Conference final",
       "mood": "shocked",

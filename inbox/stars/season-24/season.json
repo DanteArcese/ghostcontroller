@@ -33,6 +33,7 @@
   },
   {
    "scene": "think",
+   "rival": ["#FCB514", "#000000"],
    "say": "Boston had the *first pick*.",
    "label": "Pick 1"
   },
@@ -55,6 +56,7 @@
   },
   {
    "scene": "rival",
+   "rival": ["#000000", "#C4CED4"],
    "say": "Pittsburgh took *Hasek*.",
    "label": "Pick 3",
    "mood": "sad"
@@ -83,13 +85,15 @@
    "mood": "sad"
   },
   {
-   "scene": "crush",
+   "scene": "tackle",
+   "rival": ["#0033A0", "#FFFFFF"],
    "say": "Winnipeg beat us *ten to three*.",
    "label": "Winnipeg",
    "mood": "shocked"
   },
   {
-   "scene": "crush",
+   "scene": "tackle",
+   "rival": ["#000000", "#C4CED4"],
    "say": "Pittsburgh beat us *eight to nothing*.",
    "label": "Pittsburgh",
    "mood": "shocked"

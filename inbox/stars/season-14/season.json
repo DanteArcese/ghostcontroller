@@ -41,17 +41,19 @@
    "mood": "shocked"
   },
   {
-   "scene": "goal",
+   "scene": "think",
    "say": "It turns out you need a *goalie*.",
    "label": "We had zero"
   },
   {
    "scene": "save",
+   "rival": ["#0033A0", "#FFFFFF"],
    "say": "I got one from Winnipeg. *Much better*.",
    "label": "Jiri Crha"
   },
   {
    "scene": "trade",
+   "rival": ["#00205B", "#FFFFFF"],
    "say": "Then I sent Charlie Simmer to *Toronto*.",
    "label": "Four players for one"
   },
@@ -68,11 +70,13 @@
   },
   {
    "scene": "run",
+   "rival": ["#F47D30", "#FFFFFF"],
    "say": "We still beat the Islanders in *round one*.",
    "label": "3 games to 2"
   },
   {
    "scene": "rivals",
+   "rival": ["#00205B", "#FFFFFF"],
    "say": "Next up... *Toronto*. With Charlie Simmer.",
    "mood": "worried"
   },
@@ -82,7 +86,7 @@
    "label": "5-2"
   },
   {
-   "scene": "crush",
+   "scene": "lose",
    "say": "Then we lost four *in a row*.",
    "label": "Out in round two"
   },

@@ -68,11 +68,13 @@
   },
   {
    "scene": "goal",
+   "rival": ["#FF4C00", "#FFFFFF"],
    "say": "Edmonton took us to a game five. We *won*.",
    "label": "Round one"
   },
   {
    "scene": "rivals",
+   "rival": ["#002F87", "#FFFFFF"],
    "say": "Then St. Louis. *Game seven*. No goals.",
    "mood": "worried"
   },
@@ -84,6 +86,7 @@
   },
   {
    "scene": "crush",
+   "rival": ["#0038A8", "#FFFFFF"],
    "say": "The Rangers lasted *five games*.",
    "label": "The final"
   },

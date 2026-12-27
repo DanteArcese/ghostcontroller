@@ -70,6 +70,7 @@
     },
     {
       "scene": "rivals",
+      "rival": ["#F58426", "#006BB6"],
       "say": "So of course New York beat us *three* times.",
       "label": "Conference final",
       "mood": "worried"
@@ -92,6 +93,7 @@
     },
     {
       "scene": "scoreboard",
+      "rival": ["#FFC72C", "#1D428A"],
       "say": "The Finals went to game seven too. *Why?*",
       "label": "Game 6",
       "mood": "worried",

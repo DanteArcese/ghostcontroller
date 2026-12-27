@@ -1,0 +1,207 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 40,
+  "label": "2007"
+ },
+ "team": "Nashville Predators",
+ "result": {
+  "wins": 42,
+  "losses": 33,
+  "ties": 0,
+  "otl": 7,
+  "points": 91,
+  "playoffs": "round_2"
+ },
+ "title": "Eighth Place Beat First Place | Hockey GM Season 40",
+ "summary": "A drafted goalie became three players, Nashville squeezed into the last playoff spot, and the best team in the West was waiting.",
+ "colors": [
+  "#041E42",
+  "#FFB81C"
+ ],
+ "script": [
+  {
+   "scene": "think",
+   "say": "Last summer, all my draft picks got *worse*.",
+   "label": "Nashville Predators",
+   "mood": "sad"
+  },
+  {
+   "scene": "draft",
+   "say": "So this time I drafted *four goalies*.",
+   "label": "2006 draft",
+   "mood": "smug"
+  },
+  {
+   "scene": "rookie",
+   "say": "One got *nine* points better! Barry Brust.",
+   "label": "From 51 to 60",
+   "mood": "shocked"
+  },
+  {
+   "scene": "trade",
+   "say": "So I traded him right away. For *Marian Hossa*!",
+   "label": "And Tom Poti, too",
+   "mood": "bold"
+  },
+  {
+   "scene": "goal",
+   "say": "And another one is our new *starter*. Niklas Backstrom!",
+   "label": "Rated 68",
+   "mood": "happy"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "We still started four and *seven*.",
+   "label": "4-7-1",
+   "mood": "worried"
+  },
+  {
+   "scene": "run",
+   "say": "We got the very *last* playoff spot.",
+   "label": "42-33-7",
+   "mood": "happy"
+  },
+  {
+   "scene": "rival",
+   "say": "So we had to play the very *best* team. Calgary!",
+   "label": "112 points",
+   "mood": "worried"
+  },
+  {
+   "scene": "win",
+   "say": "We won game one. Then *game two*!",
+   "label": "3-0 and 3-2",
+   "mood": "shocked"
+  },
+  {
+   "scene": "celebrate",
+   "say": "And we beat them in *six*! Eighth beats first!",
+   "label": "Nashville wins 4-2",
+   "mood": "happy"
+  },
+  {
+   "scene": "rival",
+   "say": "Next came *Los Angeles*.",
+   "label": "Round two",
+   "mood": "worried"
+  },
+  {
+   "scene": "lose",
+   "say": "Four of the six games were *one goal* games.",
+   "label": "Los Angeles wins 4-2",
+   "mood": "sad"
+  },
+  {
+   "scene": "money",
+   "say": "And we lost seventeen *million* dollars.",
+   "label": "The owner is not happy",
+   "mood": "shocked"
+  },
+  {
+   "scene": "broke",
+   "say": "Next year, we play *cheap*.",
+   "label": "Coming up: season 41",
+   "mood": "bold"
+  }
+ ],
+ "events": [
+  {
+   "type": "draft_pick",
+   "headline": "Draft Niklas Backstrom and Barry Brust",
+   "why": "Four of the five players I drafted were goalies. Backstrom improved from 65 to 68 and became the starter. Brust jumped from 51 to 60 and could reach 71.",
+   "importance": 8,
+   "mood": "happy"
+  },
+  {
+   "type": "trade",
+   "headline": "Send Barry Brust to St. Louis",
+   "why": "St. Louis gave up winger Marian Hossa, defenseman Tom Poti and young winger Edwin Edwards for one goalie prospect.",
+   "importance": 9,
+   "mood": "bold",
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Build the rest from cheap parts",
+   "why": "Keith Aucoin came back from Columbus, and Jerred Smithson, Brian Gionta, Maleek Collins and Jason Allison joined. The rating went from minus 96 to 74.",
+   "importance": 7,
+   "mood": "smug",
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Take the last playoff spot",
+   "why": "42-33-7 for 91 points, five more than ninth-place Colorado.",
+   "importance": 7,
+   "mood": "happy",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Beat top-seeded Calgary",
+   "why": "Calgary had 112 points. Nashville won the first two games on the road and finished the series in six.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      3
+     ],
+     [
+      "Calgary",
+      2
+     ]
+    ]
+   },
+   "mood": "happy",
+   "media": {
+    "file": "playoffs-r1.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose to Los Angeles in round two",
+   "why": "Four of the six games were decided by one goal. Los Angeles won the last one 3-2.",
+   "importance": 8,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      2
+     ],
+     [
+      "Los Angeles",
+      3
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "playoffs-r2.png"
+   }
+  },
+  {
+   "type": "warning",
+   "headline": "The owner wants more money",
+   "why": "The team lost about $17 million, the second losing year in a row. The owner called the season bad but still rates my overall work as pretty good.",
+   "importance": 7,
+   "mood": "worried",
+   "media": {
+    "file": "owner.png"
+   }
+  }
+ ]
+}

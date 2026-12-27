@@ -41,6 +41,7 @@
     },
     {
       "scene": "trade",
+      "rival": ["#FDB927", "#4B2E83"],
       "say": "Utah gave me *four players* for one rookie.",
       "label": "For Michael Brooks",
       "mood": "shocked"
@@ -59,6 +60,7 @@
     },
     {
       "scene": "rival",
+      "rival": ["#00471B", "#FFFFFF"],
       "say": "Now, Milwaukee. They have *Magic Johnson*.",
       "label": "Conference final",
       "mood": "worried"
@@ -109,6 +111,7 @@
     },
     {
       "scene": "scoreboard",
+      "rival": ["#FFC72C", "#1D428A"],
       "say": "Then we beat Golden State *four to one*.",
       "label": "Game 5, NBA Finals",
       "mood": "happy",

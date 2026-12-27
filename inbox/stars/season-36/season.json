@@ -82,6 +82,7 @@
   },
   {
    "scene": "rival",
+   "rival": ["#00685E", "#FFFFFF"],
    "say": "Then came Anaheim. *Game seven*.",
    "label": "Conference final",
    "mood": "worried"
@@ -104,7 +105,7 @@
    "mood": "worried"
   },
   {
-   "scene": "flag",
+   "scene": "talk",
    "say": "Then I'm *staying* in Nashville.",
    "label": "Come on, Dallas. Call me.",
    "mood": "bold"

@@ -36,6 +36,7 @@
     },
     {
       "scene": "signing",
+      "rival": ["#007A33", "#FFFFFF"],
       "say": "Boston gave me *six* players and two picks.",
       "label": "Including Richie Guerin",
       "mood": "happy"
@@ -81,6 +82,7 @@
     },
     {
       "scene": "scoreboard",
+      "rival": ["#FFC72C", "#1D428A"],
       "say": "It was *three to nothing*.",
       "label": "Series",
       "mood": "sad",

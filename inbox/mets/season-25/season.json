@@ -74,23 +74,17 @@
       "mood": "smug"
     },
     {
-      "scene": "tackle",
+      "scene": "crush",
       "say": "We beat the *Dodgers* in six.",
       "label": "Mets 4, Dodgers 2",
-      "rival": [
-        "#005A9C",
-        "#EF3E42"
-      ],
+      "rival": ["#A5ACAF", "#005A9C"],
       "mood": "happy"
     },
     {
       "scene": "rivals",
       "say": "The World Series. Against *Milwaukee*.",
       "label": "92-70",
-      "rival": [
-        "#0A2351",
-        "#B6922E"
-      ]
+      "rival": ["#FFC52F", "#0A2351"]
     },
     {
       "scene": "veteran",

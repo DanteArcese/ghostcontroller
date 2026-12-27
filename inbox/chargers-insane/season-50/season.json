@@ -32,6 +32,7 @@
     {
       "scene": "tackle",
       "say": "Eleven seconds later, *eighty yards*. Touchdown.",
+      "rival": ["#002C5F", "#FFFFFF"],
       "label": "7-7"
     },
     {

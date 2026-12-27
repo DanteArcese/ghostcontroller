@@ -57,6 +57,7 @@
   },
   {
    "scene": "trade",
+   "rival": ["#C52032", "#FFFFFF"],
    "say": "So Ottawa gave us *five* players for Larocque.",
    "label": "Ziggy Palffy, Scott Nichol, Ray Schultz",
    "mood": "bold"
@@ -69,18 +70,21 @@
   },
   {
    "scene": "win",
+   "rival": ["#CF0A2C", "#FFFFFF"],
    "say": "Round one, Chicago. *Gone*!",
    "label": "4-1",
    "mood": "happy"
   },
   {
    "scene": "save",
+   "rival": ["#FF4C00", "#FFFFFF"],
    "say": "Round two, Edmonton. *Game seven*. Five to four!",
    "label": "4-3",
    "mood": "shocked"
   },
   {
    "scene": "rival",
+   "rival": ["#00685E", "#FFFFFF"],
    "say": "Then Anaheim, the best team in hockey. We lost the *first two*.",
    "label": "Rating: 100",
    "mood": "worried"
@@ -93,6 +97,7 @@
   },
   {
    "scene": "scoreboard",
+   "rival": ["#CE1126", "#FFFFFF"],
    "say": "The *final*, against New Jersey. Three overtime games!",
    "label": "Stanley Cup Final",
    "mood": "bold"

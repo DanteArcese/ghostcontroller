@@ -24,7 +24,7 @@
   ],
   "script": [
     {
-      "scene": "flag",
+      "scene": "think",
       "say": "Three titles in a row. Can we win *four*?",
       "label": "Spring 1983"
     },
@@ -77,30 +77,21 @@
       "scene": "rivals",
       "say": "So we had to play... *Houston*.",
       "label": "With Fred Lynn",
-      "rival": [
-        "#002D62",
-        "#EB6E1F"
-      ],
+      "rival": ["#EB6E1F", "#002D62"],
       "mood": "worried"
     },
     {
-      "scene": "warning",
+      "scene": "lineup",
       "say": "It went all the way to *game five*.",
       "label": "Best of five",
-      "rival": [
-        "#002D62",
-        "#EB6E1F"
-      ],
+      "rival": ["#EB6E1F", "#002D62"],
       "mood": "worried"
     },
     {
-      "scene": "tackle",
+      "scene": "crush",
       "say": "We won it!",
       "label": "Mets 3, Astros 2",
-      "rival": [
-        "#002D62",
-        "#EB6E1F"
-      ],
+      "rival": ["#EB6E1F", "#002D62"],
       "mood": "happy"
     },
     {
