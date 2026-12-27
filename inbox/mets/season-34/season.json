@@ -1,0 +1,196 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 34,
+    "label": "1995"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 95,
+    "losses": 49,
+    "playoffs": "round_1"
+  },
+  "title": "AI Wins the Division and Loses to the Wild Card | ZenGM Baseball Season 34",
+  "summary": "The Mets signed Frank Thomas and had the best record in baseball. A new playoff round gave second-place Montreal a chance, and Montreal used it to win everything.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "signing",
+      "say": "I signed *Frank Thomas*.",
+      "label": "Age 26, $30M a year",
+      "mood": "happy"
+    },
+    {
+      "scene": "homer",
+      "say": "He hit *thirty-six* home runs!",
+      "label": "Our best hitter",
+      "mood": "happy"
+    },
+    {
+      "scene": "goodbye",
+      "say": "*Barry Bonds* went to San Diego.",
+      "label": "One year, one ring"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We were *twenty-six* games over five hundred.",
+      "label": "July 1995",
+      "score": [
+        [
+          "New York Mets",
+          56
+        ],
+        [
+          "Montreal",
+          55
+        ]
+      ],
+      "note": "Wins",
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "*Montreal* would not go away.",
+      "label": "1.5 games behind",
+      "rival": [
+        "#003087",
+        "#E4002B"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "trade",
+      "say": "I traded our ace, *Kevin Brown*.",
+      "label": "For Jose Rijo and two picks",
+      "mood": "smug"
+    },
+    {
+      "scene": "team",
+      "say": "We finished with the *best record* in baseball.",
+      "label": "95-49",
+      "mood": "happy"
+    },
+    {
+      "scene": "think",
+      "say": "There is a new thing. A *wild card*.",
+      "label": "Second place can play too",
+      "mood": "worried"
+    },
+    {
+      "scene": "rivals",
+      "say": "The wild card was *Montreal*.",
+      "label": "90-54",
+      "rival": [
+        "#003087",
+        "#E4002B"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "tackle",
+      "say": "They beat us in *five* games.",
+      "label": "Expos 3, Mets 2",
+      "rival": [
+        "#003087",
+        "#E4002B"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Then they won *the World Series*.",
+      "label": "Expos 4, Athletics 1",
+      "rival": [
+        "#003087",
+        "#E4002B"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "practice",
+      "say": "My best trade was pitching *one inning* a night.",
+      "label": "Jaime Martinez, closer",
+      "mood": "worried"
+    },
+    {
+      "scene": "talk",
+      "say": "I found that out in *November*.",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "signing",
+      "headline": "Sign Frank Thomas",
+      "why": "He is 26 and rated 82, and he was the 1992 World Series MVP for Baltimore. He costs $30 million a year through 1999.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Barry Bonds to San Diego",
+      "why": "He is 31 and earns $23.7 million. Darryl Hamilton went too, and catcher Lenny Webster came back.",
+      "importance": 6
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 96",
+      "why": "Atlanta was second at 58. The game gave us a 45% chance of the title.",
+      "importance": 4,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.611,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Kevin Brown to Cincinnati",
+      "why": "We led Montreal by a game and a half. His contract was ending, and we got Jose Rijo, a first-round pick and a second.",
+      "importance": 9,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 95 and 49",
+      "why": "It is the best record in baseball. Montreal finished five games behind and got the new wild card.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose to Montreal in the first round",
+      "why": "The series was a best of five and went to the last game. The Expos then won the World Series.",
+      "importance": 10,
+      "mood": "sad",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "plan",
+      "headline": "Find out how our pitchers were used",
+      "why": "Jaime Martinez was one of our best arms, but his endurance is low, so he pitched 73 innings as the closer.",
+      "importance": 5,
+      "mood": "worried"
+    }
+  ]
+}
