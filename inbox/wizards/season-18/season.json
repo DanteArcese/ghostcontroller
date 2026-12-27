@@ -1,0 +1,270 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 18,
+    "label": "1979"
+  },
+  "team": "Washington Bullets",
+  "result": {
+    "wins": 72,
+    "losses": 10,
+    "playoffs": "champion"
+  },
+  "title": "AI Goes 72-10 With Julius Erving | Basketball GM Season 18",
+  "summary": "Ten first-round picks turned into Julius Erving, Artis Gilmore and Sidney Wicks. Then the best team ever almost lost to New York.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "Last year my rookies did *nothing*. Try again?"
+    },
+    {
+      "scene": "draft",
+      "say": "Sell everybody. Draft *twenty-four* rookies.",
+      "label": "1978 draft",
+      "mood": "smug"
+    },
+    {
+      "scene": "rookie",
+      "say": "Meet *Winford Boynes*. The ninth pick.",
+      "label": "Rated 46"
+    },
+    {
+      "scene": "practice",
+      "say": "One summer later he is a *57*.",
+      "label": "Oh, it is working",
+      "mood": "shocked"
+    },
+    {
+      "scene": "trade",
+      "say": "Goodbye, Winford. Hello, *Julius Erving*!",
+      "label": "From New York, plus two first-round picks",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "And *Artis Gilmore*. And *Sidney Wicks*.",
+      "label": "Wicks said no to us in 1974",
+      "mood": "smug"
+    },
+    {
+      "scene": "run",
+      "say": "We started *43 and 7*.",
+      "label": "Trade deadline",
+      "mood": "happy"
+    },
+    {
+      "scene": "herd",
+      "say": "We finished *seventy-two and ten*!",
+      "label": "Regular season",
+      "mood": "shocked"
+    },
+    {
+      "scene": "rivals",
+      "say": "So of course New York beat us *three* times.",
+      "label": "Conference final",
+      "mood": "worried"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "One more loss and it is over. *We win.*",
+      "label": "Game 6, in New York",
+      "mood": "bold",
+      "score": [
+        [
+          "Washington",
+          106
+        ],
+        [
+          "New York",
+          98
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "The Finals went to game seven too. *Why?*",
+      "label": "Game 6",
+      "mood": "worried",
+      "score": [
+        [
+          "Golden State",
+          127
+        ],
+        [
+          "Washington",
+          101
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "So we won game seven by *forty-one*.",
+      "label": "Game 7, NBA Finals",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          132
+        ],
+        [
+          "Golden State",
+          91
+        ]
+      ]
+    },
+    {
+      "scene": "trophy",
+      "say": "*CHAMPIONS!* Title number six.",
+      "label": "72-10",
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "Step three works again."
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell six veterans to contenders for first-round picks",
+      "why": "We ended up with ten picks in the first round.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "draft",
+      "headline": "Draft Winford Boynes with the ninth pick",
+      "why": "He was the first of our 24 rookies.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Winford Boynes for Julius Erving",
+      "why": "New York also sent George Reynolds, Mike Sojourner and two first-round picks.",
+      "importance": 10,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Artis Gilmore from Boston",
+      "why": "The price was rookie Purvis Short.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Sidney Wicks from Philadelphia",
+      "why": "Four years ago he turned us down as a free agent.",
+      "importance": 8,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Start as the biggest favorite we have ever been",
+      "why": "76 percent, with Phoenix second at 11.",
+      "importance": 6,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.745,
+          0.031
+        ]
+      },
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 72 and 10",
+      "why": "The best record we have ever had, by five wins.",
+      "importance": 10,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.213,
+          0.555,
+          0.031
+        ]
+      },
+      "mood": "shocked"
+    },
+    {
+      "type": "game",
+      "headline": "Beat New Jersey in six games",
+      "why": "It was closer than we wanted.",
+      "importance": 5,
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            125
+          ],
+          [
+            "New Jersey Nets",
+            93
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Come back from 3-2 down against New York",
+      "why": "We won game six on the road and game seven at home.",
+      "importance": 9,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            118
+          ],
+          [
+            "New York Knicks",
+            103
+          ]
+        ]
+      }
+    },
+    {
+      "type": "title",
+      "headline": "Win game seven of the Finals by 41 points",
+      "why": "Golden State had beaten us by 26 the game before.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            132
+          ],
+          [
+            "Golden State Warriors",
+            91
+          ]
+        ]
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Put Julius Erving and Sidney Wicks on the all-league first team",
+      "why": "Two of the best five players in the league were ours.",
+      "importance": 5,
+      "mood": "happy"
+    }
+  ]
+}
