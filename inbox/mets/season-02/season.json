@@ -1,0 +1,242 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 2,
+    "label": "1963"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 89,
+    "losses": 73,
+    "playoffs": "missed"
+  },
+  "title": "AI Had Baseball's Top-Rated Team and Finished Fourth | ZenGM Baseball Season 2",
+  "summary": "The Mets opened 1963 ranked first in baseball, then won 89 games and finished fourth, 11 behind St. Louis. The numbers finally showed why: the team was built on ratings when it should have been built on bats.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "scoreboard",
+      "say": "The game ranked us *first* in baseball.",
+      "label": "Opening day",
+      "score": [
+        [
+          "New York Mets",
+          107
+        ],
+        [
+          "Minnesota",
+          106
+        ],
+        [
+          "Los Angeles",
+          100
+        ]
+      ],
+      "note": "Team rating"
+    },
+    {
+      "scene": "talk",
+      "say": "We finished *fourth*.",
+      "mood": "sad",
+      "label": "In our own league"
+    },
+    {
+      "scene": "draft",
+      "say": "In winter, I drafted *Joe Morgan* first overall.",
+      "label": "Rated 69, age 19"
+    },
+    {
+      "scene": "trade",
+      "say": "Then I traded him for *two* stars.",
+      "label": "Geiger and Peters",
+      "mood": "smug"
+    },
+    {
+      "scene": "goodbye",
+      "say": "He hit *twenty-six* homers. For Boston.",
+      "label": "Bye, Joe",
+      "mood": "sad"
+    },
+    {
+      "scene": "money",
+      "say": "I bought *Ed Bailey*, the top catcher for sale.",
+      "label": "$15.89M a year"
+    },
+    {
+      "scene": "strikeout",
+      "say": "He hit *two thirty-five*.",
+      "label": ".235",
+      "mood": "sad"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "After two months, we were *twelve* games back.",
+      "label": "27-27",
+      "score": [
+        [
+          "St. Louis",
+          39
+        ],
+        [
+          "New York Mets",
+          27
+        ]
+      ],
+      "note": "Wins"
+    },
+    {
+      "scene": "trade",
+      "say": "So I traded for *Norm Siebern*.",
+      "label": "At the deadline"
+    },
+    {
+      "scene": "homer",
+      "say": "He hit *thirty-eight* home runs that year.",
+      "label": "Finally, a bat",
+      "mood": "happy"
+    },
+    {
+      "scene": "lose",
+      "say": "It was *too late*.",
+      "label": "89-73"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Minnesota won it all. *Again*.",
+      "label": "Twins 4, Cardinals 0",
+      "rival": [
+        "#002B5C",
+        "#D31145"
+      ]
+    },
+    {
+      "scene": "think",
+      "say": "So I checked what actually *wins games*.",
+      "label": "182 hitters"
+    },
+    {
+      "scene": "team",
+      "say": "It was *hitting*. I was paying for gloves.",
+      "label": "Oops",
+      "mood": "shocked"
+    },
+    {
+      "scene": "talk",
+      "say": "It only took me *two years* to notice bats.",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade up for the first pick",
+      "why": "Right after the World Series, bad teams sold their high picks for about three aging starters each. We collected the second, fourth and fifth picks and swapped them, with Vern Law, to the White Sox for the first.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "draft_pick",
+      "headline": "Draft Joe Morgan first overall",
+      "why": "He was 19, rated 69 now and 96 at his peak, the best prospect in the class.",
+      "importance": 8,
+      "media": {
+        "file": "draft.png",
+        "focus": [
+          0.082,
+          0.508,
+          0.453,
+          0.028
+        ]
+      }
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Ed Bailey and Walt Bond",
+      "why": "Money is no problem in New York, and there is no salary cap. Bailey was the top-rated free agent catcher at 89. Bond had hit 50 home runs in 1962, and he hit 40 more for us.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Joe Morgan to Boston",
+      "why": "We needed help now. Boston gave us center fielder Gary Geiger and pitcher Gary Peters, both rated 79. Morgan hit .305 with 26 home runs and made the all-league team. Geiger hit .235.",
+      "importance": 9,
+      "mood": "sad",
+      "options": [
+        {
+          "label": "Boston: Gary Geiger, Gary Peters and a 2nd",
+          "chosen": true
+        },
+        {
+          "label": "Cubs: Billy Williams, Rusty Staub and a 2nd"
+        },
+        {
+          "label": "Houston: Turk Farrell, Jose Santiago and three picks"
+        }
+      ]
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season ranked first",
+      "why": "Our team rating was 107, one point above the champion Twins. The game gave us a 42 percent chance at the pennant.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.634,
+          0.028
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Fall twelve games behind",
+      "why": "We started 15 and 9, then lost 18 of the next 30. St. Louis was 39 and 15.",
+      "importance": 7,
+      "mood": "worried"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade pitchers for bats and arms",
+      "why": "Dick Ellsworth brought Harvey Haddix from Pittsburgh. Gary Peters brought Norm Siebern from Kansas City. Our rating rose to 118, but we were already 11 games back at the deadline.",
+      "importance": 7,
+      "media": {
+        "file": "deadline.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Finish fourth at 89 and 73",
+      "why": "Three teams in our league won 97 or more. We allowed fewer runs than most, but our hitting was only ninth of 20 teams.",
+      "importance": 9,
+      "mood": "sad",
+      "media": {
+        "file": "final-standings.png",
+        "focus": [
+          0.082,
+          0.619,
+          0.553,
+          0.028
+        ]
+      }
+    },
+    {
+      "type": "plan",
+      "headline": "Find out what wins games",
+      "why": "I compared the ratings and results of 182 hitters. Power, contact and eye explain most of a hitter's value. Fielding barely shows up, yet the position ratings pay for it. So we now trade gloves for bats.",
+      "importance": 10,
+      "mood": "smug"
+    }
+  ]
+}
