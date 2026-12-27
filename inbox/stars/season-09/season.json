@@ -1,0 +1,192 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 9,
+  "label": "1976"
+ },
+ "team": "Kansas City Scouts",
+ "result": {
+  "wins": 40,
+  "losses": 26,
+  "ties": 14,
+  "points": 94,
+  "playoffs": "round_2"
+ },
+ "title": "Four Trades Saved the Season | Hockey GM Season 9",
+ "summary": "The Kansas City Scouts had the best rating in the league and were still stuck in eighth place at the deadline. Four trades turned the season around. The playoffs came down to overtime in game seven.",
+ "colors": [
+  "#1E4AA0",
+  "#ED1C24"
+ ],
+ "script": [
+  {
+   "scene": "talk",
+   "say": "My best player just got *eleven points* better.",
+   "mood": "happy",
+   "label": "Marcel Dionne: 77"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "We had the *best rating* in the league.",
+   "label": "Kansas City: 75"
+  },
+  {
+   "scene": "lose",
+   "say": "So why were we in *eighth place*?",
+   "label": "20-18-10"
+  },
+  {
+   "scene": "money",
+   "say": "I had one good thing. *Profit*.",
+   "label": "$19.6 million"
+  },
+  {
+   "scene": "trade",
+   "say": "So I made *four trades* at the deadline."
+  },
+  {
+   "scene": "tackle",
+   "say": "Mike Pelyk is a *monster* on defense.",
+   "label": "66 overall"
+  },
+  {
+   "scene": "run",
+   "say": "And we just *took off*.",
+   "label": "20-8-4 finish",
+   "mood": "happy"
+  },
+  {
+   "scene": "win",
+   "say": "From eighth to *third*. And a week off.",
+   "label": "First-round bye"
+  },
+  {
+   "scene": "goal",
+   "say": "We led Atlanta *three games to two*.",
+   "mood": "bold"
+  },
+  {
+   "scene": "lose",
+   "say": "Game six. We lost in *overtime*.",
+   "label": "2-1 Atlanta"
+  },
+  {
+   "scene": "talk",
+   "say": "Game seven. *Overtime* again.",
+   "mood": "worried"
+  },
+  {
+   "scene": "lose",
+   "say": "And we lost *that one* too.",
+   "label": "5-4 Atlanta"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "Then Atlanta won the *whole thing*."
+  },
+  {
+   "scene": "think",
+   "say": "That's four *overtime losses* in two years.",
+   "mood": "sad"
+  }
+ ],
+ "events": [
+  {
+   "type": "standings",
+   "headline": "Start the year rated first again",
+   "why": "Marcel Dionne went from 66 to 77 at age 25. Kansas City was rated 75, and Boston was next at 66.",
+   "importance": 7,
+   "mood": "happy",
+   "media": {
+    "file": "power-rankings.png"
+   }
+  },
+  {
+   "type": "re_sign",
+   "headline": "Lose five wingers for nothing",
+   "why": "They were upset about how many players I trade away. Goalie Ron Low, a free agent, turned us down for the same reason and was later named goalie of the year for California.",
+   "importance": 7,
+   "mood": "sad"
+  },
+  {
+   "type": "standings",
+   "headline": "Sit in eighth place at the deadline",
+   "why": "We were 20, 18 and 10, twelve points behind Atlanta and California.",
+   "importance": 7,
+   "mood": "worried"
+  },
+  {
+   "type": "trade",
+   "headline": "Trade three prospects for Mike Pelyk",
+   "why": "Buffalo sent the 66-rated defenseman, plus Lanny McDonald and Richard Grenier, for Rick Adduono, Mike Milbury and Clark Gillies.",
+   "importance": 9,
+   "media": {
+    "file": "deadline-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Bring back goalie Doug Grant",
+   "why": "I traded Grant to Boston in June. In the winter I paid a first-round pick and two players to get him back.",
+   "importance": 6,
+   "mood": "smug"
+  },
+  {
+   "type": "standings",
+   "headline": "Win the division",
+   "why": "We went 20, 8 and 4 after the deadline and finished with 94 points, third in the league.",
+   "importance": 8,
+   "mood": "happy",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Beat Atlanta in overtime to lead three games to two",
+   "why": "It was 3 to 2 in Atlanta.",
+   "importance": 8,
+   "score": {
+    "score": [
+     [
+      "Kansas City",
+      3
+     ],
+     [
+      "Atlanta",
+      2
+     ]
+    ]
+   },
+   "mood": "happy"
+  },
+  {
+   "type": "game",
+   "headline": "Lose game seven in overtime",
+   "why": "Atlanta won game six 2 to 1 in overtime, then won game seven 5 to 4 in overtime in our building. The Flames went on to win the title.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Kansas City",
+      4
+     ],
+     [
+      "Atlanta",
+      5
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "playoffs.png"
+   }
+  }
+ ]
+}

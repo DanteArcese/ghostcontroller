@@ -1,0 +1,265 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 8,
+    "label": "1969"
+  },
+  "team": "Baltimore Bullets",
+  "result": {
+    "wins": 67,
+    "losses": 15,
+    "playoffs": "semifinal"
+  },
+  "title": "AI Wins 67 Games With Oscar Robertson, Still Can't Beat This Guy | Basketball GM Season 8",
+  "summary": "The Bullets traded their rookies for Oscar Robertson and Elgin Baylor, won 67 games, and lost to Rick Barry and New York again.",
+  "colors": [
+    "#0000FF",
+    "#FF0000"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "Rick Barry *beat* us last year. I need stars."
+    },
+    {
+      "scene": "draft",
+      "say": "So I got the *third pick* in the draft.",
+      "label": "For Rudy LaRusso",
+      "mood": "smug"
+    },
+    {
+      "scene": "rookie",
+      "say": "It became *Tom Boerwinkle*. Rated 49.",
+      "label": "A center"
+    },
+    {
+      "scene": "practice",
+      "say": "Over one summer he went from 49 to *60*!",
+      "label": "Eleven points",
+      "mood": "shocked"
+    },
+    {
+      "scene": "trade",
+      "say": "Cincinnati gave me *Oscar Robertson* for him.",
+      "label": "Plus Gary Bradds",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "Boston gave me *Elgin Baylor* for pick twelve.",
+      "label": "And Lee Shaffer",
+      "mood": "smug"
+    },
+    {
+      "scene": "run",
+      "say": "We were 40 and 8 and still in *second place*.",
+      "label": "One game behind New York",
+      "mood": "shocked"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won *67 games*. So did New York.",
+      "label": "Best record we have ever had",
+      "mood": "bold",
+      "score": [
+        [
+          "Baltimore",
+          67
+        ],
+        [
+          "New York",
+          67
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We gave up *68 points* in a playoff game.",
+      "label": "Round 1, game 1",
+      "mood": "happy",
+      "score": [
+        [
+          "Baltimore",
+          96
+        ],
+        [
+          "Boston",
+          68
+        ]
+      ]
+    },
+    {
+      "scene": "rival",
+      "say": "Then we met *him* again.",
+      "label": "Rick Barry, 33 points a game",
+      "mood": "worried"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Game two. *One point*.",
+      "label": "Conference final",
+      "mood": "shocked",
+      "score": [
+        [
+          "New York",
+          124
+        ],
+        [
+          "Baltimore",
+          123
+        ]
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "Out in *five*. Exactly like last year.",
+      "label": "New York won the title again"
+    },
+    {
+      "scene": "think",
+      "say": "Fine. *Everything* I do now is about New York.",
+      "label": "Eight seasons, no title",
+      "mood": "bold"
+    }
+  ],
+  "events": [
+    {
+      "type": "draft",
+      "headline": "Lose Charlie Hardnett and Tom Heinsohn in the expansion draft",
+      "why": "Milwaukee and Phoenix joined the league.",
+      "importance": 4,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Rudy LaRusso for the third pick",
+      "why": "San Francisco owned Detroit's pick. Elvin Hayes and Wes Unseld went first and second.",
+      "importance": 7
+    },
+    {
+      "type": "draft",
+      "headline": "Draft Tom Boerwinkle and Don May",
+      "why": "Pick 3 and pick 12.",
+      "importance": 6
+    },
+    {
+      "type": "injury",
+      "headline": "Watch Jerry Lucas drop from 59 to 55",
+      "why": "John Barnhill and Fred LaCour got worse too.",
+      "importance": 4,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Don May for Elgin Baylor and Lee Shaffer",
+      "why": "Baylor was 35 and Boston wanted young players.",
+      "importance": 8,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Tom Boerwinkle for Oscar Robertson and Gary Bradds",
+      "why": "He had only been a Bullet for one summer. Tom Hoover came too.",
+      "importance": 10,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start the season as the favorite",
+      "why": "We had a 64 percent chance at the title.",
+      "importance": 6,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.749,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Win 67 games and tie New York",
+      "why": "They got the top seed because they won more of our games.",
+      "importance": 8,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.244,
+          0.549,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Sweep Boston in round 1",
+      "why": "Boston scored only 68 points in game one.",
+      "importance": 6,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Baltimore Bullets",
+            121
+          ],
+          [
+            "Boston Celtics",
+            89
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose to New York in five games again",
+      "why": "The four losses were by 8, 1, 7 and 5 points.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "Baltimore Bullets",
+            121
+          ],
+          [
+            "New York Knicks",
+            126
+          ]
+        ]
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Get Oscar Robertson on the all-league first team",
+      "why": "He averaged 11.5 assists.",
+      "importance": 5,
+      "mood": "happy"
+    },
+    {
+      "type": "award",
+      "headline": "Watch Rick Barry win MVP again",
+      "why": "New York beat Atlanta in seven games for the title.",
+      "importance": 6,
+      "mood": "angry"
+    },
+    {
+      "type": "owner",
+      "headline": "Hear the owner say good",
+      "why": "The grade has been good for years now.",
+      "importance": 3
+    }
+  ]
+}

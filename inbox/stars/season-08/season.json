@@ -1,0 +1,202 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 8,
+  "label": "1975"
+ },
+ "team": "Kansas City Scouts",
+ "result": {
+  "wins": 48,
+  "losses": 17,
+  "ties": 15,
+  "points": 111,
+  "playoffs": "round_2"
+ },
+ "title": "A Brand-New Team Finished First | Hockey GM Season 8",
+ "summary": "Fired by Minnesota, the coach took over the new Kansas City Scouts. He turned leftover players and draft picks into the best team in the league, won 48 games, and then lost four straight playoff games to Detroit.",
+ "colors": [
+  "#1E4AA0",
+  "#ED1C24"
+ ],
+ "script": [
+  {
+   "scene": "think",
+   "say": "This is my new team. It has *zero* players.",
+   "label": "Kansas City Scouts"
+  },
+  {
+   "scene": "draft",
+   "say": "So I picked *twenty-four* that nobody wanted.",
+   "label": "Expansion draft"
+  },
+  {
+   "scene": "talk",
+   "say": "Our rating was *minus one fifty-three*.",
+   "mood": "shocked"
+  },
+  {
+   "scene": "money",
+   "say": "But this city is huge, so we can *spend*.",
+   "label": "Biggest market"
+  },
+  {
+   "scene": "signing",
+   "say": "Hello, twenty-million-dollar *goalie*.",
+   "label": "Rogie Vachon"
+  },
+  {
+   "scene": "trade",
+   "say": "I kept trading my first pick for *more* picks.",
+   "label": "Five trades down"
+  },
+  {
+   "scene": "lineup",
+   "say": "Then I bought a whole *team* with them."
+  },
+  {
+   "scene": "scoreboard",
+   "say": "From dead last to *first*. In one summer.",
+   "label": "Rating: 70"
+  },
+  {
+   "scene": "win",
+   "say": "We finished with the *best record* in hockey.",
+   "label": "48-17-15",
+   "mood": "happy"
+  },
+  {
+   "scene": "lose",
+   "say": "And Minnesota? They finished *dead last*.",
+   "label": "17-47-16",
+   "mood": "smug"
+  },
+  {
+   "scene": "goal",
+   "say": "We won our first two playoff games *easily*.",
+   "label": "Up 2-0 on Detroit"
+  },
+  {
+   "scene": "talk",
+   "say": "Then we *stopped winning*.",
+   "mood": "worried"
+  },
+  {
+   "scene": "lose",
+   "say": "Four losses in a row. The last two in *overtime*.",
+   "label": "Out in six games"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "*Chicago* took the title instead."
+  },
+  {
+   "scene": "think",
+   "say": "One year here, and we're already *this close*.",
+   "mood": "bold"
+  }
+ ],
+ "events": [
+  {
+   "type": "draft_pick",
+   "headline": "Build a team from scratch",
+   "why": "I took 24 players in the expansion draft, eight of them goalies. The team rating was minus 153.",
+   "importance": 7,
+   "mood": "worried"
+  },
+  {
+   "type": "trade",
+   "headline": "Trade down five times from the first pick",
+   "why": "The first overall pick went to Washington for the second pick and more. Pittsburgh, the Islanders and Detroit paid extra for the next moves down. I spent those picks on a full lineup.",
+   "importance": 9
+  },
+  {
+   "type": "signing",
+   "headline": "Sign goalie Rogie Vachon and Marcel Dionne",
+   "why": "Vachon was rated 72 and cost 20 million dollars a year. Dionne was 23, cost 17.84 million, and grew to 66 before opening night.",
+   "importance": 9,
+   "mood": "happy",
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Open the year with the top rating in the league",
+   "why": "Kansas City was rated 70. Chicago was next at 67, and Minnesota was at minus 37.",
+   "importance": 7,
+   "media": {
+    "file": "power-rankings.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Trade Wayne Stephenson for Syl Apps",
+   "why": "I signed Stephenson, a second star goalie, only to trade him. St. Louis gave up Apps, a 65-rated center, plus Doug Grant and Fred O'Donnell.",
+   "importance": 8,
+   "mood": "smug"
+  },
+  {
+   "type": "trade",
+   "headline": "Add Ron Ellis at the deadline",
+   "why": "We were 29, 10 and 9. Ellis, a winger rated 61, cost two first-round picks, a second and two prospects.",
+   "importance": 6
+  },
+  {
+   "type": "standings",
+   "headline": "Finish first in the whole league",
+   "why": "We had 111 points, 12 more than Chicago. Minnesota, the team that fired me, finished last with 50.",
+   "importance": 9,
+   "mood": "happy",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Beat Detroit in the first two games",
+   "why": "We won 6 to 1 and 2 to 1.",
+   "importance": 7,
+   "score": {
+    "score": [
+     [
+      "Kansas City",
+      6
+     ],
+     [
+      "Detroit",
+      1
+     ]
+    ]
+   },
+   "mood": "happy"
+  },
+  {
+   "type": "game",
+   "headline": "Lose the series in double overtime",
+   "why": "Detroit won four straight. Game five was a 4 to 3 loss in overtime, and game six was a 4 to 3 loss in double overtime.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Kansas City",
+      3
+     ],
+     [
+      "Detroit",
+      4
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "playoffs.png"
+   }
+  }
+ ]
+}

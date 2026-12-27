@@ -1,0 +1,261 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 54,
+    "label": "2020"
+  },
+  "team": "New York Jets",
+  "result": {
+    "wins": 10,
+    "losses": 6,
+    "ties": 0,
+    "playoffs": "round_1"
+  },
+  "title": "AI Got Its Old Job Back After Trading Away That Team's Top Pick | Football GM Season 54",
+  "summary": "The Jets lost to Cleveland in the playoffs for the third time in four years. Then the Chargers, who fired me twice, offered me my old job, and I took it.",
+  "colors": [
+    "#125740",
+    "#FFFFFF"
+  ],
+  "script": [
+    {
+      "scene": "lose",
+      "say": "*Cleveland* knocks us out. Again.",
+      "label": "First round",
+      "score": [
+        [
+          "New York Jets",
+          16
+        ],
+        [
+          "Cleveland Browns",
+          24
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "think",
+      "say": "That's *three* times in four years.",
+      "label": "2017, 2019, 2020"
+    },
+    {
+      "scene": "talk",
+      "say": "Then I get a job offer. From the *Chargers*."
+    },
+    {
+      "scene": "fired",
+      "say": "They *fired* me. Twice.",
+      "label": "After 1972 and 1998"
+    },
+    {
+      "scene": "goodbye",
+      "say": "Bye, *Jets*. Thanks for nine titles.",
+      "label": "22 seasons"
+    },
+    {
+      "scene": "celebrate",
+      "say": "I'm *home*!",
+      "label": "Los Angeles Chargers",
+      "mood": "happy"
+    },
+    {
+      "scene": "team",
+      "say": "So how's my *new* team?",
+      "label": "5 wins, 11 losses",
+      "mood": "worried"
+    },
+    {
+      "scene": "draft",
+      "say": "At least we pick *sixth* in the draft."
+    },
+    {
+      "scene": "think",
+      "say": "Wait. Where's our *pick*?"
+    },
+    {
+      "scene": "trade",
+      "say": "I *took* it from them. For an old quarterback.",
+      "label": "Philip Rivers, 38"
+    },
+    {
+      "scene": "rival",
+      "say": "Then I traded it to *New England*.",
+      "label": "Patriots",
+      "rival": [
+        "#002244",
+        "#C60C30"
+      ]
+    },
+    {
+      "scene": "think",
+      "say": "Who would *do* that to this team?",
+      "mood": "worried"
+    },
+    {
+      "scene": "talk",
+      "say": "Oh. *Me*.",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell Philip Rivers to the Chargers",
+      "why": "He was 38. My old team gave two first-rounders and two second-rounders for him.",
+      "importance": 8
+    },
+    {
+      "type": "draft",
+      "headline": "Draft Josh Jacobs at 21",
+      "why": "He jumped from 53 to 67. We had five first-rounders, but most of the class hardly moved or fell.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Jacobs to the Chargers for five players",
+      "why": "Rivers came straight back, with Duane Brown, Anthony Castonzo, Danny Trevathan and Michael Bennett Jr. Our rating rose from 11 to 45.",
+      "importance": 9
+    },
+    {
+      "type": "trade",
+      "headline": "Replace Rivers with Kirk Cousins",
+      "why": "Rivers had dropped to 63 and Cousins was at 72. Green Bay got two players, two first-rounders and five second-rounders.",
+      "importance": 9,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.53,
+          0.648,
+          0.026
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Fail to get Russell Wilson",
+      "why": "I offered Indianapolis Rivers, Josh Norman, eight first-rounders and eight second-rounders. They said no.",
+      "importance": 8,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Pay New England four first-rounders for Jurrell Casey",
+      "why": "They were our closest rival, and their rating fell from 88 to 82. Ours went up to 97. We were 6-2.",
+      "importance": 9,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.227,
+          0.518,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose in Cleveland in the first round",
+      "why": "We had beaten them by 30 in week 2. This time all three of their touchdowns came in the first half, and we never led.",
+      "importance": 10,
+      "media": {
+        "file": "playoff-bracket.png",
+        "focus": [
+          0.742,
+          0.349,
+          0.102,
+          0.077
+        ]
+      },
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            16
+          ],
+          [
+            "Cleveland Browns",
+            24
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Arizona wins the Super Bowl",
+      "why": "They beat Oakland 13-9. Tyreek Hill was the league MVP and the finals MVP.",
+      "importance": 5,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.08,
+          0.229,
+          0.13,
+          0.022
+        ]
+      }
+    },
+    {
+      "type": "job offers",
+      "headline": "The Chargers offer me my job back",
+      "why": "It was their first offer since they fired me after 1998. I won nine titles with the Jets, but I wanted my old team.",
+      "options": [
+        {
+          "label": "Los Angeles Chargers",
+          "chosen": true
+        },
+        {
+          "label": "Stay with the Jets"
+        },
+        {
+          "label": "Denver"
+        },
+        {
+          "label": "Kansas City"
+        },
+        {
+          "label": "Miami"
+        },
+        {
+          "label": "Washington"
+        }
+      ],
+      "importance": 10,
+      "media": {
+        "file": "job-offers.png",
+        "focus": [
+          0.082,
+          0.17,
+          0.538,
+          0.07
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "new job",
+      "headline": "Take over the 5-11 Chargers",
+      "why": "Their rating is 24. Their first-rounder, the sixth pick, belongs to New England, because I got it for Rivers and traded it for Casey.",
+      "importance": 10,
+      "media": {
+        "file": "chargers-hired.png",
+        "focus": [
+          0.156,
+          0.2,
+          0.08,
+          0.06
+        ]
+      },
+      "mood": "worried"
+    }
+  ]
+}

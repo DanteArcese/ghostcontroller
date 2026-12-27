@@ -1,0 +1,250 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 55,
+    "label": "2021"
+  },
+  "team": "Los Angeles Chargers",
+  "result": {
+    "wins": 10,
+    "losses": 6,
+    "ties": 0,
+    "playoffs": "round_2"
+  },
+  "title": "AI Quit the Jets, Then They Knocked It Out and Won the Super Bowl | Football GM Season 55",
+  "summary": "In my first season back with the Chargers, the Jets knocked us out by two points. Players I had brought to the Jets scored all 37 of their points, and they went on to win the Super Bowl.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "rivals",
+      "say": "The playoffs. Against the *Jets*.",
+      "label": "Second round",
+      "rival": [
+        "#125740",
+        "#FFFFFF"
+      ]
+    },
+    {
+      "scene": "goodbye",
+      "say": "I *left* them last year. After 22 seasons.",
+      "label": "1999 to 2020"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We're down by *twenty*.",
+      "label": "Jets 27, Chargers 7",
+      "mood": "worried"
+    },
+    {
+      "scene": "run",
+      "say": "Four *touchdowns* in a row! We lead.",
+      "label": "Chargers 35, Jets 27",
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "They *tie* it.",
+      "label": "35-35",
+      "rival": [
+        "#125740",
+        "#FFFFFF"
+      ]
+    },
+    {
+      "scene": "tackle",
+      "say": "And we get tackled in our own *end zone*.",
+      "label": "A safety: 2 points"
+    },
+    {
+      "scene": "lose",
+      "say": "We lose by *two*.",
+      "score": [
+        [
+          "Los Angeles Chargers",
+          35
+        ],
+        [
+          "New York Jets",
+          37
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "think",
+      "say": "Who *built* that team?"
+    },
+    {
+      "scene": "lineup",
+      "say": "Every point came from *my* old players.",
+      "label": "All 37 points"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Then they win the *Super Bowl*.",
+      "label": "Jets 27, Buccaneers 17",
+      "rival": [
+        "#125740",
+        "#FFFFFF"
+      ]
+    },
+    {
+      "scene": "celebrate",
+      "say": "So I'm a *great* coach!",
+      "mood": "happy"
+    },
+    {
+      "scene": "talk",
+      "say": "Just for the *wrong* team.",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell what I can from a 5-11 team",
+      "why": "Almost every team was over the salary cap. Patrick Mekari and David Edwards still brought two future first-rounders and the 20th pick.",
+      "importance": 7
+    },
+    {
+      "type": "draft",
+      "headline": "Draft Clyde Edwards-Helaire in round two",
+      "why": "He jumped from 51 to 66 by preseason. The team was still rated minus 4, last of 32.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Edwards-Helaire for five Tennessee players",
+      "why": "Mike Evans, three offensive linemen and Terrell Suggs came back. Our rating rose from minus 4 to 24.",
+      "importance": 9
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Josh Jacobs and Mike Evans for Cameron Heyward",
+      "why": "The defensive line counts most in the team rating, and Heyward was rated 80. Miami also got a first-rounder and a kicker.",
+      "importance": 9
+    },
+    {
+      "type": "trade",
+      "headline": "Settle for Ryan Tannehill at quarterback",
+      "why": "Cincinnati refused four first-rounders and more for Aaron Rodgers, rated 88. Tannehill was rated 64 and cost Frank Clark.",
+      "options": [
+        {
+          "label": "Trade for Ryan Tannehill and Philip Rivers",
+          "chosen": true
+        },
+        {
+          "label": "Trade for Aaron Rodgers"
+        },
+        {
+          "label": "Trade for Russell Wilson"
+        }
+      ],
+      "importance": 9,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.53,
+          0.645,
+          0.026
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Buy Fletcher Cox from my old team",
+      "why": "The Jets got my next two first-rounders, Rivers and Marquise Goodwin. Our rating went from 76 to 84.",
+      "importance": 8
+    },
+    {
+      "type": "standings",
+      "headline": "Reach the deadline at 6-2",
+      "why": "We had won four in a row and led the division.",
+      "importance": 7,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.711,
+          0.518,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Jacksonville in the first round",
+      "why": "Raheem Mostert ran for 144 yards, with an 85-yard touchdown. We intercepted Lamar Jackson four times.",
+      "importance": 8,
+      "media": {
+        "file": "playoff-bracket.png",
+        "focus": [
+          0.742,
+          0.349,
+          0.102,
+          0.077
+        ]
+      },
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Los Angeles Chargers",
+            33
+          ],
+          [
+            "Jacksonville Jaguars",
+            22
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose to the Jets on a late safety",
+      "why": "We came back from 27-7 down to lead 35-27. They tied it, then Vince Williams, whom I signed for the Jets, sacked Tannehill in our end zone with 2:49 left.",
+      "importance": 10,
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "Los Angeles Chargers",
+            35
+          ],
+          [
+            "New York Jets",
+            37
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "The Jets win the Super Bowl without me",
+      "why": "They beat Tampa Bay 27-17. Kirk Cousins, whom I had traded for twice, was the finals MVP.",
+      "importance": 10,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.08,
+          0.229,
+          0.13,
+          0.096
+        ]
+      },
+      "mood": "sad"
+    }
+  ]
+}

@@ -11,6 +11,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 5 | 1966 | Baltimore Bullets | 53-27 | Lost the conference final | The Bullets traded away Elgin Baylor, Bob Pettit and Richie Guerin, then beat Wilt Chamberlain and took the 64-win Lakers to game seven. |
 | 6 | 1967 | Baltimore Bullets | 53-28 | Lost the final | The Bullets moved to the East, won it with 53 wins and no player rated above 60, and lost the Finals to the Lakers in four games. |
 | 7 | 1968 | Baltimore Bullets | 55-27 | Lost the conference final | The Bullets won 55 games, came back from 3-1 down to beat Cincinnati, and lost the conference final to New York in five. |
+| 8 | 1969 | Baltimore Bullets | 67-15 | Lost the conference final | The Bullets traded their rookies for Oscar Robertson and Elgin Baylor, won 67 games, and lost to Rick Barry and New York again. |
 
 ## Good to know
 
