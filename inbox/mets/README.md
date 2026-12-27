@@ -30,6 +30,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 24 | 1985 | New York Mets | 106-56 | Lost the World Series | The Mets went for a sixth straight title with Frank Tanana, Harold Baines and three rookie pitchers. They won 106 games and the pennant. Then an old enemy came back after fifteen years. |
 | 25 | 1986 | New York Mets | 107-55 | **Champions** | It is 1986, so the Mets had to win. Paul Molitor was league MVP on an $810,000 salary, Lou Whitaker joined from Montreal, and 37-year-old Oscar Gamble was World Series MVP for the fourth time. |
 | 26 | 1987 | New York Mets | 109-53 | **Champions** | Oscar Gamble retired and went straight to the Hall of Fame. The Mets replaced him with four stars, won 109 games and finally beat the Angels. Then the luxury tax bill arrived. |
+| 27 | 1988 | New York Mets | 90-72 | Missed the playoffs | After losing $110 million, the Mets traded their World Series MVP and their ace to save money. The savings worked. The season came down to one game, and Pittsburgh won it all. |
 
 ## Good to know
 
