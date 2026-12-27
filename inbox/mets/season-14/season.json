@@ -1,0 +1,201 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 14,
+    "label": "1975"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 105,
+    "losses": 57,
+    "playoffs": "semifinal"
+  },
+  "title": "AI Drafted Ron Guidry, Then Made a Terrible Trade | ZenGM Baseball Season 14",
+  "summary": "The Mets drafted Ron Guidry and traded him before he threw a pitch. They still led baseball in runs scored and runs allowed, won 105 games, and lost to the Dodgers in five.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "draft",
+      "say": "I drafted *Ron Guidry*!",
+      "label": "June 1974",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "Then I traded *Ron Guidry*.",
+      "label": "Spring 1975"
+    },
+    {
+      "scene": "think",
+      "say": "I got two *outfielders*. Seemed fine.",
+      "label": "Larry Hisle and Jim Wynn"
+    },
+    {
+      "scene": "signing",
+      "say": "*Ron Fairly* came home too.",
+      "label": "Age 37, two-time MVP",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We scored the most and *allowed the fewest*.",
+      "label": "Best at both",
+      "score": [
+        [
+          "Runs scored",
+          915
+        ],
+        [
+          "Runs allowed",
+          598
+        ]
+      ],
+      "note": "New York Mets, 1975",
+      "mood": "happy"
+    },
+    {
+      "scene": "flag",
+      "say": "We won the East by *sixteen*.",
+      "label": "105-57"
+    },
+    {
+      "scene": "rivals",
+      "say": "Then, the *Dodgers*. Year six.",
+      "label": "Same series since 1970",
+      "rival": [
+        "#005A9C",
+        "#EF3E42"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "lose",
+      "say": "We lost game *five*.",
+      "label": "Dodgers 3, Mets 2",
+      "rival": [
+        "#005A9C",
+        "#EF3E42"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "They won it all. *Third time* in five years.",
+      "label": "1971, 1972, 1975",
+      "rival": [
+        "#005A9C",
+        "#EF3E42"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "rookie",
+      "say": "So, who was *Rookie of the Year*?",
+      "label": "American League"
+    },
+    {
+      "scene": "rival",
+      "say": "*Ron Guidry*. For the White Sox.",
+      "label": "2.88 ERA",
+      "rival": [
+        "#27251F",
+        "#C4CED4"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "homer",
+      "say": "And I traded away the *home run champion*.",
+      "label": "Orlando Cepeda, 45, for Baltimore",
+      "mood": "sad"
+    },
+    {
+      "scene": "talk",
+      "say": "I am *great* at finding players. Not at keeping them.",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "signing",
+      "headline": "Sign Ron Fairly and Don Gullett",
+      "why": "Fairly is 37 and was twice our MVP. Gullett is 23 and costs $19.18 million a year through 1979.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "draft_pick",
+      "headline": "Draft Ron Guidry",
+      "why": "He was the first player we took in 1974 and was already rated 68.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Guidry for Larry Hisle and Jim Wynn",
+      "why": "We needed outfield bats at once, and Hisle was rated 73. Guidry was still a year or two away, or so I thought.",
+      "importance": 9
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 112",
+      "why": "Houston was second at 71. The game gave us a 57% chance of the title.",
+      "importance": 5,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.604,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lead Pittsburgh by six and a half",
+      "why": "We were 64 and 32, with the best earned run average in baseball.",
+      "importance": 5,
+      "mood": "happy",
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 105 and 57",
+      "why": "We led baseball with 915 runs scored and 598 allowed.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose to the Dodgers in five",
+      "why": "It was the sixth straight year we met them. They beat the Yankees for the title, and Rico Petrocelli hit .542.",
+      "importance": 10,
+      "mood": "sad",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Ron Guidry is Rookie of the Year for the White Sox",
+      "why": "He pitched 209 innings with a 2.88 earned run average. Hisle's contract with us ended after one season.",
+      "importance": 7,
+      "mood": "sad"
+    }
+  ]
+}
