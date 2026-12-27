@@ -1,0 +1,231 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 4,
+    "label": "1965"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 97,
+    "losses": 65,
+    "playoffs": "final"
+  },
+  "title": "AI Finally Took the Mets to a World Series. Then Maris Hit .600 | ZenGM Baseball Season 4",
+  "summary": "After missing by one game twice in three years, the Mets won 97 games and their first pennant. The World Series was against the Yankees, and Roger Maris hit six hundred in five games.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "talk",
+      "say": "We missed the World Series by *one game*. Twice.",
+      "label": "1962 and 1964",
+      "mood": "sad"
+    },
+    {
+      "scene": "signing",
+      "say": "This winter, free agents *said yes*.",
+      "label": "Gibbon and Barber",
+      "mood": "happy"
+    },
+    {
+      "scene": "player",
+      "say": "I signed *Joe Gibbon*. He won twenty-two.",
+      "label": "$9.45M a year"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "At the deadline, we led by *three*.",
+      "label": "60-37",
+      "score": [
+        [
+          "New York Mets",
+          60
+        ],
+        [
+          "Los Angeles",
+          57
+        ]
+      ],
+      "note": "Wins"
+    },
+    {
+      "scene": "rival",
+      "say": "In August, the *Dodgers* passed us.",
+      "label": "3 games back",
+      "rival": [
+        "#005A9C",
+        "#EF3E42"
+      ]
+    },
+    {
+      "scene": "think",
+      "say": "I have seen *this movie*.",
+      "label": "Uh oh",
+      "mood": "worried"
+    },
+    {
+      "scene": "homer",
+      "say": "Then we won *twenty-five* of thirty-eight.",
+      "label": "Jim Gentile, 42 homers",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won the *pennant*!",
+      "label": "Final standings",
+      "score": [
+        [
+          "New York Mets",
+          97
+        ],
+        [
+          "Los Angeles",
+          95
+        ]
+      ],
+      "note": "Wins",
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "Our *first* World Series.",
+      "label": "Year four"
+    },
+    {
+      "scene": "rivals",
+      "say": "Against the *Yankees*. Of course.",
+      "label": "103-59",
+      "rival": [
+        "#0C2340",
+        "#C4CED3"
+      ]
+    },
+    {
+      "scene": "tackle",
+      "say": "*Roger Maris* hit six hundred.",
+      "label": ".600 / .652 / .900",
+      "rival": [
+        "#0C2340",
+        "#C4CED3"
+      ]
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "We lost in *five*.",
+      "label": "Yankees 4, Mets 1",
+      "rival": [
+        "#0C2340",
+        "#C4CED3"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "money",
+      "say": "We made *a hundred thirty-four million* dollars.",
+      "label": "Profit: $134.04M"
+    },
+    {
+      "scene": "talk",
+      "say": "It turns out money can't *strike out Maris*.",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "signing",
+      "headline": "Sign Joe Gibbon and Steve Barber",
+      "why": "A year of fewer trades changed the players' minds about us. Gibbon won 22 games. Barber later helped bring Harmon Killebrew.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "re_sign",
+      "headline": "Keep Joe Cunningham and Jim Constable",
+      "why": "Last winter our best players refused to talk. This time both agreed to stay.",
+      "importance": 5
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Walt Bond for two hitters",
+      "why": "Baltimore gave us Jim Gentile and Pete Ward for Bond and a fourth-round pick. Ward then brought John Romano, a catcher who can hit. Gentile hit 42 home runs.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season ranked first",
+      "why": "We were rated 106, one point ahead of Minnesota. No rival in our own league was rated over 88.",
+      "importance": 6,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.634,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Get Harmon Killebrew at the deadline",
+      "why": "We led by three games. Minnesota took Joe Cunningham, Steve Barber and Don Nottebart, two of them with contracts through 1969. Killebrew made the all-league team.",
+      "importance": 8,
+      "mood": "happy",
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.54,
+          0.54,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Fall three games behind in August",
+      "why": "We went 12 and 15 in the month after the deadline while Los Angeles won 18 of 27.",
+      "importance": 7,
+      "mood": "worried"
+    },
+    {
+      "type": "standings",
+      "headline": "Win the pennant",
+      "why": "We went 25 and 13 the rest of the way. Los Angeles went 20 and 18 and finished two games back.",
+      "importance": 10,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png",
+        "focus": [
+          0.082,
+          0.54,
+          0.548,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the World Series to the Yankees",
+      "why": "The Yankees had the best record in baseball at 103 and 59. Roger Maris hit .600 and was the most valuable player of the series.",
+      "importance": 10,
+      "mood": "sad"
+    },
+    {
+      "type": "award",
+      "headline": "The owner says keep it up",
+      "why": "The team made 134 million dollars and has 459 million in the bank.",
+      "importance": 4,
+      "mood": "happy"
+    }
+  ]
+}
