@@ -1,0 +1,212 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 17,
+    "label": "1978"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 105,
+    "losses": 57,
+    "playoffs": "semifinal"
+  },
+  "title": "AI Loses to the Same Team Three Years in a Row | ZenGM Baseball Season 17",
+  "summary": "The Mets had 919 runs, Amos Otis and a brand new Jim Palmer. They won 105 games and lost to Houston in the league series for the third straight year, while the Yankees held the parade.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "draft",
+      "say": "I drafted a kid named *Paul Molitor*.",
+      "label": "Age 21"
+    },
+    {
+      "scene": "homer",
+      "say": "*Oscar Gamble* had two hundred and forty-seven hits.",
+      "label": "Most in the majors",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "In July we had the *best record* in baseball.",
+      "label": "63-34",
+      "score": [
+        [
+          "New York Mets",
+          63
+        ],
+        [
+          "Chicago Cubs",
+          58
+        ]
+      ],
+      "note": "Wins at the deadline"
+    },
+    {
+      "scene": "think",
+      "say": "I still wanted *one more pitcher*.",
+      "label": "July 1978"
+    },
+    {
+      "scene": "trade",
+      "say": "So I bought *Jim Palmer*.",
+      "label": "For two first-round picks",
+      "mood": "happy"
+    },
+    {
+      "scene": "flag",
+      "say": "We won the East by *fifteen*.",
+      "label": "105-57",
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "And there they were. *The Astros*.",
+      "label": "89-73",
+      "rival": [
+        "#002D62",
+        "#EB6E1F"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "strikeout",
+      "say": "Palmer *won his game*!",
+      "label": "6 innings, 1 run",
+      "rival": [
+        "#002D62",
+        "#EB6E1F"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "lose",
+      "say": "We lost the *other three*.",
+      "label": "Astros 3, Mets 1",
+      "rival": [
+        "#002D62",
+        "#EB6E1F"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "warning",
+      "say": "In the last game, we had *ten hits*.",
+      "label": "And three runs",
+      "rival": [
+        "#002D62",
+        "#EB6E1F"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Then the *Yankees* won the World Series.",
+      "label": "Yankees 4, Astros 3",
+      "rival": [
+        "#0C2340",
+        "#C4CED3"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "broke",
+      "say": "There was a parade. It was *not ours*.",
+      "label": "New York, October 1978",
+      "mood": "sad"
+    },
+    {
+      "scene": "talk",
+      "say": "Three years. *Three Astros*. I am fine.",
+      "mood": "worried"
+    }
+  ],
+  "events": [
+    {
+      "type": "draft_pick",
+      "headline": "Draft Paul Molitor",
+      "why": "He is 21 and already hits well enough for our bench. He signed through 1979 for the minimum.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Chet Lemon and Don Baylor",
+      "why": "Lemon was 22 and rated 64 with room to grow. Both were traded to Cleveland in July.",
+      "importance": 5
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for Ken Griffey",
+      "why": "Houston took third baseman Wayne Gross and a second-round pick for an outfielder rated 68.",
+      "importance": 5
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 85",
+      "why": "It was our lowest rating in years, but Houston was second at 65.",
+      "importance": 5,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.604,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lead the Cubs by six and a half",
+      "why": "We were 63 and 34 with the most runs in baseball.",
+      "importance": 5,
+      "mood": "happy",
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade draft picks for Jim Palmer and Joe Ferguson",
+      "why": "Palmer came from the Dodgers and is signed through 1981. Ferguson is the best catcher we have had since Etchebarren.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 105 and 57",
+      "why": "We scored 919 runs. The Dodgers lost 100 games.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose to Houston again, 3-1",
+      "why": "Palmer won game three, but Vida Blue gave up four earned runs in three innings of the last game. Houston's Fred Lynn was the league MVP.",
+      "importance": 10,
+      "mood": "sad",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "The Yankees win the World Series",
+      "why": "They beat the Astros in seven games. Jim Fregosi, who used to play for us, was the series MVP.",
+      "importance": 6,
+      "mood": "sad"
+    }
+  ]
+}
