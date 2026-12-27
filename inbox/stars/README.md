@@ -14,6 +14,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The franchise i
 | 8 | 1975 | Kansas City Scouts | 48-17-15 | Lost in round 2 | The expansion Scouts went from a rating of minus 153 to first place in one summer. They finished 48, 17 and 15, then lost four straight to Detroit in the playoffs. |
 | 9 | 1976 | Kansas City Scouts | 40-26-14 | Lost in round 2 | The Scouts were eighth at the deadline, made four trades and won 20 of their last 32. Atlanta knocked them out in overtime of game seven and then won the title. |
 | 10 | 1977 | Colorado Rockies | 39-25-16 | Lost in the semifinal | The team moved to Denver, won its division and led Boston three games to one in the semifinal. Boston won the last three games and then the title. |
+| 11 | 1978 | Colorado Rockies | 44-19-17 | **Champions** | The Rockies had the best record in the league and won two seven-game series and a seven-game final for the first title. Then Minnesota offered the coach the old job back, and the answer was yes. |
 
 ## Good to know
 
