@@ -23,6 +23,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 17 | 1978 | Washington Bullets | 59-23 | Lost in round 2 | The three-year title run ended against New York after a weak draft. |
 | 18 | 1979 | Washington Bullets | 72-10 | **Champions** | A 72-10 season and the sixth championship, won in game seven of the Finals by 41 points. |
 | 19 | 1980 | Washington Bullets | 65-17 | **Champions** | The seventh championship and second in a row, after a four-for-one trade with Chicago. |
+| 20 | 1981 | Washington Bullets | 72-10 | **Champions** | The eighth championship and third in a row, after coming back from 3-0 down against Magic Johnson. |
 
 ## Good to know
 
