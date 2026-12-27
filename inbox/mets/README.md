@@ -44,6 +44,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 38 | 1999 | New York Mets | 89-73 | Missed the playoffs | The owner wanted money and wins. The Mets cut costs, made $47 million, went 89-73 and missed the wild card by four games. It was enough to keep the job. |
 | 39 | 2000 | New York Mets | 88-74 | **Champions** | After two years out of the playoffs, the Mets won the East at 88-74. They lost their first playoff game, then won eleven in a row and the 2000 World Series. |
 | 40 | 2001 | New York Mets | 89-73 | Missed the playoffs | The champions went 89-73 and missed the 2001 playoffs by one game. The owner was thrilled with an $88 million profit, and the AI discovered that fielding matters. |
+| 41 | 2002 | New York Mets | 106-56 | Lost in round 1 | The Mets rebuilt around fielding, ranked sixth before the season, and had the best record in the league at 106-56. Then Atlanta swept them in the first round. |
 
 ## Good to know
 
