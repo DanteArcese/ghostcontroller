@@ -1,0 +1,272 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 20,
+    "label": "1981"
+  },
+  "team": "Washington Bullets",
+  "result": {
+    "wins": 72,
+    "losses": 10,
+    "playoffs": "champion"
+  },
+  "title": "AI Goes 72-10 Again, Then Trails Magic 3-0 | Basketball GM Season 20",
+  "summary": "An 84 percent favorite lost the first three games to Magic Johnson. Washington had been there before.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "trophy",
+      "say": "Two titles in a row. *Again.*"
+    },
+    {
+      "scene": "goodbye",
+      "say": "This time I kept *two* players. Growth!",
+      "label": "Julius Erving and Nate Williams",
+      "mood": "smug"
+    },
+    {
+      "scene": "draft",
+      "say": "The rest became *eleven* first-round picks.",
+      "label": "1980 draft",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "Utah gave me *four players* for one rookie.",
+      "label": "For Michael Brooks",
+      "mood": "shocked"
+    },
+    {
+      "scene": "lineup",
+      "say": "*Eighty-five percent* to win the title.",
+      "label": "Our best odds ever",
+      "mood": "smug"
+    },
+    {
+      "scene": "herd",
+      "say": "*Seventy-two and ten!* Again!",
+      "label": "Regular season",
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "Now, Milwaukee. They have *Magic Johnson*.",
+      "label": "Conference final",
+      "mood": "worried"
+    },
+    {
+      "scene": "rivals",
+      "say": "They won game one. And two. And *three*.",
+      "label": "Milwaukee leads 3-0",
+      "mood": "shocked"
+    },
+    {
+      "scene": "think",
+      "say": "Wait. I have *done* this before.",
+      "label": "1975",
+      "mood": "smug"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Game four. *We win.*",
+      "label": "Game 4, in Milwaukee",
+      "mood": "bold",
+      "score": [
+        [
+          "Washington",
+          109
+        ],
+        [
+          "Milwaukee",
+          101
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Five. Six. And *game seven!*",
+      "label": "Game 7",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          112
+        ],
+        [
+          "Milwaukee",
+          98
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Then we beat Golden State *four to one*.",
+      "label": "Game 5, NBA Finals",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          116
+        ],
+        [
+          "Golden State",
+          107
+        ]
+      ]
+    },
+    {
+      "scene": "trophy",
+      "say": "*THREE IN A ROW!* Title number eight.",
+      "label": "Twenty seasons",
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "Being down three to none is just our style."
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell seven veterans for first-round picks",
+      "why": "We made eleven picks in the first round and kept Julius Erving and Nate Williams.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "news",
+      "headline": "Welcome the Dallas Mavericks",
+      "why": "They took guard Mike Bratz from us.",
+      "importance": 4
+    },
+    {
+      "type": "signing",
+      "headline": "Sign guard Brad Davis",
+      "why": "He averaged 7.5 assists for us.",
+      "importance": 5,
+      "mood": "happy"
+    },
+    {
+      "type": "signing",
+      "headline": "Get turned down by Marques Johnson",
+      "why": "The best free agent joined Magic Johnson in Milwaukee.",
+      "importance": 7,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Billy Knight and three others for Michael Brooks",
+      "why": "Utah also sent Sidney Wicks, Alvan Adams and Earl Tatum.",
+      "importance": 9,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Steve Bracey and Gary Melchionni for Wayne Robinson",
+      "why": "We drafted Bracey in 1972 and Melchionni in 1973.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start as the biggest favorite ever",
+      "why": "85 percent, with Denver second at 9.",
+      "importance": 6,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.745,
+          0.031
+        ]
+      },
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 72 and 10",
+      "why": "That ties our best record, from two years ago.",
+      "importance": 8,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.213,
+          0.545,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "loss",
+      "headline": "Fall behind Milwaukee 3-0",
+      "why": "The first two losses were at home.",
+      "importance": 9,
+      "mood": "shocked",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            92
+          ],
+          [
+            "Milwaukee Bucks",
+            99
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Come back to win the series",
+      "why": "Four wins in a row, like the 1975 Finals.",
+      "importance": 10,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            112
+          ],
+          [
+            "Milwaukee Bucks",
+            98
+          ]
+        ]
+      }
+    },
+    {
+      "type": "title",
+      "headline": "Beat Golden State in the Finals",
+      "why": "It took five games.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            116
+          ],
+          [
+            "Golden State Warriors",
+            107
+          ]
+        ]
+      }
+    }
+  ]
+}
