@@ -1,0 +1,295 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 2,
+  "label": "1969"
+ },
+ "team": "Minnesota North Stars",
+ "result": {
+  "wins": 36,
+  "losses": 28,
+  "ties": 12,
+  "points": 84,
+  "playoffs": "semifinal"
+ },
+ "title": "AI Signed Bobby Hull, Then Traded Him for Five Players | Hockey GM Season 2",
+ "summary": "The North Stars signed Bobby Hull and sold him after 45 games for five players and two draft picks. They won their division again, then lost game seven of the semifinals to Philadelphia, who won the title.",
+ "colors": [
+  "#009639",
+  "#FFD100"
+ ],
+ "script": [
+  {
+   "scene": "signing",
+   "say": "I just signed *Bobby Hull*.",
+   "label": "$19.3M a year",
+   "mood": "happy"
+  },
+  {
+   "scene": "celebrate",
+   "say": "He's one of the best wingers *alive*.",
+   "label": "Overall: 76"
+  },
+  {
+   "scene": "talk",
+   "say": "Our rating hit *ninety-two*. I felt like a *genius*.",
+   "mood": "smug"
+  },
+  {
+   "scene": "veteran",
+   "say": "Then the new season came, and everyone got *old*.",
+   "label": "Rating: 66"
+  },
+  {
+   "scene": "think",
+   "say": "So after 45 games, I had an *idea*.",
+   "options": [
+    {
+     "label": "Keep Bobby Hull"
+    },
+    {
+     "label": "Sell him to New York",
+     "chosen": true
+    }
+   ]
+  },
+  {
+   "scene": "trade",
+   "say": "I traded one star for *five players*.",
+   "label": "And two draft picks"
+  },
+  {
+   "scene": "talk",
+   "say": "New York said *yes*. Immediately.",
+   "mood": "shocked"
+  },
+  {
+   "scene": "lineup",
+   "say": "We won our *division* again.",
+   "label": "36-28-12"
+  },
+  {
+   "scene": "goal",
+   "say": "We beat Oakland. Then came *Philadelphia*.",
+   "label": "Semifinals",
+   "rival": [
+    "#F74902",
+    "#000000"
+   ]
+  },
+  {
+   "scene": "scoreboard",
+   "say": "We fell behind *three games to one*.",
+   "label": "Semifinals",
+   "score": [
+    [
+     "Philadelphia",
+     3
+    ],
+    [
+     "Minnesota",
+     1
+    ]
+   ],
+   "note": "Games won"
+  },
+  {
+   "scene": "herd",
+   "say": "Then we won the next *two*.",
+   "label": "Tied 3-3",
+   "mood": "happy"
+  },
+  {
+   "scene": "save",
+   "say": "But their goalie was *Goalie of the Year*.",
+   "label": "Doug Favell",
+   "mood": "sad"
+  },
+  {
+   "scene": "talk",
+   "say": "I tried to *buy* him. They said *no*.",
+   "mood": "sad"
+  },
+  {
+   "scene": "tackle",
+   "say": "We lost game seven, *four to two*.",
+   "label": "2-4"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "And Philadelphia won the *title*.",
+   "label": "1969"
+  },
+  {
+   "scene": "talk",
+   "say": "Next year, I'm getting a *goalie*. I mean it.",
+   "mood": "angry"
+  }
+ ],
+ "events": [
+  {
+   "type": "re_sign",
+   "headline": "Keep eight players for pocket change",
+   "why": "Ray Cullen went from 11.7 million dollars a year to 2.5 million, and Bobby Leiter from 13.6 million to 1.5 million.",
+   "importance": 6,
+   "mood": "happy"
+  },
+  {
+   "type": "trade",
+   "headline": "Turn a rookie goalie into a starter",
+   "why": "We drafted Joe Daley 11th and sent him to Philadelphia for Denis DeJordy, who was rated 63 and could start right away.",
+   "importance": 7
+  },
+  {
+   "type": "signing",
+   "headline": "Sign Bobby Hull",
+   "why": "Chicago let his contract end. He was rated 76, the best free agent by far, and there is no salary cap.",
+   "importance": 10,
+   "mood": "happy",
+   "options": [
+    {
+     "label": "Bobby Hull, W, 76 overall, $19.33M",
+     "chosen": true
+    },
+    {
+     "label": "Ken Hodge, W, 65 overall, $14.06M"
+    }
+   ]
+  },
+  {
+   "type": "plan",
+   "headline": "Watch the veterans get worse",
+   "why": "I also signed Phil Goyette, John Ferguson and Gilles Tremblay before the yearly ratings update. Goyette fell from 68 to 60, and our rating went from 92 to 66.",
+   "importance": 8,
+   "mood": "shocked",
+   "media": {
+    "file": "opening-roster.png",
+    "focus": [
+     0.082,
+     0.436,
+     0.694,
+     0.027
+    ]
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Get Arnie Brown and Murray Oliver",
+   "why": "Los Angeles took Keith Wright, Dick Duff and our 1972 first-round pick. Brown became our best defenseman.",
+   "importance": 6
+  },
+  {
+   "type": "trade",
+   "headline": "Sell Bobby Hull to New York",
+   "why": "Hull was 30 and signed through 1973. The Rangers gave us Jean Ratelle, Rod Gilbert, Bob Nevin, Walt Tkaczuk, Gary Sabourin and two draft picks, and took Phil Goyette's contract too.",
+   "importance": 10,
+   "mood": "smug",
+   "options": [
+    {
+     "label": "Trade Hull for five players",
+     "chosen": true
+    },
+    {
+     "label": "Trade Hull for goalie Ed Giacomin"
+    },
+    {
+     "label": "Keep Bobby Hull"
+    }
+   ]
+  },
+  {
+   "type": "trade",
+   "headline": "Fail to buy a young goalie",
+   "why": "I made offers for Doug Favell, Bernie Parent, Gary Edwards and Rogie Vachon. Every team said it was giving up too much.",
+   "importance": 6,
+   "mood": "sad"
+  },
+  {
+   "type": "standings",
+   "headline": "Win the West Division again",
+   "why": "We finished 36, 28 and 12 with 84 points, six ahead of Philadelphia.",
+   "importance": 6,
+   "media": {
+    "file": "final-standings.png",
+    "focus": [
+     0.082,
+     0.44,
+     0.606,
+     0.026
+    ]
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Beat Oakland in five games",
+   "why": "Two of the wins came in overtime.",
+   "importance": 6,
+   "mood": "happy",
+   "data": {
+    "score": [
+     [
+      "Minnesota",
+      5
+     ],
+     [
+      "Oakland",
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Come back to force a game seven",
+   "why": "Philadelphia led the series three games to one. We won game five 3 to 2 and game six 5 to 4.",
+   "importance": 8,
+   "mood": "happy",
+   "data": {
+    "score": [
+     [
+      "Minnesota",
+      5
+     ],
+     [
+      "Philadelphia",
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose game seven of the semifinals",
+   "why": "Philadelphia won it 4 to 2, then beat Toronto for the title. Their goalie, Doug Favell, was Goalie of the Year.",
+   "importance": 10,
+   "mood": "sad",
+   "data": {
+    "score": [
+     [
+      "Minnesota",
+      2
+     ],
+     [
+      "Philadelphia",
+      4
+     ]
+    ]
+   },
+   "media": {
+    "file": "playoff-bracket.png",
+    "focus": [
+     0.195,
+     0.23,
+     0.102,
+     0.077
+    ]
+   }
+  }
+ ]
+}
