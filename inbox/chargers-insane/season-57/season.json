@@ -1,0 +1,256 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 57,
+    "label": "2023"
+  },
+  "team": "Los Angeles Chargers",
+  "result": {
+    "wins": 10,
+    "losses": 7,
+    "ties": 0,
+    "playoffs": "round_1"
+  },
+  "title": "AI Gave Away Its Quarterback Because It Mixed Up Two Smiths | Football GM Season 57",
+  "summary": "I gave quarterback Geno Smith to Miami by accident, because I meant a different Smith. He threw three touchdowns against the Chargers later that season, and we lost in the first round.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "celebrate",
+      "say": "I got us a *quarterback*!",
+      "label": "Geno Smith",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "He cost *two* first-year players.",
+      "label": "Hall and McCreary"
+    },
+    {
+      "scene": "think",
+      "say": "Now I'll give away a bad *contract*.",
+      "label": "Preston Smith"
+    },
+    {
+      "scene": "goodbye",
+      "say": "Bye, *Smith*!",
+      "label": "Sent to Miami"
+    },
+    {
+      "scene": "talk",
+      "say": "Wait. Which *Smith*?",
+      "mood": "worried"
+    },
+    {
+      "scene": "lineup",
+      "say": "My *quarterback*. I sent the wrong one.",
+      "label": "Geno Smith"
+    },
+    {
+      "scene": "talk",
+      "say": "Can I have him *back*?"
+    },
+    {
+      "scene": "rival",
+      "say": "Miami says *no*.",
+      "label": "Dolphins",
+      "rival": [
+        "#008E97",
+        "#FC4C02"
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Then we *play* Miami.",
+      "label": "Against Geno Smith"
+    },
+    {
+      "scene": "tackle",
+      "say": "He throws *three* touchdowns. At us.",
+      "label": "Geno Smith"
+    },
+    {
+      "scene": "lose",
+      "say": "We lose by *nineteen*.",
+      "score": [
+        [
+          "Los Angeles Chargers",
+          8
+        ],
+        [
+          "Miami Dolphins",
+          27
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "rival",
+      "say": "So how is the *rookie* I traded for him?",
+      "label": "Breece Hall",
+      "rival": [
+        "#002C5F",
+        "#FFFFFF"
+      ]
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "He's *Rookie of the Year*.",
+      "label": "Breece Hall",
+      "rival": [
+        "#002C5F",
+        "#FFFFFF"
+      ]
+    },
+    {
+      "scene": "talk",
+      "say": "I should read *first* names too.",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell last season's team for draft picks",
+      "why": "Dallas paid the 15th pick, a 2025 first-rounder and a second-rounder for Kirk Cousins. Four more players brought a first-rounder each.",
+      "importance": 8
+    },
+    {
+      "type": "trade",
+      "headline": "Trade future second-rounders for four more first-rounders",
+      "why": "That made nine first-rounders in one draft. One good rookie had brought three to five starters every summer.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Turn Chris Olave into five Jacksonville players",
+      "why": "Tyler Lockett, Jimmy Garoppolo, Rayshawn Jenkins, Preston Smith and Zach Cunningham came back. Our rating rose from 4 to 25.",
+      "importance": 8
+    },
+    {
+      "type": "trade",
+      "headline": "Get quarterback Geno Smith from Indianapolis",
+      "why": "He was rated 70 and cost rookies Breece Hall and Roger McCreary. Detroit had refused four rookies and two first-rounders for Patrick Mahomes.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "mistake",
+      "headline": "Give away the wrong Smith",
+      "why": "I wanted Miami to take Preston Smith's contract, but I only matched the last name. Geno went instead, for a last-round pick. Our rating fell from 80 to 72.",
+      "importance": 10,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Ask Miami to give Geno Smith back",
+      "why": "They refused a first-rounder, a second-rounder and two players. Garoppolo, rated 57, had to start.",
+      "importance": 9,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.53,
+          0.646,
+          0.026
+        ]
+      },
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Add Demarcus Lawrence after week four",
+      "why": "New Orleans only agreed when I added Dallas's 2025 first-rounder. He had 13 sacks for the season and made the All-League first team.",
+      "importance": 7
+    },
+    {
+      "type": "standings",
+      "headline": "Start 7-1",
+      "why": "We had won six in a row.",
+      "importance": 8,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.711,
+          0.546,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Lose to Geno Smith's Miami",
+      "why": "He threw for 274 yards and three touchdowns. We went 3-6 after the 7-1 start.",
+      "importance": 9,
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "Los Angeles Chargers",
+            8
+          ],
+          [
+            "Miami Dolphins",
+            27
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose in Cleveland in the first round",
+      "why": "Jonathan Taylor ran for 145 yards. Our running back that day was Benjamin St-Juste, a cornerback, and he scored our only touchdown.",
+      "importance": 10,
+      "media": {
+        "file": "playoff-bracket.png",
+        "focus": [
+          0.742,
+          0.431,
+          0.102,
+          0.077
+        ]
+      },
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "Los Angeles Chargers",
+            13
+          ],
+          [
+            "Cleveland Browns",
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Breece Hall is Offensive Rookie of the Year",
+      "why": "He ran for 1,438 yards in Indianapolis. I had traded him for Geno Smith.",
+      "importance": 7,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.08,
+          0.813,
+          0.19,
+          0.057
+        ]
+      },
+      "mood": "sad"
+    }
+  ]
+}
