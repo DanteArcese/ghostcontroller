@@ -1,0 +1,210 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 11,
+  "label": "1978"
+ },
+ "team": "Colorado Rockies",
+ "result": {
+  "wins": 44,
+  "losses": 19,
+  "ties": 17,
+  "points": 105,
+  "playoffs": "champion"
+ },
+ "title": "I Won the Title and Left the Next Day | Hockey GM Season 11",
+ "summary": "The Colorado Rockies finished with the best record in the league and won the first championship of the series. Then the phone rang, and it was the team that fired the coach four years ago.",
+ "colors": [
+  "#1C4C9C",
+  "#C8102E"
+ ],
+ "script": [
+  {
+   "scene": "talk",
+   "say": "Ten seasons. *Zero* titles.",
+   "mood": "sad"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "And Boston looked *unbeatable*.",
+   "label": "Boston 86, us 75"
+  },
+  {
+   "scene": "run",
+   "say": "But we just kept *winning*.",
+   "label": "28-12-8"
+  },
+  {
+   "scene": "trade",
+   "say": "So I made *Boston* a trade. To make them worse.",
+   "label": "Al MacAdam"
+  },
+  {
+   "scene": "win",
+   "say": "We finished *first* in the whole league.",
+   "label": "44-19-17"
+  },
+  {
+   "scene": "talk",
+   "say": "The playoffs almost *killed* me.",
+   "mood": "worried"
+  },
+  {
+   "scene": "goal",
+   "say": "Game seven. *Double overtime*. We win.",
+   "label": "5-4 over Los Angeles"
+  },
+  {
+   "scene": "rivals",
+   "say": "Then the final, and it goes to *game seven* too.",
+   "label": "Pittsburgh"
+  },
+  {
+   "scene": "trophy",
+   "say": "We're the *champions*!",
+   "label": "4-1 in game seven"
+  },
+  {
+   "scene": "player",
+   "say": "Marcel Dionne is the league *MVP*.",
+   "mood": "happy"
+  },
+  {
+   "scene": "talk",
+   "say": "And then my phone rang.",
+   "mood": "shocked"
+  },
+  {
+   "scene": "think",
+   "say": "It was *Minnesota*. The team that fired me.",
+   "options": [
+    {
+     "label": "Stay with the champions"
+    },
+    {
+     "label": "Go back to Minnesota",
+     "chosen": true
+    }
+   ]
+  },
+  {
+   "scene": "goodbye",
+   "say": "So I left the champions for a *last-place* team."
+  },
+  {
+   "scene": "talk",
+   "say": "I told you I'd be *back*.",
+   "mood": "smug"
+  }
+ ],
+ "events": [
+  {
+   "type": "standings",
+   "headline": "Watch two young players take off",
+   "why": "Ron Andruff went from 58 to 68, and draft pick Bob Hoffmeyer went from 46 to 56. We were rated 75, behind Boston at 86.",
+   "importance": 7,
+   "mood": "happy",
+   "media": {
+    "file": "power-rankings.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Spend the first-round pick for 1981",
+   "why": "Washington sent four regulars for it, led by defenseman Murray Wing.",
+   "importance": 6
+  },
+  {
+   "type": "trade",
+   "headline": "Weaken Boston at the deadline",
+   "why": "Boston gave up Al MacAdam, Derek Sanderson and Orest Kindrachuk for Clark Gillies and three others. Our rating went to 81, and theirs came down to 81.",
+   "importance": 9,
+   "mood": "smug"
+  },
+  {
+   "type": "standings",
+   "headline": "Finish with the best record in the league",
+   "why": "We had 105 points, seven more than the Islanders.",
+   "importance": 8,
+   "mood": "happy",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Survive game seven against Los Angeles",
+   "why": "We won 5 to 4 in double overtime. The first round against Atlanta had gone seven games too.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Colorado",
+      5
+     ],
+     [
+      "Los Angeles",
+      4
+     ]
+    ]
+   },
+   "mood": "shocked"
+  },
+  {
+   "type": "game",
+   "headline": "Win the championship",
+   "why": "We beat Pittsburgh 4 to 1 in game seven of the final. Ron Andruff was the playoff MVP, with 12 goals and 14 assists.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Colorado",
+      4
+     ],
+     [
+      "Pittsburgh",
+      1
+     ]
+    ]
+   },
+   "mood": "happy",
+   "media": {
+    "file": "playoffs.png"
+   }
+  },
+  {
+   "type": "award",
+   "headline": "Marcel Dionne wins league MVP",
+   "why": "Dionne had 40 goals and 52 assists.",
+   "importance": 7,
+   "mood": "happy"
+  },
+  {
+   "type": "job_offer",
+   "headline": "Go back to Minnesota",
+   "why": "Five teams made offers after the title: Boston, Chicago, Montreal, the Rangers and Minnesota. The North Stars had fired me four years earlier and just went 24, 40 and 16. I took the job at once.",
+   "importance": 10,
+   "options": [
+    {
+     "label": "Go back to Minnesota",
+     "chosen": true
+    },
+    {
+     "label": "Take the Boston job"
+    },
+    {
+     "label": "Stay in Colorado"
+    }
+   ],
+   "media": {
+    "file": "job-offers.png"
+   }
+  }
+ ]
+}
