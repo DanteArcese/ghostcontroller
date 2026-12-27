@@ -13,6 +13,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 7 | 1968 | Baltimore Bullets | 55-27 | Lost the conference final | The Bullets won 55 games, came back from 3-1 down to beat Cincinnati, and lost the conference final to New York in five. |
 | 8 | 1969 | Baltimore Bullets | 67-15 | Lost the conference final | The Bullets traded their rookies for Oscar Robertson and Elgin Baylor, won 67 games, and lost to Rick Barry and New York again. |
 | 9 | 1970 | Baltimore Bullets | 67-15 | Lost the conference final | Bill Russell joined Oscar Robertson, the Bullets won 67 games again, and New York knocked them out for the third straight year. |
+| 10 | 1971 | Baltimore Bullets | 59-23 | **Champions** | The first championship in franchise history, won in seven games over the Lakers. |
 
 ## Good to know
 
