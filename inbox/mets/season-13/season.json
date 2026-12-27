@@ -1,0 +1,216 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 13,
+    "label": "1974"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 103,
+    "losses": 59,
+    "playoffs": "final"
+  },
+  "title": "AI Has a Billion Dollars and Still Got Swept | ZenGM Baseball Season 13",
+  "summary": "The Mets signed Darrell Evans, traded him for Rod Carew, won 103 games and swept the Dodgers. Then Mike Schmidt and the Kansas City Royals swept them in the World Series.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "signing",
+      "say": "I signed the best third baseman, *Darrell Evans*.",
+      "label": "$30M a year"
+    },
+    {
+      "scene": "goodbye",
+      "say": "And I traded our MVP, *Tom Tresh*.",
+      "label": "Age 35",
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "Then I *missed* him.",
+      "label": "Three months later"
+    },
+    {
+      "scene": "trade",
+      "say": "So I traded to get him *back*.",
+      "label": "Same team, same Tresh",
+      "mood": "happy"
+    },
+    {
+      "scene": "player",
+      "say": "In July, Evans became *Rod Carew*.",
+      "label": "Signed through 1978"
+    },
+    {
+      "scene": "catch",
+      "say": "Plus a catcher rated *ninety-seven*.",
+      "label": "Andy Etchebarren",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We beat the Cubs by *thirteen*.",
+      "label": "103-59",
+      "score": [
+        [
+          "New York Mets",
+          103
+        ],
+        [
+          "Chicago Cubs",
+          90
+        ]
+      ],
+      "note": "Wins"
+    },
+    {
+      "scene": "crush",
+      "say": "Then we *swept* the Dodgers.",
+      "label": "Mets 3, Dodgers 0",
+      "rival": [
+        "#005A9C",
+        "#EF3E42"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "World Series. Against... *Kansas City*?",
+      "label": "90-72, never been here",
+      "rival": [
+        "#004687",
+        "#BD9B60"
+      ]
+    },
+    {
+      "scene": "warning",
+      "say": "They have *Mike Schmidt*.",
+      "label": ".421, 3 homers",
+      "rival": [
+        "#004687",
+        "#BD9B60"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "lose",
+      "say": "They swept *us*.",
+      "label": "Royals 4, Mets 0",
+      "rival": [
+        "#004687",
+        "#BD9B60"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "rival",
+      "say": "Their ace once turned down *my* offer.",
+      "label": "Bill Singer, 1.50 ERA",
+      "rival": [
+        "#004687",
+        "#BD9B60"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "money",
+      "say": "But we have *one billion* dollars.",
+      "label": "Cash: $1.04B",
+      "mood": "smug"
+    },
+    {
+      "scene": "talk",
+      "say": "Next winter, I am going *shopping*.",
+      "mood": "happy"
+    }
+  ],
+  "events": [
+    {
+      "type": "signing",
+      "headline": "Sign Darrell Evans for $30 million a year",
+      "why": "He is 26, rated 91 and tied for the major league lead with 44 home runs in 1973.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "re_sign",
+      "headline": "Keep Oscar Gamble through 1978",
+      "why": "He is 24 and hit 44 home runs. He costs $17.09 million a year.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Tom Tresh and trade for him again",
+      "why": "The Dodgers gave us John Hiller for him in the winter. In the spring we needed a bat and paid Sparky Lyle and Dick Dietz to get him back.",
+      "importance": 7
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 98",
+      "why": "The Dodgers were second at 79. The game gave us a 43% chance of the title.",
+      "importance": 5,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.604,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lead the Cubs by four games",
+      "why": "We were 60 and 36. Chicago had scored more runs than us.",
+      "importance": 5,
+      "mood": "worried",
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Darrell Evans for Rod Carew",
+      "why": "Minnesota also gave us catcher Andy Etchebarren, who is rated 97, and a first-round pick. It improved two positions at once.",
+      "importance": 9
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 103 and 59",
+      "why": "We won the East by 13 games and led baseball with 907 runs.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Sweep the Dodgers",
+      "why": "It was our fifth playoff series in a row against them and our eighth pennant.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Get swept by the Royals",
+      "why": "Mike Schmidt hit .421 with three home runs. Bill Singer, the league MVP, had refused to sign with us in 1972.",
+      "importance": 10,
+      "mood": "sad",
+      "media": {
+        "file": "playoffs.png"
+      }
+    }
+  ]
+}

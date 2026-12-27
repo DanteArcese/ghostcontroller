@@ -16,6 +16,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 11 | 1972 | New York Mets | 96-66 | Lost the pennant series | The owner wanted money, so the Mets cut payroll and were half a game up in July. Draft picks bought back Al Kaline and the division, but the Dodgers swept the league series. |
 | 10 | 1971 | New York Mets | 117-45 | Lost the pennant series | The Mets bought both of the Angels' stars, won 117 games and took the East by 34. Then the Dodgers ended the pennant streak at six, and Don Drysdale won Pitcher of the Year for somebody else. |
 | 12 | 1973 | New York Mets | 112-50 | **Champions** | The Mets scored 993 runs, won 112 games and finally got past the Dodgers. Tom Tresh was MVP at 35, a 34-year-old pitcher won the World Series MVP, and the owner made 102 million dollars. |
+| 13 | 1974 | New York Mets | 103-59 | Lost the World Series | The Mets signed Darrell Evans, traded him for Rod Carew, won 103 games and swept the Dodgers. Then Mike Schmidt and the Kansas City Royals swept them in the World Series. |
 
 ## Good to know
 
