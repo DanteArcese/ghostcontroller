@@ -82,6 +82,7 @@
   },
   {
    "scene": "lose",
+   "rival": ["#552583", "#FFFFFF"],
    "say": "Los Angeles beat us four-nothing. Then *seven to three*.",
    "label": "Down 2-0",
    "mood": "worried"
@@ -94,6 +95,7 @@
   },
   {
    "scene": "rival",
+   "rival": ["#00205B", "#FFFFFF"],
    "say": "Vancouver took us to *game seven*.",
    "label": "Round two",
    "mood": "worried"
@@ -105,7 +107,7 @@
    "mood": "sad"
   },
   {
-   "scene": "flag",
+   "scene": "talk",
    "say": "No job offers either. Dallas? *Hello*?",
    "label": "Still waiting",
    "mood": "bold"

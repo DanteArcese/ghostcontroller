@@ -37,6 +37,7 @@
     },
     {
       "scene": "goodbye",
+      "rival": ["#C8102E", "#FFFFFF"],
       "say": "*Julius Erving* left for Detroit.",
       "label": "He won us three titles",
       "mood": "sad"
@@ -49,6 +50,7 @@
     },
     {
       "scene": "trade",
+      "rival": ["#F58426", "#006BB6"],
       "say": "Because New York wanted him for *Connie Norman*.",
       "label": "Rated 67",
       "mood": "happy"
@@ -79,6 +81,7 @@
     },
     {
       "scene": "scoreboard",
+      "rival": ["#E03A3E", "#FFFFFF"],
       "say": "We won the first game against Atlanta.",
       "label": "Game 1, round two",
       "mood": "happy",

@@ -38,10 +38,7 @@
       "scene": "trade",
       "say": "I sent our MVP to *Montreal*.",
       "label": "Larry Walker, .377 in 1997",
-      "rival": [
-        "#003087",
-        "#E4002B"
-      ]
+      "rival": ["#FFC425", "#003087"]
     },
     {
       "scene": "talk",
@@ -97,10 +94,7 @@
       "scene": "rival_trophy",
       "say": "Detroit won it with *eighty-two* wins.",
       "label": "World Series 1998",
-      "rival": [
-        "#0C2340",
-        "#FA4616"
-      ]
+      "rival": ["#C4CED3", "#0C2340"]
     },
     {
       "scene": "broke",

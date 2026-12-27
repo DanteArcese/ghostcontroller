@@ -70,6 +70,7 @@
   },
   {
    "scene": "rival",
+   "rival": ["#C8102E", "#FFFFFF"],
    "say": "So we had to play the very *best* team. Calgary!",
    "label": "112 points",
    "mood": "worried"
@@ -88,6 +89,7 @@
   },
   {
    "scene": "rival",
+   "rival": ["#552583", "#FFFFFF"],
    "say": "Next came *Los Angeles*.",
    "label": "Round two",
    "mood": "worried"
