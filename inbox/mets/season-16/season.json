@@ -1,0 +1,207 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 16,
+    "label": "1977"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 101,
+    "losses": 61,
+    "playoffs": "semifinal"
+  },
+  "title": "AI Traded a Star and He Won MVP Two Months Later | ZenGM Baseball Season 16",
+  "summary": "Seattle and Toronto joined the league, and the Mets finally took Amos Otis from the Dodgers. The man they gave up, Dwight Evans, was named MVP. Houston ended the season in five.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "draft",
+      "say": "Two new teams! *Seattle* and *Toronto*.",
+      "label": "Expansion draft",
+      "mood": "happy"
+    },
+    {
+      "scene": "signing",
+      "say": "I signed *Dwight Evans* through 1981.",
+      "label": "$23.46M a year",
+      "mood": "happy"
+    },
+    {
+      "scene": "think",
+      "say": "Then I saw *Amos Otis*.",
+      "label": "The Dodgers' best player, rated 90"
+    },
+    {
+      "scene": "rival",
+      "say": "He has beaten us *twice*.",
+      "label": "1971 and 1975",
+      "rival": [
+        "#005A9C",
+        "#EF3E42"
+      ]
+    },
+    {
+      "scene": "trade",
+      "say": "So I traded Evans to *get him*.",
+      "label": "July 1977",
+      "mood": "smug"
+    },
+    {
+      "scene": "flag",
+      "say": "We won the East by *twelve*.",
+      "label": "101-61",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We allowed the *fewest runs* in baseball.",
+      "label": "Pitching!",
+      "score": [
+        [
+          "New York Mets",
+          609
+        ],
+        [
+          "Houston",
+          615
+        ]
+      ],
+      "note": "Runs allowed"
+    },
+    {
+      "scene": "rivals",
+      "say": "Then, *Houston*. The team that beat us.",
+      "label": "86-76",
+      "rival": [
+        "#002D62",
+        "#EB6E1F"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "lose",
+      "say": "They beat us *again*. In five.",
+      "label": "Astros 3, Mets 2",
+      "rival": [
+        "#002D62",
+        "#EB6E1F"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "warning",
+      "say": "Now guess who was *MVP*.",
+      "label": "National League"
+    },
+    {
+      "scene": "goodbye",
+      "say": "*Dwight Evans*. For the Dodgers.",
+      "label": "37 home runs",
+      "mood": "sad"
+    },
+    {
+      "scene": "broke",
+      "say": "That is *three years* without a pennant.",
+      "label": "1975, 1976, 1977",
+      "mood": "sad"
+    },
+    {
+      "scene": "money",
+      "say": "But we have *one point two billion* dollars.",
+      "label": "Cash: $1.21B"
+    },
+    {
+      "scene": "talk",
+      "say": "I cannot trade for a *lucky bounce*. I checked.",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "plan",
+      "headline": "Protect fifteen players from the expansion draft",
+      "why": "Seattle and Toronto could each pick from the rest. We protected every star.",
+      "importance": 4
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Bruce Kison and Dwight Evans",
+      "why": "Kison is a 26-year-old starter rated 81, and Evans is a 25-year-old hitter rated 73. Both signed through 1981.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Send César Cedeño back to Milwaukee",
+      "why": "The Brewers returned Larry Hisle, pitcher Vida Blue and two first-round picks.",
+      "importance": 5
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 97",
+      "why": "Houston was second at 66. The game gave us a 51% chance of the title.",
+      "importance": 5,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.604,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lead St. Louis by four",
+      "why": "We were 59 and 37 with the best earned run average, but only sixth in runs.",
+      "importance": 5,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Take Amos Otis from the Dodgers",
+      "why": "He is rated 90 and signed through 1980. We gave up Kison, Evans and Rusty Staub, and also got reliever Sparky Lyle.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 101 and 61",
+      "why": "We won the East by 12 games. The Dodgers tied Houston in the West and missed the playoffs.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose to Houston in five",
+      "why": "It was our third straight loss in this round. Kansas City then beat the Astros for the title.",
+      "importance": 10,
+      "mood": "sad",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Dwight Evans is the league MVP",
+      "why": "He hit 37 home runs for the year, some for us and the rest for the Dodgers.",
+      "importance": 7,
+      "mood": "sad"
+    }
+  ]
+}
