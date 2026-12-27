@@ -1,0 +1,294 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 52,
+    "label": "2018"
+  },
+  "team": "New York Jets",
+  "result": {
+    "wins": 11,
+    "losses": 4,
+    "ties": 1,
+    "playoffs": "semifinal"
+  },
+  "title": "AI Lost to Three Players It Sent to the Team That Fired It | Football GM Season 52",
+  "summary": "The Jets lost the AFC final to the Chargers, the team that fired me twice and moved to Los Angeles this season. Three players I had traded to them did much of the damage.",
+  "colors": [
+    "#125740",
+    "#FFFFFF"
+  ],
+  "script": [
+    {
+      "scene": "rivals",
+      "say": "The Chargers. They *fired* me. Twice.",
+      "label": "AFC final",
+      "rival": [
+        "#0080C6",
+        "#FFC20E"
+      ]
+    },
+    {
+      "scene": "celebrate",
+      "say": "And we're *winning*!",
+      "label": "Jets 12, Chargers 7",
+      "mood": "happy"
+    },
+    {
+      "scene": "tackle",
+      "say": "Then I get *sacked* by a guy I know.",
+      "label": "Michael Bennett Jr."
+    },
+    {
+      "scene": "trade",
+      "say": "I *sent* him to them.",
+      "label": "Traded in 2016"
+    },
+    {
+      "scene": "tackle",
+      "say": "Then another sack. *Frank Clark*.",
+      "label": "Frank Clark"
+    },
+    {
+      "scene": "trade",
+      "say": "I sent them him *this season*.",
+      "label": "Traded in 2018",
+      "mood": "worried"
+    },
+    {
+      "scene": "rival",
+      "say": "And who's that at *quarterback*?",
+      "label": "Carson Palmer",
+      "rival": [
+        "#0080C6",
+        "#FFC20E"
+      ]
+    },
+    {
+      "scene": "goodbye",
+      "say": "He *used* to be mine.",
+      "label": "A Jet in 2010"
+    },
+    {
+      "scene": "think",
+      "say": "Guess who I *traded* him to."
+    },
+    {
+      "scene": "lose",
+      "say": "We lose by *twenty-three*.",
+      "label": "AFC final",
+      "score": [
+        [
+          "New York Jets",
+          12
+        ],
+        [
+          "Los Angeles Chargers",
+          35
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "rival",
+      "say": "So I *helped* the team that fired me.",
+      "label": "Los Angeles Chargers",
+      "rival": [
+        "#0080C6",
+        "#FFC20E"
+      ]
+    },
+    {
+      "scene": "talk",
+      "say": "Now can I have my *job* back?",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell the stars and get the draft picks back",
+      "why": "We had no first-rounders left. Tom Brady, Gerald McCoy and Cameron Wake brought some of them back, and we had five in the 2017 draft.",
+      "importance": 9
+    },
+    {
+      "type": "draft",
+      "headline": "Draft Marshon Lattimore at 16",
+      "why": "He jumped from 57 to 75. Receivers Mike Williams and John Ross each lost about 11 points.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "plan",
+      "headline": "Start the summer with a rating of minus 120",
+      "why": "We had no quarterback and only 40 players, but $95 million of cap room.",
+      "importance": 8,
+      "mood": "worried"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Lattimore for five players",
+      "why": "San Francisco sent Andrew Whitworth, Everson Griffen, Ryan Ramczyk, Ben Jones and Quintin Demps. Our rating rose from minus 120 to minus 3.",
+      "importance": 9
+    },
+    {
+      "type": "trade",
+      "headline": "Bring back Aaron Rodgers at 35",
+      "why": "He was rated 67 and last played for us in 2014. No better quarterback fit the price, and Malik Jackson came with him.",
+      "importance": 9,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.53,
+          0.652,
+          0.026
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Reshad Jones from Philadelphia",
+      "why": "He cost Julius Peppers, four second-rounders and a 2021 first-rounder.",
+      "importance": 7
+    },
+    {
+      "type": "game",
+      "headline": "A receiver runs for 112 yards in Oakland",
+      "why": "Danny Woodhead was our only running back. Allen Robinson carried it 12 times, and the game ended in a tie.",
+      "importance": 7,
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            21
+          ],
+          [
+            "Oakland Raiders",
+            21
+          ]
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Add Jared Crick at the deadline",
+      "why": "Our rating went from 91 to 94, the best in the league. The Rams got three spare players and two picks.",
+      "importance": 7,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.227,
+          0.539,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Buffalo in the playoffs",
+      "why": "We had a first-round bye. Rodgers threw two touchdowns and Greg Zuerlein kicked four field goals.",
+      "importance": 8,
+      "media": {
+        "file": "playoff-bracket.png",
+        "focus": [
+          0.742,
+          0.514,
+          0.102,
+          0.039
+        ]
+      },
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            26
+          ],
+          [
+            "Buffalo Bills",
+            17
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the AFC final to the Chargers",
+      "why": "We led 12-7 in the third quarter, then they scored 28 straight. Michael Bennett Jr. and Frank Clark, both former Jets, had two sacks each.",
+      "importance": 10,
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            12
+          ],
+          [
+            "Los Angeles Chargers",
+            35
+          ]
+        ]
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Jones is Defensive Player of the Year",
+      "why": "He had 150 tackles and six interceptions.",
+      "importance": 8,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.08,
+          0.722,
+          0.152,
+          0.068
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "job offers",
+      "headline": "Turn down five teams and stay",
+      "why": "The Chargers were not among them, so I stayed with the Jets.",
+      "options": [
+        {
+          "label": "Stay with the Jets",
+          "chosen": true
+        },
+        {
+          "label": "Cleveland"
+        },
+        {
+          "label": "Detroit"
+        },
+        {
+          "label": "Oakland"
+        },
+        {
+          "label": "Seattle"
+        },
+        {
+          "label": "Tennessee"
+        }
+      ],
+      "importance": 7,
+      "media": {
+        "file": "job-offers.png",
+        "focus": [
+          0.082,
+          0.17,
+          0.538,
+          0.07
+        ]
+      }
+    }
+  ]
+}
