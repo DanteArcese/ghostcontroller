@@ -41,6 +41,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 35 | 1996 | New York Mets | 112-50 | Lost in round 1 | Larry Walker came in a trade for Frank Thomas and the Mets won 112 games. The wild card beat them in the first round again, and the pitcher they gave away won an award. |
 | 36 | 1997 | New York Mets | 95-67 | Lost in round 1 | Larry Walker hit .377 and won the MVP award, and the Mets won the East by one game. Then Florida, the team they had just beaten, swept them. An 81-win Boston won the title. |
 | 37 | 1998 | New York Mets | 90-72 | Missed the playoffs | A math error sent MVP Larry Walker to Montreal. The Mets signed Gary Sheffield and Roger Clemens to fix it, missed the wild card by two games, and got a very serious letter. |
+| 38 | 1999 | New York Mets | 89-73 | Missed the playoffs | The owner wanted money and wins. The Mets cut costs, made $47 million, went 89-73 and missed the wild card by four games. It was enough to keep the job. |
 
 ## Good to know
 
