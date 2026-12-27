@@ -1,0 +1,190 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 29,
+  "label": "1996"
+ },
+ "team": "Dallas Stars",
+ "result": {
+  "wins": 25,
+  "losses": 44,
+  "ties": 13,
+  "points": 63,
+  "playoffs": "missed"
+ },
+ "title": "One Center On The Whole Team | Hockey GM Season 29",
+ "summary": "The preseason started with one center and a team rating of minus 86. It got better, but not much. The owner gave a very clear warning.",
+ "colors": [
+  "#006847",
+  "#8F8F8C"
+ ],
+ "script": [
+  {
+   "scene": "think",
+   "say": "It's preseason. How many *centers* do we have?",
+   "label": "We need five"
+  },
+  {
+   "scene": "team",
+   "say": "*One*. We have one center.",
+   "label": "Team rating: minus 86",
+   "mood": "shocked"
+  },
+  {
+   "scene": "draft",
+   "say": "So I traded away picks from *1999*.",
+   "label": "It is 1995",
+   "mood": "bold"
+  },
+  {
+   "scene": "save",
+   "say": "We got a goalie, *Randy Exelby*.",
+   "label": "Randy Exelby"
+  },
+  {
+   "scene": "flag",
+   "say": "Meanwhile, Quebec *moved to Colorado*.",
+   "label": "Colorado Avalanche"
+  },
+  {
+   "scene": "lose",
+   "say": "We started *five, eight and one*.",
+   "label": "5-8-1",
+   "mood": "worried"
+  },
+  {
+   "scene": "trade",
+   "say": "I traded for a star center, *Randy Smith*.",
+   "label": "Rating 34 to 47",
+   "mood": "smug"
+  },
+  {
+   "scene": "lose",
+   "say": "And then we lost *twenty* of the next thirty-four.",
+   "label": "15-28-5",
+   "mood": "shocked"
+  },
+  {
+   "scene": "goal",
+   "say": "We did score *seven* in Vancouver!",
+   "label": "Dallas 7, Vancouver 4",
+   "mood": "happy"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "We finished *twelfth* out of thirteen.",
+   "label": "25-44-13",
+   "mood": "sad"
+  },
+  {
+   "scene": "money",
+   "say": "At least we made *twenty-one million*.",
+   "mood": "smug"
+  },
+  {
+   "scene": "warning",
+   "say": "My boss was not impressed. *Horrible!*",
+   "label": "Owner: Horrible!",
+   "mood": "worried"
+  },
+  {
+   "scene": "warning",
+   "say": "A couple more like that and I'm *fired*.",
+   "mood": "shocked"
+  },
+  {
+   "scene": "practice",
+   "say": "So next year, I'm paying for *better coaching*.",
+   "label": "Coaching budget up",
+   "mood": "bold"
+  }
+ ],
+ "events": [
+  {
+   "type": "plan",
+   "headline": "Open the preseason with one center",
+   "why": "The older players got worse over the summer again. The team rating was minus 86 out of 100.",
+   "importance": 7,
+   "mood": "shocked"
+  },
+  {
+   "type": "trade",
+   "headline": "Pay for a lineup with 1999 picks",
+   "why": "Randy Exelby, Doug Smith and Sergei Nemchinov arrived for future picks and defenseman Travis Richards. The rating went up to 34.",
+   "importance": 7,
+   "mood": "bold",
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Add centers John Cullen and Randy Smith",
+   "why": "They cost young free agents Tyler Wright, Vitali Yachmenev and Alexander Vasilevski, plus goalie Bruce Racine. The rating reached 47.",
+   "importance": 7,
+   "mood": "smug"
+  },
+  {
+   "type": "standings",
+   "headline": "Fall to 15-28-5 at the deadline",
+   "why": "Last in the Western Conference and 15 points out of a playoff spot.",
+   "importance": 7,
+   "mood": "worried",
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Win 7-4 in Vancouver",
+   "why": "One of the better nights after the deadline.",
+   "importance": 4,
+   "score": {
+    "score": [
+     [
+      "Dallas",
+      7
+     ],
+     [
+      "Vancouver",
+      4
+     ]
+    ]
+   },
+   "mood": "happy"
+  },
+  {
+   "type": "standings",
+   "headline": "Miss the playoffs at 25-44-13",
+   "why": "63 points, twelfth of thirteen teams in the West.",
+   "importance": 8,
+   "mood": "sad",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "warning",
+   "headline": "The owner calls the job Horrible",
+   "why": "The message was that a couple more seasons like that would get me fired.",
+   "importance": 10,
+   "mood": "shocked",
+   "media": {
+    "file": "owner.png"
+   }
+  },
+  {
+   "type": "plan",
+   "headline": "Raise the coaching budget",
+   "why": "Coaching had been at the lowest level for three years, which made every player's summer a little worse.",
+   "importance": 6,
+   "mood": "bold"
+  }
+ ]
+}
