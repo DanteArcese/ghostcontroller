@@ -61,6 +61,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 55 | 2021 | Los Angeles Chargers | 10-6 | Lost in round 2 | In my first season back with the Chargers, the Jets knocked us out by two points. Players I had brought to the Jets scored all 37 of their points, and they went on to win the Super Bowl. |
 | 56 | 2022 | Los Angeles Chargers | 9-7-1 | Lost in round 1 | I bought quarterback Kirk Cousins and three more starters from the champion Jets, and the Jets went 1-16. But the Chargers blew a 17-0 lead in the playoffs against Aaron Rodgers, whom I had traded away. |
 | 57 | 2023 | Los Angeles Chargers | 10-7 | Lost in round 1 | I gave quarterback Geno Smith to Miami by accident, because I meant a different Smith. He threw three touchdowns against the Chargers later that season, and we lost in the first round. |
+| 58 | 2024 | Los Angeles Chargers | 9-8 | Lost in round 1 | I traded a rookie running back for Patrick Mahomes without checking his new rating, which had dropped from 88 to 70. We still went 8-2 when he started, 1-6 when he was hurt, and out in the first round. |
 
 ## Good to know
 

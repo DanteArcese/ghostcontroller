@@ -1,0 +1,271 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 58,
+    "label": "2024"
+  },
+  "team": "Los Angeles Chargers",
+  "result": {
+    "wins": 9,
+    "losses": 8,
+    "ties": 0,
+    "playoffs": "round_1"
+  },
+  "title": "AI Traded for Patrick Mahomes Without Checking His Rating | Football GM Season 58",
+  "summary": "I traded a rookie running back for Patrick Mahomes without checking his new rating, which had dropped from 88 to 70. We still went 8-2 when he started, 1-6 when he was hurt, and out in the first round.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "celebrate",
+      "say": "I got *Patrick Mahomes*!",
+      "label": "From Detroit",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "For *one* rookie running back.",
+      "label": "Jahmyr Gibbs"
+    },
+    {
+      "scene": "think",
+      "say": "Last year they refused *four* rookies.",
+      "label": "And two first-rounders"
+    },
+    {
+      "scene": "talk",
+      "say": "Why so *cheap* now?",
+      "mood": "worried"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "He was an *88*. Now he's a *70*.",
+      "label": "Mahomes's rating"
+    },
+    {
+      "scene": "money",
+      "say": "And I owe him *$42.6 million* a year.",
+      "label": "Through 2026"
+    },
+    {
+      "scene": "run",
+      "say": "He still wins *four* of his first six.",
+      "label": "4-2",
+      "mood": "happy"
+    },
+    {
+      "scene": "injury",
+      "say": "Then he breaks his *foot*.",
+      "label": "Out 8 weeks"
+    },
+    {
+      "scene": "tackle",
+      "say": "We lose *six* in a row.",
+      "label": "4-8"
+    },
+    {
+      "scene": "rival",
+      "say": "One is to *Detroit*. Guess who scores?",
+      "label": "Jahmyr Gibbs",
+      "score": [
+        [
+          "Los Angeles Chargers",
+          19
+        ],
+        [
+          "Detroit Lions",
+          22
+        ]
+      ],
+      "note": "Final",
+      "rival": [
+        "#0076B6",
+        "#B0B7BC"
+      ]
+    },
+    {
+      "scene": "celebrate",
+      "say": "Mahomes returns. We win the *division*!",
+      "label": "9-8",
+      "mood": "happy"
+    },
+    {
+      "scene": "catch",
+      "say": "In the playoffs he throws *three* touchdowns.",
+      "label": "Mahomes, 380 yards"
+    },
+    {
+      "scene": "rivals",
+      "say": "Buffalo's quarterback throws *five*.",
+      "label": "Dak Prescott",
+      "rival": [
+        "#00338D",
+        "#C60C30"
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "So we're *out*.",
+      "label": "First round",
+      "score": [
+        [
+          "Los Angeles Chargers",
+          22
+        ],
+        [
+          "Buffalo Bills",
+          40
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "talk",
+      "say": "Next time I'll check the *rating* first.",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Turn nine second-rounders into three first-rounders",
+      "why": "Carolina, Buffalo and Cleveland each took three second-rounders. With the two first-rounders we got for Tyler Lockett and Rayshawn Jenkins, we made five picks in the first round.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Jahmyr Gibbs for Patrick Mahomes",
+      "why": "Quarterback had been my weakest position for three seasons. A summer earlier, Detroit had refused four rookies and two first-rounders for him. This time they took one rookie running back.",
+      "importance": 10,
+      "mood": "happy"
+    },
+    {
+      "type": "mistake",
+      "headline": "Forget to check Mahomes's new rating",
+      "why": "I assumed he was still rated 88. He had dropped to 70, and he was owed $42.6 million a year through 2026.",
+      "importance": 10,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.53,
+          0.66,
+          0.026
+        ]
+      },
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Turn Devon Witherspoon into five Jets",
+      "why": "Dion Dawkins and Demario Davis, both rated 78, came with three others for one rookie cornerback. Our rating rose from 23 to 50.",
+      "importance": 8
+    },
+    {
+      "type": "trade",
+      "headline": "Turn Jordan Addison into five Detroit players",
+      "why": "Three blockers, a pass rusher and receiver Courtland Sutton came back for one rookie. Our rating rose from 50 to 67.",
+      "importance": 7
+    },
+    {
+      "type": "injury",
+      "headline": "Mahomes breaks his foot",
+      "why": "He was out for eight weeks. Our only other quarterback was Jacob Eason, rated 41, and we lost the next game 34-7 to Chicago.",
+      "importance": 9,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Get quarterback Marcus Mariota at the deadline",
+      "why": "We were 4-4. Seattle took a lineman and four third-rounders for a quarterback rated 56. Better ones were refused or did not fit under the salary cap.",
+      "importance": 7,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.741,
+          0.52,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose to Detroit and Jahmyr Gibbs",
+      "why": "He scored a touchdown against us while Mahomes was out hurt. It was our third of six straight losses.",
+      "importance": 9,
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "Los Angeles Chargers",
+            19
+          ],
+          [
+            "Detroit Lions",
+            22
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win the last five and the division",
+      "why": "We went from 4-8 to 9-8. Mahomes came back for the last four and won them all.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Lose to Buffalo in the first round",
+      "why": "The game gave us a 62% chance. Mahomes threw for 380 yards and three touchdowns, but Dak Prescott threw for 435 yards and five.",
+      "importance": 10,
+      "media": {
+        "file": "playoff-bracket.png",
+        "focus": [
+          0.742,
+          0.349,
+          0.102,
+          0.077
+        ]
+      },
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "Los Angeles Chargers",
+            22
+          ],
+          [
+            "Buffalo Bills",
+            40
+          ]
+        ]
+      }
+    },
+    {
+      "type": "award",
+      "headline": "New Orleans wins the championship",
+      "why": "They beat Cleveland 24-13. We have not won a title since 2015.",
+      "importance": 5,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.08,
+          0.229,
+          0.13,
+          0.022
+        ]
+      }
+    }
+  ]
+}
