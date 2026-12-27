@@ -1,0 +1,298 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 51,
+    "label": "2017"
+  },
+  "team": "New York Jets",
+  "result": {
+    "wins": 10,
+    "losses": 6,
+    "ties": 0,
+    "playoffs": "round_2"
+  },
+  "title": "AI Ran Out of Quarterbacks, So a Receiver Threw 30 Passes | Football GM Season 51",
+  "summary": "Tom Brady missed the first four games and his backup got hurt too, so a wide receiver had to throw 30 passes. The Jets started 0-4, won eight straight and lost to the champions by four.",
+  "colors": [
+    "#125740",
+    "#FFFFFF"
+  ],
+  "script": [
+    {
+      "scene": "injury",
+      "say": "My quarterback is *hurt*.",
+      "label": "Tom Brady is out"
+    },
+    {
+      "scene": "tackle",
+      "say": "And now my *backup* is too.",
+      "label": "Aaron Murray is hurt"
+    },
+    {
+      "scene": "lineup",
+      "say": "So who's *left*?",
+      "label": "Quarterbacks: 0"
+    },
+    {
+      "scene": "player",
+      "say": "Our *receiver*. He'll throw it.",
+      "label": "Jordy Nelson"
+    },
+    {
+      "scene": "drop",
+      "say": "He throws it *thirty* times.",
+      "label": "15 caught"
+    },
+    {
+      "scene": "lose",
+      "say": "We score *six*.",
+      "score": [
+        [
+          "New York Jets",
+          6
+        ],
+        [
+          "Kansas City Chiefs",
+          10
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "think",
+      "say": "A week later we're *0-4*.",
+      "label": "0 wins, 4 losses",
+      "mood": "worried"
+    },
+    {
+      "scene": "veteran",
+      "say": "Then Brady comes *back*. He's forty.",
+      "label": "Tom Brady"
+    },
+    {
+      "scene": "celebrate",
+      "say": "We win *eight* in a row!",
+      "mood": "happy"
+    },
+    {
+      "scene": "run",
+      "say": "In the playoffs, we're *ahead*. One minute left.",
+      "label": "Jets 26, Browns 23"
+    },
+    {
+      "scene": "rival",
+      "say": "Then Cleveland *scores*.",
+      "label": "Browns 30, Jets 26",
+      "rival": [
+        "#311D00",
+        "#FF3C00"
+      ]
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "And they win the *Super Bowl*.",
+      "label": "Browns 21, 49ers 7",
+      "rival": [
+        "#311D00",
+        "#FF3C00"
+      ]
+    },
+    {
+      "scene": "talk",
+      "say": "Next year I'm buying *three* quarterbacks.",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell the old stars for picks again",
+      "why": "Marshal Yanda went to Dallas and Michael Bennett Jr. to San Diego, for two first-rounders each. We had five first-rounders in the 2016 draft.",
+      "importance": 8
+    },
+    {
+      "type": "draft",
+      "headline": "Draft Jack Conklin at 14",
+      "why": "He jumped from 58 to 82. Receiver Laquon Treadwell, another first-rounder, fell from 54 to 38.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Buy 40-year-old Tom Brady",
+      "why": "He was rated 78 and cost Artie Burns and two future first-rounders. Matt Ryan was better at 86, but would have cost Conklin, Yannick Ngakoue and two first-rounders.",
+      "options": [
+        {
+          "label": "Trade for Tom Brady",
+          "chosen": true
+        },
+        {
+          "label": "Trade for Matt Ryan"
+        }
+      ],
+      "importance": 9,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.53,
+          0.653,
+          0.026
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Conklin for two stars on the line",
+      "why": "The Giants sent Travis Frederick, rated 83, and Damon Harrison, rated 80, with two backups and a first-rounder.",
+      "importance": 8
+    },
+    {
+      "type": "trade",
+      "headline": "Empty the picks for Jordy Nelson and Cameron Wake",
+      "why": "Nelson was last season's MVP. Wake was 35 and cost three first-rounders, six second-rounders and three players. Our rating reached 111, first in the league.",
+      "importance": 9
+    },
+    {
+      "type": "game",
+      "headline": "A receiver has to play quarterback",
+      "why": "Brady was already out when backup Aaron Murray got hurt in Kansas City. Nelson threw 30 passes for 151 yards, and we lost 10-6.",
+      "importance": 10,
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            6
+          ],
+          [
+            "Kansas City Chiefs",
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Win five straight after an 0-4 start",
+      "why": "Brady came back and threw for 356 yards in Pittsburgh. We were 5-4 at the deadline, and the streak later reached eight.",
+      "importance": 9,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.257,
+          0.536,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Cincinnati in the first round",
+      "why": "Josh Brown kicked a 66-yard field goal, and we won by seven.",
+      "importance": 7,
+      "media": {
+        "file": "playoff-bracket.png",
+        "focus": [
+          0.742,
+          0.431,
+          0.102,
+          0.077
+        ]
+      },
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            20
+          ],
+          [
+            "Cincinnati Bengals",
+            13
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the lead with a minute left in Cleveland",
+      "why": "We were up 26-23 until Dion Lewis ran in from three yards. Cleveland also returned an interception 62 yards for a touchdown.",
+      "importance": 10,
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            26
+          ],
+          [
+            "Cleveland Browns",
+            30
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Cleveland wins the Super Bowl",
+      "why": "The team that beat us by four beat San Francisco 21-7.",
+      "importance": 6,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.08,
+          0.229,
+          0.13,
+          0.022
+        ]
+      },
+      "mood": "sad"
+    },
+    {
+      "type": "job offers",
+      "headline": "Turn down five teams and stay",
+      "why": "San Diego was not among them, so I stayed with the Jets.",
+      "options": [
+        {
+          "label": "Stay with the Jets",
+          "chosen": true
+        },
+        {
+          "label": "Baltimore"
+        },
+        {
+          "label": "Cincinnati"
+        },
+        {
+          "label": "Cleveland"
+        },
+        {
+          "label": "Houston"
+        },
+        {
+          "label": "Tennessee"
+        }
+      ],
+      "importance": 7,
+      "media": {
+        "file": "job-offers.png",
+        "focus": [
+          0.082,
+          0.17,
+          0.538,
+          0.07
+        ]
+      }
+    }
+  ]
+}
