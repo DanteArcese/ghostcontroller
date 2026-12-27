@@ -1,0 +1,201 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 21,
+    "label": "1982"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 113,
+    "losses": 49,
+    "playoffs": "champion"
+  },
+  "title": "AI Mets Win Three World Series in a Row | ZenGM Baseball Season 21",
+  "summary": "The Mets bought Fred Lynn from Houston, won 113 games and beat the White Sox in the World Series for the third straight year. Oscar Gamble, a Met since 1971, was the hero at 33.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "draft",
+      "say": "I drafted *Wade Boggs*!",
+      "label": "Age 23, rated 64",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "You know what happens *next*.",
+      "label": "To Houston",
+      "mood": "smug"
+    },
+    {
+      "scene": "player",
+      "say": "I got *Fred Lynn*. He was MVP twice.",
+      "label": "$30M a year"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We scored the most and *allowed the fewest*.",
+      "label": "902 and 574",
+      "score": [
+        [
+          "Runs scored",
+          902
+        ],
+        [
+          "Runs allowed",
+          574
+        ]
+      ],
+      "note": "New York Mets, 1982",
+      "mood": "happy"
+    },
+    {
+      "scene": "flag",
+      "say": "We won the East by *twenty-seven*.",
+      "label": "113-49",
+      "mood": "happy"
+    },
+    {
+      "scene": "crush",
+      "say": "We beat San Diego *again*.",
+      "label": "Mets 3, Padres 1",
+      "rival": [
+        "#2F241D",
+        "#FFC425"
+      ]
+    },
+    {
+      "scene": "rivals",
+      "say": "And here come the *White Sox*. Again.",
+      "label": "Third year running",
+      "rival": [
+        "#27251F",
+        "#C4CED4"
+      ]
+    },
+    {
+      "scene": "veteran",
+      "say": "*Oscar Gamble* has been here since 1971.",
+      "label": "Age 33"
+    },
+    {
+      "scene": "homer",
+      "say": "He hit *four twenty-nine*. Series MVP!",
+      "label": "Mets 4, White Sox 1",
+      "mood": "happy"
+    },
+    {
+      "scene": "trophy",
+      "say": "*Three* in a row!",
+      "label": "1980, 1981, 1982",
+      "mood": "happy"
+    },
+    {
+      "scene": "rookie",
+      "say": "And Boggs was *not* Rookie of the Year.",
+      "label": "The curse is broken",
+      "mood": "happy"
+    },
+    {
+      "scene": "warning",
+      "say": "But the owner wants *more money*.",
+      "label": "Profit: $13.99M",
+      "mood": "worried"
+    },
+    {
+      "scene": "talk",
+      "say": "We have *one and a half billion*. More?",
+      "mood": "smug",
+      "label": "Cash: $1.49B"
+    }
+  ],
+  "events": [
+    {
+      "type": "draft_pick",
+      "headline": "Draft Wade Boggs and Frank Viola",
+      "why": "Boggs was 23, already rated 64 and could reach 78.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Boggs, Dan Driessen and Roy Smalley for Fred Lynn",
+      "why": "Lynn is rated 80 and was the league MVP for Houston in 1978 and 1980. He is signed through 1983.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "re_sign",
+      "headline": "Keep Molitor, Reuss and Swan",
+      "why": "Paul Molitor was World Series MVP two years in a row and costs only $3.14 million a year.",
+      "importance": 5
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 100",
+      "why": "The White Sox were second at 69. The game gave us a 57% chance of the title.",
+      "importance": 5,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.604,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lead the Cubs by twelve in July",
+      "why": "We were 67 and 29 with a 3.10 earned run average, the best in baseball. We made no trades.",
+      "importance": 5,
+      "mood": "happy",
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 113 and 49",
+      "why": "We won the East by 27 games. It is our best record in ten years.",
+      "importance": 7,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat the White Sox in five",
+      "why": "Oscar Gamble hit .429. The White Sox have now lost three straight World Series to us, and we have six titles.",
+      "importance": 10,
+      "mood": "happy",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Rickey Henderson is MVP again",
+      "why": "He hit .374 with 30 home runs for Texas. We drafted him in 1978.",
+      "importance": 5,
+      "mood": "sad"
+    },
+    {
+      "type": "warning",
+      "headline": "The owner wants more money",
+      "why": "Payroll was $247 million, and we pay a luxury tax above $200 million. Profit fell to $13.99 million.",
+      "importance": 5,
+      "mood": "worried"
+    }
+  ]
+}
