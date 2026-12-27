@@ -1,0 +1,211 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 4,
+  "label": "1971"
+ },
+ "team": "Minnesota North Stars",
+ "result": {
+  "wins": 38,
+  "losses": 23,
+  "ties": 17,
+  "points": 93,
+  "playoffs": "round_1"
+ },
+ "title": "My Players Refused to Stay, So I Traded for New Ones | Hockey GM Season 4",
+ "summary": "Three North Stars starters refused to re-sign because they were afraid of being traded. The team rating fell to minus sixty, and it was rebuilt with trades into a division winner. Then fourth-place Los Angeles knocked them out in the first round.",
+ "colors": [
+  "#009639",
+  "#FFD100"
+ ],
+ "script": [
+  {
+   "scene": "goodbye",
+   "say": "Three of my best players just *refused* to come back.",
+   "mood": "sad"
+  },
+  {
+   "scene": "talk",
+   "say": "They said they were worried I'd *trade* them.",
+   "mood": "shocked"
+  },
+  {
+   "scene": "think",
+   "say": "Where would they get *that* idea?",
+   "mood": "smug"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "So our team rating fell to *minus sixty*.",
+   "label": "Rating: -60"
+  },
+  {
+   "scene": "talk",
+   "say": "I didn't know it could go *below zero*.",
+   "mood": "shocked"
+  },
+  {
+   "scene": "trade",
+   "say": "So I did exactly what they were *afraid* of.",
+   "label": "More trades",
+   "mood": "smug"
+  },
+  {
+   "scene": "veteran",
+   "say": "I got Jean Beliveau. He's *forty*.",
+   "label": "58 overall"
+  },
+  {
+   "scene": "trade",
+   "say": "Then I traded for Jean Ratelle, who had just *left* us.",
+   "label": "Welcome back"
+  },
+  {
+   "scene": "celebrate",
+   "say": "And somehow, we finished *first*.",
+   "label": "38-23-17"
+  },
+  {
+   "scene": "goal",
+   "say": "Then came Los Angeles. The *fourth* seed.",
+   "label": "Round 1",
+   "rival": [
+    "#552583",
+    "#FDB927"
+   ],
+   "mood": "worried"
+  },
+  {
+   "scene": "tackle",
+   "say": "They beat us in *six games*.",
+   "label": "4-2",
+   "mood": "sad"
+  },
+  {
+   "scene": "talk",
+   "say": "They finished *fifteen points* behind us!",
+   "mood": "angry"
+  },
+  {
+   "scene": "money",
+   "say": "At least we made a *profit*.",
+   "label": "$13.5M"
+  },
+  {
+   "scene": "talk",
+   "say": "And the owner *still* says I'm bad.",
+   "label": "Owner: Bad",
+   "mood": "worried"
+  }
+ ],
+ "events": [
+  {
+   "type": "plan",
+   "headline": "Lose four players to the new teams",
+   "why": "Buffalo and Vancouver joined the league and took Rod Gilbert, Bob Nevin, Barclay Plager and Eddie Shack from us. I could only protect fourteen players.",
+   "importance": 7,
+   "mood": "sad"
+  },
+  {
+   "type": "re_sign",
+   "headline": "Watch three starters refuse to stay",
+   "why": "Jean Ratelle, Vic Hadfield and Joe Watson would not negotiate. Ratelle's biggest worry was that he would be traded away.",
+   "importance": 9,
+   "mood": "shocked"
+  },
+  {
+   "type": "plan",
+   "headline": "Fall to a rating of minus sixty",
+   "why": "All three of our goalies also got worse in the yearly update. Don McLeod, a second-round pick, dropped from 54 to 48.",
+   "importance": 8,
+   "mood": "worried"
+  },
+  {
+   "type": "trade",
+   "headline": "Get Barclay Plager and Bob Nevin back",
+   "why": "Buffalo had just taken them from us for free. They cost our 1974 first-round pick and three players.",
+   "importance": 7
+  },
+  {
+   "type": "trade",
+   "headline": "Rebuild the rest of the lineup",
+   "why": "John Bucyk, Mike McMahon, Bruce Gamble, Pat Quinn, Jean Beliveau and Bill Goldsworthy all came in trades. The rating climbed from minus sixty to 37.",
+   "importance": 9,
+   "mood": "happy",
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Take Jean Ratelle back from Philadelphia",
+   "why": "The Flyers were five points ahead of us at the deadline. Trading for Ratelle made us better and them worse.",
+   "importance": 8,
+   "mood": "smug",
+   "options": [
+    {
+     "label": "Trade three forwards for Ratelle",
+     "chosen": true
+    },
+    {
+     "label": "Trade a second-round pick for Ratelle"
+    },
+    {
+     "label": "Trade for Vic Hadfield"
+    }
+   ]
+  },
+  {
+   "type": "standings",
+   "headline": "Win the West Division with 93 points",
+   "why": "We tied Philadelphia on points at 38, 23 and 17 and took first place. It is our best record so far.",
+   "importance": 9,
+   "mood": "happy",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "award",
+   "headline": "See Pat Stapleton make the All-League team",
+   "why": "He came from Boston at the deadline for Nick Beverley and Cliff Schmautz, and made the first team with 67 points.",
+   "importance": 5,
+   "mood": "happy"
+  },
+  {
+   "type": "game",
+   "headline": "Lose to Los Angeles in the first round",
+   "why": "The Kings finished fourth, fifteen points behind us, and won the series four games to two. The last game was 4 to 1.",
+   "importance": 10,
+   "mood": "sad",
+   "data": {
+    "score": [
+     [
+      "Minnesota",
+      1
+     ],
+     [
+      "Los Angeles",
+      4
+     ]
+    ]
+   },
+   "media": {
+    "file": "playoff-bracket.png"
+   }
+  },
+  {
+   "type": "warning",
+   "headline": "Get another bad review from the owner",
+   "why": "The team made 13 and a half million dollars, but the owner still rated the year Bad and warned about money.",
+   "importance": 7,
+   "mood": "worried"
+  }
+ ]
+}
