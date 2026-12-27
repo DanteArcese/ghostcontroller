@@ -1,0 +1,203 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 16,
+  "label": "1983"
+ },
+ "team": "Minnesota North Stars",
+ "result": {
+  "wins": 39,
+  "losses": 27,
+  "ties": 14,
+  "points": 92,
+  "playoffs": "champion"
+ },
+ "title": "Ninth Place to Champions | Hockey GM Season 16",
+ "summary": "One silly roster mistake dropped the North Stars out of a playoff spot at the deadline. One fix later, they became the hottest team in hockey and played two unforgettable overtime games.",
+ "colors": [
+  "#009639",
+  "#FFD100"
+ ],
+ "script": [
+  {
+   "scene": "signing",
+   "say": "Goalie of the Year? He said *yes* to us.",
+   "label": "Eddie Mio"
+  },
+  {
+   "scene": "talk",
+   "say": "We started *7 and 4*. Life was good.",
+   "mood": "happy"
+  },
+  {
+   "scene": "think",
+   "say": "I had four centers. You need *four* centers.",
+   "mood": "smug"
+  },
+  {
+   "scene": "injury",
+   "say": "Then one got *hurt*.",
+   "label": "Mikko Leinonen",
+   "mood": "shocked"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "Our rating went from 63 to *forty-nine*.",
+   "mood": "worried"
+  },
+  {
+   "scene": "lose",
+   "say": "Out of the playoffs. *My fault*.",
+   "label": "19-22-7, ninth place"
+  },
+  {
+   "scene": "trade",
+   "say": "So I finally got a *fifth center*.",
+   "label": "Peter Stastny"
+  },
+  {
+   "scene": "run",
+   "say": "And we won twenty of our last *thirty-two*!",
+   "label": "39-27-14"
+  },
+  {
+   "scene": "goal",
+   "say": "Edmonton took us to a game five. We *won*.",
+   "label": "Round one"
+  },
+  {
+   "scene": "rivals",
+   "say": "Then St. Louis. *Game seven*. No goals.",
+   "mood": "worried"
+  },
+  {
+   "scene": "save",
+   "say": "Overtime. One to nothing. *We win*!",
+   "label": "Eddie Mio shutout",
+   "mood": "shocked"
+  },
+  {
+   "scene": "crush",
+   "say": "The Rangers lasted *five games*.",
+   "label": "The final"
+  },
+  {
+   "scene": "trophy",
+   "say": "Overtime again. *Champions* again!",
+   "label": "Second title in five years"
+  },
+  {
+   "scene": "money",
+   "say": "With the *cheapest* team I've ever had.",
+   "label": "$57 million payroll",
+   "mood": "smug"
+  },
+  {
+   "scene": "talk",
+   "say": "The owner's grade? *Excellent*!",
+   "mood": "happy"
+  }
+ ],
+ "events": [
+  {
+   "type": "signing",
+   "headline": "Sign the Goalie of the Year",
+   "why": "Eddie Mio left Buffalo as a free agent. His rating then jumped from 62 to 66.",
+   "importance": 8,
+   "mood": "happy",
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Get rid of Marcel Dionne's contract",
+   "why": "He had dropped from 64 to 59. Calgary took all 20 million dollars a year and sent back center Rick Meagher and defenseman Gary Sargent.",
+   "importance": 7,
+   "mood": "smug"
+  },
+  {
+   "type": "injury",
+   "headline": "Run out of centers",
+   "why": "The team had only four. When Mikko Leinonen got hurt, the rating fell from 63 to 49, and we were 19, 22 and 7 at the deadline.",
+   "importance": 9,
+   "mood": "worried",
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Bring in Peter Stastny",
+   "why": "Chicago sent the center for three players and three draft picks.",
+   "importance": 8
+  },
+  {
+   "type": "standings",
+   "headline": "Go 20, 5 and 7 after the deadline",
+   "why": "We climbed from ninth to third in the conference.",
+   "importance": 9,
+   "mood": "happy",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Win game seven against St. Louis in overtime",
+   "why": "It was 1 to 0. Four of the seven games were decided by one goal.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Minnesota",
+      1
+     ],
+     [
+      "St. Louis",
+      0
+     ]
+    ]
+   },
+   "mood": "shocked"
+  },
+  {
+   "type": "game",
+   "headline": "Win the championship in overtime",
+   "why": "We beat the Rangers in five games. Eddie Mio was the playoff MVP and allowed about two goals a game.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Minnesota",
+      4
+     ],
+     [
+      "NY Rangers",
+      3
+     ]
+    ]
+   },
+   "mood": "happy",
+   "media": {
+    "file": "playoffs.png"
+   }
+  },
+  {
+   "type": "award",
+   "headline": "Get an excellent grade from the owner",
+   "why": "The team made 79.4 million dollars, by far the most in my time in Minnesota.",
+   "importance": 7,
+   "mood": "happy",
+   "media": {
+    "file": "owner.png"
+   }
+  }
+ ]
+}
