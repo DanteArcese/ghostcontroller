@@ -47,6 +47,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The franchise i
 | 41 | 2008 | Nashville Predators | 46-31-0-5 | First in the Central, lost Game 7 in overtime | Nashville won the Central Division and lost to Colorado in the first round, 4-3, with all four losses by one goal. The club lost about $8.5 million. Los Angeles beat Florida in seven games for the title. |
 | 42 | 2009 | Nashville Predators | 51-25-0-6 | **Champions** | Nashville traded a drafted goalie for the champions' goalie, had the best rating in the league, and went 16-4 in the playoffs with a sweep of Philadelphia in the final. It is the fifth title of the series and the second for Nashville. The club still lost about $6.5 million. |
 | 43 | 2010 | Nashville Predators | 35-34-0-13 | Missed the playoffs | One year after the title, Nashville was rated second in the league and still finished 11th in the West at 35-34-13. The owner called the season horrible and warned that a couple more like it would mean a firing. The Rangers won the title. |
+| 44 | 2011 | Nashville Predators | 44-29-0-9 | Lost the conference final to Dallas in seven games | Nashville rebuilt with better wingers and defensemen, won the Central Division and reached the conference final. It led Dallas 3-2 and lost the last two games. The Stars went on to win the title. |
 
 ## Good to know
 
