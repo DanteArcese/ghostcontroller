@@ -29,6 +29,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The franchise i
 | 23 | 1990 | Minnesota North Stars | 32-39-9 | Lost in round 1 | Drafted grown men, flipped breakout defenseman Jamie Huscroft for a new lineup, and lost to Los Angeles in round one after leading 2-0 for the second year in a row. |
 | 24 | 1991 | Minnesota North Stars | 18-57-5 | Missed the playoffs | Traded six regulars to Boston for what turned out to be the 13th pick instead of the first, refilled the roster with free agents, and finished last at 18-57-5. |
 | 25 | 1992 | Minnesota North Stars | 39-30-11 | Lost in round 1 | Went from last in the league to Norris Division champions after getting four regulars from expansion San Jose, then lost to a 30-win Vancouver team in six games. |
+| 26 | 1993 | Minnesota North Stars | 36-40-8 | Lost in round 2 | The last year in Minnesota. We beat Detroit for our first series win in six years and lost to Edmonton, but a big financial loss dropped the owner's rating to Bad. |
 
 ## Good to know
 
