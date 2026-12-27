@@ -37,6 +37,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 31 | 1992 | New York Mets | 111-51 | Lost the pennant series | The Mets traded Lou Whitaker away and traded back for him a few months later. They won the East by 21 games, then lost to San Francisco. Baltimore won it all with 84 wins. |
 | 32 | 1993 | New York Mets | 95-67 | Lost the pennant series | Colorado and Florida joined the league and took three expensive Mets. Gary Sheffield arrived for $30 million a year and lasted four months. Then came Cincinnati, again. |
 | 33 | 1994 | New York Mets | 68-46 | **Champions** | The 1994 season stopped at 114 games, but this league still played a World Series. The Mets had Barry Bonds, a cheaper payroll and the MVP, and ended a five-year wait. |
+| 34 | 1995 | New York Mets | 95-49 | Lost in round 1 | The Mets signed Frank Thomas and had the best record in baseball. A new playoff round gave second-place Montreal a chance, and Montreal used it to win everything. |
 
 ## Good to know
 
