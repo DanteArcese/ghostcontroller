@@ -1,0 +1,202 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 22,
+    "label": "1983"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 109,
+    "losses": 53,
+    "playoffs": "champion"
+  },
+  "title": "AI Mets Win Four in a Row, and Oscar Gamble Is Unstoppable | ZenGM Baseball Season 22",
+  "summary": "The Mets traded Orel Hershiser, Amos Otis and Fred Lynn, and won 109 games anyway. Houston pushed them to game five, and then 34-year-old Oscar Gamble hit .524 in the World Series.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "flag",
+      "say": "Three titles in a row. Can we win *four*?",
+      "label": "Spring 1983"
+    },
+    {
+      "scene": "draft",
+      "say": "I drafted *Orel Hershiser*. He was already good.",
+      "label": "Rated 67"
+    },
+    {
+      "scene": "trade",
+      "say": "He pitches in *Toronto* now.",
+      "label": "Of course he does",
+      "mood": "smug"
+    },
+    {
+      "scene": "goodbye",
+      "say": "So does *Amos Otis*. Six great years.",
+      "label": "Age 35",
+      "mood": "sad"
+    },
+    {
+      "scene": "homer",
+      "say": "*Ken Phelps* hit forty-three homers.",
+      "label": "Salary: $2.03M",
+      "mood": "happy"
+    },
+    {
+      "scene": "think",
+      "say": "In July I traded *Fred Lynn* to Houston.",
+      "label": "For Steve Kemp"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won a *hundred and nine* games.",
+      "label": "109-53",
+      "score": [
+        [
+          "New York Mets",
+          109
+        ],
+        [
+          "Houston",
+          98
+        ]
+      ],
+      "note": "Wins",
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "So we had to play... *Houston*.",
+      "label": "With Fred Lynn",
+      "rival": [
+        "#002D62",
+        "#EB6E1F"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "warning",
+      "say": "It went all the way to *game five*.",
+      "label": "Best of five",
+      "rival": [
+        "#002D62",
+        "#EB6E1F"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "tackle",
+      "say": "We won it!",
+      "label": "Mets 3, Astros 2",
+      "rival": [
+        "#002D62",
+        "#EB6E1F"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "veteran",
+      "say": "Then *Oscar Gamble* hit five twenty-four.",
+      "label": "Age 34, three homers"
+    },
+    {
+      "scene": "trophy",
+      "say": "*Four* titles in a row!",
+      "label": "1980 to 1983",
+      "mood": "happy"
+    },
+    {
+      "scene": "money",
+      "say": "And the owner made *sixty-nine million*.",
+      "label": "This year: Excellent!",
+      "mood": "happy"
+    },
+    {
+      "scene": "talk",
+      "say": "We needed one game against Houston. *One*.",
+      "mood": "worried"
+    }
+  ],
+  "events": [
+    {
+      "type": "draft_pick",
+      "headline": "Draft Orel Hershiser",
+      "why": "He was 24 and rated 67. In the spring Toronto took him for Dennis Eckersley and Doug Bird.",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Amos Otis to Toronto",
+      "why": "He is 35 and earns $23 million a year. The deal brought five young players and a first-round pick.",
+      "importance": 6,
+      "mood": "sad"
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 106",
+      "why": "The White Sox and Montreal were next at 65. The game gave us a 61% chance of the title.",
+      "importance": 5,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.604,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Fred Lynn for Steve Kemp",
+      "why": "Lynn's $30 million contract was ending. Kemp is 29, rated 78 and signed through 1986. We led Montreal by seven and a half games.",
+      "importance": 8,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 109 and 53",
+      "why": "We went 48 and 17 after the deadline and led baseball with 921 runs.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Houston in five",
+      "why": "The Astros won 98 games and had Fred Lynn. The series went to the last game.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Toronto to win a fourth straight title",
+      "why": "Oscar Gamble hit .524 with three home runs and was the series MVP again. We have seven titles.",
+      "importance": 10,
+      "mood": "happy",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "plan",
+      "headline": "The owner is happy with everything",
+      "why": "Profit was $69.37 million and we have $1.56 billion in cash.",
+      "importance": 4,
+      "mood": "happy"
+    }
+  ]
+}
