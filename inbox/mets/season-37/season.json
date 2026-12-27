@@ -1,0 +1,205 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 37,
+    "label": "1998"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 90,
+    "losses": 72,
+    "playoffs": "missed"
+  },
+  "title": "AI Trades the MVP by Mistake and Almost Gets Fired | ZenGM Baseball Season 37",
+  "summary": "A math error sent MVP Larry Walker to Montreal. The Mets signed Gary Sheffield and Roger Clemens to fix it, missed the wild card by two games, and got a very serious letter.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "goodbye",
+      "say": "*Harold Baines* went to the Hall of Fame.",
+      "label": "514 home runs",
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "I was sad, so I did some *trades*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "trade",
+      "say": "I sent our MVP to *Montreal*.",
+      "label": "Larry Walker, .377 in 1997",
+      "rival": [
+        "#003087",
+        "#E4002B"
+      ]
+    },
+    {
+      "scene": "talk",
+      "say": "There was a *mistake* in my math.",
+      "label": "Jose Rijo and Tim Salmon went too",
+      "mood": "sad"
+    },
+    {
+      "scene": "signing",
+      "say": "I signed *Gary Sheffield* to fix it.",
+      "label": "Four months a Met in 1993",
+      "mood": "happy"
+    },
+    {
+      "scene": "veteran",
+      "say": "And I got *Roger Clemens*.",
+      "label": "Age 36",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "In July we led by *one game*.",
+      "label": "July 1998",
+      "score": [
+        [
+          "New York Mets",
+          54
+        ],
+        [
+          "Florida",
+          53
+        ]
+      ],
+      "note": "Wins"
+    },
+    {
+      "scene": "rival",
+      "say": "Then *Florida* ran away.",
+      "label": "98-64",
+      "rival": [
+        "#00A3E0",
+        "#EF3340"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "lose",
+      "say": "We missed the wild card by *two games*.",
+      "label": "90-72",
+      "mood": "sad"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Detroit won it with *eighty-two* wins.",
+      "label": "World Series 1998",
+      "rival": [
+        "#0C2340",
+        "#FA4616"
+      ]
+    },
+    {
+      "scene": "broke",
+      "say": "I also lost *thirty-five million* dollars.",
+      "label": "Third losing year in a row",
+      "mood": "worried"
+    },
+    {
+      "scene": "warning",
+      "say": "Another season like that and *you're fired*.",
+      "label": "A letter from the owner",
+      "mood": "sad"
+    },
+    {
+      "scene": "talk",
+      "say": "So. Next year I will be *very good*.",
+      "mood": "worried"
+    }
+  ],
+  "events": [
+    {
+      "type": "plan",
+      "headline": "Arizona and Tampa Bay join the league",
+      "why": "We protected 15 players in the expansion draft and lost Manuel Rodriguez, Jeff Fassero and Mark Portugal.",
+      "importance": 5
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Larry Walker to Montreal by mistake",
+      "why": "No catcher was under contract for the next year, and my trade check counted that wrong. Jose Rijo and Tim Salmon went too.",
+      "importance": 10,
+      "mood": "sad"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Gary Sheffield",
+      "why": "He is 29 and agreed through 2002. We traded him to Pittsburgh in 1993.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for Kevin Brown and Roger Clemens",
+      "why": "Brown is 33 and still rated 79. Clemens is 36. They cost us picks and catcher Jason Varitek.",
+      "importance": 7
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 73",
+      "why": "Houston was second at 62. The game gave us a 22% chance of the title, the lowest in many years.",
+      "importance": 4,
+      "mood": "worried",
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.617,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lead Florida by one at the deadline",
+      "why": "I spent two more first-round picks on a catcher.",
+      "importance": 4,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Miss the playoffs by two games",
+      "why": "Florida won the East by eight, and the Cubs took the wild card with 92 wins.",
+      "importance": 8,
+      "mood": "sad",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Detroit wins the World Series",
+      "why": "The Tigers went 82-80 and then beat the Cubs 4-1.",
+      "importance": 4,
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "warning",
+      "headline": "The owner threatens to fire me",
+      "why": "We lost $34.9 million and missed the playoffs. Another season like that and I lose the job.",
+      "importance": 10,
+      "mood": "worried",
+      "media": {
+        "file": "owner-letter.png"
+      }
+    }
+  ]
+}
