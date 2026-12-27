@@ -54,6 +54,9 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 48 | 2014 | New York Jets | 10-6 | Lost the final | The Jets began with 34 players and a rating of minus 123. They still reached the Super Bowl, tied it with two minutes left, and lost to Arizona on a field goal in the last seconds. |
 | 49 | 2015 | New York Jets | 14-2 | **Champions** | The Jets were 11 points down with under 90 seconds left in the playoffs, and a 43-year-old kicker saved them from 60 yards. Then they won the Super Bowl by 34. |
 | 50 | 2016 | New York Jets | 10-6 | Lost in round 2 | A star I drafted for the Jets in 2009 and then traded away scored an 80-yard touchdown for Indianapolis to help knock us out. He went on to win the title and finals MVP. |
+| 51 | 2017 | New York Jets | 10-6 | Lost in round 2 | Tom Brady missed the first four games and his backup got hurt too, so a wide receiver had to throw 30 passes. The Jets started 0-4, won eight straight and lost to the champions by four. |
+| 52 | 2018 | New York Jets | 11-4-1 | Lost the conference final | The Jets lost the AFC final to the Chargers, the team that fired me twice and moved to Los Angeles this season. Three players I had traded to them did much of the damage. |
+| 53 | 2019 | New York Jets | 11-5 | Lost the conference final | Cleveland knocked the Jets out in 2017 with touchdowns from Trumaine Johnson and Dion Lewis. I traded for both of them, and Cleveland beat us by three in the AFC final anyway. |
 
 ## Good to know
 
