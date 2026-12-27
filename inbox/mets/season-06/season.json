@@ -1,0 +1,223 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 6,
+    "label": "1967"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 127,
+    "losses": 35,
+    "playoffs": "champion"
+  },
+  "title": "AI Signed Hank Aaron and Won 127 Games | ZenGM Baseball Season 6",
+  "summary": "Two lost World Series made the Mets a team that stars want to join. Hank Aaron and Al Kaline signed in the same winter, the Mets won 127 games, and they swept the Angels for their first title.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "talk",
+      "say": "We lost *two* World Series in a row.",
+      "mood": "sad",
+      "label": "1965 and 1966"
+    },
+    {
+      "scene": "money",
+      "say": "But we had *half a billion* dollars.",
+      "label": "No salary cap",
+      "mood": "smug"
+    },
+    {
+      "scene": "signing",
+      "say": "*Hank Aaron* was a free agent. Now he isn't.",
+      "label": "Rated 99"
+    },
+    {
+      "scene": "signing",
+      "say": "*Al Kaline*, too.",
+      "label": "Rated 92",
+      "mood": "happy"
+    },
+    {
+      "scene": "team",
+      "say": "We were *thirty points* better than anybody.",
+      "label": "Rated 126"
+    },
+    {
+      "scene": "homer",
+      "say": "Kaline hit *sixty* home runs.",
+      "label": ".385, 60 homers",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "By July, we led by *eighteen and a half*.",
+      "label": "75-23",
+      "score": [
+        [
+          "New York Mets",
+          75
+        ],
+        [
+          "San Francisco",
+          56
+        ]
+      ],
+      "note": "Wins"
+    },
+    {
+      "scene": "trade",
+      "say": "So I traded for *Don Drysdale*.",
+      "label": "Just in case",
+      "mood": "smug"
+    },
+    {
+      "scene": "strikeout",
+      "say": "He finished with a *one eighteen* ERA.",
+      "label": "24 wins, 3 losses",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won *a hundred twenty-seven* games.",
+      "label": "Won by 43 games",
+      "score": [
+        [
+          "New York Mets",
+          127
+        ],
+        [
+          "Los Angeles",
+          84
+        ]
+      ],
+      "note": "Wins"
+    },
+    {
+      "scene": "rivals",
+      "say": "Then came the *Angels*.",
+      "label": "World Series",
+      "rival": [
+        "#003263",
+        "#BA0021"
+      ]
+    },
+    {
+      "scene": "crush",
+      "say": "Four games. *Four wins*.",
+      "label": "Mets 4, Angels 0",
+      "rival": [
+        "#003263",
+        "#BA0021"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "trophy",
+      "say": "The Mets are *champions*!",
+      "label": "First title",
+      "mood": "happy"
+    },
+    {
+      "scene": "talk",
+      "say": "The owner says we need *more money*. Unbelievable.",
+      "mood": "shocked",
+      "label": "Profit: only $14.65M"
+    }
+  ],
+  "events": [
+    {
+      "type": "signing",
+      "headline": "Sign Hank Aaron and Al Kaline",
+      "why": "Aaron was rated 99 and Kaline 92, and both agreed to contracts through 1971 for about 47 million dollars a year together. Two pennants had made players want to come.",
+      "importance": 10,
+      "mood": "happy"
+    },
+    {
+      "type": "signing",
+      "headline": "Go over the luxury tax",
+      "why": "We signed ten free agents and pushed the payroll to 278 million dollars, well over the 200 million tax line. We had over 500 million in the bank.",
+      "importance": 6,
+      "mood": "smug"
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 126",
+      "why": "The Yankees were second at 96. The game gave us a 73 percent chance at the title.",
+      "importance": 7,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.634,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Reach the deadline at 75 and 23",
+      "why": "We had scored 660 runs and allowed 357, both the best in baseball.",
+      "importance": 8,
+      "mood": "happy",
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.54,
+          0.54,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for Don Drysdale and Norm Cash",
+      "why": "Pitching was our only weak spot and we had more hitters than places to play them. Washington took Gary Kolb, Ken Harrelson, Jim O'Toole, Hank Aguirre and a third-round pick.",
+      "importance": 8,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Win 127 games",
+      "why": "We won the pennant by 43 games and outscored other teams by 581 runs.",
+      "importance": 9,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png",
+        "focus": [
+          0.082,
+          0.54,
+          0.554,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Sweep the Angels for the title",
+      "why": "California had won 100 games. Al Kaline hit .458 with two home runs and was the most valuable player of the series.",
+      "importance": 10,
+      "mood": "happy",
+      "media": {
+        "file": "world-series.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Kaline and Drysdale win the big awards",
+      "why": "Kaline was the league's most valuable player. Drysdale was Pitcher of the Year at 24 and 3 with a 1.18 ERA.",
+      "importance": 6,
+      "mood": "happy"
+    }
+  ]
+}
