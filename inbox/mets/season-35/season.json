@@ -1,0 +1,199 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 35,
+    "label": "1996"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 112,
+    "losses": 50,
+    "playoffs": "round_1"
+  },
+  "title": "AI Trades a Closer, He Becomes the Best Starter in Baseball | ZenGM Baseball Season 35",
+  "summary": "Larry Walker came in a trade for Frank Thomas and the Mets won 112 games. The wild card beat them in the first round again, and the pitcher they gave away won an award.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "trade",
+      "say": "I traded *Frank Thomas* for *Larry Walker*.",
+      "label": "Winter 1995",
+      "mood": "smug"
+    },
+    {
+      "scene": "practice",
+      "say": "I gave Boston a *closer* too.",
+      "label": "Jaime Martinez"
+    },
+    {
+      "scene": "think",
+      "say": "I thought he could not *start*.",
+      "mood": "smug"
+    },
+    {
+      "scene": "homer",
+      "say": "Walker hit *thirty-six* home runs!",
+      "label": "Our best hitter",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won *a hundred and twelve* games.",
+      "label": "112-50",
+      "score": [
+        [
+          "New York Mets",
+          112
+        ],
+        [
+          "Atlanta",
+          90
+        ]
+      ],
+      "note": "Wins",
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "Our reward was *Atlanta*, the wild card.",
+      "label": "22 games behind us",
+      "rival": [
+        "#13274F",
+        "#CE1141"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "tackle",
+      "say": "They beat us in *five*.",
+      "label": "Braves 3, Mets 2",
+      "rival": [
+        "#13274F",
+        "#CE1141"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "talk",
+      "say": "That is the *second* year in a row.",
+      "label": "1995 and 1996",
+      "mood": "sad"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "*Houston* won the World Series.",
+      "label": "Astros 4, Yankees 1",
+      "rival": [
+        "#002D62",
+        "#EB6E1F"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "strikeout",
+      "say": "And the closer I gave Boston? He *started*.",
+      "label": "15-4, 1.34 ERA",
+      "rival": [
+        "#BD3039",
+        "#0C2340"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "rival",
+      "say": "He was *Pitcher of the Year*.",
+      "label": "American League, 1996",
+      "rival": [
+        "#BD3039",
+        "#0C2340"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "warning",
+      "say": "I would like to *cancel* that trade.",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade Frank Thomas for Larry Walker",
+      "why": "Walker was the 1995 MVP and is signed through 1998. Pitcher Jaime Martinez went to Boston too, and we got two first-round picks.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Barry Larkin",
+      "why": "He is 31. He refused to sign with us in 1990.",
+      "importance": 4
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Al Leiter for Moises Alou",
+      "why": "Seattle also got two first-round picks and a second, and sent one first back.",
+      "importance": 5
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 85",
+      "why": "Houston was second at 59. The game gave us a 34% chance of the title.",
+      "importance": 4,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.611,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lead Atlanta by six at the deadline",
+      "why": "We had allowed the fewest runs in baseball, so I made no trades.",
+      "importance": 4,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 112 and 50",
+      "why": "We went 48-17 after the deadline. The next best team in baseball won 97.",
+      "importance": 7,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose to the wild card again",
+      "why": "Atlanta finished 22 games behind us and won the first round 3-2.",
+      "importance": 10,
+      "mood": "sad",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Jaime Martinez wins Pitcher of the Year in Boston",
+      "why": "He was our closer in 1995. Boston used him as a starter and he went 15-4 with a 1.34 ERA.",
+      "importance": 7,
+      "mood": "sad"
+    }
+  ]
+}
