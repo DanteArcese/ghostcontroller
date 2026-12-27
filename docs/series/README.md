@@ -25,5 +25,6 @@ Videos are posted in this order: everything waiting from the Chargers first, the
 2. Check it from the repository: `pip install -e .`, then `ghost check --folder inbox/<series.id>`. Fix anything it lists. It needs no Chrome, voice or YouTube login.
 3. Open a pull request to `main` that adds only that season's folder (and the series README in `inbox/<series.id>/README.md` if it changed), and merge it once it's checked.
 4. On the last season, set `series.final` to `true`. That makes the full video.
+5. Write `inbox/<series.id>/series.json`, the [series file](../REPORT_FORMAT.md#the-series-file-seriesjson) with careers, trades and records across the whole run: once now, and again after the last season. Add it in its own pull request.
 
 Keep a README in `inbox/<series.id>/` like the one in `inbox/chargers-insane/`: one row per season, and anything a viewer or editor should know about the data.
