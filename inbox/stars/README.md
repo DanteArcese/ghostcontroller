@@ -16,6 +16,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The franchise i
 | 10 | 1977 | Colorado Rockies | 39-25-16 | Lost in the semifinal | The team moved to Denver, won its division and led Boston three games to one in the semifinal. Boston won the last three games and then the title. |
 | 11 | 1978 | Colorado Rockies | 44-19-17 | **Champions** | The Rockies had the best record in the league and won two seven-game series and a seven-game final for the first title. Then Minnesota offered the coach the old job back, and the answer was yes. |
 | 12 | 1979 | Minnesota North Stars | 44-25-11 | **Champions** | Back in Minnesota, I bought half of my old Colorado team, cut 36 million dollars at the deadline and finished first. The North Stars won the first title in their history. |
+| 13 | 1980 | Minnesota North Stars | 38-22-20 | Lost in round 1 | The champions got old, started 2-7-5 and traded their way to the best rating in the league. Then 13th-place Washington won a deciding game five 2-1. |
 
 ## Good to know
 
