@@ -75,6 +75,11 @@ def do_make(cfg: Config, store: Store, force: bool, folder: Path | None) -> int:
 def do_check(cfg: Config, folder: Path | None) -> int:
     seasons, errors = report.find([folder] if folder else cfg.report_folders)
     errors += pipeline.check(seasons)[0]
+    for series_id in dict.fromkeys(s.series_id for s in seasons):
+        try:
+            pipeline.find_film(cfg, series_id, [s for s in seasons if s.series_id == series_id])
+        except GhostError as e:
+            errors.append(str(e))
     for e in errors:
         print(e, file=sys.stderr)
     print(f"{len(seasons)} season report{'s' if len(seasons) != 1 else ''} read, {len(errors)} with problems.")

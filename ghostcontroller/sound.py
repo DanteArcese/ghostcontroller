@@ -5,9 +5,16 @@ import numpy as np
 from .voice import RATE
 
 
+def _average(x: np.ndarray, width: int) -> np.ndarray:
+    """The mean of the `width` values around each value. Quick even for a very long sound."""
+    total = np.concatenate([[0.0], np.cumsum(x, dtype=np.float64)])
+    end = np.arange(len(x)) + (width - 1) // 2 + 1
+    return (total[np.minimum(end, len(x))] - total[np.maximum(end - width, 0)]) / width
+
+
 def _noise(n: int, smooth: float, seed: int = 1) -> np.ndarray:
     width = max(1, round(RATE / smooth))
-    return np.convolve(np.random.default_rng(seed).normal(size=n), np.ones(width) / width, "same").astype(np.float32)
+    return _average(np.random.default_rng(seed).normal(size=n), width).astype(np.float32)
 
 
 def _decay(seconds: float, rate: float = 6) -> tuple[np.ndarray, np.ndarray]:
@@ -75,9 +82,9 @@ def track(seconds: float, crowd: list[tuple[float, float, float]], effects: list
     for start, length, loud in crowd:
         level[round(start * RATE) : round((start + length) * RATE)] = loud
     ramp = round(RATE / 8)
-    level = np.convolve(level, np.ones(ramp) / ramp, "same")[:n]
+    level = _average(level, ramp)
     murmur = _noise(n, 1400)
-    murmur -= np.convolve(murmur, np.ones(120) / 120, "same")
+    murmur -= _average(murmur, 120).astype(np.float32)
     out = (murmur / max(1e-6, np.abs(murmur).max()) * level).astype(np.float32)
     for at, name in effects:
         i = max(0, round(at * RATE))

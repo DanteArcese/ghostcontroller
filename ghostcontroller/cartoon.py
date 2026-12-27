@@ -17,6 +17,7 @@ import zlib
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
+from urllib.parse import unquote
 
 import numpy as np
 
@@ -238,6 +239,9 @@ def _image(data_url: str) -> bytes:
 class _Stage:
     """A hidden Chrome window with the stage loaded."""
 
+    def __init__(self, page: str = "index.html", media: Path | None = None):
+        self._start, self._media = page, media
+
     def __enter__(self):
         from playwright.sync_api import Error, sync_playwright
 
@@ -245,8 +249,8 @@ class _Stage:
         try:
             self._browser = _launch(self._playwright.chromium, Error)
             self.page = self._browser.new_page()
-            self.page.route("**/*", _serve)
-            self.page.goto(SITE + "index.html")
+            self.page.route("**/*", lambda route: _serve(route, self._media))
+            self.page.goto(SITE + self._start)
             self.page.wait_for_function("window.staged || window.failed", timeout=60_000)
             if failed := self.page.evaluate("window.failed"):
                 raise GhostError(f"The cartoon could not start in Chrome: {failed}")
@@ -260,8 +264,11 @@ class _Stage:
         self._playwright.stop()
 
 
-def _serve(route) -> None:
-    name = route.request.url.removeprefix(SITE)
+def _serve(route, media: Path | None) -> None:
+    name = unquote(route.request.url.removeprefix(SITE))
+    if media and name.startswith("media/"):
+        route.fulfill(path=media / name.removeprefix("media/"))
+        return
     folder = ASSETS / ("fonts" if name.endswith(".ttf") else "cartoon")
     path = folder / name
     if "/" in name or not path.is_file():

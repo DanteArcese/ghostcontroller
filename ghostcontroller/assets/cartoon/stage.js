@@ -674,7 +674,7 @@ const scenes = {
   drop(k, t, v) {
     const land = 1.1, f = clamp((t - 0.4) / (land - 0.4)), hit = t > land, d = ease((t - land) / 0.35);
     us[3].pose({ x: -1.7, z: 1.4, ry: PI * 0.8, l: t < 0.5 ? 2.6 : 0.9, m: "flat" });
-    us[(v % 3) + 4].pose({ x: 1.3, z: -3.2, ry: -0.35, m: hit ? "o" : "grin", l: hit ? 0.3 : 2.4, r: hit ? 0.3 : 2.4, rx: -1.45 * d, y: 0.6 * d });
+    us[(v % 3) + 4].pose({ x: 1.3, z: -3.2, ry: -0.35, m: hit ? "o" : "grin", l: hit ? 0.3 : 2.4, r: hit ? 0.3 : 2.4, rz: -1.45 * d, y: 0.7 * d });
     if (!hit) ball.at(lerp(-1.9, 1.2, f), lerp(1.9, 1.6, f) + 1.5 * sin(f * PI), lerp(0.8, -2.5, f), t * 18);
     else ball.at(1.2 + (t - land) * 2.5, abs(1.7 * cos((t - land) * 5)) + 0.3, -2.3, t * 18);
     look(-0.5, 2.3, 8.4, -0.1, 1.4, -1.6, 46);
@@ -814,7 +814,7 @@ const scenes = {
     look(0.2, 1.7, lerp(5.8, 4.6, k), lerp(-0.6, 0.1, k), 1.15, 0);
   },
   rookie(k, t, v) {
-    us[(v + 6) % 7].pose({ x: 0.7, s: 0.62, m: "grin", up: 0.35 * hop(t, 0, 10), l: 1.6 + 0.5 * sin(t * 12), r: 1.6 - 0.5 * sin(t * 12) });
+    us[[0, 2, 3, 4, 5, 6][(v + 5) % 6]].pose({ x: 0.7, s: 0.62, m: "grin", up: 0.35 * hop(t, 0, 10), l: 1.6 + 0.5 * sin(t * 12), r: 1.6 - 0.5 * sin(t * 12) });
     us[1].pose({ x: -1, z: -0.6, s: 1.25, m: "flat", fx: 0.3, fy: 0.5 });
     look(0.3, 1.1, lerp(6, 5.2, k), 0, 1.15, 0);
   },
@@ -1140,3 +1140,7 @@ window.sprite = (name, t, size) => {
 window.sceneNames = Object.keys(scenes);
 window.moodNames = Object.keys(MOODS);
 window.staged = true;
+// What film.js, which draws full videos, builds on.
+export const feel = (crowdHeight, wobble = 0) => ([excite, shake] = [crowdHeight, wobble]);
+export { T, S, R, cam, g2, out, world, crowd, scenes, draw, widen, ghost, cast, coach, us, them, veteran, prop, mesh, box, ball3, mat, sign };
+export { ball, trophy, suitcase, light, look, confetti, rain, mood, mirror, lerp, clamp, ease, hop, canvasTexture, usMain, usTrim };

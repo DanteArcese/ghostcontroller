@@ -75,7 +75,7 @@ Each event:
 | `headline` | yes | What happened, in about 3 to 8 words. |
 | `why` | no | The AI's reason, in one or two sentences (up to about 35 words). Read aloud after the headline. |
 | `options` | no | Up to 4 choices considered, with `"chosen": true` on the one picked. |
-| `importance` | no | 1 to 10, default 5. The full video shows everything. A Short without a script keeps the highest ones that fit. |
+| `importance` | no | 1 to 10, default 5. A Short without a script keeps the highest ones that fit. |
 | `media` | no | A screenshot (`png`, `jpg`, `webp`) or clip (`mp4`, `mov`, `webm`, `mkv`; first 15 seconds used). |
 | `media.focus` | no | The part to outline and zoom towards: `[x, y, width, height]` as fractions of the image, from 0 to 1. |
 | `mood` | no | How the coach reacts in the corner of the full video. Same moods as in the script. |

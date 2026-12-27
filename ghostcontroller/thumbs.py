@@ -1,5 +1,6 @@
 """Thumbnails: a picture, two or three huge words, and the ghost."""
 
+import io
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -17,6 +18,15 @@ def make(out: Path, *, big: str, small: str, media) -> None:
     g = draw.ghost(round(h * 0.66))
     _words(img, big, small, m, w - 3 * m - g.width, range(330, 89, -10), range(110, 49, -4))
     img.paste(g, (w - m - g.width, (h - g.height) // 2), g)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out, quality=90)
+
+
+def film(out: Path, picture: bytes, *, big: str, small: str) -> None:
+    """For full videos with a script: words beside a wordless picture from the cartoon."""
+    with Image.open(io.BytesIO(picture)) as im:
+        img = im.convert("RGB").resize((1280, 720))
+    _words(img, big, small, 50, 540, range(230, 119, -10), range(64, 39, -4), top=70)
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out, quality=90)
 

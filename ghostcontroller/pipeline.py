@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from . import cartoon, games, render, thumbs
+from . import cartoon, film, games, render, thumbs
 from .cartoon import Story
 from .config import Config, GhostError
 from .games import Beat, Game
@@ -124,8 +124,8 @@ def _clock(t: float) -> str:
     return f"{h}:{m:02d}:{s:02d}" if h else f"{m:02d}:{s:02d}"
 
 
-def describe(cfg: Config, game: Game, seasons: list[Season], chapters: list[tuple[float, str]]) -> str:
-    parts = []
+def describe(cfg: Config, game: Game, seasons: list[Season], chapters: list[tuple[float, str]], about: str = "") -> str:
+    parts = [about] if about else []
     if len(seasons) == 1 and seasons[0].summary:
         parts.append(seasons[0].summary)
     parts.append(f"An AI plays {game.name} and explains every decision. No human picks, and the voice is AI too.")
@@ -199,9 +199,28 @@ def make(cfg: Config, store: Store, seasons: list[Season], *, force: bool = Fals
             problems.append(f"{name} is marked final, but season {', '.join(map(str, missing))} is missing or has errors.")
             continue
         group = [s for s in group if s.number <= last.number]
-        if _needed(store, f"{name}/long", _print(cfg, group), force, problems):
+        try:
+            script = find_film(cfg, series_id, group)
+        except GhostError as e:
+            problems.append(str(e))
+            continue
+        if script:
+            if _needed(store, f"{name}/long", _film_print(cfg, script, group), force, problems):
+                _film(cfg, store, voice, name, group, script)
+        elif _needed(store, f"{name}/long", _print(cfg, group), force, problems):
             _long(cfg, store, voice, name, group)
     return problems
+
+
+def find_film(cfg: Config, series_id: str, seasons: list[Season]) -> film.Film | None:
+    """The written script for this series' full video, if there is one."""
+    path = cfg.root / "films" / f"{series_id}.md"
+    # Reports are in <series>/season-01/season.json, and the series' own pictures are next to them.
+    return film.load(path, seasons[0].path.parent.parent) if path.is_file() else None
+
+
+def _film_print(cfg: Config, script: film.Film, seasons: list[Season]) -> str:
+    return "-".join([VERSION, cfg.voice, script.fingerprint, *(s.fingerprint for s in seasons)])
 
 
 def _print(cfg: Config, seasons: list[Season]) -> str:
@@ -290,6 +309,36 @@ def _long(cfg: Config, store: Store, voice: Narrator, name: str, group: list[Sea
             file=str(folder / "long.mp4"),
             thumbnail=str(thumb),
             fingerprint=_print(cfg, group),
+            sample=any(s.sample for s in group),
+        )
+    )
+
+
+def _film(cfg: Config, store: Store, voice: Narrator, name: str, group: list[Season], script: film.Film) -> None:
+    game = games.get(group[0].game)
+    print(f"Making the full video for {name} from {script.path.name} ...", flush=True)
+    folder = Path(name)
+    starts = film.make(
+        script, group, game.sport, voice, game.spoken, store.library / folder / "long.mp4", store.library / "clips" / "film", cfg.music
+    )
+    chapters = [(t, title) for t, (_, title) in zip(starts, script.chapters, strict=True)]
+    thumb = folder / "long.jpg"
+    thumbs.film(
+        store.library / thumb,
+        film.cover(script, group, game.sport),
+        big=script.settings.get("Thumbnail big", f"{len(group)} seasons"),
+        small=script.settings.get("Thumbnail small", game.thumb_line(None)),
+    )
+    store.put(
+        Video(
+            key=f"{name}/long",
+            kind="long",
+            title=plain(script.title, 100),
+            description=describe(cfg, game, group, chapters, script.settings.get("Description", "")),
+            tags=fit_tags(game.tags),
+            file=str(folder / "long.mp4"),
+            thumbnail=str(thumb),
+            fingerprint=_film_print(cfg, script, group),
             sample=any(s.sample for s in group),
         )
     )
