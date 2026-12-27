@@ -1,0 +1,201 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 26,
+  "label": "1993"
+ },
+ "team": "Minnesota North Stars",
+ "result": {
+  "wins": 36,
+  "losses": 40,
+  "ties": 8,
+  "points": 80,
+  "playoffs": "round_2"
+ },
+ "title": "The Last Year In Minnesota | Hockey GM Season 26",
+ "summary": "The North Stars played their last season before the move to Dallas. They won a playoff series for the first time in six years, and the owner still ran out of patience.",
+ "colors": [
+  "#007A33",
+  "#C69214"
+ ],
+ "script": [
+  {
+   "scene": "goodbye",
+   "say": "This is our *last season* in Minnesota.",
+   "label": "Next stop: Dallas",
+   "mood": "sad"
+  },
+  {
+   "scene": "rival",
+   "say": "Two new teams joined. They took *three* of our players.",
+   "label": "Expansion draft",
+   "mood": "worried"
+  },
+  {
+   "scene": "signing",
+   "say": "So I signed *thirteen* free agents.",
+   "mood": "bold"
+  },
+  {
+   "scene": "win",
+   "say": "And we started *seven, three and three*!",
+   "label": "7-3-3",
+   "mood": "happy"
+  },
+  {
+   "scene": "trade",
+   "say": "Then I turned the kids into a *real lineup*.",
+   "label": "Rating 39 to 67",
+   "mood": "smug"
+  },
+  {
+   "scene": "save",
+   "say": "New goalie: *Kelly Hrudey*.",
+   "label": "Kelly Hrudey"
+  },
+  {
+   "scene": "lose",
+   "say": "Better team, *worse* record. Of course.",
+   "label": "36-40-8",
+   "mood": "worried"
+  },
+  {
+   "scene": "rivals",
+   "say": "Round one: *Detroit*.",
+   "label": "They had 14 more points"
+  },
+  {
+   "scene": "goal",
+   "say": "We won game five, *five to two*.",
+   "mood": "happy"
+  },
+  {
+   "scene": "celebrate",
+   "say": "And we *won the series*! First time in six years!",
+   "label": "Minnesota wins, 4-2",
+   "mood": "happy"
+  },
+  {
+   "scene": "rivals",
+   "say": "Next up: *Edmonton*.",
+   "label": "Round 2"
+  },
+  {
+   "scene": "lose",
+   "say": "Overtime loss. *Double overtime* loss.",
+   "label": "Edmonton wins, 4-2",
+   "mood": "sad"
+  },
+  {
+   "scene": "money",
+   "say": "We lost *twenty-two million* dollars.",
+   "mood": "worried"
+  },
+  {
+   "scene": "warning",
+   "say": "My job rating is now... *bad*.",
+   "label": "Owner",
+   "mood": "shocked"
+  }
+ ],
+ "events": [
+  {
+   "type": "release",
+   "headline": "Lose three regulars in the expansion draft",
+   "why": "Adam Oates, Darin Sceviour and Barry Pederson went to the new teams in Ottawa and Tampa Bay.",
+   "importance": 6,
+   "mood": "sad"
+  },
+  {
+   "type": "signing",
+   "headline": "Sign thirteen free agents in the preseason",
+   "why": "Tony Cimellaro, Adam Burt and other young players had just improved.",
+   "importance": 6,
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Turn prospects into a new lineup",
+   "why": "Kelly Hrudey, Brent Sutter, Doug Houda, Patrik Sundstrom and Blake Wesley arrived in the fall. The rating went from 39 to 67.",
+   "importance": 8,
+   "mood": "smug"
+  },
+  {
+   "type": "standings",
+   "headline": "Reach the deadline at 21-22-7",
+   "why": "Third in the Norris Division with the 11th-best roster in the league.",
+   "importance": 5,
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Make the playoffs at 36-40-8",
+   "why": "80 points were good for third in the division.",
+   "importance": 6,
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Beat Detroit in game six",
+   "why": "It won the series 4-2, our first series win since 1987.",
+   "importance": 9,
+   "score": {
+    "score": [
+     [
+      "Minnesota",
+      6
+     ],
+     [
+      "Detroit",
+      3
+     ]
+    ]
+   },
+   "mood": "happy",
+   "media": {
+    "file": "playoffs.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose game six to Edmonton",
+   "why": "The Oilers won the series 4-2. Two of our losses came in overtime.",
+   "importance": 9,
+   "score": {
+    "score": [
+     [
+      "Minnesota",
+      3
+     ],
+     [
+      "Edmonton",
+      5
+     ]
+    ]
+   },
+   "mood": "sad"
+  },
+  {
+   "type": "warning",
+   "headline": "The owner's overall rating drops to Bad",
+   "why": "The owner warned me about losing too much money after a $21.71 million loss.",
+   "importance": 10,
+   "mood": "worried",
+   "media": {
+    "file": "owner.png"
+   }
+  }
+ ]
+}
