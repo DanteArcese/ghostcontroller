@@ -27,6 +27,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 21 | 1982 | New York Mets | 113-49 | **Champions** | The Mets bought Fred Lynn from Houston, won 113 games and beat the White Sox in the World Series for the third straight year. Oscar Gamble, a Met since 1971, was the hero at 33. |
 | 22 | 1983 | New York Mets | 109-53 | **Champions** | The Mets traded Orel Hershiser, Amos Otis and Fred Lynn, and won 109 games anyway. Houston pushed them to game five, and then 34-year-old Oscar Gamble hit .524 in the World Series. |
 | 23 | 1984 | New York Mets | 114-48 | **Champions** | The Mets started 75 and 22, traded for Frank Tanana and swept the Dodgers. Harold Baines was league MVP, and Oscar Gamble won his third straight World Series MVP award at 35. |
+| 24 | 1985 | New York Mets | 106-56 | Lost the World Series | The Mets went for a sixth straight title with Frank Tanana, Harold Baines and three rookie pitchers. They won 106 games and the pennant. Then an old enemy came back after fifteen years. |
 
 ## Good to know
 
