@@ -1,0 +1,250 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 3,
+  "label": "1970"
+ },
+ "team": "Minnesota North Stars",
+ "result": {
+  "wins": 31,
+  "losses": 31,
+  "ties": 14,
+  "points": 76,
+  "playoffs": "final"
+ },
+ "title": "I Kept Trading Until We Reached the Stanley Cup Final | Hockey GM Season 3",
+ "summary": "The North Stars got old overnight, rebuilt through trades and bought a goalie from Boston at the deadline. They swept Philadelphia to reach the final, then lost it to Boston and Bobby Orr. Now the owner is unhappy about money.",
+ "colors": [
+  "#009639",
+  "#FFD100"
+ ],
+ "script": [
+  {
+   "scene": "talk",
+   "say": "This year I found my favorite *button*.",
+   "label": "Trading Block",
+   "mood": "happy"
+  },
+  {
+   "scene": "think",
+   "say": "It asks *every team* for an offer at once.",
+   "label": "All 11 teams"
+  },
+  {
+   "scene": "veteran",
+   "say": "I needed it. My team got *old* again.",
+   "label": "Rating: 55"
+  },
+  {
+   "scene": "trade",
+   "say": "So I traded for *six* new starters.",
+   "label": "Before opening night"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "And by midseason we were *losing*.",
+   "label": "17-23-5"
+  },
+  {
+   "scene": "talk",
+   "say": "Our goalie wasn't good enough. *Again*.",
+   "mood": "sad"
+  },
+  {
+   "scene": "trade",
+   "say": "So I bought *Boston's* goalie. For *seven* things.",
+   "label": "Eddie Johnston"
+  },
+  {
+   "scene": "run",
+   "say": "And we *finally* started winning.",
+   "label": "31-31-14",
+   "mood": "happy"
+  },
+  {
+   "scene": "goal",
+   "say": "We beat St. Louis in *five games*.",
+   "label": "Quarterfinals"
+  },
+  {
+   "scene": "herd",
+   "say": "Then we *swept* Philadelphia. Revenge.",
+   "label": "4-0",
+   "mood": "happy"
+  },
+  {
+   "scene": "talk",
+   "say": "And who's waiting in the *final*?",
+   "options": [
+    {
+     "label": "Chicago"
+    },
+    {
+     "label": "Boston",
+     "chosen": true
+    }
+   ]
+  },
+  {
+   "scene": "goal",
+   "say": "It was *Bobby Orr*.",
+   "label": "Stanley Cup Final",
+   "mood": "sad",
+   "rival": [
+    "#FCB514",
+    "#000000"
+   ]
+  },
+  {
+   "scene": "talk",
+   "say": "I took their goalie. They *still* beat us.",
+   "mood": "shocked"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "We lost the final, *four games to one*.",
+   "label": "1970"
+  },
+  {
+   "scene": "talk",
+   "say": "And the owner says I'm *losing money*.",
+   "label": "Owner: Bad",
+   "mood": "worried"
+  }
+ ],
+ "events": [
+  {
+   "type": "draft",
+   "headline": "Draft goalie Ken Broderick fourth",
+   "why": "He was 27 and already rated 62. Gilles Gilbert and Dunc Wilson, two goalies with much higher ceilings, were gone before our pick.",
+   "importance": 6
+  },
+  {
+   "type": "trade",
+   "headline": "Sell John Ferguson before he gets worse",
+   "why": "Chicago gave us Juha Widing and Jim Stanfield for him. When the yearly ratings came out, Ferguson had dropped from 61 to 55.",
+   "importance": 6,
+   "mood": "smug"
+  },
+  {
+   "type": "plan",
+   "headline": "Watch the team get old again",
+   "why": "Denis DeJordy fell from 64 to 59, Jean Ratelle from 66 to 62 and Arnie Brown from 62 to 57. Our rating was 55.",
+   "importance": 7,
+   "mood": "shocked"
+  },
+  {
+   "type": "trade",
+   "headline": "Rebuild the lineup before opening night",
+   "why": "Charlie Burns, Mike McMahon, Jim Johnson, Joe Watson, Ted Hampson and Barclay Plager all came in trades. The price included our 1973 first-round pick and three second-round picks. The rating went up to 66.",
+   "importance": 9,
+   "mood": "happy",
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Buy Eddie Johnston from Boston",
+   "why": "At the deadline we were 17, 23 and 5. Boston wanted Jim Johnson, four other players and two draft picks for a goalie rated 61, one point better than ours.",
+   "importance": 9,
+   "options": [
+    {
+     "label": "Pay Boston's price for Eddie Johnston",
+     "chosen": true
+    },
+    {
+     "label": "Keep Ken Broderick in goal"
+    }
+   ]
+  },
+  {
+   "type": "standings",
+   "headline": "Finish second in the West",
+   "why": "We went 14, 8 and 9 after the deadline and ended with 76 points, three behind Philadelphia.",
+   "importance": 6,
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Beat St. Louis in five games",
+   "why": "Game two went to double overtime and we won it 3 to 2.",
+   "importance": 6,
+   "mood": "happy",
+   "data": {
+    "score": [
+     [
+      "Minnesota",
+      3
+     ],
+     [
+      "St. Louis",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Sweep Philadelphia in the semifinals",
+   "why": "They knocked us out in seven games last year. This time we outscored them 18 to 4 in four games.",
+   "importance": 10,
+   "mood": "happy",
+   "data": {
+    "score": [
+     [
+      "Minnesota",
+      5
+     ],
+     [
+      "Philadelphia",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose the final to Boston",
+   "why": "We won game two 5 to 2 and lost the other four. Bobby Orr was the playoff MVP and the league MVP.",
+   "importance": 10,
+   "mood": "sad",
+   "data": {
+    "score": [
+     [
+      "Minnesota",
+      1
+     ],
+     [
+      "Boston",
+      3
+     ]
+    ]
+   },
+   "media": {
+    "file": "playoff-bracket.png",
+    "focus": [
+     0.305,
+     0.23,
+     0.102,
+     0.077
+    ]
+   }
+  },
+  {
+   "type": "finances",
+   "headline": "Get a warning from the owner",
+   "why": "The team made about half a million dollars all year. The owner rated the season Bad and said to be careful about losing too much money.",
+   "importance": 8,
+   "mood": "worried"
+  }
+ ]
+}
