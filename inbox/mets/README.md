@@ -34,6 +34,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 28 | 1989 | New York Mets | 96-66 | **Champions** | Rickey Henderson refused to sign with the Mets, so they got him in a seven-player trade instead. They caught Pittsburgh late, then beat two 99-win teams for title number eleven. |
 | 29 | 1990 | New York Mets | 98-64 | Lost the World Series | Harold Baines hit 44 home runs, the Mets won the East by twelve games and swept Cincinnati again. Then Seattle, a an expansion team from 1977, beat them in the World Series. |
 | 30 | 1991 | New York Mets | 110-52 | Lost the pennant series | The Mets spent big on Kevin Brown, Kent Hrbek and Ron Gant and won 110 games. Rickey Henderson was MVP. Then came Cincinnati, a team they had swept two years in a row. |
+| 31 | 1992 | New York Mets | 111-51 | Lost the pennant series | The Mets traded Lou Whitaker away and traded back for him a few months later. They won the East by 21 games, then lost to San Francisco. Baltimore won it all with 84 wins. |
 
 ## Good to know
 

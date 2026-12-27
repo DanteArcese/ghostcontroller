@@ -1,0 +1,207 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 31,
+    "label": "1992"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 111,
+    "losses": 51,
+    "playoffs": "semifinal"
+  },
+  "title": "AI Wins 111 Games and an 84-Win Team Wins the Title | ZenGM Baseball Season 31",
+  "summary": "The Mets traded Lou Whitaker away and traded back for him a few months later. They won the East by 21 games, then lost to San Francisco. Baltimore won it all with 84 wins.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "goodbye",
+      "say": "I traded *Lou Whitaker* to Cincinnati.",
+      "label": "Winter 1991"
+    },
+    {
+      "scene": "think",
+      "say": "Then I *missed* him.",
+      "mood": "sad"
+    },
+    {
+      "scene": "trade",
+      "say": "So I traded for him *again*.",
+      "label": "Spring 1992",
+      "mood": "happy"
+    },
+    {
+      "scene": "veteran",
+      "say": "*Robin Yount* came back too.",
+      "label": "Age 37"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won the East by *twenty-one*.",
+      "label": "111-51",
+      "score": [
+        [
+          "New York Mets",
+          111
+        ],
+        [
+          "Chicago Cubs",
+          90
+        ]
+      ],
+      "note": "Wins",
+      "mood": "happy"
+    },
+    {
+      "scene": "player",
+      "say": "*Kevin Brown* won twenty-one games.",
+      "label": "21 wins",
+      "mood": "happy"
+    },
+    {
+      "scene": "lineup",
+      "say": "No Cincinnati this time. *Great*.",
+      "label": "League series: San Francisco",
+      "mood": "smug"
+    },
+    {
+      "scene": "tackle",
+      "say": "San Francisco beat us in *five*.",
+      "label": "Giants 4, Mets 1",
+      "rival": [
+        "#27251F",
+        "#FD5A1E"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "rivals",
+      "say": "Then they met *Baltimore*.",
+      "label": "The Orioles won 84 games",
+      "rival": [
+        "#DF4601",
+        "#000000"
+      ]
+    },
+    {
+      "scene": "homer",
+      "say": "*Frank Thomas* hit six fifteen.",
+      "label": "Orioles 4, Giants 2",
+      "rival": [
+        "#DF4601",
+        "#000000"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "*Eighty-four* wins, and a trophy.",
+      "label": "World Series 1992",
+      "rival": [
+        "#DF4601",
+        "#000000"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "talk",
+      "say": "We had *a hundred and eleven*. I counted twice.",
+      "mood": "sad"
+    },
+    {
+      "scene": "warning",
+      "say": "Next year there are *two new teams*.",
+      "label": "Colorado and Florida",
+      "mood": "worried"
+    },
+    {
+      "scene": "money",
+      "say": "They already took *sixty million* of my payroll.",
+      "label": "Gant, Gullickson and Burkett",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade Lou Whitaker and get him back",
+      "why": "He went to Cincinnati in the winter and came back in the spring with pitcher Atlee Hammaker.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Shane Reynolds to Detroit",
+      "why": "He was our first pick in the draft. He won the American League Pitcher of the Year award for them.",
+      "importance": 6,
+      "mood": "sad"
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 90",
+      "why": "Cincinnati was second at 70. The game gave us a 42% chance of the title.",
+      "importance": 4,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.604,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lead by eleven and a half at the deadline",
+      "why": "I asked for 28 trades and none of them made us better.",
+      "importance": 5,
+      "mood": "happy",
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 111 and 51",
+      "why": "We scored 880 runs and allowed 605, the best of any team on both counts.",
+      "importance": 7,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the league series to San Francisco",
+      "why": "The Giants won 97 games and beat us 4-1. Baltimore then beat them in the World Series.",
+      "importance": 9,
+      "mood": "sad",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "warning",
+      "headline": "The owner calls the year horrible",
+      "why": "We lost $43.9 million and the overall view fell to good.",
+      "importance": 5,
+      "mood": "worried"
+    },
+    {
+      "type": "plan",
+      "headline": "Colorado and Florida join the league",
+      "why": "We protected 15 players in the expansion draft. Ron Gant, Bill Gullickson and John Burkett were taken, and they earned $62 million a year.",
+      "importance": 7
+    }
+  ]
+}
