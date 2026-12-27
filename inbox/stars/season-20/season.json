@@ -1,0 +1,199 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 20,
+  "label": "1987"
+ },
+ "team": "Minnesota North Stars",
+ "result": {
+  "wins": 42,
+  "losses": 28,
+  "ties": 10,
+  "points": 94,
+  "playoffs": "round_2"
+ },
+ "title": "Three Overtimes Against Chicago | Hockey GM Season 20",
+ "summary": "Great goalies kept knocking the North Stars out, so this time they went and got one. It worked all the way until the Blackhawks and overtime.",
+ "colors": [
+  "#009639",
+  "#FFD100"
+ ],
+ "script": [
+  {
+   "scene": "think",
+   "say": "Hot goalies keep *ruining* my life.",
+   "mood": "worried"
+  },
+  {
+   "scene": "save",
+   "say": "So I went and got *Don Edwards*.",
+   "label": "Rated 72",
+   "mood": "bold"
+  },
+  {
+   "scene": "money",
+   "say": "He makes *twenty million* a year.",
+   "mood": "shocked"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "There was just *nobody* in front of him.",
+   "label": "Rated minus 16"
+  },
+  {
+   "scene": "trade",
+   "say": "So I got him some *friends*.",
+   "label": "Minus 16 up to 62"
+  },
+  {
+   "scene": "trade",
+   "say": "Then I sold a kid for *five players*.",
+   "label": "Pokey Reddick",
+   "mood": "smug"
+  },
+  {
+   "scene": "player",
+   "say": "Tim Young, *thirty-two* years old. Perfect.",
+   "label": "New center"
+  },
+  {
+   "scene": "practice",
+   "say": "I ran out of *wingers* at the deadline.",
+   "mood": "shocked"
+  },
+  {
+   "scene": "signing",
+   "say": "Found one in *Vancouver*.",
+   "label": "Tim Kerr"
+  },
+  {
+   "scene": "win",
+   "say": "Division *champions*!",
+   "label": "42-28-10",
+   "mood": "happy"
+  },
+  {
+   "scene": "crush",
+   "say": "Edmonton lasted *five games*.",
+   "label": "Round one"
+  },
+  {
+   "scene": "rivals",
+   "say": "Then came *Chicago*.",
+   "label": "Tied at two"
+  },
+  {
+   "scene": "rival",
+   "say": "Game six. *Overtime*. Of course.",
+   "mood": "worried"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "Chicago *wins*. Five to four.",
+   "label": "Out in round two",
+   "mood": "sad"
+  },
+  {
+   "scene": "talk",
+   "say": "My goalie turns *thirty-three* now. Uh-oh.",
+   "mood": "worried"
+  }
+ ],
+ "events": [
+  {
+   "type": "trade",
+   "headline": "Trade for goalie Don Edwards",
+   "why": "He came from St. Louis with Darren Veitch, Doug Crossman and Paul Fenton for Marc D'Amour.",
+   "importance": 9,
+   "mood": "bold"
+  },
+  {
+   "type": "trade",
+   "headline": "Rebuild from minus 16 before opening night",
+   "why": "Mark Messier, Dan Daoust, Joe Contini and Lou Franceschetti helped bring the rating to 62.",
+   "importance": 7,
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Sell goalie prospect Pokey Reddick for five players",
+   "why": "Quebec sent Peter Ihnacak, Thomas Rundqvist, Brent Tremblay, Jan Erixon and Michel Dion.",
+   "importance": 8,
+   "mood": "smug"
+  },
+  {
+   "type": "standings",
+   "headline": "Reach the deadline in second place",
+   "why": "We were 25, 16 and 7, four points behind Los Angeles.",
+   "importance": 6,
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Add Tim Young, Randy Holt and Tim Kerr",
+   "why": "The rating went to 84, the best in the league.",
+   "importance": 7
+  },
+  {
+   "type": "standings",
+   "headline": "Win the Norris Division",
+   "why": "Forty two wins and 94 points.",
+   "importance": 7,
+   "mood": "happy",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Beat Edmonton in five games",
+   "why": "We won four straight after losing the first one.",
+   "importance": 6,
+   "score": {
+    "score": [
+     [
+      "Minnesota",
+      6
+     ],
+     [
+      "Edmonton",
+      2
+     ]
+    ]
+   },
+   "mood": "happy"
+  },
+  {
+   "type": "game",
+   "headline": "Lose game six to Chicago in overtime",
+   "why": "Three of the six games in the series went to overtime. We won one of them.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Minnesota",
+      4
+     ],
+     [
+      "Chicago",
+      5
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "playoffs.png"
+   }
+  }
+ ]
+}
