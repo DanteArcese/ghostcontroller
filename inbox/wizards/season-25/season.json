@@ -1,0 +1,246 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 25,
+    "label": "1986"
+  },
+  "team": "Washington Bullets",
+  "result": {
+    "wins": 53,
+    "losses": 29,
+    "playoffs": "round_1"
+  },
+  "title": "AI Meets MVP Magic Johnson in a Game Five | Basketball GM Season 25",
+  "summary": "Washington lost four players for nothing, got no star under the salary cap and went out in round one against Magic Johnson.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "goodbye",
+      "say": "Four players left me. *Nobody* would stay.",
+      "label": "Birdsong, Wilkins, Hodges and Williams",
+      "mood": "sad"
+    },
+    {
+      "scene": "draft",
+      "say": "So I drafted *Joe Dumars* and *Spud Webb*!",
+      "label": "Picks 5 and 11",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "Then I traded *both* of them.",
+      "label": "For players who could help right away",
+      "mood": "bold"
+    },
+    {
+      "scene": "trade",
+      "say": "I asked for Magic. I asked for Jordan. *No and no*.",
+      "mood": "angry"
+    },
+    {
+      "scene": "veteran",
+      "say": "So here is *Dave Meyers*. He is thirty-three.",
+      "label": "Our new number two",
+      "mood": "smug"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Our chance to win the title? *Two percent*.",
+      "label": "Atlanta: 88 percent",
+      "mood": "worried"
+    },
+    {
+      "scene": "run",
+      "say": "And then we started *winning*.",
+      "label": "34 wins, 15 losses",
+      "mood": "shocked"
+    },
+    {
+      "scene": "trade",
+      "say": "At the deadline I got *Bernard King* and *Sidney Moncrief*!",
+      "mood": "happy"
+    },
+    {
+      "scene": "broke",
+      "say": "And we got *worse*.",
+      "label": "19 wins, 14 losses after that",
+      "mood": "worried"
+    },
+    {
+      "scene": "rival",
+      "say": "Round one. Milwaukee. *Magic Johnson*.",
+      "label": "He was the league MVP",
+      "mood": "worried"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won game four in *overtime*!",
+      "label": "The series is tied, 2 to 2",
+      "mood": "shocked",
+      "score": [
+        [
+          "Washington",
+          114
+        ],
+        [
+          "Milwaukee",
+          112
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "And then we lost game five. At *home*.",
+      "label": "Out in round one",
+      "mood": "sad",
+      "score": [
+        [
+          "Milwaukee",
+          109
+        ],
+        [
+          "Washington",
+          102
+        ]
+      ]
+    },
+    {
+      "scene": "think",
+      "say": "Five years without a title. I need a *star*.",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "loss",
+      "headline": "Lose four players for nothing",
+      "why": "Otis Birdsong, Dominique Wilkins, Craig Hodges and Kevin Williams all refused to stay.",
+      "importance": 8,
+      "mood": "sad"
+    },
+    {
+      "type": "draft",
+      "headline": "Draft Joe Dumars and Spud Webb",
+      "why": "Dumars was the 5th pick and Webb was the 11th. We made twelve picks in all.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Ask for five stars and get none",
+      "why": "Milwaukee, New York, Chicago and Cleveland said no. Utah had just traded for Terry Cummings and could not trade him yet.",
+      "importance": 7,
+      "mood": "angry"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Dave Meyers from Portland",
+      "why": "Joe Dumars and a first-round pick were part of the price. Meyers was 33, and he led us with 21 points a game.",
+      "importance": 8,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Spud Webb for Reggie King",
+      "why": "King had been sent to Portland in the Meyers trade. He came right back.",
+      "importance": 5,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start with a 2 percent title chance",
+      "why": "Atlanta had 88 percent.",
+      "importance": 6,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.277,
+          0.745,
+          0.03
+        ]
+      },
+      "mood": "worried"
+    },
+    {
+      "type": "standings",
+      "headline": "Reach the deadline at 34 and 15",
+      "why": "We were half a game behind Atlanta.",
+      "importance": 7,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Bernard King and Sidney Moncrief",
+      "why": "Two trades at the deadline. Both players were signed for two more seasons.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish fourth in the East at 53 and 29",
+      "why": "It was our lowest win total since 1967.",
+      "importance": 6,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.303,
+          0.551,
+          0.03
+        ]
+      },
+      "mood": "worried"
+    },
+    {
+      "type": "game",
+      "headline": "Win game four in overtime",
+      "why": "It tied the series with Milwaukee, 2 to 2.",
+      "importance": 8,
+      "mood": "shocked",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            114
+          ],
+          [
+            "Milwaukee Bucks",
+            112
+          ]
+        ]
+      }
+    },
+    {
+      "type": "loss",
+      "headline": "Lose game five at home",
+      "why": "Magic Johnson and Milwaukee knocked us out in round one.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            102
+          ],
+          [
+            "Milwaukee Bucks",
+            109
+          ]
+        ]
+      }
+    }
+  ]
+}
