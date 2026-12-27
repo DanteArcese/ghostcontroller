@@ -20,6 +20,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 14 | 1975 | Washington Bullets | 60-22 | **Champions** | The third championship, won after losing the first three games of the Finals. |
 | 15 | 1976 | Washington Bullets | 62-20 | **Champions** | The fourth championship and the second in a row, with ten straight playoff wins to finish. |
 | 16 | 1977 | Washington Bullets | 67-15 | **Champions** | The third championship in a row, won in game seven after the roster was down to six players in the summer. |
+| 17 | 1978 | Washington Bullets | 59-23 | Lost in round 2 | The three-year title run ended against New York after a weak draft. |
 
 ## Good to know
 
