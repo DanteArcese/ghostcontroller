@@ -82,14 +82,16 @@
    "label": "Best of five"
   },
   {
-   "scene": "lose",
-   "say": "They beat us.",
-   "label": "3 games to 2"
+   "scene": "save",
+   "say": "We led two games to *one*.",
+   "label": "An overtime win",
+   "mood": "smug"
   },
   {
-   "scene": "crush",
-   "say": "Game five. Two to one. *Washington*.",
-   "mood": "sad"
+   "scene": "lose",
+   "say": "Then we never *scored again*.",
+   "mood": "sad",
+   "label": "Lost 3-0 and 1-0"
   },
   {
    "scene": "warning",
@@ -146,17 +148,17 @@
   {
    "type": "game",
    "headline": "Lose to Washington in the first round",
-   "why": "The Capitals were thirteenth. They won the first two games, we won the next two, and they won the last one 2 to 1.",
+   "why": "The Capitals were thirteenth. We led the series two games to one, then lost 3 to 0 and 1 to 0.",
    "importance": 10,
    "score": {
     "score": [
      [
       "Minnesota",
-      1
+      0
      ],
      [
       "Washington",
-      2
+      1
      ]
     ]
    },
