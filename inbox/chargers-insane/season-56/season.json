@@ -1,0 +1,226 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 56,
+    "label": "2022"
+  },
+  "team": "Los Angeles Chargers",
+  "result": {
+    "wins": 9,
+    "losses": 7,
+    "ties": 1,
+    "playoffs": "round_1"
+  },
+  "title": "AI Bought the Champions' Quarterback and They Went 1-16 | Football GM Season 56",
+  "summary": "I bought quarterback Kirk Cousins and three more starters from the champion Jets, and the Jets went 1-16. But the Chargers blew a 17-0 lead in the playoffs against Aaron Rodgers, whom I had traded away.",
+  "colors": [
+    "#0080C6",
+    "#FFC20E"
+  ],
+  "script": [
+    {
+      "scene": "rival_trophy",
+      "say": "Last year the *Jets* won it all.",
+      "label": "After I left them",
+      "rival": [
+        "#125740",
+        "#FFFFFF"
+      ]
+    },
+    {
+      "scene": "think",
+      "say": "So I want their *quarterback*.",
+      "label": "Kirk Cousins"
+    },
+    {
+      "scene": "money",
+      "say": "It costs *three* first-round picks.",
+      "label": "And $32 million a year"
+    },
+    {
+      "scene": "signing",
+      "say": "I take three more *starters* too.",
+      "label": "From the Jets",
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "So how did the *Jets* do?",
+      "label": "The champions",
+      "rival": [
+        "#125740",
+        "#FFFFFF"
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "*One* win. Sixteen losses.",
+      "label": "Jets: 1-16"
+    },
+    {
+      "scene": "celebrate",
+      "say": "And we're up *seventeen-nothing* in the playoffs!",
+      "label": "Chargers 17, Bengals 0",
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "But look who's their *quarterback*.",
+      "label": "Aaron Rodgers",
+      "rival": [
+        "#FB4F14",
+        "#000000"
+      ]
+    },
+    {
+      "scene": "goodbye",
+      "say": "I *sold* him to them.",
+      "label": "In 2018"
+    },
+    {
+      "scene": "tackle",
+      "say": "He *scores*. And again. And again.",
+      "mood": "worried"
+    },
+    {
+      "scene": "lose",
+      "say": "We blow the *whole* lead.",
+      "label": "First round",
+      "score": [
+        [
+          "Los Angeles Chargers",
+          17
+        ],
+        [
+          "Cincinnati Bengals",
+          21
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "talk",
+      "say": "I bought the *wrong* quarterback.",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell Cameron Heyward to Dallas",
+      "why": "Two first-rounders and three second-rounders came back. Selling Tannehill, Glowinski, Henderson and Suh brought four picks late in the first round of the 2021 draft.",
+      "importance": 8
+    },
+    {
+      "type": "draft",
+      "headline": "Draft two linemen and two receivers",
+      "why": "Azeez Ojulari rose to 58 and Jaylen Waddle to 64, but Odafe Oweh fell to 44. The team was rated 1, last of 32.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Turn Ojulari into Chris Carson and three more",
+      "why": "San Francisco's running back was rated 70. Our rating went from 1 to 23.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Buy Kirk Cousins from the champion Jets",
+      "why": "He cost three first-rounders and two players, at $32 million a year. My best quarterback was Ryan Fitzpatrick, 40, rated 54.",
+      "importance": 10,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.53,
+          0.652,
+          0.026
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Take three more players from the Jets",
+      "why": "Taysom Hill and Lorenzo Carter came for Jaylen Waddle in summer. Duane Brown followed after week four for a first-rounder, a second-rounder and two players.",
+      "importance": 8
+    },
+    {
+      "type": "trade",
+      "headline": "Sell two players at the deadline",
+      "why": "We were 3-4-1. Bradley Chubb and Carter had expiring contracts, so Arizona got them for four second-rounders. I asked for first-rounders, but they refused.",
+      "importance": 9,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.771,
+          0.539,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Win five straight and make the playoffs",
+      "why": "We won in Denver, Cincinnati and Houston, and at home to the Giants and Kansas City.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Blow a 17-0 lead in Cincinnati",
+      "why": "Cousins threw two touchdowns to Carson. Then Rodgers, whom I sold to Cincinnati in 2018, threw the winning touchdown to Henry Ruggs with 95 seconds left.",
+      "importance": 10,
+      "media": {
+        "file": "playoff-bracket.png",
+        "focus": [
+          0.742,
+          0.431,
+          0.102,
+          0.077
+        ]
+      },
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "Los Angeles Chargers",
+            17
+          ],
+          [
+            "Cincinnati Bengals",
+            21
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "The Jets finish 1-16",
+      "why": "They were the champions a year earlier. I had traded for four of their players.",
+      "importance": 9
+    },
+    {
+      "type": "standings",
+      "headline": "Arizona wins the Super Bowl",
+      "why": "They beat New England 17-6. I had sold them Chubb and Carter at the deadline.",
+      "importance": 7,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.08,
+          0.229,
+          0.13,
+          0.022
+        ]
+      },
+      "mood": "sad"
+    }
+  ]
+}
