@@ -20,6 +20,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 14 | 1975 | New York Mets | 105-57 | Lost the pennant series | The Mets drafted Ron Guidry and traded him before he threw a pitch. They still led baseball in runs scored and runs allowed, won 105 games, and lost to the Dodgers in five. |
 | 15 | 1976 | New York Mets | 111-51 | Lost the pennant series | No Dodgers this year! The Mets won 111 games, traded for Cesar Cedeno and Catfish Hunter, and led baseball at everything. Then J.R. Richard and the Houston Astros beat them in four. |
 | 16 | 1977 | New York Mets | 101-61 | Lost the pennant series | Seattle and Toronto joined the league, and the Mets finally took Amos Otis from the Dodgers. The man they gave up, Dwight Evans, was named MVP. Houston ended the season in five. |
+| 17 | 1978 | New York Mets | 105-57 | Lost the pennant series | The Mets had 919 runs, Amos Otis and a brand new Jim Palmer. They won 105 games and lost to Houston in the league series for the third straight year, while the Yankees held the parade. |
 
 ## Good to know
 
