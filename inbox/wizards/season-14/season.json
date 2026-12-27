@@ -1,0 +1,279 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 14,
+    "label": "1975"
+  },
+  "team": "Washington Bullets",
+  "result": {
+    "wins": 60,
+    "losses": 22,
+    "playoffs": "champion"
+  },
+  "title": "AI Was Down 3-0 in the NBA Finals | Basketball GM Season 14",
+  "summary": "Washington finally landed Rick Barry, then lost the first three games of the Finals to Seattle. Nobody comes back from that.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "team",
+      "say": "New name again. We are the *Washington Bullets*."
+    },
+    {
+      "scene": "goodbye",
+      "say": "The best free agent, *Sidney Wicks*, said no.",
+      "label": "He thinks I trade everybody",
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "I do trade everybody."
+    },
+    {
+      "scene": "trade",
+      "say": "So I traded two kids for *Rick Barry*!",
+      "label": "I wanted him for years",
+      "mood": "happy"
+    },
+    {
+      "scene": "lineup",
+      "say": "*Seventy-four percent* to win it all.",
+      "label": "Title odds, opening day",
+      "mood": "smug"
+    },
+    {
+      "scene": "run",
+      "say": "*Sixty wins!* But Seattle won sixty-one.",
+      "label": "Regular season"
+    },
+    {
+      "scene": "injury",
+      "say": "Then Barry hurt his groin. He played anyway.",
+      "label": "Rick Barry",
+      "mood": "worried"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "The Finals. Seattle wins *game one*.",
+      "label": "Game 1",
+      "mood": "worried",
+      "score": [
+        [
+          "Seattle",
+          107
+        ],
+        [
+          "Washington",
+          90
+        ]
+      ]
+    },
+    {
+      "scene": "rivals",
+      "say": "And game two. And *game three*. At our place.",
+      "label": "Seattle leads 3-0",
+      "mood": "shocked"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Fine. We win *one*.",
+      "label": "Game 4",
+      "mood": "bold",
+      "score": [
+        [
+          "Washington",
+          105
+        ],
+        [
+          "Seattle",
+          95
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "And one in Seattle. And *another one*.",
+      "label": "Game 6",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          101
+        ],
+        [
+          "Seattle",
+          95
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "*Game seven.* In their building.",
+      "label": "Game 7",
+      "mood": "shocked",
+      "score": [
+        [
+          "Washington",
+          101
+        ],
+        [
+          "Seattle",
+          94
+        ]
+      ]
+    },
+    {
+      "scene": "trophy",
+      "say": "Down three to none. *CHAMPIONS!*",
+      "label": "Four wins in a row",
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "I was never worried. I was *very* worried."
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell the veterans for draft picks again",
+      "why": "Kauffman, Boerwinkle, Portman, Hawkins and others brought back seven first-round picks.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "signing",
+      "headline": "Get turned down by Sidney Wicks",
+      "why": "He liked the team but worried we would trade him. Philadelphia got him.",
+      "importance": 7,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Finally get Rick Barry",
+      "why": "New York took Jim Brewer, Connie Norman and Eddie Miles.",
+      "importance": 10,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Bring back Bob Rule and Lou Hudson",
+      "why": "Golden State wanted three of our young players.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Wes Unseld from Philadelphia",
+      "why": "Campy Russell and Bob Quick went the other way.",
+      "importance": 6
+    },
+    {
+      "type": "standings",
+      "headline": "Become the Washington Bullets and the big favorite",
+      "why": "74 percent, with Seattle second at 9.",
+      "importance": 7,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.76,
+          0.031
+        ]
+      },
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Turn Travis Grant into Bob Portman and John Johnson",
+      "why": "Phoenix also gave us guard Doug Collins.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 60 and 22",
+      "why": "First in the East, one win behind Seattle.",
+      "importance": 6,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.213,
+          0.553,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Sweep Cleveland in the conference final",
+      "why": "Our easiest series win of the year.",
+      "importance": 6,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            98
+          ],
+          [
+            "Cleveland Cavaliers",
+            89
+          ]
+        ]
+      }
+    },
+    {
+      "type": "loss",
+      "headline": "Lose the first three games of the Finals",
+      "why": "Seattle won twice at home and once in Washington.",
+      "importance": 9,
+      "mood": "worried",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            97
+          ],
+          [
+            "Seattle Supersonics",
+            104
+          ]
+        ]
+      }
+    },
+    {
+      "type": "title",
+      "headline": "Win four in a row and the championship",
+      "why": "The last win was game seven in Seattle.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            101
+          ],
+          [
+            "Seattle Supersonics",
+            94
+          ]
+        ]
+      }
+    }
+  ]
+}
