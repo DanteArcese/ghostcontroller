@@ -1,0 +1,195 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 25,
+  "label": "1992"
+ },
+ "team": "Minnesota North Stars",
+ "result": {
+  "wins": 39,
+  "losses": 30,
+  "ties": 11,
+  "points": 89,
+  "playoffs": "round_1"
+ },
+ "title": "From Worst To First | Hockey GM Season 25",
+ "summary": "One year after finishing last in the league, the North Stars found four regulars on a brand new team, rebuilt the lineup in October and won the Norris Division. Then they met the worst team in the playoffs.",
+ "colors": [
+  "#007A33",
+  "#C69214"
+ ],
+ "script": [
+  {
+   "scene": "lose",
+   "say": "Last year we finished *dead last*.",
+   "label": "18-57-5",
+   "mood": "sad"
+  },
+  {
+   "scene": "draft",
+   "say": "So I collected *seven goalies*.",
+   "label": "Seven goalies",
+   "mood": "smug"
+  },
+  {
+   "scene": "think",
+   "say": "Not one of them got *good*.",
+   "mood": "worried"
+  },
+  {
+   "scene": "rookie",
+   "say": "Luckily, I drafted a *twenty-seven-year-old*.",
+   "label": "Ray LeBlanc",
+   "mood": "happy"
+  },
+  {
+   "scene": "team",
+   "say": "There's a *new team* in the league.",
+   "label": "San Jose Sharks"
+  },
+  {
+   "scene": "trade",
+   "say": "They gave me *four regulars* for one pick.",
+   "mood": "smug"
+  },
+  {
+   "scene": "trade",
+   "say": "In October, I traded more *kids* for more regulars.",
+   "label": "Rating 41 to 56",
+   "mood": "bold"
+  },
+  {
+   "scene": "run",
+   "say": "We went from *last* to *first*.",
+   "label": "Norris champions",
+   "mood": "happy"
+  },
+  {
+   "scene": "rivals",
+   "say": "Round one: *Vancouver*.",
+   "label": "30-35-15"
+  },
+  {
+   "scene": "think",
+   "say": "They lost more than they *won*.",
+   "mood": "smug"
+  },
+  {
+   "scene": "win",
+   "say": "Game one, *overtime*. We win!",
+   "label": "4-3",
+   "mood": "happy"
+  },
+  {
+   "scene": "lose",
+   "say": "Then they scored *seven*. Twice.",
+   "mood": "shocked"
+  },
+  {
+   "scene": "goal",
+   "say": "Game five went to *four overtimes*. We won!",
+   "label": "4-3",
+   "mood": "happy"
+  },
+  {
+   "scene": "lose",
+   "say": "Then we lost *six to one*.",
+   "label": "Vancouver wins, 4-2",
+   "mood": "sad"
+  }
+ ],
+ "events": [
+  {
+   "type": "draft_pick",
+   "headline": "Draft goalies Ray LeBlanc, Mike O'Neill and Wade Flaherty",
+   "why": "LeBlanc, 27, reached 63 and became the starter. O'Neill fell from 57 to 49 and Flaherty from 54 to 50.",
+   "importance": 7
+  },
+  {
+   "type": "trade",
+   "headline": "Get four regulars from the new San Jose Sharks",
+   "why": "Adam Oates, Dean Evason, Vladimir Ruzicka and Michael Dark came over for our 1995 first-round pick.",
+   "importance": 8,
+   "mood": "smug",
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Trade young players for five wingers and defensemen",
+   "why": "Paul MacDermid, Brett Hull, Tomas Sandstrom, Darin Sceviour and Jim Johnson arrived in October.",
+   "importance": 7,
+   "mood": "bold"
+  },
+  {
+   "type": "standings",
+   "headline": "Reach .500 at the trade deadline",
+   "why": "21-21-6 and third in the Norris Division, with a roster rated 58.",
+   "importance": 5,
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Win the Norris Division",
+   "why": "We finished 39-30-11, 48 points better than the year before.",
+   "importance": 9,
+   "mood": "happy",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Win game five in the fourth overtime",
+   "why": "It kept us alive against Vancouver.",
+   "importance": 9,
+   "score": {
+    "score": [
+     [
+      "Minnesota",
+      4
+     ],
+     [
+      "Vancouver",
+      3
+     ]
+    ]
+   },
+   "mood": "happy"
+  },
+  {
+   "type": "game",
+   "headline": "Lose game six in Vancouver",
+   "why": "The Canucks had 75 points, 14 fewer than us, and won the series 4-2.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Minnesota",
+      1
+     ],
+     [
+      "Vancouver",
+      6
+     ]
+    ]
+   },
+   "mood": "shocked"
+  },
+  {
+   "type": "standings",
+   "headline": "Winnipeg wins the Stanley Cup",
+   "why": "Goalie Troy Gamble was playoff MVP.",
+   "importance": 4
+  }
+ ]
+}
