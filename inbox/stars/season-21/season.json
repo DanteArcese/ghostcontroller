@@ -1,0 +1,192 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 21,
+  "label": "1988"
+ },
+ "team": "Minnesota North Stars",
+ "result": {
+  "wins": 24,
+  "losses": 45,
+  "ties": 11,
+  "points": 59,
+  "playoffs": "missed"
+ },
+ "title": "One Point | Hockey GM Season 21",
+ "summary": "The North Stars sold their team for draft picks, and the picks all got worse. A one-win start turned into a chase for the last playoff spot that ended by the smallest margin there is.",
+ "colors": [
+  "#009639",
+  "#FFD100"
+ ],
+ "script": [
+  {
+   "scene": "goodbye",
+   "say": "I sold my goalie for a *mountain* of draft picks.",
+   "label": "Don Edwards",
+   "mood": "smug"
+  },
+  {
+   "scene": "draft",
+   "say": "I drafted two *young goalies*.",
+   "label": "June"
+  },
+  {
+   "scene": "rookie",
+   "say": "Over the summer, they got *worse*.",
+   "mood": "shocked"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "We lost *ten* of our first fourteen games.",
+   "label": "1-10-3",
+   "mood": "worried"
+  },
+  {
+   "scene": "trade",
+   "say": "So I traded all the *kids*.",
+   "mood": "bold"
+  },
+  {
+   "scene": "team",
+   "say": "Better team. *Still* in last place.",
+   "label": "12-27-8"
+  },
+  {
+   "scene": "think",
+   "say": "I almost *gave up*.",
+   "mood": "sad"
+  },
+  {
+   "scene": "rivals",
+   "say": "But fourth place was only *six points* away.",
+   "label": "St. Louis",
+   "mood": "bold"
+  },
+  {
+   "scene": "run",
+   "say": "So we *chased* them. For two months.",
+   "label": "33 games left"
+  },
+  {
+   "scene": "win",
+   "say": "We beat Los Angeles, *seven to one*!",
+   "mood": "happy"
+  },
+  {
+   "scene": "lose",
+   "say": "Then we lost our last *four games*.",
+   "mood": "worried"
+  },
+  {
+   "scene": "rival",
+   "say": "St. Louis: *sixty* points.",
+   "label": "Last playoff spot"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "Us: *fifty-nine*.",
+   "mood": "shocked"
+  },
+  {
+   "scene": "talk",
+   "say": "*One* point.",
+   "mood": "sad"
+  }
+ ],
+ "events": [
+  {
+   "type": "trade",
+   "headline": "Sell Don Edwards to Detroit",
+   "why": "The goalie brought back Jimmy Carson and two draft picks. Other veterans became four more picks.",
+   "importance": 7,
+   "mood": "smug"
+  },
+  {
+   "type": "draft_pick",
+   "headline": "Draft goalies Vincent Riendeau and Jeff Reese",
+   "why": "Both were rated above 50 in June and fell to 48 by preseason.",
+   "importance": 7,
+   "mood": "worried"
+  },
+  {
+   "type": "standings",
+   "headline": "Start with one win in fourteen games",
+   "why": "One win, ten losses and three ties, with a roster rated 49.",
+   "importance": 9,
+   "mood": "shocked",
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Turn six prospects into seven regulars",
+   "why": "Kelly Kisio, Jiri Hrdina, Mike Ramsey, Barry Beck, Peter Ihnacak and others arrived in November.",
+   "importance": 6
+  },
+  {
+   "type": "trade",
+   "headline": "Trade for Tomas Jonsson and get Randy Holt back",
+   "why": "I sent Holt to Boston, saw we were only six points out, and bought him back.",
+   "importance": 7,
+   "mood": "bold",
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Beat Los Angeles by six goals",
+   "why": "It was our best win of the season, late in the race.",
+   "importance": 5,
+   "score": {
+    "score": [
+     [
+      "Minnesota",
+      7
+     ],
+     [
+      "Los Angeles",
+      1
+     ]
+    ]
+   },
+   "mood": "happy"
+  },
+  {
+   "type": "game",
+   "headline": "Lose the last game at home to Boston",
+   "why": "It was our fourth loss in a row.",
+   "importance": 9,
+   "score": {
+    "score": [
+     [
+      "Minnesota",
+      2
+     ],
+     [
+      "Boston",
+      4
+     ]
+    ]
+   },
+   "mood": "sad"
+  },
+  {
+   "type": "standings",
+   "headline": "Miss the playoffs by one point",
+   "why": "St. Louis had 60 points and we had 59.",
+   "importance": 10,
+   "mood": "sad",
+   "media": {
+    "file": "final-standings.png"
+   }
+  }
+ ]
+}

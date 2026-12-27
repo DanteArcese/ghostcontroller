@@ -24,6 +24,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The franchise i
 | 18 | 1985 | Minnesota North Stars | 44-27-9 | Lost in round 2 | The best-rated team in the league won its division, then lost to sixth-seeded Vancouver. St. Louis won the title behind playoff MVP Scott Howson, whom we had traded there in October. |
 | 19 | 1986 | Minnesota North Stars | 40-33-7 | Lost in round 1 | We went from the worst rating in the league to the best through trades, but finished only fourth and lost to Toronto and Goalie of the Year Mike Zanier in five games. |
 | 20 | 1987 | Minnesota North Stars | 42-28-10 | Lost in round 2 | New goalie Don Edwards led us to the Norris Division title. We beat Edmonton in five games, then lost to Chicago in six, with the last game in overtime. |
+| 21 | 1988 | Minnesota North Stars | 24-45-11 | Missed the playoffs | A summer of selling veterans for prospects backfired with a 1-10-3 start. We chased St. Louis for the last Norris Division spot and missed it by one point. |
 
 ## Good to know
 
