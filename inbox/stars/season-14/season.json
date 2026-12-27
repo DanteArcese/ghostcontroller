@@ -1,0 +1,198 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 14,
+  "label": "1981"
+ },
+ "team": "Minnesota North Stars",
+ "result": {
+  "wins": 35,
+  "losses": 29,
+  "ties": 16,
+  "points": 86,
+  "playoffs": "round_2"
+ },
+ "title": "I Traded Away the MVP | Hockey GM Season 14",
+ "summary": "Every goalie left Minnesota, and the team was rated minus 63. The rebuild worked for a while. Then one of the players traded away became the best player in hockey, on a rival team.",
+ "colors": [
+  "#009639",
+  "#FFD100"
+ ],
+ "script": [
+  {
+   "scene": "goodbye",
+   "say": "My goalie left. My best defenseman left too.",
+   "label": "Free agency"
+  },
+  {
+   "scene": "talk",
+   "say": "They said I trade *too many people*.",
+   "mood": "smug"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "So we were rated *minus sixty-three*.",
+   "mood": "shocked"
+  },
+  {
+   "scene": "goal",
+   "say": "It turns out you need a *goalie*.",
+   "label": "We had zero"
+  },
+  {
+   "scene": "save",
+   "say": "I got one from Winnipeg. *Much better*.",
+   "label": "Jiri Crha"
+  },
+  {
+   "scene": "trade",
+   "say": "Then I sent Charlie Simmer to *Toronto*.",
+   "label": "Four players for one"
+  },
+  {
+   "scene": "win",
+   "say": "By the deadline we were *fourth*.",
+   "label": "22-13-13",
+   "mood": "happy"
+  },
+  {
+   "scene": "lose",
+   "say": "After it we won thirteen and lost *sixteen*.",
+   "mood": "worried"
+  },
+  {
+   "scene": "run",
+   "say": "We still beat the Islanders in *round one*.",
+   "label": "3 games to 2"
+  },
+  {
+   "scene": "rivals",
+   "say": "Next up... *Toronto*. With Charlie Simmer.",
+   "mood": "worried"
+  },
+  {
+   "scene": "win",
+   "say": "We won game *one*!",
+   "label": "5-2"
+  },
+  {
+   "scene": "crush",
+   "say": "Then we lost four *in a row*.",
+   "label": "Out in round two"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "And Simmer? *Best player in the league*.",
+   "label": "41 goals",
+   "mood": "shocked"
+  },
+  {
+   "scene": "warning",
+   "say": "Now the owner says I'm doing a *bad* job.",
+   "label": "Overall: Bad"
+  },
+  {
+   "scene": "think",
+   "say": "I have to win *next year*.",
+   "mood": "bold"
+  }
+ ],
+ "events": [
+  {
+   "type": "warning",
+   "headline": "Lose three key players in free agency",
+   "why": "Hardy Astrom, Murray Wing and Dave Taylor would not re-sign. They did not like how many players get traded here.",
+   "importance": 7,
+   "mood": "sad"
+  },
+  {
+   "type": "trade",
+   "headline": "Find a goalie in Winnipeg",
+   "why": "The team was rated minus 63 with no goalies. Jiri Crha cost Lance Nethery and a second-round pick.",
+   "importance": 8,
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Send Charlie Simmer to Toronto",
+   "why": "Four players came back, led by defenseman Jimmy Watson and center Paul O'Neil. It also got rid of an 11 million dollar contract.",
+   "importance": 9
+  },
+  {
+   "type": "standings",
+   "headline": "Slide from fourth to ninth",
+   "why": "We were 22, 13 and 13 at the deadline, then went 13, 16 and 3.",
+   "importance": 6,
+   "mood": "worried",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Beat the Islanders in five games",
+   "why": "We won the last two games 2 to 1 and 4 to 2.",
+   "importance": 7,
+   "score": {
+    "score": [
+     [
+      "Minnesota",
+      4
+     ],
+     [
+      "NY Islanders",
+      2
+     ]
+    ]
+   },
+   "mood": "happy"
+  },
+  {
+   "type": "game",
+   "headline": "Lose to Toronto in the second round",
+   "why": "We won the first game 5 to 2, then lost four straight. Three of them were by one goal.",
+   "importance": 9,
+   "score": {
+    "score": [
+     [
+      "Minnesota",
+      2
+     ],
+     [
+      "Toronto",
+      3
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "playoffs.png"
+   }
+  },
+  {
+   "type": "award",
+   "headline": "Watch Charlie Simmer win the MVP award",
+   "why": "He had 41 goals and 37 assists. Most of them came for Toronto, which finished first.",
+   "importance": 10,
+   "mood": "shocked"
+  },
+  {
+   "type": "warning",
+   "headline": "Get a bad overall grade from the owner",
+   "why": "It is the first bad overall grade since coming back to Minnesota.",
+   "importance": 8,
+   "mood": "worried",
+   "media": {
+    "file": "owner.png"
+   }
+  }
+ ]
+}
