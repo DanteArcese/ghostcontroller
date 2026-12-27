@@ -1,0 +1,202 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 26,
+    "label": "1987"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 109,
+    "losses": 53,
+    "playoffs": "champion"
+  },
+  "title": "AI Wins Its Tenth World Series and Loses $110 Million | ZenGM Baseball Season 26",
+  "summary": "Oscar Gamble retired and went straight to the Hall of Fame. The Mets replaced him with four stars, won 109 games and finally beat the Angels. Then the luxury tax bill arrived.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "goodbye",
+      "say": "*Oscar Gamble* retired.",
+      "label": "576 home runs",
+      "mood": "sad"
+    },
+    {
+      "scene": "trophy",
+      "say": "He is already in the *Hall of Fame*.",
+      "label": "Four World Series MVP awards"
+    },
+    {
+      "scene": "signing",
+      "say": "So I got *Dave Winfield* and *Tim Raines*.",
+      "label": "Two trades in March",
+      "mood": "happy"
+    },
+    {
+      "scene": "rookie",
+      "say": "And a kid named *Edgar Martinez*.",
+      "label": "Age 24"
+    },
+    {
+      "scene": "trade",
+      "say": "In July I went *shopping*.",
+      "label": "Alan Trammell and Lee Smith",
+      "mood": "smug"
+    },
+    {
+      "scene": "team",
+      "say": "Funny. I *drafted* both of them once.",
+      "label": "1976 and 1979"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won *a hundred and nine* games.",
+      "label": "109-53",
+      "score": [
+        [
+          "New York Mets",
+          109
+        ],
+        [
+          "Philadelphia",
+          94
+        ]
+      ],
+      "note": "Wins",
+      "mood": "happy"
+    },
+    {
+      "scene": "crush",
+      "say": "We *swept* Atlanta.",
+      "label": "Mets 4, Braves 0",
+      "rival": [
+        "#13274F",
+        "#CE1141"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "And then, the *Angels*.",
+      "label": "They lead, three to two",
+      "rival": [
+        "#003263",
+        "#BA0021"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "homer",
+      "say": "*Steve Kemp* hit five twenty-nine!",
+      "label": "Mets 4, Angels 1",
+      "rival": [
+        "#003263",
+        "#BA0021"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "Championship number *ten*!",
+      "label": "1987",
+      "mood": "happy"
+    },
+    {
+      "scene": "money",
+      "say": "Then I got the *luxury tax* bill.",
+      "label": "Profit: -$110.6M",
+      "mood": "worried"
+    },
+    {
+      "scene": "warning",
+      "say": "The owner called it *horrible*.",
+      "label": "We won the World Series",
+      "mood": "sad"
+    },
+    {
+      "scene": "talk",
+      "say": "Some people only care about *a hundred million dollars*.",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "release",
+      "headline": "Oscar Gamble retires at 37",
+      "why": "He hit 576 home runs with a .330 average and was elected to the Hall of Fame at once. We traded for him in 1971.",
+      "importance": 9,
+      "mood": "sad"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Bill Gullickson",
+      "why": "He is 27, rated 77 and was the National League Pitcher of the Year in 1984.",
+      "importance": 5
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Lou Whitaker to Toronto",
+      "why": "The Blue Jays sent outfielder Tim Raines and three pitchers. One of them, Joe Hesketh, led us with 18 wins.",
+      "importance": 7
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 101",
+      "why": "The Angels were second at 65. The game gave us a 59% chance of the title.",
+      "importance": 5,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.604,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade draft picks for Alan Trammell and Lee Smith",
+      "why": "We led Philadelphia by six and a half games. We had drafted both players in the 1970s and let them go.",
+      "importance": 7,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 109 and 53",
+      "why": "We allowed 558 runs, the fewest in baseball, and scored the most.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat the Angels for a tenth title",
+      "why": "Steve Kemp hit .529 and was the series MVP. We have now won three of six World Series against California.",
+      "importance": 10,
+      "mood": "happy",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "warning",
+      "headline": "The owner calls the year horrible",
+      "why": "We lost $110.6 million because the July trades made our payroll and our luxury tax jump. The owner's overall view fell to good.",
+      "importance": 8,
+      "mood": "worried"
+    }
+  ]
+}
