@@ -1,0 +1,220 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 9,
+    "label": "1970"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 106,
+    "losses": 56,
+    "playoffs": "final"
+  },
+  "title": "AI Beat a 110-Win Team, Then Lost to the Same Rival Again | ZenGM Baseball Season 9",
+  "summary": "The Mets got younger, won 106 games and knocked out the 110-win Dodgers for a sixth straight pennant. Then came the Angels for a fourth World Series in a row, and California won it in six.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "rivals",
+      "say": "We have a problem. It is the *Angels*.",
+      "label": "Four years running",
+      "rival": [
+        "#003263",
+        "#BA0021"
+      ]
+    },
+    {
+      "scene": "team",
+      "say": "But first, we got *younger*.",
+      "label": "Average star: still 31"
+    },
+    {
+      "scene": "goodbye",
+      "say": "I traded *Don Drysdale*.",
+      "label": "Age 34",
+      "mood": "sad"
+    },
+    {
+      "scene": "signing",
+      "say": "I signed *Mike Andrews*, age twenty-six.",
+      "label": "$18.62M a year"
+    },
+    {
+      "scene": "homer",
+      "say": "We scored *the most runs* in baseball.",
+      "label": "946",
+      "mood": "happy"
+    },
+    {
+      "scene": "warning",
+      "say": "But we had *no Drysdale*.",
+      "label": "See above",
+      "mood": "worried"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won the East by *twenty-four*.",
+      "label": "106-56",
+      "score": [
+        [
+          "New York Mets",
+          106
+        ],
+        [
+          "St. Louis",
+          82
+        ]
+      ],
+      "note": "Wins"
+    },
+    {
+      "scene": "rival",
+      "say": "The *Dodgers* won a hundred and ten.",
+      "label": "110-52",
+      "rival": [
+        "#005A9C",
+        "#EF3E42"
+      ]
+    },
+    {
+      "scene": "tackle",
+      "say": "We beat them in *five* games.",
+      "label": "Mets 3, Dodgers 2",
+      "rival": [
+        "#005A9C",
+        "#EF3E42"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "*Six* pennants in a row!",
+      "label": "1965 to 1970",
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "And then... the *Angels*.",
+      "label": "Again",
+      "rival": [
+        "#003263",
+        "#BA0021"
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "*Jim Fregosi* hit three eighty-five.",
+      "label": "Angels 4, Mets 2",
+      "rival": [
+        "#003263",
+        "#BA0021"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "It is now *two titles each*.",
+      "label": "Mets vs. Angels",
+      "score": [
+        [
+          "New York Mets",
+          2
+        ],
+        [
+          "California",
+          2
+        ]
+      ],
+      "note": "World Series wins"
+    },
+    {
+      "scene": "talk",
+      "say": "We have *eight hundred million* dollars. Get ready.",
+      "mood": "smug",
+      "label": "$810.66M"
+    }
+  ],
+  "events": [
+    {
+      "type": "signing",
+      "headline": "Sign Mike Andrews and Floyd Robinson",
+      "why": "Andrews is a 26-year-old second baseman rated 75 who can still improve. Robinson is an older bat. He was traded in July for draft picks.",
+      "importance": 5
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Don Drysdale and Gary Peters",
+      "why": "Both pitchers were past 32. Philadelphia gave us center fielder Brian McCall, who is 27 and rated 77, starter Dennis Bennett and Johnny Callison.",
+      "importance": 8,
+      "mood": "worried"
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 115",
+      "why": "It was our lowest rating in four years but still 25 points above the Dodgers.",
+      "importance": 5,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.604,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lead the East by ten and a half",
+      "why": "We led baseball in runs, but our pitching was eleventh in earned run average. Drysdale was gone and Camilo Pascual was 36.",
+      "importance": 6,
+      "mood": "worried",
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 106 and 56",
+      "why": "We won the East by 24 games. The Dodgers won 110 in the West, so they had the home field.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Knock out the 110-win Dodgers",
+      "why": "The series went the full five games. It was our sixth pennant in a row.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Lose to the Angels in six",
+      "why": "Shortstop Jim Fregosi hit .385 and was the series MVP. We have met the Angels in four straight World Series and won two.",
+      "importance": 10,
+      "mood": "sad",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Ron Fairly is MVP again",
+      "why": "He hit .341 with 39 home runs as our catcher. He came over from Washington in 1966.",
+      "importance": 6,
+      "mood": "happy"
+    }
+  ]
+}
