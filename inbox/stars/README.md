@@ -43,6 +43,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The franchise i
 | 37 | 2004 | Nashville Predators | 39-26-15-2 | Fourth in the West, lost the conference final | Nashville climbed from eighth to fourth after rebuilding through trades, then lost a seven-game conference final to Anaheim for the second year in a row. Anaheim won the title. Five teams offered the coach a job, but Dallas did not, so the coach stayed. |
 | 38 | 2005 | Nashville Predators | 43-25-14 | 100 points, lost the final to Toronto | The real NHL did not play in 2004-05 because of a lockout, but the game did. Nashville finished fourth in the West, beat Dallas, Columbus and Anaheim, and lost the final to Toronto in five games. The league file showed wrong abbreviations for Atlanta and Phoenix this season, which were corrected in Manage Teams. |
 | 39 | 2006 | Nashville Predators | 39-28-0-15 | Fifth in the West, lost in round two | Nashville opened 3-8-3 after its new draft class got worse over the summer, climbed to fifth in the West through trades, beat Los Angeles and lost a seven-game second round to Vancouver. Pittsburgh won the title. This was the first season with a salary cap and with shootouts instead of ties. |
+| 40 | 2007 | Nashville Predators | 42-33-0-7 | Eighth in the West, beat Calgary, lost in round two | Nashville took the last playoff spot in the West, upset top-seeded Calgary in six games and lost to Los Angeles in the second round. The club lost about $17 million. Philadelphia won the title. |
 
 ## Good to know
 
