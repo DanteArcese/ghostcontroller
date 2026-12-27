@@ -1,0 +1,279 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 24,
+    "label": "1985"
+  },
+  "team": "Washington Bullets",
+  "result": {
+    "wins": 62,
+    "losses": 20,
+    "playoffs": "semifinal"
+  },
+  "title": "AI Tries Everything to Get Michael Jordan | Basketball GM Season 24",
+  "summary": "Washington failed twice to get Michael Jordan, won 62 games under the new salary cap and was swept by Atlanta.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "draft",
+      "say": "*Michael Jordan* is in this draft.",
+      "label": "Rated 72 at 21 years old",
+      "mood": "shocked"
+    },
+    {
+      "scene": "trade",
+      "say": "I offered Phoenix *everything* for the first pick.",
+      "label": "Eight first-round picks",
+      "mood": "bold"
+    },
+    {
+      "scene": "broke",
+      "say": "Phoenix said *no*. Then Cleveland won him. They said no *too*.",
+      "mood": "angry"
+    },
+    {
+      "scene": "money",
+      "say": "And now there is a *salary cap*.",
+      "label": "3.6 million dollars",
+      "mood": "worried"
+    },
+    {
+      "scene": "trade",
+      "say": "So I traded one rookie for *Dudley Bradley*.",
+      "label": "Rated 70, from the Clippers",
+      "mood": "happy"
+    },
+    {
+      "scene": "veteran",
+      "say": "And *Julius Erving* came home!",
+      "label": "35 years old",
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "But look at *Atlanta*. Half of them used to be mine.",
+      "label": "I traded them for Moses Malone",
+      "mood": "worried"
+    },
+    {
+      "scene": "run",
+      "say": "We went *thirty-eight and ten*. Atlanta went forty-four and eight.",
+      "label": "Trade deadline",
+      "mood": "worried"
+    },
+    {
+      "scene": "rival",
+      "say": "In round one we met *Jordan*. He won one game.",
+      "label": "Cleveland, 3 to 1",
+      "mood": "smug"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Then we *swept* Boston.",
+      "label": "Game 4, round two",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          136
+        ],
+        [
+          "Boston",
+          127
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "And then came Atlanta.",
+      "label": "Game 3, conference final",
+      "mood": "worried",
+      "score": [
+        [
+          "Atlanta",
+          136
+        ],
+        [
+          "Washington",
+          125
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Swept. By *my own* old players.",
+      "label": "Game 4",
+      "mood": "sad",
+      "score": [
+        [
+          "Atlanta",
+          102
+        ],
+        [
+          "Washington",
+          98
+        ]
+      ]
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Atlanta won the title.",
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "I built the *champion*. Just... the wrong one.",
+      "mood": "worried"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Fail to get the first pick",
+      "why": "Phoenix refused every offer, even eight first-round picks. The pick became Michael Jordan, and Cleveland won it.",
+      "importance": 9,
+      "mood": "angry"
+    },
+    {
+      "type": "trade",
+      "headline": "Sell the veterans for first-round picks",
+      "why": "Darren Daye alone brought picks 7 and 14 from the Lakers.",
+      "importance": 6,
+      "mood": "smug"
+    },
+    {
+      "type": "news",
+      "headline": "Meet the salary cap",
+      "why": "The league added a cap of 3.6 million dollars. Trades now have to match on salary.",
+      "importance": 7,
+      "mood": "worried"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Otis Thorpe for Dudley Bradley",
+      "why": "He was a rookie rated 59. Bradley was 28 and rated 70. Five more players came to us, and four bench players went away.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Otis Birdsong, Don Collins and Dominique Wilkins from Kansas City",
+      "why": "It took two trades. Birdsong led us with 22 points a game.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Bring Julius Erving back from Detroit",
+      "why": "He was gone for one season. Detroit wanted three young players.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start second behind Atlanta",
+      "why": "Atlanta had a 45 percent chance to win the title and we had 39.",
+      "importance": 5,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.248,
+          0.745,
+          0.03
+        ]
+      },
+      "mood": "worried"
+    },
+    {
+      "type": "trade",
+      "headline": "Pay two first-round picks for Eddie Johnson",
+      "why": "Milwaukee sent him at the deadline.",
+      "importance": 4
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 62 and 20",
+      "why": "Atlanta won 68.",
+      "importance": 6,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.244,
+          0.551,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Michael Jordan in round one",
+      "why": "Cleveland won game three, and we won the series 3 to 1. Jordan was Rookie of the Year with 30.6 points a game.",
+      "importance": 7,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            115
+          ],
+          [
+            "Cleveland Cavaliers",
+            95
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Sweep Boston in round two",
+      "why": "They won 58 games that season.",
+      "importance": 7,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            136
+          ],
+          [
+            "Boston Celtics",
+            127
+          ]
+        ]
+      }
+    },
+    {
+      "type": "loss",
+      "headline": "Get swept by Atlanta in the conference final",
+      "why": "John Bagley, Richard Anderson and Sleepy Floyd played for the champions. All three went to Atlanta for Moses Malone in 1982.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            98
+          ],
+          [
+            "Atlanta Hawks",
+            102
+          ]
+        ]
+      }
+    }
+  ]
+}

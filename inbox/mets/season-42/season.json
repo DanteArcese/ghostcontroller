@@ -1,0 +1,210 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 42,
+    "label": "2003"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 93,
+    "losses": 69,
+    "playoffs": "semifinal"
+  },
+  "title": "AI Makes $138 Million and Still Loses to the Cubs | ZenGM Baseball Season 42",
+  "summary": "The Mets won 93 games and the wild card, beat top seed Montreal, and lost the 2003 league championship series to the Chicago Cubs in six games.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "signing",
+      "say": "I signed *Gary Sheffield*. Again.",
+      "label": "Third time a Met",
+      "mood": "happy"
+    },
+    {
+      "scene": "goodbye",
+      "say": "I traded him in *July*. Again.",
+      "label": "To Detroit",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "I also got *Ryan Klesko*.",
+      "label": "Two first-round picks",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "At the deadline we were *third*.",
+      "label": "July 2003",
+      "score": [
+        [
+          "Atlanta",
+          56
+        ],
+        [
+          "New York Mets",
+          53
+        ]
+      ],
+      "note": "Wins"
+    },
+    {
+      "scene": "run",
+      "say": "Then we got *hot*.",
+      "label": "40-26 to finish",
+      "mood": "happy"
+    },
+    {
+      "scene": "flag",
+      "say": "*Wild card!*",
+      "label": "93-69"
+    },
+    {
+      "scene": "win",
+      "say": "We beat *Montreal* first.",
+      "label": "Division Series, 3-1",
+      "rival": [
+        "#003087",
+        "#E4002B"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "Then the *Cubs* came to town.",
+      "label": "League championship",
+      "rival": [
+        "#0E3386",
+        "#CC3433"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "lose",
+      "say": "In Game 6 we scored *zero*.",
+      "label": "Cubs 4, Mets 0",
+      "mood": "sad"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "They won it *all*. For the second time in three years.",
+      "label": "World Series 2003",
+      "rival": [
+        "#0E3386",
+        "#CC3433"
+      ]
+    },
+    {
+      "scene": "money",
+      "say": "But we made *one hundred thirty-eight million*.",
+      "label": "Profit, 2003"
+    },
+    {
+      "scene": "celebrate",
+      "say": "The owner said excellent. *Twice*.",
+      "mood": "happy"
+    },
+    {
+      "scene": "talk",
+      "say": "So now I get to *spend* it.",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "plan",
+      "headline": "Spend the profit on coaching",
+      "why": "We made $117 million in 2002, and our coaching budget was the lowest possible. Better coaching helps players improve and age more slowly.",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for Ryan Klesko",
+      "why": "He is a first baseman rated 74 and signed through 2005. He cost pitcher Stan Spencer and two first-round picks.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Shawn Green for Brad Wilkerson",
+      "why": "Wilkerson is 26, plays center field, and costs $12 million less than Green.",
+      "importance": 5
+    },
+    {
+      "type": "signing",
+      "headline": "Gary Sheffield comes back",
+      "why": "He is 34 and can still hit. In July we sent him to Detroit for a starting pitcher, Glendon Rusch.",
+      "importance": 5
+    },
+    {
+      "type": "plan",
+      "headline": "Open as the top-rated team",
+      "why": "We were rated 65 and Houston 64. The game gave us a 14% chance of the title.",
+      "importance": 4,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.617,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Third at the trade deadline",
+      "why": "We were 53-43. We were third best at preventing runs and only sixteenth at scoring them.",
+      "importance": 4,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win the wild card",
+      "why": "We went 40-26 after the deadline and finished one game behind Montreal.",
+      "importance": 7,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Montreal in four",
+      "why": "The Expos had the best record in the National League, 94-68.",
+      "importance": 7,
+      "mood": "happy",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "The Cubs shut us out in Game 6",
+      "why": "We had four hits and lost 4-0. Chicago won the series 4-2 and then beat Anaheim in the World Series.",
+      "importance": 9,
+      "mood": "sad",
+      "media": {
+        "file": "elimination-game.png"
+      }
+    },
+    {
+      "type": "plan",
+      "headline": "The owner says excellent, twice",
+      "why": "We made $138 million. The year is excellent and so is everything overall, so next year I can spend more.",
+      "importance": 6,
+      "mood": "happy"
+    }
+  ]
+}

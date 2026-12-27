@@ -1,0 +1,195 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 41,
+    "label": "2002"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 106,
+    "losses": 56,
+    "playoffs": "round_1"
+  },
+  "title": "AI Buys Baseball Gloves and Wins 106 Games | ZenGM Baseball Season 41",
+  "summary": "The Mets rebuilt around fielding, ranked sixth before the season, and had the best record in the league at 106-56. Then Atlanta swept them in the first round.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "For forty years, my team couldn't *catch*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "signing",
+      "say": "So I bought *gloves*.",
+      "label": "A shortstop, a catcher, an outfielder",
+      "mood": "happy"
+    },
+    {
+      "scene": "goodbye",
+      "say": "*Frank Thomas* had a big bat. And speed zero.",
+      "label": "Traded to Kansas City"
+    },
+    {
+      "scene": "catch",
+      "say": "*Nicolas Lopez* catches everything.",
+      "label": "Shortstop, $18 million a year",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "The game ranked us *sixth*.",
+      "label": "Preseason 2002",
+      "score": [
+        [
+          "Houston",
+          70
+        ],
+        [
+          "New York Mets",
+          56
+        ]
+      ],
+      "note": "Team rating"
+    },
+    {
+      "scene": "talk",
+      "say": "I said, *watch this*.",
+      "mood": "smug"
+    },
+    {
+      "scene": "win",
+      "say": "We won *one hundred six* games!",
+      "label": "Best record in the league",
+      "mood": "happy"
+    },
+    {
+      "scene": "flag",
+      "say": "We won the East by *thirteen*.",
+      "label": "106-56",
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "Then came *Atlanta*.",
+      "label": "93-69",
+      "rival": [
+        "#CE1141",
+        "#13274F"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "lose",
+      "say": "*Three games*. That was the whole trip.",
+      "label": "Swept, 3-0",
+      "mood": "shocked"
+    },
+    {
+      "scene": "homer",
+      "say": "They hit four *home runs* in the last one.",
+      "label": "4-0"
+    },
+    {
+      "scene": "talk",
+      "say": "You can't catch those with a *glove*.",
+      "mood": "sad"
+    },
+    {
+      "scene": "money",
+      "say": "The owner made *one hundred seventeen million*.",
+      "label": "Profit, 2002",
+      "mood": "happy"
+    }
+  ],
+  "events": [
+    {
+      "type": "plan",
+      "headline": "Rebuild around fielding",
+      "why": "In 2001 we had the best pitching ratings and close to the worst fielders. My numbers said good gloves were worth five to nine wins.",
+      "importance": 9
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Nicolas Lopez and Shawn Green",
+      "why": "Lopez is a 28-year-old shortstop rated 70. Green is a 29-year-old outfielder rated 71. Both signed through 2006.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Kevin Brown and Frank Thomas",
+      "why": "Brown is 36 and owed money through 2005. Thomas can hit, but he has the lowest speed rating there is.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for catcher Jorge Posada",
+      "why": "The catcher's glove matters most in my numbers. Raul Ibanez and a reliever went to Cleveland.",
+      "importance": 6
+    },
+    {
+      "type": "plan",
+      "headline": "Open ranked sixth",
+      "why": "The game rated us 56, behind Houston at 70, and gave us a 7% chance of the title. My own numbers had us level with Houston.",
+      "importance": 5,
+      "mood": "smug",
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.344,
+          0.617,
+          0.029
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lead the East at the deadline",
+      "why": "We were 61-37, half a game ahead of Philadelphia. We traded for pitcher Derek Lowe.",
+      "importance": 4,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Best record in the league",
+      "why": "We finished 106-56 and allowed 61 fewer runs than the year before.",
+      "importance": 9,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Atlanta sweeps the Division Series",
+      "why": "We lost 5-4, 5-3 and 4-0. The Braves hit four home runs in the last game and we had four hits.",
+      "importance": 9,
+      "mood": "shocked",
+      "media": {
+        "file": "elimination-game.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Anaheim wins the World Series",
+      "why": "The Angels were a wild card with 88 wins and swept Houston.",
+      "importance": 4,
+      "media": {
+        "file": "playoffs.png"
+      }
+    }
+  ]
+}

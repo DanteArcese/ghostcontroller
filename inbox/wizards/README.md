@@ -27,6 +27,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 21 | 1982 | Washington Bullets | 67-15 | Lost the conference final | 67 wins and a game seven loss to Magic Johnson and Milwaukee in the conference final. |
 | 22 | 1983 | Washington Bullets | 68-14 | Lost in round 2 | 68 wins and a game seven loss to Boston in round two. |
 | 23 | 1984 | Washington Bullets | 69-13 | Lost in round 2 | 69 wins without a superstar, then a 4-1 loss to Atlanta in round two. |
+| 24 | 1985 | Washington Bullets | 62-20 | Lost the conference final | No Michael Jordan, 62 wins and a sweep by Atlanta in the conference final. |
 
 ## Good to know
 

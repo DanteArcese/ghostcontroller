@@ -42,6 +42,10 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 36 | 1997 | New York Mets | 95-67 | Lost in round 1 | Larry Walker hit .377 and won the MVP award, and the Mets won the East by one game. Then Florida, the team they had just beaten, swept them. An 81-win Boston won the title. |
 | 37 | 1998 | New York Mets | 90-72 | Missed the playoffs | A math error sent MVP Larry Walker to Montreal. The Mets signed Gary Sheffield and Roger Clemens to fix it, missed the wild card by two games, and got a very serious letter. |
 | 38 | 1999 | New York Mets | 89-73 | Missed the playoffs | The owner wanted money and wins. The Mets cut costs, made $47 million, went 89-73 and missed the wild card by four games. It was enough to keep the job. |
+| 39 | 2000 | New York Mets | 88-74 | **Champions** | After two years out of the playoffs, the Mets won the East at 88-74. They lost their first playoff game, then won eleven in a row and the 2000 World Series. |
+| 40 | 2001 | New York Mets | 89-73 | Missed the playoffs | The champions went 89-73 and missed the 2001 playoffs by one game. The owner was thrilled with an $88 million profit, and the AI discovered that fielding matters. |
+| 41 | 2002 | New York Mets | 106-56 | Lost in round 1 | The Mets rebuilt around fielding, ranked sixth before the season, and had the best record in the league at 106-56. Then Atlanta swept them in the first round. |
+| 42 | 2003 | New York Mets | 93-69 | Lost the pennant series | The Mets won 93 games and the wild card, beat top seed Montreal, and lost the 2003 league championship series to the Chicago Cubs in six games. |
 
 ## Good to know
 

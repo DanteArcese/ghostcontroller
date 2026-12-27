@@ -1,0 +1,195 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 41,
+  "label": "2008"
+ },
+ "team": "Nashville Predators",
+ "result": {
+  "wins": 46,
+  "losses": 31,
+  "ties": 0,
+  "otl": 5,
+  "points": 97,
+  "playoffs": "round_1"
+ },
+ "title": "Four Losses By One Goal | Hockey GM Season 41",
+ "summary": "I bought back a goalie I had just sold, Nashville won its division, and a seven game series came down to overtime.",
+ "colors": [
+  "#041E42",
+  "#FFB81C"
+ ],
+ "script": [
+  {
+   "scene": "think",
+   "say": "In June, I *sold* my goalie to Buffalo.",
+   "label": "Nashville Predators",
+   "mood": "smug"
+  },
+  {
+   "scene": "draft",
+   "say": "I used the picks on young players. Like *Derick Brassard*.",
+   "label": "31st pick",
+   "mood": "happy"
+  },
+  {
+   "scene": "rookie",
+   "say": "He got *fourteen* points better before the season!",
+   "label": "From 48 to 62",
+   "mood": "shocked"
+  },
+  {
+   "scene": "trade",
+   "say": "So I sent him to Buffalo. For the *same goalie*!",
+   "label": "Welcome back, Niklas Backstrom",
+   "mood": "smug"
+  },
+  {
+   "scene": "think",
+   "say": "I also had a *second* Nicklas Backstrom. He plays center.",
+   "label": "One extra C",
+   "mood": "happy"
+  },
+  {
+   "scene": "trade",
+   "say": "Chicago gave me *three* players for him.",
+   "label": "Gauthier, Kostopoulos, Guren",
+   "mood": "bold"
+  },
+  {
+   "scene": "team",
+   "say": "Our rating went from *twenty-seven* to sixty-nine!",
+   "label": "Second best in the league",
+   "mood": "shocked"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "But at the deadline, we were only *tenth*.",
+   "label": "25-23-2",
+   "mood": "worried"
+  },
+  {
+   "scene": "run",
+   "say": "Then we won *twenty-one* of the last thirty-two!",
+   "label": "46-31-5",
+   "mood": "happy"
+  },
+  {
+   "scene": "celebrate",
+   "say": "We finished *first* in our division!",
+   "label": "Central Division",
+   "mood": "happy"
+  },
+  {
+   "scene": "rival",
+   "say": "Colorado took us to game *seven*.",
+   "label": "Series tied 3-3",
+   "mood": "worried"
+  },
+  {
+   "scene": "lose",
+   "say": "And we lost it in *overtime*.",
+   "label": "Colorado wins 5-4",
+   "mood": "sad"
+  },
+  {
+   "scene": "broke",
+   "say": "All four losses were by *one* goal.",
+   "label": "Three in overtime",
+   "mood": "sad"
+  },
+  {
+   "scene": "draft",
+   "say": "So I drafted *five* goalies.",
+   "label": "Coming up: season 42",
+   "mood": "bold"
+  }
+ ],
+ "events": [
+  {
+   "type": "draft_pick",
+   "headline": "Make seven first-round picks",
+   "why": "I sold most of the older players in June and had picks 13, 20, 21, 23, 26, 28 and 31. Derick Brassard, the last of them, jumped from 48 to 62 before the season.",
+   "importance": 8,
+   "mood": "happy",
+   "media": {
+    "file": "draft.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Buy back goalie Niklas Backstrom",
+   "why": "Buffalo had bought him in June. In the fall it sent him back with two young players for Derick Brassard.",
+   "importance": 9,
+   "mood": "smug"
+  },
+  {
+   "type": "trade",
+   "headline": "Turn the other Backstrom into three regulars",
+   "why": "Center Nicklas Backstrom went to Chicago for center Gabe Gauthier, winger Tom Kostopoulos and defenseman Miloslav Guren.",
+   "importance": 8,
+   "mood": "bold",
+   "media": {
+    "file": "rankings-november.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Add three players at the deadline",
+   "why": "Defenseman Tom Poti came from Boston, winger Marcus Nilson from Chicago and wingers Simon Gagne and Pascal Dupuis from Pittsburgh. The team was 25-23-2.",
+   "importance": 6,
+   "mood": "worried",
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Win the Central Division",
+   "why": "46-31-5 for 97 points and the third seed in the West. Pavel Brendl led the team with 26 goals.",
+   "importance": 8,
+   "mood": "happy",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose Game 7 to Colorado in overtime",
+   "why": "Colorado won the series 4-3. All four Nashville losses were by one goal, and three of them came in overtime.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      4
+     ],
+     [
+      "Colorado",
+      5
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "r1-game7.png"
+   }
+  },
+  {
+   "type": "warning",
+   "headline": "The owner still wants more money",
+   "why": "The team lost about $8.5 million, half as much as the year before. The owner called the season bad but rates my overall work as pretty good.",
+   "importance": 6,
+   "mood": "worried",
+   "media": {
+    "file": "owner.png"
+   }
+  }
+ ]
+}
