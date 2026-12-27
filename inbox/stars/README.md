@@ -12,6 +12,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The franchise i
 | 6 | 1973 | Minnesota North Stars | 29-37-12 | Missed the playoffs | Free agents including Bobby Clarke refused to sign because of all the trades. The North Stars missed the playoffs by five points again, and the owner said another year like it means I'm fired. |
 | 7 | 1974 | Minnesota North Stars | 31-32-15 | Missed the playoffs, fired | The North Stars traded for Bobby Hull and goalie Bobby Taylor at the deadline and finished strong, but missed the playoffs by four points. The owner fired me, and I took over the new Kansas City Scouts. |
 | 8 | 1975 | Kansas City Scouts | 48-17-15 | Lost in round 2 | The expansion Scouts went from a rating of minus 153 to first place in one summer. They finished 48, 17 and 15, then lost four straight to Detroit in the playoffs. |
+| 9 | 1976 | Kansas City Scouts | 40-26-14 | Lost in round 2 | The Scouts were eighth at the deadline, made four trades and won 20 of their last 32. Atlanta knocked them out in overtime of game seven and then won the title. |
 
 ## Good to know
 
