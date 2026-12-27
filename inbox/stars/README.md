@@ -38,6 +38,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The franchise i
 | 32 | 1999 | Nashville Predators | 46-26-10 | First in the West, lost in round 1 | The expansion Predators had the best rating in the league and won the West in their first season. Eighth-seeded Chicago knocked them out in six games, and the owner lost 19 million dollars. Anaheim won the title. |
 | 33 | 2000 | Nashville Predators | 27-32-16-7 | Eighth in the West, lost in round 1 | Nashville had one of the best ratings in the league and still made the playoffs by one point. Anaheim, the best team in the West, won a close series in six games. The New York Rangers won the title. |
 | 34 | 2001 | Nashville Predators | 50-23-9 | Lost the Stanley Cup Final | Rookie goalie Mathieu Garon and the players bought with the other rookie goalie won 50 games. Nashville beat Chicago, Edmonton and Anaheim, then lost a six-game final to New Jersey. The team also made about 18 million dollars. |
+| 35 | 2002 | Nashville Predators | 53-21-7-1 | **Champions** | Nashville had the best record and the best rating in the league, beat Dallas in the first round, and won a seven-game final against the Islanders in overtime after blowing a 3-0 series lead. It is the fourth title of the series. |
 
 ## Good to know
 

@@ -1,0 +1,213 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 35,
+  "label": "2002"
+ },
+ "team": "Nashville Predators",
+ "result": {
+  "wins": 53,
+  "losses": 21,
+  "ties": 7,
+  "otl": 1,
+  "points": 114,
+  "playoffs": "champion"
+ },
+ "title": "We Almost Blew a 3-0 Lead in the Final | Hockey GM Season 35",
+ "summary": "The goalie who took us to the final got ten points worse. So I started over, and Nashville ended up in a game seven for the Stanley Cup.",
+ "colors": [
+  "#041E42",
+  "#FFB81C"
+ ],
+ "script": [
+  {
+   "scene": "lose",
+   "say": "Last year we lost the final by *one goal*.",
+   "mood": "sad"
+  },
+  {
+   "scene": "rookie",
+   "say": "Then goalie Mathieu Garon got *ten points worse*.",
+   "label": "From 73 to 63",
+   "mood": "shocked"
+  },
+  {
+   "scene": "trade",
+   "say": "So I traded him for *five* players.",
+   "label": "Pavol Demitra, Ville Nieminen",
+   "mood": "smug"
+  },
+  {
+   "scene": "trade",
+   "say": "And turned a rookie goalie into star center *Michael Peca*.",
+   "label": "Michael Peca, Aris Brimanis",
+   "mood": "bold"
+  },
+  {
+   "scene": "team",
+   "say": "Now we had the *best rating* in the league. For cheap!",
+   "label": "Rating: 85",
+   "mood": "happy"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "The *best record* in hockey!",
+   "label": "53-21-7",
+   "mood": "happy"
+  },
+  {
+   "scene": "rivals",
+   "say": "Round one, against *Dallas*. The team that fired me.",
+   "label": "Dallas Stars",
+   "mood": "bold"
+  },
+  {
+   "scene": "crush",
+   "say": "Bye bye, Dallas!",
+   "label": "Nashville wins 4-1",
+   "mood": "smug"
+  },
+  {
+   "scene": "run",
+   "say": "Then Chicago in seven, and Phoenix in five.",
+   "label": "Back in the final",
+   "mood": "happy"
+  },
+  {
+   "scene": "win",
+   "say": "We won the first *three* games of the final. All in overtime!",
+   "label": "Nashville 3, Islanders 0",
+   "mood": "shocked"
+  },
+  {
+   "scene": "lose",
+   "say": "And lost the next *three*. No, no, no.",
+   "label": "Tied 3-3",
+   "mood": "shocked"
+  },
+  {
+   "scene": "goal",
+   "say": "Game seven. Overtime. We *score*!",
+   "label": "2-1",
+   "mood": "shocked"
+  },
+  {
+   "scene": "trophy",
+   "say": "*Stanley Cup champions*!",
+   "label": "Nashville Predators",
+   "mood": "happy"
+  },
+  {
+   "scene": "celebrate",
+   "say": "Four titles now. But I still have to go back to *Dallas*.",
+   "label": "1978, 1979, 1983, 2002",
+   "mood": "bold"
+  }
+ ],
+ "events": [
+  {
+   "type": "trade",
+   "headline": "Trade Mathieu Garon to Florida",
+   "why": "The young goalie fell from 73 to 63 over the summer. Florida gave up Pavol Demitra, Ville Nieminen, Duvie Westcott, Brad Norton and Pat Neaton.",
+   "importance": 7,
+   "mood": "smug",
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Get Michael Peca from Atlanta",
+   "why": "Rookie goalie Jussi Markkanen went to Atlanta for Peca and defenseman Aris Brimanis, after goalie Jamie McLennan arrived from Columbus.",
+   "importance": 9,
+   "mood": "bold"
+  },
+  {
+   "type": "standings",
+   "headline": "Lead the West at the deadline",
+   "why": "Nashville was 32-15-4 with the highest rating in the league.",
+   "importance": 6,
+   "mood": "happy",
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Finish with the best record in the league",
+   "why": "53-21-7 with one overtime loss, for 114 points.",
+   "importance": 8,
+   "mood": "happy",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Beat Dallas in round 1",
+   "why": "The Stars won the first game in overtime. Nashville won the next four.",
+   "importance": 9,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      5
+     ],
+     [
+      "Dallas",
+      4
+     ]
+    ]
+   },
+   "mood": "smug",
+   "media": {
+    "file": "playoffs-r1.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Win game seven of the final in overtime",
+   "why": "Nashville led the Islanders 3-0, with all three wins in overtime. Then came losses of 5-1, 6-2 and 4-3, and a 2-1 overtime win.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      2
+     ],
+     [
+      "New York Islanders",
+      1
+     ]
+    ]
+   },
+   "mood": "shocked",
+   "media": {
+    "file": "playoffs-r4.png"
+   }
+  },
+  {
+   "type": "award",
+   "headline": "Michael Peca is the league MVP",
+   "why": "He had 27 goals and 67 assists. Pavol Demitra was the playoff MVP with 26 points.",
+   "importance": 7,
+   "mood": "happy"
+  },
+  {
+   "type": "standings",
+   "headline": "Make 38 million dollars",
+   "why": "Nashville won it all with a payroll of about 86 million dollars.",
+   "importance": 5,
+   "mood": "happy",
+   "media": {
+    "file": "owner.png"
+   }
+  }
+ ]
+}
