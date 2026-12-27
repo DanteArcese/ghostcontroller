@@ -1,0 +1,271 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 21,
+    "label": "1982"
+  },
+  "team": "Washington Bullets",
+  "result": {
+    "wins": 67,
+    "losses": 15,
+    "playoffs": "semifinal"
+  },
+  "title": "AI Meets Magic Johnson in Game Seven | Basketball GM Season 21",
+  "summary": "Washington added George Gervin, Bill Walton and Jack Sikma, won 67 games and still finished behind Milwaukee.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "trophy",
+      "say": "Three titles in a row. *Can we get four?*"
+    },
+    {
+      "scene": "goodbye",
+      "say": "I sold *Billy Knight* to the Lakers.",
+      "label": "For the 13th pick",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "Weeks later the Lakers *gave him back*.",
+      "label": "For the 12th pick's player",
+      "mood": "shocked"
+    },
+    {
+      "scene": "trade",
+      "say": "Phoenix sent me *George Gervin*!",
+      "label": "And three more, for Gene Banks",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "And here is *Bill Walton*.",
+      "label": "From Golden State",
+      "mood": "happy"
+    },
+    {
+      "scene": "lineup",
+      "say": "That is a *very* good team.",
+      "label": "66 percent title odds",
+      "mood": "smug"
+    },
+    {
+      "scene": "money",
+      "say": "It is also a very *expensive* team.",
+      "label": "Our biggest payroll ever",
+      "mood": "worried"
+    },
+    {
+      "scene": "run",
+      "say": "*Sixty-seven wins!* And only the third-best record.",
+      "label": "Milwaukee 68, Golden State 69",
+      "mood": "shocked"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Magic Johnson won the first two.",
+      "label": "Game 1, conference final",
+      "mood": "worried",
+      "score": [
+        [
+          "Milwaukee",
+          104
+        ],
+        [
+          "Washington",
+          89
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won the *next three*!",
+      "label": "Game 5",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          99
+        ],
+        [
+          "Milwaukee",
+          92
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "One more win. *One.* At home.",
+      "label": "Game 6",
+      "mood": "shocked",
+      "score": [
+        [
+          "Milwaukee",
+          115
+        ],
+        [
+          "Washington",
+          97
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Game seven. In Milwaukee.",
+      "label": "Game 7",
+      "mood": "sad",
+      "score": [
+        [
+          "Milwaukee",
+          99
+        ],
+        [
+          "Washington",
+          92
+        ]
+      ]
+    },
+    {
+      "scene": "money",
+      "say": "The owner called this season *horrible*.",
+      "label": "The owner likes money",
+      "mood": "worried"
+    },
+    {
+      "scene": "think",
+      "say": "Sixty-seven wins. *Horrible.* Okay.",
+      "mood": "angry"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell nine veterans for first-round picks",
+      "why": "We made eleven picks in the first round. Billy Knight was one of the players sold.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "draft",
+      "headline": "Draft Gene Banks, Albert King and Frank Johnson",
+      "why": "Mark Aguirre and Danny Ainge were later picks of ours.",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "headline": "Get Billy Knight back for Albert King",
+      "why": "The Lakers added three more players.",
+      "importance": 8,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Get George Gervin for Gene Banks",
+      "why": "Phoenix also sent Brad Davis, Johnny Davis and Wayne Robinson.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Jack Sikma and Kyle Macy from Houston",
+      "why": "Three of our young players went the other way.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Bill Walton from Golden State",
+      "why": "Brad Davis and Johnny Davis were part of the price.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start as the favorite",
+      "why": "66 percent, with Milwaukee second at 17.",
+      "importance": 5,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.745,
+          0.031
+        ]
+      },
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 67 and 15 in second place",
+      "why": "Milwaukee won the East by one game.",
+      "importance": 7,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.244,
+          0.552,
+          0.03
+        ]
+      },
+      "mood": "worried"
+    },
+    {
+      "type": "game",
+      "headline": "Win three in a row against Milwaukee",
+      "why": "That put us one win from the Finals.",
+      "importance": 7,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            99
+          ],
+          [
+            "Milwaukee Bucks",
+            92
+          ]
+        ]
+      }
+    },
+    {
+      "type": "loss",
+      "headline": "Lose game seven in Milwaukee",
+      "why": "Magic Johnson won MVP and the series.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            92
+          ],
+          [
+            "Milwaukee Bucks",
+            99
+          ]
+        ]
+      }
+    },
+    {
+      "type": "money",
+      "headline": "Hear from the owner",
+      "why": "The message called the year horrible and our overall work excellent.",
+      "importance": 5,
+      "mood": "worried"
+    }
+  ]
+}
