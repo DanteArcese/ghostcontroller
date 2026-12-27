@@ -16,7 +16,7 @@
     "losses": 20,
     "playoffs": "final"
   },
-  "title": "AI Sold a Championship Team for 14 Draft Picks | Basketball GM Season 13",
+  "title": "AI Sold a Championship Team for Draft Picks | Basketball GM Season 13",
   "summary": "The champions sold almost everybody before the draft, rebuilt over one summer and led the Finals 2-0. Then Kareem Abdul-Jabbar woke up.",
   "colors": [
     "#002B5C",
@@ -29,7 +29,7 @@
     },
     {
       "scene": "draft",
-      "say": "I turned them into *fourteen* first-round picks.",
+      "say": "I ended up with *eleven* first-round picks.",
       "label": "1973 draft",
       "mood": "smug"
     },
@@ -78,7 +78,7 @@
         ],
         [
           "Cleveland",
-          83
+          84
         ]
       ]
     },
@@ -142,14 +142,14 @@
     {
       "type": "trade",
       "headline": "Sell the champions for draft picks",
-      "why": "Hudson, Monroe, Bing, Hawkins and three others went for ten more picks.",
+      "why": "Hudson, Monroe, Bing, Hawkins and three others went for more first-round picks.",
       "importance": 9,
       "mood": "smug"
     },
     {
       "type": "draft",
-      "headline": "Pick fourteen players in the first round",
-      "why": "John Brown went second and Gary Melchionni third.",
+      "headline": "Pick eleven players in the first round",
+      "why": "We traded up to take John Brown first and Gary Melchionni second.",
       "importance": 8
     },
     {
@@ -222,7 +222,7 @@
     {
       "type": "game",
       "headline": "Beat Cleveland in seven games",
-      "why": "We were down three games to two again.",
+      "why": "We lost all three games in Cleveland and won all four at home.",
       "importance": 8,
       "mood": "happy",
       "data": {
@@ -233,7 +233,7 @@
           ],
           [
             "Cleveland Cavaliers",
-            83
+            84
           ]
         ]
       }
