@@ -1,0 +1,183 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 22,
+  "label": "1989"
+ },
+ "team": "Minnesota North Stars",
+ "result": {
+  "wins": 33,
+  "losses": 36,
+  "ties": 11,
+  "points": 77,
+  "playoffs": "round_1"
+ },
+ "title": "The Rookie We Traded Away | Hockey GM Season 22",
+ "summary": "A draft pick jumped fourteen points over the summer, and the North Stars traded him for four regulars. It got them back to the playoffs, where they won the first two games on the road.",
+ "colors": [
+  "#009639",
+  "#FFD100"
+ ],
+ "script": [
+  {
+   "scene": "draft",
+   "say": "I went all in on *young goalies*. Again.",
+   "label": "1988 draft",
+   "mood": "bold"
+  },
+  {
+   "scene": "rookie",
+   "say": "They got *worse*. Again.",
+   "mood": "shocked"
+  },
+  {
+   "scene": "player",
+   "say": "But this kid got *fourteen points* better.",
+   "label": "Dave Reierson",
+   "mood": "happy"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "We still started *three, seven and three*.",
+   "label": "3-7-3",
+   "mood": "worried"
+  },
+  {
+   "scene": "trade",
+   "say": "So I traded him for *four* regulars.",
+   "label": "To Montreal",
+   "mood": "bold"
+  },
+  {
+   "scene": "team",
+   "say": "Two new *top centers*, too.",
+   "label": "Pederson and Nilsson"
+  },
+  {
+   "scene": "run",
+   "say": "And we made the *playoffs*!",
+   "label": "33-36-11",
+   "mood": "happy"
+  },
+  {
+   "scene": "rivals",
+   "say": "First up: *Los Angeles*.",
+   "label": "Round 1"
+  },
+  {
+   "scene": "win",
+   "say": "We won game one. In *overtime*.",
+   "mood": "happy"
+  },
+  {
+   "scene": "goal",
+   "say": "We won game *two*.",
+   "mood": "smug"
+  },
+  {
+   "scene": "lose",
+   "say": "Then we lost *seven to six*. Twice. In overtime.",
+   "mood": "shocked"
+  },
+  {
+   "scene": "rival",
+   "say": "Four losses in a row. *Series over*.",
+   "label": "Los Angeles wins, 4-2",
+   "mood": "sad"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "And the *Rookie of the Year*?",
+   "label": "Montreal",
+   "mood": "worried"
+  },
+  {
+   "scene": "talk",
+   "say": "The kid I *traded away*.",
+   "mood": "sad"
+  }
+ ],
+ "events": [
+  {
+   "type": "trade",
+   "headline": "Move up to Buffalo's first-round pick",
+   "why": "Four late first-round picks went to Buffalo for its place near the top of the 1988 draft.",
+   "importance": 5
+  },
+  {
+   "type": "draft_pick",
+   "headline": "Draft goalies Bob Essensa and Jarmo Myllys",
+   "why": "Essensa fell from 58 to 55 by preseason and Myllys from 51 to 46.",
+   "importance": 6,
+   "mood": "worried"
+  },
+  {
+   "type": "draft_pick",
+   "headline": "Draft defenseman Dave Reierson",
+   "why": "He was rated 52 in June and 66 by preseason.",
+   "importance": 8,
+   "mood": "shocked",
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Trade Reierson to Montreal for four regulars",
+   "why": "Raymond Bourque, Hakan Loob, Claude Verret and Tomas Jonsson came back. The team rating went from 32 to 45 in one trade.",
+   "importance": 9,
+   "mood": "bold"
+  },
+  {
+   "type": "trade",
+   "headline": "Add centers Barry Pederson and Kent Nilsson",
+   "why": "Essensa brought Pederson from Pittsburgh. Four young players brought Nilsson from Washington.",
+   "importance": 7,
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Return to the playoffs",
+   "why": "Third in the Norris Division with 77 points, seventeen ahead of St. Louis.",
+   "importance": 7,
+   "mood": "happy",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose game six to Los Angeles in overtime",
+   "why": "We led the series 2-0, then lost four in a row. Three of those losses came in overtime.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Minnesota",
+      3
+     ],
+     [
+      "Los Angeles",
+      4
+     ]
+    ]
+   },
+   "mood": "sad"
+  },
+  {
+   "type": "award",
+   "headline": "Dave Reierson is Rookie of the Year for Montreal",
+   "why": "He had 20 goals and 19 assists as a defenseman.",
+   "importance": 8,
+   "mood": "shocked"
+  }
+ ]
+}

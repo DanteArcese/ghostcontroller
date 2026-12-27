@@ -1,0 +1,269 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 15,
+    "label": "1976"
+  },
+  "team": "Washington Bullets",
+  "result": {
+    "wins": 62,
+    "losses": 20,
+    "playoffs": "champion"
+  },
+  "title": "AI Goes for Back-to-Back Titles | Basketball GM Season 15",
+  "summary": "Washington traded away Rick Barry right after winning with him, met a 22-year-old superstar in Kansas City and finished on a ten-game playoff winning streak.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "trophy",
+      "say": "We won the title with *Rick Barry*."
+    },
+    {
+      "scene": "goodbye",
+      "say": "So I traded *Rick Barry*.",
+      "label": "To Kansas City for the 6th pick",
+      "mood": "smug"
+    },
+    {
+      "scene": "think",
+      "say": "He is thirty-one. That is *ancient*."
+    },
+    {
+      "scene": "trade",
+      "say": "Then three youngsters became *Ken Charles*.",
+      "label": "From New York",
+      "mood": "happy"
+    },
+    {
+      "scene": "signing",
+      "say": "Remember *Tiny Archibald*? He turned us down.",
+      "label": "1973",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "I traded for him anyway. *Hello, Tiny!*",
+      "label": "From Buffalo",
+      "mood": "smug"
+    },
+    {
+      "scene": "rival",
+      "say": "But Kansas City has *John Drew*. He is 22.",
+      "label": "Best player in the league",
+      "mood": "worried"
+    },
+    {
+      "scene": "run",
+      "say": "*Sixty-two wins.* Best record in the league.",
+      "label": "Regular season",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Philadelphia needed *overtime* to lose this one.",
+      "label": "Game 3, round 2",
+      "mood": "shocked",
+      "score": [
+        [
+          "Washington",
+          122
+        ],
+        [
+          "Philadelphia",
+          120
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Cleveland? *Swept.*",
+      "label": "Game 4, conference final",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          91
+        ],
+        [
+          "Cleveland",
+          89
+        ]
+      ]
+    },
+    {
+      "scene": "rivals",
+      "say": "And Kansas City lost to a *41 and 41* team!",
+      "label": "Detroit swept them",
+      "mood": "shocked"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "So it is Kareem again. *Swept.* Again.",
+      "label": "Game 4, NBA Finals",
+      "mood": "smug",
+      "score": [
+        [
+          "Washington",
+          108
+        ],
+        [
+          "Detroit",
+          105
+        ]
+      ]
+    },
+    {
+      "scene": "trophy",
+      "say": "*BACK-TO-BACK CHAMPIONS!*",
+      "label": "Four titles in fifteen seasons",
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "Ten playoff wins in a row. Who is next to be traded?"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade Rick Barry for the 6th pick",
+      "why": "Kansas City also sent Ron Behagen, one season after Barry won us the title.",
+      "importance": 9,
+      "mood": "smug"
+    },
+    {
+      "type": "draft",
+      "headline": "Draft Rich Kelley, Cliff Pondexter and Dave Meyers",
+      "why": "Six first-round picks this time.",
+      "importance": 6
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Lloyd Neal",
+      "why": "The best free agent on the market finally said yes to us.",
+      "importance": 5,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Ken Charles from New York",
+      "why": "Meyers, Pondexter and Joe Bryant were the price. Charles averaged 20 points.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get George Reynolds and Tiny Archibald",
+      "why": "One came from Kansas City and one from Buffalo.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start as the favorite again",
+      "why": "44 percent, with Cleveland at 23 and Kansas City at 21.",
+      "importance": 5,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.745,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for Randy Smith at the deadline",
+      "why": "Neal and Travis Grant went to Seattle. Smith averaged 15 points for us.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish with the best record in the league",
+      "why": "62 and 20.",
+      "importance": 6,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.213,
+          0.55,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Philadelphia in six games",
+      "why": "One of the wins needed overtime.",
+      "importance": 7,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            122
+          ],
+          [
+            "Philadelphia 76ers",
+            120
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Sweep Cleveland in the conference final",
+      "why": "The first and last games were decided by two points.",
+      "importance": 7,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            91
+          ],
+          [
+            "Cleveland Cavaliers",
+            89
+          ]
+        ]
+      }
+    },
+    {
+      "type": "title",
+      "headline": "Sweep Detroit in the Finals",
+      "why": "Our second title in a row and fourth in fifteen seasons.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            108
+          ],
+          [
+            "Detroit Pistons",
+            105
+          ]
+        ]
+      }
+    }
+  ]
+}
