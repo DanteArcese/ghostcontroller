@@ -1,0 +1,245 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 17,
+    "label": "1978"
+  },
+  "team": "Washington Bullets",
+  "result": {
+    "wins": 59,
+    "losses": 23,
+    "playoffs": "round_2"
+  },
+  "title": "AI Drafted 22 Rookies and It Still Went Wrong | Basketball GM Season 17",
+  "summary": "Three titles in a row, then a weak draft. Washington went from favorite to a five percent long shot.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "trophy",
+      "say": "*Three* titles in a row. My plan always works."
+    },
+    {
+      "scene": "goodbye",
+      "say": "Step one. Sell the whole team.",
+      "label": "Again",
+      "mood": "smug"
+    },
+    {
+      "scene": "draft",
+      "say": "Step two. Draft *twenty-two* rookies.",
+      "label": "1977 draft",
+      "mood": "smug"
+    },
+    {
+      "scene": "practice",
+      "say": "Step three. They all get much better.",
+      "label": "Any minute now"
+    },
+    {
+      "scene": "think",
+      "say": "Any minute now.",
+      "mood": "worried"
+    },
+    {
+      "scene": "broke",
+      "say": "They did *not* get much better.",
+      "label": "Summer 1977",
+      "mood": "sad"
+    },
+    {
+      "scene": "trade",
+      "say": "Los Angeles still gave me *five players* for one.",
+      "label": "For Alvin Scott",
+      "mood": "shocked"
+    },
+    {
+      "scene": "signing",
+      "say": "So half of last year's team came back.",
+      "label": "Haywood, Petrie, Boone",
+      "mood": "happy"
+    },
+    {
+      "scene": "lineup",
+      "say": "Title odds, *five percent*. New York has fifty.",
+      "label": "Opening day",
+      "mood": "worried"
+    },
+    {
+      "scene": "rivals",
+      "say": "And New Orleans started *43 and 7*.",
+      "label": "Trade deadline",
+      "mood": "shocked"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We beat Atlanta by *forty-eight*!",
+      "label": "Game 1, round 1",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          115
+        ],
+        [
+          "Atlanta",
+          67
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Then we met New York. We won *once*.",
+      "label": "Game 2, round 2",
+      "mood": "bold",
+      "score": [
+        [
+          "Washington",
+          110
+        ],
+        [
+          "New York",
+          103
+        ]
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "*Four to one.* No fourth title.",
+      "label": "New York wins the series",
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "I need a better step three."
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell the champions for first-round picks",
+      "why": "Eight players brought back eight first-round picks. We made ten in all.",
+      "importance": 8,
+      "mood": "smug"
+    },
+    {
+      "type": "draft",
+      "headline": "Draft 22 rookies",
+      "why": "Norm Nixon was the first at number 8.",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "headline": "Get five players for Alvin Scott",
+      "why": "The Lakers sent Clifford Ray, Ron Boone, Swen Nater, Rich Kelley and Frank Oleynick.",
+      "importance": 8,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Bring back Spencer Haywood and Geoff Petrie",
+      "why": "They had been gone for one summer.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Dave Robisch back from Atlanta",
+      "why": "He cost our next two first-round picks.",
+      "importance": 6
+    },
+    {
+      "type": "standings",
+      "headline": "Start as a long shot",
+      "why": "5 percent, with New York at 50.",
+      "importance": 7,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.277,
+          0.745,
+          0.03
+        ]
+      },
+      "mood": "worried"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Eric Money for Steve Bracey",
+      "why": "Bracey was our own draft pick in 1972.",
+      "importance": 5
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 59 and 23",
+      "why": "Third in the East behind New Orleans and New York.",
+      "importance": 6,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.274,
+          0.556,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Sweep Atlanta in round 1",
+      "why": "The first game was over early.",
+      "importance": 6,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            115
+          ],
+          [
+            "Atlanta Hawks",
+            67
+          ]
+        ]
+      }
+    },
+    {
+      "type": "loss",
+      "headline": "Lose to New York in round 2",
+      "why": "They won the series 4-1.",
+      "importance": 9,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            103
+          ],
+          [
+            "New York Knicks",
+            117
+          ]
+        ]
+      }
+    },
+    {
+      "type": "news",
+      "headline": "Watch New Orleans win the title",
+      "why": "They beat Phoenix in seven games.",
+      "importance": 5,
+      "mood": "sad"
+    }
+  ]
+}
