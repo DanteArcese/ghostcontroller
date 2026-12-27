@@ -1,0 +1,213 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 5,
+    "label": "1966"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 105,
+    "losses": 57,
+    "playoffs": "final"
+  },
+  "title": "AI Traded for the Man Who Beat It, Won 105 Games, and Lost Game 7 | ZenGM Baseball Season 5",
+  "summary": "Roger Maris beat the Mets in the 1965 World Series, so they traded for him in July. They won 105 games, took the pennant by eleven, and lost the World Series to the White Sox in seven.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "rival",
+      "say": "Last year, *Roger Maris* beat us by himself.",
+      "label": "He hit .600",
+      "rival": [
+        "#0C2340",
+        "#C4CED3"
+      ]
+    },
+    {
+      "scene": "think",
+      "say": "So I had an *idea*.",
+      "label": "Trade deadline",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "I *traded* for him.",
+      "label": "Maris is a Met",
+      "mood": "happy"
+    },
+    {
+      "scene": "goodbye",
+      "say": "It cost our *best pitcher*.",
+      "label": "Bye, Turk Farrell",
+      "mood": "sad"
+    },
+    {
+      "scene": "talk",
+      "say": "His contract was *ending anyway*.",
+      "label": "Shh",
+      "mood": "smug"
+    },
+    {
+      "scene": "homer",
+      "say": "I got *Orlando Cepeda*, too.",
+      "label": "Led the majors with 38"
+    },
+    {
+      "scene": "lineup",
+      "say": "And *Ron Fairly*. All in one day.",
+      "label": "Four trades"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won *a hundred and five* games.",
+      "label": "Final standings",
+      "score": [
+        [
+          "New York Mets",
+          105
+        ],
+        [
+          "Los Angeles",
+          94
+        ],
+        [
+          "San Francisco",
+          94
+        ]
+      ],
+      "note": "Wins",
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "We took the pennant by *eleven*.",
+      "label": "Best record in baseball"
+    },
+    {
+      "scene": "rivals",
+      "say": "In the World Series, we got *Chicago*.",
+      "label": "White Sox, 96-66",
+      "rival": [
+        "#27251F",
+        "#C4CED4"
+      ]
+    },
+    {
+      "scene": "run",
+      "say": "It went to a *seventh* game.",
+      "label": "3-3"
+    },
+    {
+      "scene": "lose",
+      "say": "We *lost* it.",
+      "label": "White Sox 4, Mets 3",
+      "mood": "sad"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "*Ken Berry* hit four twenty-three.",
+      "label": "Series MVP",
+      "rival": [
+        "#27251F",
+        "#C4CED4"
+      ]
+    },
+    {
+      "scene": "talk",
+      "say": "*Ken Berry*. Where do you live?",
+      "mood": "smug",
+      "label": "Asking for a trade"
+    }
+  ],
+  "events": [
+    {
+      "type": "signing",
+      "headline": "Sign Dick Ellsworth and Clay Dalrymple",
+      "why": "Winning a pennant made free agents listen. Ellsworth is a 25-year-old starter and Dalrymple a catcher rated 79. Ellsworth was traded for Ron Fairly in July.",
+      "importance": 5
+    },
+    {
+      "type": "trade",
+      "headline": "Get Tony Oliva from the Yankees",
+      "why": "We sent Albie Pearson, Jim Gentile, Claude Raymond and a second-round pick. All three players were losing ratings with age. Oliva is 28 and signed through 1969, and the Yankees added a first-round pick.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season as clear favorites",
+      "why": "We were rated 108 and Minnesota was second at 100. The game gave us a 44 percent chance at the title.",
+      "importance": 6,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.634,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Turk Farrell for Roger Maris",
+      "why": "Farrell was the best pitcher in the league but his contract ended this fall. The Yankees gave us Maris, signed through 1968, starter Jim Bouton and more.",
+      "importance": 10,
+      "mood": "happy",
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.54,
+          0.54,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Take Orlando Cepeda from the Giants",
+      "why": "San Francisco was seven games behind us. Cepeda led the majors with 38 home runs. We gave up Harmon Killebrew, Jim Bouton and a fourth-round pick, so it also hurt a rival.",
+      "importance": 8,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Win 105 games and the pennant",
+      "why": "Los Angeles and San Francisco both finished eleven games back. We had the best record in baseball.",
+      "importance": 9,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png",
+        "focus": [
+          0.082,
+          0.54,
+          0.553,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the World Series in seven",
+      "why": "The White Sox won four games to three. Outfielder Ken Berry hit .423 and was the most valuable player of the series.",
+      "importance": 10,
+      "mood": "sad"
+    },
+    {
+      "type": "award",
+      "headline": "Dick Hall is the top relief pitcher",
+      "why": "He saved 28 games with a 2.12 ERA at age 36.",
+      "importance": 4
+    }
+  ]
+}

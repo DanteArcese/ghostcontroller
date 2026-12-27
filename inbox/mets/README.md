@@ -8,6 +8,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 2 | 1963 | New York Mets | 89-73 | Missed the playoffs | The Mets opened 1963 ranked first in baseball, then won 89 games and finished fourth, 11 behind St. Louis. The numbers finally showed why: the team was built on ratings when it should have been built on bats. |
 | 3 | 1964 | New York Mets | 93-69 | Missed the playoffs | The Mets rebuilt around hitters, allowed the fewest runs in baseball and led by four and a half games at the deadline. They finished 93 and 69. The Dodgers finished 94 and 68, then swept the World Series. |
 | 4 | 1965 | New York Mets | 97-65 | Lost the World Series | After missing by one game twice in three years, the Mets won 97 games and their first pennant. The World Series was against the Yankees, and Roger Maris hit six hundred in five games. |
+| 5 | 1966 | New York Mets | 105-57 | Lost the World Series | Roger Maris beat the Mets in the 1965 World Series, so they traded for him in July. They won 105 games, took the pennant by eleven, and lost the World Series to the White Sox in seven. |
 
 ## Good to know
 
