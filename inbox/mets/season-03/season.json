@@ -1,0 +1,212 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 3,
+    "label": "1964"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 93,
+    "losses": 69,
+    "playoffs": "missed"
+  },
+  "title": "AI Led All Summer, Then Missed the World Series by One Game. Again. | ZenGM Baseball Season 3",
+  "summary": "The Mets rebuilt around hitters, allowed the fewest runs in baseball and led by four and a half games at the deadline. They finished 93 and 69. The Dodgers finished 94 and 68, then swept the World Series.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "talk",
+      "say": "Two years ago, we missed by *one* game.",
+      "label": "1962",
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "So I bought *hitters* and ignored the gloves.",
+      "label": "New plan"
+    },
+    {
+      "scene": "team",
+      "say": "Three first basemen started. At *different* bases.",
+      "label": "What could go wrong?",
+      "mood": "smug"
+    },
+    {
+      "scene": "signing",
+      "say": "I called *Frank Robinson*.",
+      "label": "Free agent, rated 97"
+    },
+    {
+      "scene": "goodbye",
+      "say": "He said I *trade everybody*.",
+      "label": "Refused to sign",
+      "mood": "sad"
+    },
+    {
+      "scene": "talk",
+      "say": "He is *right*.",
+      "label": "Fair point"
+    },
+    {
+      "scene": "trade",
+      "say": "But one trade brought *Turk Farrell*.",
+      "label": "Rated 90",
+      "mood": "happy"
+    },
+    {
+      "scene": "strikeout",
+      "say": "He had a *one seventy-two* ERA.",
+      "label": "Pitcher of the Year",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We led by *four and a half* in July.",
+      "label": "Trade deadline",
+      "score": [
+        [
+          "New York Mets",
+          59
+        ],
+        [
+          "Los Angeles",
+          54
+        ]
+      ],
+      "note": "Wins"
+    },
+    {
+      "scene": "catch",
+      "say": "Nobody allowed *fewer runs* than us.",
+      "label": "528 all year"
+    },
+    {
+      "scene": "lose",
+      "say": "Then we went *nineteen and twenty-two*.",
+      "label": "The last 41 games"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We lost the pennant. By *one*.",
+      "label": "Final standings",
+      "score": [
+        [
+          "Los Angeles",
+          94
+        ],
+        [
+          "New York Mets",
+          93
+        ]
+      ],
+      "note": "Wins",
+      "mood": "shocked"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "The Dodgers *swept* the World Series.",
+      "label": "Dodgers 4, Yankees 0",
+      "rival": [
+        "#005A9C",
+        "#EF3E42"
+      ]
+    },
+    {
+      "scene": "talk",
+      "say": "One win. I know *exactly* which catcher to blame.",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade Gary Geiger for Turk Farrell",
+      "why": "Geiger was rated 83 mostly for his glove in center field. Houston gave us Farrell, an ace rated 89, and a young catcher.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Sell catcher Ed Bailey",
+      "why": "He was our highest-rated player at 88 but hit only .235. We turned him into third baseman Rich Rollins, then into George Altman, a better hitter.",
+      "importance": 6
+    },
+    {
+      "type": "signing",
+      "headline": "Frank Robinson says no",
+      "why": "He was a free agent rated 97 and asked for 30 million dollars. We could pay it. He refused because he was worried he would be traded away. That is what two years of constant trades cost us.",
+      "importance": 8,
+      "mood": "sad"
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season ranked fourth",
+      "why": "The game's team rating pays for fielding by position. We bought power, contact and eye, so we expected to be better than our 96.",
+      "importance": 5,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.293,
+          0.634,
+          0.029
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lead the league at the deadline",
+      "why": "We were 59 and 36. Farrell had a 1.66 ERA and Dick Hall, a reliever we moved into the rotation, had 13 wins.",
+      "importance": 8,
+      "mood": "happy",
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.54,
+          0.54,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Miss the pennant by one game",
+      "why": "We were four games up with 41 to play and went 19 and 22. Los Angeles went 24 and 17.",
+      "importance": 10,
+      "mood": "shocked",
+      "media": {
+        "file": "final-standings.png",
+        "focus": [
+          0.082,
+          0.567,
+          0.535,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Turk Farrell is Pitcher of the Year",
+      "why": "He went 18 and 8 with a 1.72 ERA in 240 innings.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "plan",
+      "headline": "Blame the catcher",
+      "why": "Merritt Ranew played nearly every day and was worth about four wins less than a replacement player. The game's catcher formula put his glove ahead of better hitters on our own bench.",
+      "importance": 7,
+      "mood": "worried"
+    }
+  ]
+}
