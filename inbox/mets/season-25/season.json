@@ -1,0 +1,194 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 25,
+    "label": "1986"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 107,
+    "losses": 55,
+    "playoffs": "champion"
+  },
+  "title": "The AI Mets Win the 1986 World Series Too | ZenGM Baseball Season 25",
+  "summary": "It is 1986, so the Mets had to win. Paul Molitor was league MVP on an $810,000 salary, Lou Whitaker joined from Montreal, and 37-year-old Oscar Gamble was World Series MVP for the fourth time.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "It is *1986*. The Mets have to win.",
+      "label": "You know why"
+    },
+    {
+      "scene": "signing",
+      "say": "So I signed the MVP, *Lou Whitaker*.",
+      "label": "$29.09M a year",
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "He used to play for *Montreal*. Sorry, Montreal.",
+      "label": "Second place, twice"
+    },
+    {
+      "scene": "goodbye",
+      "say": "I traded *Amos Otis*. He is thirty-nine.",
+      "label": "To the Dodgers",
+      "mood": "sad"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won the East by *eighteen*.",
+      "label": "107-55",
+      "score": [
+        [
+          "New York Mets",
+          107
+        ],
+        [
+          "Chicago Cubs",
+          89
+        ]
+      ],
+      "note": "Wins",
+      "mood": "happy"
+    },
+    {
+      "scene": "player",
+      "say": "*Paul Molitor* was the league MVP.",
+      "label": "241 hits"
+    },
+    {
+      "scene": "money",
+      "say": "We pay him *eight hundred and ten thousand*.",
+      "label": "Best deal in baseball",
+      "mood": "smug"
+    },
+    {
+      "scene": "tackle",
+      "say": "We beat the *Dodgers* in six.",
+      "label": "Mets 4, Dodgers 2",
+      "rival": [
+        "#005A9C",
+        "#EF3E42"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "The World Series. Against *Milwaukee*.",
+      "label": "92-70",
+      "rival": [
+        "#0A2351",
+        "#B6922E"
+      ]
+    },
+    {
+      "scene": "veteran",
+      "say": "*Oscar Gamble* is thirty-seven now.",
+      "label": "A Met since 1971"
+    },
+    {
+      "scene": "homer",
+      "say": "He hit *four sixty-two*. Of course.",
+      "label": "Series MVP number four",
+      "mood": "happy"
+    },
+    {
+      "scene": "trophy",
+      "say": "The Mets win the *1986 World Series*!",
+      "label": "Title number nine",
+      "mood": "happy"
+    },
+    {
+      "scene": "talk",
+      "say": "And nobody missed a *ground ball*.",
+      "label": "1986",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "signing",
+      "headline": "Sign Lou Whitaker",
+      "why": "He was the National League MVP for Montreal in 1985. He is 28, rated 83 and signed through 1990.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "re_sign",
+      "headline": "Keep Gamble, Baines, Tanana and Molitor",
+      "why": "All of them were free agents. Oscar Gamble is signed through 1988, when he will be 39.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 100",
+      "why": "The Angels were second at 68. The game gave us a 56% chance of the title.",
+      "importance": 5,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.604,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Amos Otis to the Dodgers",
+      "why": "He is 39. We got outfielder Gary Roenicke, who is rated 66, and reliever Bob Apodaca. We led Montreal by 12 games.",
+      "importance": 6,
+      "mood": "sad",
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 107 and 55",
+      "why": "We led baseball with 901 runs. The Angels, last year's champions, went 81 and 81.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Paul Molitor is MVP",
+      "why": "He hit .334 with 27 home runs and 241 hits. We drafted him 76th in 1977.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat the Dodgers for the pennant",
+      "why": "It took six games. It is our seventh pennant in a row.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Win the 1986 World Series",
+      "why": "We beat Milwaukee 4-2. Oscar Gamble hit .462 and was the series MVP, as in 1982, 1983 and 1984. It is our ninth title.",
+      "importance": 10,
+      "mood": "happy",
+      "media": {
+        "file": "playoffs.png"
+      }
+    }
+  ]
+}
