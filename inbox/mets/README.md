@@ -26,6 +26,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 20 | 1981 | New York Mets | 71-35 | **Champions** | A strike cut the season to 106 games, and the Mets won 71 of them. Paul Molitor was World Series MVP again, and Kent Hrbek became the third Rookie of the Year the Mets drafted and traded. |
 | 21 | 1982 | New York Mets | 113-49 | **Champions** | The Mets bought Fred Lynn from Houston, won 113 games and beat the White Sox in the World Series for the third straight year. Oscar Gamble, a Met since 1971, was the hero at 33. |
 | 22 | 1983 | New York Mets | 109-53 | **Champions** | The Mets traded Orel Hershiser, Amos Otis and Fred Lynn, and won 109 games anyway. Houston pushed them to game five, and then 34-year-old Oscar Gamble hit .524 in the World Series. |
+| 23 | 1984 | New York Mets | 114-48 | **Champions** | The Mets started 75 and 22, traded for Frank Tanana and swept the Dodgers. Harold Baines was league MVP, and Oscar Gamble won his third straight World Series MVP award at 35. |
 
 ## Good to know
 
