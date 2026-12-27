@@ -68,6 +68,7 @@
     },
     {
       "scene": "scoreboard",
+      "rival": ["#860038", "#FFFFFF"],
       "say": "Cleveland took us to *seven games*. We won!",
       "label": "Game 7, conference final",
       "mood": "happy",
@@ -90,6 +91,7 @@
     },
     {
       "scene": "scoreboard",
+      "rival": ["#C8102E", "#FFFFFF"],
       "say": "Then we scored *seventy-four points*.",
       "label": "Game 4",
       "mood": "shocked",

@@ -48,10 +48,7 @@
       "scene": "rival",
       "say": "The Angels *missed the playoffs*.",
       "label": "84-78",
-      "rival": [
-        "#003263",
-        "#BA0021"
-      ],
+      "rival": ["#BA0021", "#FFFFFF"],
       "mood": "happy"
     },
     {
@@ -80,24 +77,18 @@
       "scene": "rivals",
       "say": "One problem. *The Dodgers*.",
       "label": "102-60",
-      "rival": [
-        "#005A9C",
-        "#EF3E42"
-      ],
+      "rival": ["#A5ACAF", "#005A9C"],
       "mood": "worried"
     },
     {
       "scene": "lose",
       "say": "They beat us in *five*.",
       "label": "Dodgers 3, Mets 2",
-      "rival": [
-        "#005A9C",
-        "#EF3E42"
-      ],
+      "rival": ["#A5ACAF", "#005A9C"],
       "mood": "sad"
     },
     {
-      "scene": "broke",
+      "scene": "lose",
       "say": "Six pennants in a row. *No seventh*.",
       "label": "Streak over",
       "mood": "sad"

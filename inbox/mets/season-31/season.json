@@ -93,7 +93,7 @@
       ]
     },
     {
-      "scene": "homer",
+      "scene": "rival",
       "say": "*Frank Thomas* hit six fifteen.",
       "label": "Orioles 4, Giants 2",
       "rival": [
@@ -118,7 +118,7 @@
       "mood": "sad"
     },
     {
-      "scene": "warning",
+      "scene": "think",
       "say": "Next year there are *two new teams*.",
       "label": "Colorado and Florida",
       "mood": "worried"

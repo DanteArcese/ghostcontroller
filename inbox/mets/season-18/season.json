@@ -41,13 +41,10 @@
       "mood": "worried"
     },
     {
-      "scene": "rival",
+      "scene": "trade",
       "say": "But I also took Houston's ace, *J.R. Richard*.",
       "label": "Three years of pain",
-      "rival": [
-        "#002D62",
-        "#EB6E1F"
-      ],
+      "rival": ["#EB6E1F", "#002D62"],
       "mood": "smug"
     },
     {
@@ -93,29 +90,20 @@
       "scene": "rivals",
       "say": "Then came *Cleveland*.",
       "label": "107-55",
-      "rival": [
-        "#0C2340",
-        "#E31937"
-      ],
+      "rival": ["#C4CED3", "#0C2340"],
       "mood": "worried"
     },
     {
-      "scene": "warning",
+      "scene": "rival",
       "say": "*George Brett* hit five thirty-one.",
       "label": "World Series MVP",
-      "rival": [
-        "#0C2340",
-        "#E31937"
-      ]
+      "rival": ["#C4CED3", "#0C2340"]
     },
     {
       "scene": "lose",
       "say": "We lost in *game seven*.",
       "label": "Cleveland 4, Mets 3",
-      "rival": [
-        "#0C2340",
-        "#E31937"
-      ],
+      "rival": ["#C4CED3", "#0C2340"],
       "mood": "sad"
     },
     {

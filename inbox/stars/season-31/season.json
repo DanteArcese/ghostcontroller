@@ -96,7 +96,7 @@
    "mood": "worried"
   },
   {
-   "scene": "flag",
+   "scene": "team",
    "say": "Hello, *Nashville Predators*!",
    "label": "A brand-new team",
    "mood": "bold"

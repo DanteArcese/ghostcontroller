@@ -27,10 +27,7 @@
       "scene": "rivals",
       "say": "We have a problem. It is the *Angels*.",
       "label": "Four years running",
-      "rival": [
-        "#003263",
-        "#BA0021"
-      ]
+      "rival": ["#BA0021", "#FFFFFF"]
     },
     {
       "scene": "team",
@@ -55,7 +52,7 @@
       "mood": "happy"
     },
     {
-      "scene": "warning",
+      "scene": "think",
       "say": "But we had *no Drysdale*.",
       "label": "See above",
       "mood": "worried"
@@ -80,19 +77,13 @@
       "scene": "rival",
       "say": "The *Dodgers* won a hundred and ten.",
       "label": "110-52",
-      "rival": [
-        "#005A9C",
-        "#EF3E42"
-      ]
+      "rival": ["#A5ACAF", "#005A9C"]
     },
     {
-      "scene": "tackle",
+      "scene": "crush",
       "say": "We beat them in *five* games.",
       "label": "Mets 3, Dodgers 2",
-      "rival": [
-        "#005A9C",
-        "#EF3E42"
-      ],
+      "rival": ["#A5ACAF", "#005A9C"],
       "mood": "happy"
     },
     {
@@ -105,19 +96,13 @@
       "scene": "rivals",
       "say": "And then... the *Angels*.",
       "label": "Again",
-      "rival": [
-        "#003263",
-        "#BA0021"
-      ]
+      "rival": ["#BA0021", "#FFFFFF"]
     },
     {
       "scene": "lose",
       "say": "*Jim Fregosi* hit three eighty-five.",
       "label": "Angels 4, Mets 2",
-      "rival": [
-        "#003263",
-        "#BA0021"
-      ],
+      "rival": ["#BA0021", "#FFFFFF"],
       "mood": "sad"
     },
     {

@@ -57,6 +57,7 @@
     },
     {
       "scene": "rival",
+      "rival": ["#D50032", "#FFFFFF"],
       "say": "But Kansas City has *John Drew*. He is 22.",
       "label": "Best player in the league",
       "mood": "worried"
@@ -69,6 +70,7 @@
     },
     {
       "scene": "scoreboard",
+      "rival": ["#ED174C", "#FFFFFF"],
       "say": "Philadelphia needed *overtime* to lose this one.",
       "label": "Game 3, round 2",
       "mood": "shocked",
@@ -85,6 +87,7 @@
     },
     {
       "scene": "scoreboard",
+      "rival": ["#860038", "#FFFFFF"],
       "say": "Cleveland? *Swept.*",
       "label": "Game 4, conference final",
       "mood": "happy",
@@ -101,12 +104,14 @@
     },
     {
       "scene": "rivals",
+      "rival": ["#D50032", "#FFFFFF"],
       "say": "And Kansas City lost to a *41 and 41* team!",
       "label": "Detroit swept them",
       "mood": "shocked"
     },
     {
       "scene": "scoreboard",
+      "rival": ["#C8102E", "#FFFFFF"],
       "say": "So it is Kareem again. *Swept.* Again.",
       "label": "Game 4, NBA Finals",
       "mood": "smug",

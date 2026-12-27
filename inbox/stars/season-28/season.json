@@ -77,11 +77,13 @@
   },
   {
    "scene": "goal",
+   "rival": ["#002F87", "#FFFFFF"],
    "say": "We did beat St. Louis *eight to one*!",
    "mood": "happy"
   },
   {
    "scene": "lose",
+   "rival": ["#552583", "#FFFFFF"],
    "say": "Then we lost to Los Angeles... *eight to one*.",
    "mood": "sad"
   },
@@ -92,7 +94,8 @@
    "mood": "sad"
   },
   {
-   "scene": "trophy",
+   "scene": "rival_trophy",
+   "rival": ["#C8102E", "#FFFFFF"],
    "say": "Goalie of the Year? *Rob Dopson*.",
    "label": "Calgary's Rob Dopson",
    "mood": "shocked"

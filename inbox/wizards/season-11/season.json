@@ -47,6 +47,7 @@
     },
     {
       "scene": "trade",
+      "rival": ["#CE1141", "#FFFFFF"],
       "say": "And Houston gave me *Jerry Lucas* for him.",
       "label": "Rated 60",
       "mood": "shocked"
@@ -65,6 +66,7 @@
     },
     {
       "scene": "scoreboard",
+      "rival": ["#007A33", "#FFFFFF"],
       "say": "We beat Boston by *27* in the playoffs.",
       "label": "Round 1, game 2",
       "mood": "happy",
@@ -124,6 +126,7 @@
     },
     {
       "scene": "rival_trophy",
+      "rival": ["#ED174C", "#FFFFFF"],
       "say": "*Philadelphia* won it all."
     },
     {

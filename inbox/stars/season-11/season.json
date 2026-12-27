@@ -32,6 +32,7 @@
   },
   {
    "scene": "scoreboard",
+   "rival": ["#FCB514", "#000000"],
    "say": "And Boston looked *unbeatable*.",
    "label": "Boston 86, us 75"
   },
@@ -57,11 +58,13 @@
   },
   {
    "scene": "goal",
+   "rival": ["#552583", "#FFFFFF"],
    "say": "Game seven. *Double overtime*. We win.",
    "label": "5-4 over Los Angeles"
   },
   {
    "scene": "rivals",
+   "rival": ["#000000", "#C4CED4"],
    "say": "Then the final, and it goes to *game seven* too.",
    "label": "Pittsburgh"
   },

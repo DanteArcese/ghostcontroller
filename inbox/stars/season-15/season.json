@@ -69,11 +69,13 @@
   },
   {
    "scene": "goal",
+   "rival": ["#FCB514", "#000000"],
    "say": "But we got in. And beat *Boston*.",
    "label": "Round one, 3-1"
   },
   {
    "scene": "rivals",
+   "rival": ["#00205B", "#FFFFFF"],
    "say": "Then *Toronto*. First place. Again.",
    "mood": "worried"
   },
@@ -85,10 +87,12 @@
   },
   {
    "scene": "win",
+   "rival": ["#FF4C00", "#FFFFFF"],
    "say": "And Edmonton in six. We're in the *final*!"
   },
   {
    "scene": "lose",
+   "rival": ["#F74902", "#FFFFFF"],
    "say": "Philadelphia won three *one-goal* games.",
    "label": "Two in overtime",
    "mood": "sad"

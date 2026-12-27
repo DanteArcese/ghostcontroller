@@ -80,6 +80,7 @@
     },
     {
       "scene": "scoreboard",
+      "rival": ["#FDB927", "#552583"],
       "say": "We *swept* the Lakers.",
       "label": "Round 2",
       "mood": "happy",
@@ -102,6 +103,7 @@
     },
     {
       "scene": "scoreboard",
+      "rival": ["#007A33", "#FFFFFF"],
       "say": "We won *one* game.",
       "label": "The Finals",
       "mood": "sad",

@@ -82,20 +82,14 @@
       "scene": "crush",
       "say": "We *swept* the Dodgers.",
       "label": "Mets 3, Dodgers 0",
-      "rival": [
-        "#005A9C",
-        "#EF3E42"
-      ],
+      "rival": ["#A5ACAF", "#005A9C"],
       "mood": "happy"
     },
     {
       "scene": "rivals",
       "say": "Then *George Brett* and Seattle.",
       "label": "99-63",
-      "rival": [
-        "#003087",
-        "#FFC72C"
-      ],
+      "rival": ["#FFC425", "#003087"],
       "mood": "worried"
     },
     {

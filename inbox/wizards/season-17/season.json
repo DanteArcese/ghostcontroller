@@ -50,13 +50,14 @@
       "mood": "worried"
     },
     {
-      "scene": "broke",
+      "scene": "talk",
       "say": "They did *not* get much better.",
       "label": "Summer 1977",
       "mood": "sad"
     },
     {
       "scene": "trade",
+      "rival": ["#FDB927", "#552583"],
       "say": "Los Angeles still gave me *five players* for one.",
       "label": "For Alvin Scott",
       "mood": "shocked"
@@ -69,18 +70,21 @@
     },
     {
       "scene": "lineup",
+      "rival": ["#F58426", "#006BB6"],
       "say": "Title odds, *five percent*. New York has fifty.",
       "label": "Opening day",
       "mood": "worried"
     },
     {
       "scene": "rivals",
+      "rival": ["#FDB927", "#4B2E83"],
       "say": "And New Orleans started *43 and 7*.",
       "label": "Trade deadline",
       "mood": "shocked"
     },
     {
       "scene": "scoreboard",
+      "rival": ["#E03A3E", "#FFFFFF"],
       "say": "We beat Atlanta by *forty-eight*!",
       "label": "Game 1, round 1",
       "mood": "happy",
@@ -97,6 +101,7 @@
     },
     {
       "scene": "scoreboard",
+      "rival": ["#F58426", "#006BB6"],
       "say": "Then we met New York. We won *once*.",
       "label": "Game 2, round 2",
       "mood": "bold",

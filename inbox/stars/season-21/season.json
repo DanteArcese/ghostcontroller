@@ -64,6 +64,7 @@
   },
   {
    "scene": "rivals",
+   "rival": ["#002F87", "#FFFFFF"],
    "say": "But fourth place was only *six points* away.",
    "label": "St. Louis",
    "mood": "bold"
@@ -75,6 +76,7 @@
   },
   {
    "scene": "win",
+   "rival": ["#552583", "#FFFFFF"],
    "say": "We beat Los Angeles, *seven to one*!",
    "mood": "happy"
   },
@@ -85,6 +87,7 @@
   },
   {
    "scene": "rival",
+   "rival": ["#002F87", "#FFFFFF"],
    "say": "St. Louis: *sixty* points.",
    "label": "Last playoff spot"
   },

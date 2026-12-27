@@ -84,10 +84,7 @@
       "scene": "rival",
       "say": "But *Seattle* beat Baltimore for us.",
       "label": "Mariners 4, Orioles 1",
-      "rival": [
-        "#0C2C56",
-        "#005C5C"
-      ],
+      "rival": ["#005C5C", "#FFFFFF"],
       "mood": "happy"
     },
     {
@@ -99,20 +96,14 @@
       "scene": "tackle",
       "say": "Then Seattle beat *us*.",
       "label": "Mariners 4, Mets 1",
-      "rival": [
-        "#0C2C56",
-        "#005C5C"
-      ],
+      "rival": ["#005C5C", "#FFFFFF"],
       "mood": "sad"
     },
     {
       "scene": "rival_trophy",
       "say": "Their *first* championship was against me.",
       "label": "World Series 1990",
-      "rival": [
-        "#0C2C56",
-        "#005C5C"
-      ],
+      "rival": ["#005C5C", "#FFFFFF"],
       "mood": "sad"
     },
     {
@@ -121,7 +112,7 @@
       "label": "Profit: $122.5M"
     },
     {
-      "scene": "warning",
+      "scene": "money",
       "say": "This winter, I am *spending it*.",
       "mood": "smug"
     }

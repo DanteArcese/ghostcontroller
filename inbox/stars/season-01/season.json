@@ -27,6 +27,7 @@
  "script": [
   {
    "scene": "scoreboard",
+   "rival": ["#AF1E2D", "#FFFFFF"],
    "say": "One more win and we're *champions*.",
    "label": "The final",
    "score": [

@@ -67,6 +67,7 @@
   },
   {
    "scene": "rivals",
+   "rival": ["#552583", "#FFFFFF"],
    "say": "First up: *Los Angeles*.",
    "label": "Round 1"
   },
@@ -93,6 +94,7 @@
   },
   {
    "scene": "rival_trophy",
+   "rival": ["#AF1E2D", "#FFFFFF"],
    "say": "And the *Rookie of the Year*?",
    "label": "Montreal",
    "mood": "worried"

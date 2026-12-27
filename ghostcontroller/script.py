@@ -52,7 +52,7 @@ SCENES = {
     "practice": Set("A player loses to a practice dummy.", 0.0, 1.4, ((0.6, "thud"),)),
     "injury": Set("Our player is down, seeing stars.", 0.0),
     "rival_injury": Set("A rival player is down, seeing stars.", 0.0),
-    "flag": Set("The referee is not happy.", 0.08, effects=((0.05, "whistle"),)),
+    "flag": Set("The referee is not happy: a penalty or a rule against us. Not a pennant.", 0.08, effects=((0.05, "whistle"),)),
     "rivals": Set("Big opponents walk in and the lights go dark.", 0.03, 1.3),
     "rival": Set("One opponent stares you down.", 0.01, 1.0, ((0.02, "thud"),), 0.25),
     "win": Set("The coach is carried off in confetti.", 0.2, 1.2, beat=0.25),

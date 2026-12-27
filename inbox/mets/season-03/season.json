@@ -115,10 +115,7 @@
       "scene": "rival_trophy",
       "say": "The Dodgers *swept* the World Series.",
       "label": "Dodgers 4, Yankees 0",
-      "rival": [
-        "#005A9C",
-        "#EF3E42"
-      ]
+      "rival": ["#A5ACAF", "#005A9C"]
     },
     {
       "scene": "talk",

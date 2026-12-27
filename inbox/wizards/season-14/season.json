@@ -51,6 +51,7 @@
     },
     {
       "scene": "run",
+      "rival": ["#00653A", "#FFFFFF"],
       "say": "*Sixty wins!* But Seattle won sixty-one.",
       "label": "Regular season"
     },

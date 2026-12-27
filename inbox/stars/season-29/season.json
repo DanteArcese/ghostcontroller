@@ -48,7 +48,7 @@
    "label": "Randy Exelby"
   },
   {
-   "scene": "flag",
+   "scene": "talk",
    "say": "Meanwhile, Quebec *moved to Colorado*.",
    "label": "Colorado Avalanche"
   },
@@ -72,6 +72,7 @@
   },
   {
    "scene": "goal",
+   "rival": ["#00205B", "#FFFFFF"],
    "say": "We did score *seven* in Vancouver!",
    "label": "Dallas 7, Vancouver 4",
    "mood": "happy"

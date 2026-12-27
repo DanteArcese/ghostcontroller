@@ -72,6 +72,7 @@
   },
   {
    "scene": "rivals",
+   "rival": ["#00205B", "#FFFFFF"],
    "say": "Round one: *Vancouver*.",
    "label": "30-35-15"
   },

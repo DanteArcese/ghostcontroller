@@ -78,6 +78,7 @@
   },
   {
    "scene": "rivals",
+   "rival": ["#C8102E", "#FFFFFF"],
    "say": "First round. Washington. Thirteenth place.",
    "label": "Best of five"
   },

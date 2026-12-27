@@ -115,7 +115,7 @@ What makes a good one:
 | `mood` | no | `smile`, `happy`, `smug`, `worried`, `angry`, `shocked`, `sad`, `bold`. |
 | `score`, `note` | no | For `scoreboard`: up to 3 names with points, and a line under them such as the time left or `Final`. |
 | `options` | no | For `think`: up to 4 choices, with `"chosen": true` on one. |
-| `rival` | no | The opponent's two colours, from this line on. |
+| `rival` | no | The opponent's two colours, from this line on. Set it whenever a line names an opponent. If their main colour is close to ours, put their second colour first. |
 
 | Scene | What it shows |
 |---|---|
@@ -141,7 +141,7 @@ What makes a good one:
 | `practice` | A player loses to a practice dummy. |
 | `injury` | Our player is down, seeing stars. |
 | `rival_injury` | A rival player is down, seeing stars. |
-| `flag` | The referee is not happy. |
+| `flag` | The referee is not happy: a penalty or a rule against us. Not a pennant. |
 | `rivals` | Big opponents walk in and the lights go dark. |
 | `rival` | One opponent stares you down. |
 | `win` | The coach is carried off in confetti. |

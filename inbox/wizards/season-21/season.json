@@ -29,6 +29,7 @@
     },
     {
       "scene": "goodbye",
+      "rival": ["#FDB927", "#552583"],
       "say": "I sold *Billy Knight* to the Lakers.",
       "label": "For the 13th pick",
       "mood": "smug"
@@ -41,6 +42,7 @@
     },
     {
       "scene": "trade",
+      "rival": ["#E56020", "#FFFFFF"],
       "say": "Phoenix sent me *George Gervin*!",
       "label": "And three more, for Gene Banks",
       "mood": "happy"
@@ -71,6 +73,7 @@
     },
     {
       "scene": "scoreboard",
+      "rival": ["#00471B", "#FFFFFF"],
       "say": "Magic Johnson won the first two.",
       "label": "Game 1, conference final",
       "mood": "worried",

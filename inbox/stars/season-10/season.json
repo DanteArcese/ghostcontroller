@@ -58,6 +58,7 @@
   },
   {
    "scene": "rivals",
+   "rival": ["#C8102E", "#FFFFFF"],
    "say": "In the playoffs, we got *Atlanta* again.",
    "label": "They beat us last year"
   },
@@ -68,6 +69,7 @@
   },
   {
    "scene": "goal",
+   "rival": ["#FCB514", "#000000"],
    "say": "Next was Boston, and we went up *three to one*.",
    "mood": "bold"
   },

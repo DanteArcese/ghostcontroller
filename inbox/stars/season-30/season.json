@@ -55,7 +55,7 @@
    "mood": "happy"
   },
   {
-   "scene": "flag",
+   "scene": "talk",
    "say": "Winnipeg moved, too. Hello, *Phoenix Coyotes*.",
    "label": "Phoenix Coyotes"
   },
@@ -73,11 +73,13 @@
   },
   {
    "scene": "goal",
+   "rival": ["#002F87", "#FFFFFF"],
    "say": "The leftovers beat St. Louis *six to one*!",
    "mood": "happy"
   },
   {
    "scene": "run",
+   "rival": ["#AF1E2D", "#FFFFFF"],
    "say": "They even beat Montreal *in overtime*!",
    "label": "Dallas 5, Montreal 4",
    "mood": "happy"
@@ -90,6 +92,7 @@
   },
   {
    "scene": "rival_trophy",
+   "rival": ["#0038A8", "#FFFFFF"],
    "say": "The New York Rangers won the *title*.",
    "mood": "sad"
   },

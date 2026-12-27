@@ -42,6 +42,7 @@
     },
     {
       "scene": "rival",
+      "rival": ["#FFC72C", "#1D428A"],
       "say": "*Wilt* scored forty-four a game.",
       "label": "For San Francisco"
     },
@@ -68,6 +69,7 @@
     },
     {
       "scene": "scoreboard",
+      "rival": ["#FDB927", "#552583"],
       "say": "Game one. We lost by *seventeen*.",
       "label": "Round 1",
       "mood": "sad",
@@ -110,6 +112,7 @@
     },
     {
       "scene": "think",
+      "rival": ["#F58426", "#006BB6"],
       "say": "I also own New York's *first-round pick*."
     },
     {

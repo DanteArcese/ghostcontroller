@@ -71,13 +71,14 @@
    "mood": "happy"
   },
   {
-   "scene": "lose",
+   "scene": "talk",
    "say": "And Minnesota? They finished *dead last*.",
    "label": "17-47-16",
    "mood": "smug"
   },
   {
    "scene": "goal",
+   "rival": ["#CE1126", "#FFFFFF"],
    "say": "We won our first two playoff games *easily*.",
    "label": "Up 2-0 on Detroit"
   },
@@ -93,6 +94,7 @@
   },
   {
    "scene": "rival_trophy",
+   "rival": ["#CF0A2C", "#FFFFFF"],
    "say": "*Chicago* took the title instead."
   },
   {

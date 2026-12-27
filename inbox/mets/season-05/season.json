@@ -27,10 +27,7 @@
       "scene": "rival",
       "say": "Last year, *Roger Maris* beat us by himself.",
       "label": "He hit .600",
-      "rival": [
-        "#0C2340",
-        "#C4CED3"
-      ]
+      "rival": ["#C4CED3", "#0C2340"]
     },
     {
       "scene": "think",

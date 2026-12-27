@@ -39,7 +39,7 @@
       "mood": "sad"
     },
     {
-      "scene": "broke",
+      "scene": "team",
       "say": "After the draft I had *six* players. Six!",
       "label": "Summer 1976",
       "mood": "worried"
@@ -57,6 +57,7 @@
     },
     {
       "scene": "trade",
+      "rival": ["#CE1141", "#FFFFFF"],
       "say": "Houston gave me *five players* for him.",
       "label": "One was Julius Erving",
       "mood": "happy"
@@ -75,6 +76,7 @@
     },
     {
       "scene": "scoreboard",
+      "rival": ["#FDB927", "#4B2E83"],
       "say": "We beat New Orleans by *forty-nine*.",
       "label": "Game 4, round 2",
       "mood": "shocked",
@@ -91,6 +93,7 @@
     },
     {
       "scene": "rival",
+      "rival": ["#E56020", "#FFFFFF"],
       "say": "The Finals. *George Gervin* and Phoenix.",
       "label": "Win, loss, win, loss, win, loss",
       "mood": "worried"

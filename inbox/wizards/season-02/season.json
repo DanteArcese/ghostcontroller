@@ -58,6 +58,7 @@
     },
     {
       "scene": "rivals",
+      "rival": ["#007A33", "#FFFFFF"],
       "say": "*Boston* would not go away.",
       "label": "65-15"
     },
@@ -74,6 +75,7 @@
     },
     {
       "scene": "scoreboard",
+      "rival": ["#C8102E", "#FFFFFF"],
       "say": "We *swept* Detroit.",
       "label": "Round 2",
       "mood": "happy",
@@ -102,6 +104,7 @@
     },
     {
       "scene": "scoreboard",
+      "rival": ["#007A33", "#FFFFFF"],
       "say": "We lost game seven by *seven*.",
       "label": "Game 7",
       "mood": "sad",

@@ -67,6 +67,7 @@
   },
   {
    "scene": "rivals",
+   "rival": ["#552583", "#FFFFFF"],
    "say": "Round one. *Los Angeles*. Again.",
    "mood": "worried"
   },

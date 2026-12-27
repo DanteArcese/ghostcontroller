@@ -63,7 +63,7 @@
       "mood": "happy"
     },
     {
-      "scene": "flag",
+      "scene": "celebrate",
       "say": "We won the East by *sixteen*.",
       "label": "105-57"
     },
@@ -71,30 +71,21 @@
       "scene": "rivals",
       "say": "Then, the *Dodgers*. Year six.",
       "label": "Same series since 1970",
-      "rival": [
-        "#005A9C",
-        "#EF3E42"
-      ],
+      "rival": ["#A5ACAF", "#005A9C"],
       "mood": "worried"
     },
     {
       "scene": "lose",
       "say": "We lost game *five*.",
       "label": "Dodgers 3, Mets 2",
-      "rival": [
-        "#005A9C",
-        "#EF3E42"
-      ],
+      "rival": ["#A5ACAF", "#005A9C"],
       "mood": "sad"
     },
     {
       "scene": "rival_trophy",
       "say": "They won it all. *Third time* in five years.",
       "label": "1971, 1972, 1975",
-      "rival": [
-        "#005A9C",
-        "#EF3E42"
-      ],
+      "rival": ["#A5ACAF", "#005A9C"],
       "mood": "sad"
     },
     {
@@ -113,7 +104,7 @@
       "mood": "sad"
     },
     {
-      "scene": "homer",
+      "scene": "rival",
       "say": "And I traded away the *home run champion*.",
       "label": "Orlando Cepeda, 45, for Baltimore",
       "mood": "sad"

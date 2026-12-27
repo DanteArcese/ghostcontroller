@@ -58,6 +58,7 @@
   },
   {
    "scene": "trade",
+   "rival": ["#FCB514", "#000000"],
    "say": "So I bought *Boston's* goalie. For *seven* things.",
    "label": "Eddie Johnston"
   },
@@ -69,11 +70,13 @@
   },
   {
    "scene": "goal",
+   "rival": ["#002F87", "#FFFFFF"],
    "say": "We beat St. Louis in *five games*.",
    "label": "Quarterfinals"
   },
   {
    "scene": "herd",
+   "rival": ["#F74902", "#FFFFFF"],
    "say": "Then we *swept* Philadelphia. Revenge.",
    "label": "4-0",
    "mood": "happy"

@@ -25,6 +25,7 @@
   "script": [
     {
       "scene": "think",
+      "rival": ["#F58426", "#006BB6"],
       "say": "The Knicks beat me *twice*. So New York offered me a *job*.",
       "label": "Five teams did",
       "mood": "shocked"
@@ -42,7 +43,7 @@
       "mood": "sad"
     },
     {
-      "scene": "injury",
+      "scene": "veteran",
       "say": "Then *Oscar Robertson* got older. All at once.",
       "label": "From 68 to 62",
       "mood": "shocked"

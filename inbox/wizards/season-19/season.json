@@ -37,6 +37,7 @@
     },
     {
       "scene": "rivals",
+      "rival": ["#00471B", "#FFFFFF"],
       "say": "They said *no*.",
       "label": "Milwaukee keeps the first pick",
       "mood": "sad"
@@ -49,6 +50,7 @@
     },
     {
       "scene": "trade",
+      "rival": ["#CE1141", "#FFFFFF"],
       "say": "Chicago gave me *four players* for Gary.",
       "label": "One was Nate Williams",
       "mood": "shocked"
@@ -73,6 +75,7 @@
     },
     {
       "scene": "scoreboard",
+      "rival": ["#F58426", "#006BB6"],
       "say": "New York again. *One hundred forty-five points!*",
       "label": "Game 4, conference final",
       "mood": "shocked",
@@ -89,6 +92,7 @@
     },
     {
       "scene": "scoreboard",
+      "rival": ["#E56020", "#FFFFFF"],
       "say": "The Finals. Phoenix won two in a row.",
       "label": "Game 4",
       "mood": "worried",
@@ -127,6 +131,7 @@
     },
     {
       "scene": "celebrate",
+      "rival": ["#CE1141", "#FFFFFF"],
       "say": "Sorry about the nine wins, Chicago."
     }
   ],
