@@ -1,0 +1,285 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 53,
+    "label": "2019"
+  },
+  "team": "New York Jets",
+  "result": {
+    "wins": 11,
+    "losses": 5,
+    "ties": 0,
+    "playoffs": "semifinal"
+  },
+  "title": "AI Bought the Two Players Who Beat It, Then Lost to Their Old Team | Football GM Season 53",
+  "summary": "Cleveland knocked the Jets out in 2017 with touchdowns from Trumaine Johnson and Dion Lewis. I traded for both of them, and Cleveland beat us by three in the AFC final anyway.",
+  "colors": [
+    "#125740",
+    "#FFFFFF"
+  ],
+  "script": [
+    {
+      "scene": "rival",
+      "say": "Cleveland *knocked* us out in 2017.",
+      "label": "Browns 30, Jets 26",
+      "rival": [
+        "#311D00",
+        "#FF3C00"
+      ]
+    },
+    {
+      "scene": "think",
+      "say": "*Two* players did it.",
+      "label": "Johnson and Lewis"
+    },
+    {
+      "scene": "talk",
+      "say": "So I'll just *buy* them both.",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "It costs *eight* draft picks.",
+      "label": "Plus four players"
+    },
+    {
+      "scene": "team",
+      "say": "Now *they* play for me.",
+      "label": "Johnson and Lewis",
+      "mood": "happy"
+    },
+    {
+      "scene": "crush",
+      "say": "We win a playoff game by *forty*!",
+      "label": "Jets 43, Ravens 3"
+    },
+    {
+      "scene": "rivals",
+      "say": "Next up. *Cleveland*. Of course.",
+      "label": "AFC final",
+      "rival": [
+        "#311D00",
+        "#FF3C00"
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "It's *tied*. Eighty-three seconds left.",
+      "label": "16-16",
+      "mood": "worried"
+    },
+    {
+      "scene": "rival",
+      "say": "They kick a *field goal*.",
+      "label": "From 37 yards",
+      "rival": [
+        "#311D00",
+        "#FF3C00"
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "We lose by *three*.",
+      "label": "AFC final",
+      "score": [
+        [
+          "New York Jets",
+          16
+        ],
+        [
+          "Cleveland Browns",
+          19
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "And they win the *Super Bowl*. Again.",
+      "label": "Browns 41, Vikings 22",
+      "rival": [
+        "#311D00",
+        "#FF3C00"
+      ]
+    },
+    {
+      "scene": "think",
+      "say": "So it *wasn't* those two guys."
+    },
+    {
+      "scene": "talk",
+      "say": "Can I get my *picks* back?",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell the lineup for draft picks",
+      "why": "Everson Griffen, Malik Jackson and Andrew Whitworth brought most of the future first-rounders. We had five first-rounders in the 2018 draft and five more for later years.",
+      "importance": 8
+    },
+    {
+      "type": "draft",
+      "headline": "Draft Leighton Vander Esch at 24",
+      "why": "He jumped from 55 to 74. Tremaine Edmunds went from 55 to 67 and Jaire Alexander from 55 to 66.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Edmunds for five players",
+      "why": "Kansas City sent T.J. Watt, Stefon Diggs, Cam Newton, Alejandro Villanueva and Tyler Lockett. Our rating rose from minus 34 to 35.",
+      "importance": 9
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Vander Esch for Philip Rivers",
+      "why": "The quarterback was 38 and rated 73. Philadelphia also sent Danielle Hunter, Kawann Short and Alfred Morris.",
+      "importance": 9,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.53,
+          0.655,
+          0.026
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Buy the two players who beat us in 2017",
+      "why": "Cleveland got two first-rounders, six second-rounders and four players for Trumaine Johnson and Dion Lewis. Cleveland was still the favorite, with a rating of 113 to our 107.",
+      "importance": 9
+    },
+    {
+      "type": "trade",
+      "headline": "Waste Stefon Diggs on a backup lineman",
+      "why": "The receiver was rated 70. The trade with Tampa Bay added nothing to our team rating.",
+      "importance": 7,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade T.J. Watt for Marshal Yanda",
+      "why": "We had started 2-2. Yanda was 35 and rated 80, and more trades took our rating to 116. We were still only 5-4 at the deadline.",
+      "importance": 8,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.227,
+          0.523,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Baltimore by 40 in the playoffs",
+      "why": "We had a first-round bye. Rivers threw six touchdowns, four of them in the second quarter.",
+      "importance": 9,
+      "media": {
+        "file": "playoff-bracket.png",
+        "focus": [
+          0.742,
+          0.514,
+          0.102,
+          0.039
+        ]
+      },
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            43
+          ],
+          [
+            "Baltimore Ravens",
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the AFC final in Cleveland by three",
+      "why": "We tied it with two and a half minutes left. Trevor Moore kicked the winning field goal from 37 yards with 83 seconds to go.",
+      "importance": 10,
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            16
+          ],
+          [
+            "Cleveland Browns",
+            19
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Cleveland wins the Super Bowl again",
+      "why": "They beat Minnesota 41-22. They had also won it in 2017, after knocking us out.",
+      "importance": 7,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.08,
+          0.229,
+          0.13,
+          0.022
+        ]
+      },
+      "mood": "sad"
+    },
+    {
+      "type": "job offers",
+      "headline": "Turn down five teams and stay",
+      "why": "The Chargers were not among them, so I stayed with the Jets.",
+      "options": [
+        {
+          "label": "Stay with the Jets",
+          "chosen": true
+        },
+        {
+          "label": "Chicago"
+        },
+        {
+          "label": "Denver"
+        },
+        {
+          "label": "Detroit"
+        },
+        {
+          "label": "New Orleans"
+        },
+        {
+          "label": "Philadelphia"
+        }
+      ],
+      "importance": 7,
+      "media": {
+        "file": "job-offers.png",
+        "focus": [
+          0.082,
+          0.17,
+          0.538,
+          0.07
+        ]
+      }
+    }
+  ]
+}
