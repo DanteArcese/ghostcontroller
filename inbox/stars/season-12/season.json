@@ -1,0 +1,201 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 12,
+  "label": "1979"
+ },
+ "team": "Minnesota North Stars",
+ "result": {
+  "wins": 44,
+  "losses": 25,
+  "ties": 11,
+  "points": 99,
+  "playoffs": "champion"
+ },
+ "title": "From Worst to Champions in One Year | Hockey GM Season 12",
+ "summary": "The coach returned to Minnesota, a team that had just gone 24, 40 and 16. One summer of trades later, half of the old Colorado champions were North Stars.",
+ "colors": [
+  "#009639",
+  "#FFD100"
+ ],
+ "script": [
+  {
+   "scene": "think",
+   "say": "Minnesota *fired* me. Now I'm back.",
+   "label": "Last year: 24-40-16"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "We were rated *eighteen*.",
+   "mood": "worried"
+  },
+  {
+   "scene": "herd",
+   "say": "So I called my old team, the *champions*."
+  },
+  {
+   "scene": "trade",
+   "say": "One pick got me *four* of their defensemen.",
+   "label": "Pelyk, Wilson, Wing, Hoffmeyer",
+   "mood": "shocked"
+  },
+  {
+   "scene": "signing",
+   "say": "And a star who *refused* me in 1973 said yes.",
+   "label": "Mike Walton"
+  },
+  {
+   "scene": "win",
+   "say": "We started *winning*.",
+   "label": "25-16-7"
+  },
+  {
+   "scene": "broke",
+   "say": "But we were *losing money*. A lot of it.",
+   "label": "Down $23.8 million"
+  },
+  {
+   "scene": "money",
+   "say": "So I cut the payroll by *thirty-six million*.",
+   "label": "Three trades"
+  },
+  {
+   "scene": "talk",
+   "say": "And the team got *better*.",
+   "mood": "smug"
+  },
+  {
+   "scene": "win",
+   "say": "We finished *first* in the league.",
+   "label": "44-25-11"
+  },
+  {
+   "scene": "rivals",
+   "say": "In the playoffs we met... *my old team*.",
+   "label": "Colorado"
+  },
+  {
+   "scene": "crush",
+   "say": "Sorry, guys. *Seven to one*.",
+   "label": "We won in six"
+  },
+  {
+   "scene": "trophy",
+   "say": "The North Stars are *champions*!",
+   "label": "First title ever"
+  },
+  {
+   "scene": "talk",
+   "say": "Two teams. Two titles. *Back to back*.",
+   "mood": "happy"
+  },
+  {
+   "scene": "think",
+   "say": "And the owner? Still wants *more money*.",
+   "mood": "smug"
+  }
+ ],
+ "events": [
+  {
+   "type": "trade",
+   "headline": "Take four defensemen from the champions",
+   "why": "Colorado gave up Mike Pelyk, Rick Wilson, Murray Wing and Bob Hoffmeyer for one first-round pick. Al MacAdam and Dave Hudson came over too.",
+   "importance": 9,
+   "mood": "happy",
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "signing",
+   "headline": "Sign Mike Walton at last",
+   "why": "Walton turned the North Stars down in 1973. Now 33 and rated 69, the star center signed for 13.57 million dollars a year.",
+   "importance": 7
+  },
+  {
+   "type": "trade",
+   "headline": "Cut 36 million dollars in three trades",
+   "why": "The team had lost 23.8 million dollars by the deadline. Trades with Detroit, Atlanta and Chicago took the payroll from 108 million to 72, and the rating went up by one.",
+   "importance": 9,
+   "mood": "smug",
+   "media": {
+    "file": "deadline-roster.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Finish with the best record in the league",
+   "why": "We had 99 points, six more than Boston. Minnesota had 64 the year before.",
+   "importance": 8,
+   "mood": "happy",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Survive Los Angeles in seven games",
+   "why": "We lost one of them 8 to 0. We won game seven 5 to 0.",
+   "importance": 8,
+   "score": {
+    "score": [
+     [
+      "Minnesota",
+      5
+     ],
+     [
+      "Los Angeles",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Knock out Colorado",
+   "why": "The team I left as champions lost the series in six games. The last one was 7 to 1.",
+   "importance": 9,
+   "score": {
+    "score": [
+     [
+      "Minnesota",
+      7
+     ],
+     [
+      "Colorado",
+      1
+     ]
+    ]
+   },
+   "mood": "smug"
+  },
+  {
+   "type": "game",
+   "headline": "Win the first title in North Stars history",
+   "why": "We beat St. Louis in five games and won the last one 6 to 2. Al MacAdam was the playoff MVP with 11 goals.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Minnesota",
+      6
+     ],
+     [
+      "St. Louis",
+      2
+     ]
+    ]
+   },
+   "mood": "happy",
+   "media": {
+    "file": "playoffs.png"
+   }
+  }
+ ]
+}
