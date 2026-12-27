@@ -1,0 +1,182 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 18,
+  "label": "1985"
+ },
+ "team": "Minnesota North Stars",
+ "result": {
+  "wins": 44,
+  "losses": 27,
+  "ties": 9,
+  "points": 97,
+  "playoffs": "round_2"
+ },
+ "title": "I Traded Away the Playoff MVP | Hockey GM Season 18",
+ "summary": "The North Stars built the best team in hockey by a mile. Then the center they gave away in October won the championship for somebody else.",
+ "colors": [
+  "#009639",
+  "#FFD100"
+ ],
+ "script": [
+  {
+   "scene": "goodbye",
+   "say": "I sold almost *every* veteran.",
+   "label": "June"
+  },
+  {
+   "scene": "draft",
+   "say": "I bought draft picks and *kids* instead.",
+   "mood": "smug"
+  },
+  {
+   "scene": "rookie",
+   "say": "One of those kids is a *goalie*.",
+   "label": "Mike Sands, 51 to 66"
+  },
+  {
+   "scene": "trade",
+   "say": "Another one got me *four* players.",
+   "label": "Gord Dineen"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "Rated eighty-two. Nobody else is *close*.",
+   "mood": "happy"
+  },
+  {
+   "scene": "trade",
+   "say": "I sent Scott Howson to *St. Louis*.",
+   "label": "For Lafleur and Bossy",
+   "mood": "smug"
+  },
+  {
+   "scene": "think",
+   "say": "Remember that *name*.",
+   "label": "Scott Howson"
+  },
+  {
+   "scene": "win",
+   "say": "Twenty-eight and twelve at the *deadline*!",
+   "label": "First place"
+  },
+  {
+   "scene": "goal",
+   "say": "We scored fifteen goals in three wins over *Calgary*.",
+   "label": "Round one"
+  },
+  {
+   "scene": "rival",
+   "say": "Next up, Vancouver. The *sixth seed*.",
+   "mood": "smug"
+  },
+  {
+   "scene": "lose",
+   "say": "Overtime loss. Loss. Loss. *Overtime loss*.",
+   "label": "Out in five",
+   "mood": "shocked"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "And who won it all? *St. Louis*.",
+   "mood": "worried"
+  },
+  {
+   "scene": "player",
+   "say": "The playoff MVP? *Scott Howson*.",
+   "label": "9 goals, 22 assists",
+   "mood": "angry"
+  },
+  {
+   "scene": "talk",
+   "say": "I traded away the *MVP*.",
+   "mood": "sad"
+  }
+ ],
+ "events": [
+  {
+   "type": "trade",
+   "headline": "Sell the veterans before the draft",
+   "why": "Peter Stastny, Mike Rogers, Bill Barber and others became picks and prospects.",
+   "importance": 6,
+   "mood": "bold"
+  },
+  {
+   "type": "draft_pick",
+   "headline": "Draft goalie Mike Sands",
+   "why": "He was rated 51 in June and 66 by preseason, with a potential of 83.",
+   "importance": 8,
+   "mood": "happy"
+  },
+  {
+   "type": "trade",
+   "headline": "Turn Gord Dineen into four regulars",
+   "why": "The defenseman jumped from 49 to 65 in the summer. Philadelphia sent Rick Paterson, Bobby Smith and two more for him.",
+   "importance": 7,
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Send Scott Howson to St. Louis",
+   "why": "He and Denis Potvin's contract brought back Guy Lafleur, Mike Bossy and Wade Campbell.",
+   "importance": 9,
+   "mood": "smug"
+  },
+  {
+   "type": "standings",
+   "headline": "Reach first place with the best rating in hockey",
+   "why": "We were 28, 12 and 7 at the deadline, rated 82. The next team was at 70.",
+   "importance": 8,
+   "mood": "happy",
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Win the Norris Division",
+   "why": "Forty four wins, but only 16, 15 and 2 after the deadline.",
+   "importance": 6,
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose to Vancouver in round two",
+   "why": "The sixth seed beat us in five games, two of them in overtime.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Minnesota",
+      3
+     ],
+     [
+      "Vancouver",
+      4
+     ]
+    ]
+   },
+   "mood": "shocked",
+   "media": {
+    "file": "playoffs.png"
+   }
+  },
+  {
+   "type": "award",
+   "headline": "Watch Scott Howson win playoff MVP",
+   "why": "St. Louis, the eighth seed, won the championship. The center we traded them had 31 points.",
+   "importance": 10,
+   "mood": "angry"
+  }
+ ]
+}
