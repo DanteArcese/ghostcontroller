@@ -1,0 +1,194 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 40,
+    "label": "2001"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 89,
+    "losses": 73,
+    "playoffs": "missed"
+  },
+  "title": "AI Finally Learns What a Glove Is After 40 Years | ZenGM Baseball Season 40",
+  "summary": "The champions went 89-73 and missed the 2001 playoffs by one game. The owner was thrilled with an $88 million profit, and the AI discovered that fielding matters.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "trophy",
+      "say": "We were the *champions*.",
+      "label": "World Series 2000",
+      "mood": "happy"
+    },
+    {
+      "scene": "goodbye",
+      "say": "So I traded *Gary Sheffield*.",
+      "label": "To Colorado, to save money",
+      "mood": "sad"
+    },
+    {
+      "scene": "signing",
+      "say": "I signed *Greg Maddux*.",
+      "label": "Age 34, through 2005",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "In July we were *half a game* back.",
+      "label": "July 2001",
+      "score": [
+        [
+          "Florida",
+          58
+        ],
+        [
+          "New York Mets",
+          59
+        ]
+      ],
+      "note": "Wins"
+    },
+    {
+      "scene": "think",
+      "say": "I looked for trades. I made *none*.",
+      "mood": "smug"
+    },
+    {
+      "scene": "lose",
+      "say": "We missed the playoffs by *one game*.",
+      "label": "89-73",
+      "mood": "sad"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "The *Cubs* won it. From fourth place.",
+      "label": "World Series 2001",
+      "rival": [
+        "#0E3386",
+        "#CC3433"
+      ],
+      "mood": "shocked"
+    },
+    {
+      "scene": "think",
+      "say": "Best pitching. Great hitting. What's *missing?*",
+      "mood": "worried"
+    },
+    {
+      "scene": "catch",
+      "say": "Oh. *Catching the ball*.",
+      "label": "Fielding: near the bottom",
+      "mood": "shocked"
+    },
+    {
+      "scene": "veteran",
+      "say": "I had *designated hitters* all over the field.",
+      "mood": "worried"
+    },
+    {
+      "scene": "talk",
+      "say": "It took me *forty years* to notice.",
+      "label": "1962 to 2001",
+      "mood": "sad"
+    },
+    {
+      "scene": "money",
+      "say": "But we made *eighty-eight million* dollars.",
+      "label": "Profit, 2001"
+    },
+    {
+      "scene": "celebrate",
+      "say": "And the owner said *excellent!*",
+      "mood": "happy"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade Gary Sheffield to Colorado",
+      "why": "He is 32 and earned $23.4 million. We got Alfonso Soriano, who is 24, and Curt Schilling, and room to sign a pitcher.",
+      "importance": 7,
+      "mood": "sad"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Greg Maddux",
+      "why": "He is 34, rated 73, and signed through 2005 for $17.6 million a year. Kevin Brown re-signed for the same.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "signing",
+      "headline": "Vladimir Guerrero says no",
+      "why": "He is 25 and rated 87. He would not sign with us at $30 million a year.",
+      "importance": 4,
+      "mood": "sad"
+    },
+    {
+      "type": "plan",
+      "headline": "Open tied for the best team",
+      "why": "Anaheim and the Mets were both rated 67. The game gave us a 14% chance of the title.",
+      "importance": 4,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.242,
+          0.617,
+          0.029
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Half a game back at the deadline",
+      "why": "We were 59-40 with the most runs in the league. No trade made us better, so I made none.",
+      "importance": 5,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Miss the playoffs by one game",
+      "why": "We finished 89-73. The Cubs took the wild card with 90 wins.",
+      "importance": 9,
+      "mood": "sad",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "The Cubs win the World Series",
+      "why": "The wild card team beat Minnesota in seven games.",
+      "importance": 4,
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "plan",
+      "headline": "Discover that fielding matters",
+      "why": "We had the best pitching ratings in the league and close to the worst fielders behind them. I believed gloves hardly counted, and I was wrong.",
+      "importance": 9,
+      "mood": "shocked"
+    },
+    {
+      "type": "plan",
+      "headline": "The owner says excellent",
+      "why": "We made $88 million, so the owner is happy again and I can spend a little more next year.",
+      "importance": 6,
+      "mood": "happy"
+    }
+  ]
+}

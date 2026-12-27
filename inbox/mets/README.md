@@ -43,6 +43,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 37 | 1998 | New York Mets | 90-72 | Missed the playoffs | A math error sent MVP Larry Walker to Montreal. The Mets signed Gary Sheffield and Roger Clemens to fix it, missed the wild card by two games, and got a very serious letter. |
 | 38 | 1999 | New York Mets | 89-73 | Missed the playoffs | The owner wanted money and wins. The Mets cut costs, made $47 million, went 89-73 and missed the wild card by four games. It was enough to keep the job. |
 | 39 | 2000 | New York Mets | 88-74 | **Champions** | After two years out of the playoffs, the Mets won the East at 88-74. They lost their first playoff game, then won eleven in a row and the 2000 World Series. |
+| 40 | 2001 | New York Mets | 89-73 | Missed the playoffs | The champions went 89-73 and missed the 2001 playoffs by one game. The owner was thrilled with an $88 million profit, and the AI discovered that fielding matters. |
 
 ## Good to know
 
