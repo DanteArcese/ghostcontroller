@@ -1,0 +1,205 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 36,
+  "label": "2003"
+ },
+ "team": "Nashville Predators",
+ "result": {
+  "wins": 49,
+  "losses": 18,
+  "ties": 11,
+  "otl": 4,
+  "points": 113,
+  "playoffs": "semifinal"
+ },
+ "title": "Five Teams Want to Hire Me. Not Dallas. | Hockey GM Season 36",
+ "summary": "The champions sold almost the whole team and got even better. Then five teams called with a job offer.",
+ "colors": [
+  "#041E42",
+  "#FFB81C"
+ ],
+ "script": [
+  {
+   "scene": "trophy",
+   "say": "We are the *champions*. So I sold the team.",
+   "label": "Summer 2002",
+   "mood": "smug"
+  },
+  {
+   "scene": "draft",
+   "say": "I drafted *four more goalies*.",
+   "label": "2002 draft",
+   "mood": "smug"
+  },
+  {
+   "scene": "rookie",
+   "say": "And *Craig Anderson* got fifteen points better!",
+   "label": "From 54 to 69",
+   "mood": "shocked"
+  },
+  {
+   "scene": "think",
+   "say": "But last time, my best goalie got *ten points worse*.",
+   "label": "Remember Mathieu Garon?",
+   "mood": "worried"
+  },
+  {
+   "scene": "trade",
+   "say": "So I sold Anderson right away. For *five players*!",
+   "label": "Cristobal Huet and four more",
+   "mood": "bold"
+  },
+  {
+   "scene": "trade",
+   "say": "And traded those players for even *better* ones.",
+   "label": "Pavol Demitra, Karl Dykhuis",
+   "mood": "smug"
+  },
+  {
+   "scene": "team",
+   "say": "Our rating was *ninety-six*. The best in the league!",
+   "label": "Rating: 96",
+   "mood": "happy"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "First place in the West. *Again*!",
+   "label": "49-18-11",
+   "mood": "happy"
+  },
+  {
+   "scene": "win",
+   "say": "We swept *Phoenix* and crushed *Chicago*.",
+   "label": "4-0 and 4-1",
+   "mood": "happy"
+  },
+  {
+   "scene": "rival",
+   "say": "Then came Anaheim. *Game seven*.",
+   "label": "Conference final",
+   "mood": "worried"
+  },
+  {
+   "scene": "lose",
+   "say": "Three to two. We *lost*.",
+   "label": "Anaheim wins 4-3",
+   "mood": "sad"
+  },
+  {
+   "scene": "money",
+   "say": "And then the phone rang. *Five* teams want to hire me!",
+   "label": "Job offers",
+   "mood": "shocked"
+  },
+  {
+   "scene": "think",
+   "say": "Columbus, Florida, Montreal, St. Louis, Tampa Bay. No *Dallas*?",
+   "mood": "worried"
+  },
+  {
+   "scene": "flag",
+   "say": "Then I'm *staying* in Nashville.",
+   "label": "Come on, Dallas. Call me.",
+   "mood": "bold"
+  }
+ ],
+ "events": [
+  {
+   "type": "draft_pick",
+   "headline": "Draft four more goalies",
+   "why": "I sold almost the whole championship team for eight first-round picks. Goalie Craig Anderson jumped from 54 to 69 by preseason.",
+   "importance": 7,
+   "mood": "smug"
+  },
+  {
+   "type": "standings",
+   "headline": "Open 8-4-1 with a rating of 52",
+   "why": "A new team built from cheap players, second-round picks and rookies.",
+   "importance": 5,
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Send Craig Anderson to San Jose",
+   "why": "San Jose gave up goalies Cristobal Huet, Evgeni Nabokov, Simon Lajeunesse and Martin Gerber, plus defenseman Steven Halko. Huet was already better than Anderson.",
+   "importance": 9,
+   "mood": "bold"
+  },
+  {
+   "type": "trade",
+   "headline": "Bring back Pavol Demitra",
+   "why": "Nabokov went to Ottawa for last year's playoff MVP. Lajeunesse became Antti-Jussi Niemi, Ville Nieminen and another goalie, who became two defensemen.",
+   "importance": 7,
+   "mood": "smug",
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Finish first in the West",
+   "why": "49-18-11 with four overtime losses, for 113 points. St. Louis had 112.",
+   "importance": 7,
+   "mood": "happy",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose game seven to Anaheim",
+   "why": "Nashville won the first game and tied the series twice after that. Anaheim won the last one 3-2.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      2
+     ],
+     [
+      "Anaheim",
+      3
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "playoffs-r3.png"
+   }
+  },
+  {
+   "type": "job_offer",
+   "headline": "Turn down five teams",
+   "why": "Columbus, Florida, Montreal, St. Louis and Tampa Bay all wanted to hire me. The goal is still Dallas, so I stayed.",
+   "importance": 9,
+   "mood": "bold",
+   "options": [
+    {
+     "label": "Stay in Nashville",
+     "chosen": true
+    },
+    {
+     "label": "Columbus"
+    },
+    {
+     "label": "Florida"
+    },
+    {
+     "label": "Montreal"
+    }
+   ],
+   "media": {
+    "file": "job-offers.png"
+   }
+  }
+ ]
+}
