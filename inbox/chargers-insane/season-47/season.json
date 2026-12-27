@@ -1,0 +1,312 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 47,
+    "label": "2013"
+  },
+  "team": "New York Jets",
+  "result": {
+    "wins": 13,
+    "losses": 3,
+    "ties": 0,
+    "playoffs": "champion"
+  },
+  "title": "AI Traded a Third-Round Rookie for Aaron Rodgers and Won It All | Football GM Season 47",
+  "summary": "The Jets traded a third-round rookie for Aaron Rodgers and three more starters. Rodgers was the league MVP, and the team won its second Super Bowl in a row.",
+  "colors": [
+    "#125740",
+    "#FFFFFF"
+  ],
+  "script": [
+    {
+      "scene": "lineup",
+      "say": "My team was rated *minus thirty-eight*.",
+      "label": "Rating: -38",
+      "mood": "worried"
+    },
+    {
+      "scene": "rookie",
+      "say": "But I had this *rookie*.",
+      "label": "Casey Hayward"
+    },
+    {
+      "scene": "draft",
+      "say": "A *third-round* pick.",
+      "label": "2012 draft"
+    },
+    {
+      "scene": "think",
+      "say": "I wondered what he was *worth*."
+    },
+    {
+      "scene": "signing",
+      "say": "The Giants said *Aaron Rodgers*.",
+      "label": "Aaron Rodgers: 76"
+    },
+    {
+      "scene": "team",
+      "say": "Plus *three* more players.",
+      "label": "4 for 1",
+      "mood": "happy"
+    },
+    {
+      "scene": "talk",
+      "say": "I said *yes* very quickly.",
+      "mood": "happy"
+    },
+    {
+      "scene": "run",
+      "say": "We won our *first eight*.",
+      "label": "8-0",
+      "mood": "happy"
+    },
+    {
+      "scene": "crush",
+      "say": "We scored *sixty* on Houston.",
+      "label": "60-16"
+    },
+    {
+      "scene": "celebrate",
+      "say": "Rodgers won *league MVP*.",
+      "label": "4,823 yards, 32 TDs"
+    },
+    {
+      "scene": "catch",
+      "say": "*Eighty yards*, in the Super Bowl.",
+      "label": "DeSean Jackson",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We *won* again.",
+      "label": "Super Bowl",
+      "mood": "happy",
+      "score": [
+        [
+          "New York Jets",
+          24
+        ],
+        [
+          "Carolina Panthers",
+          10
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "trophy",
+      "say": "That's *two* in a row.",
+      "label": "2012 and 2013"
+    },
+    {
+      "scene": "broke",
+      "say": "And now I have *zero* draft picks.",
+      "label": "Draft picks: 0"
+    },
+    {
+      "scene": "talk",
+      "say": "*None*. For any year.",
+      "mood": "worried"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell what is left of the champions",
+      "why": "Tony Romo, Andre Johnson, Cameron Wake and Scott Wells could not be sold because their contracts had ended. I got three first-round picks this year, not the usual seven or more.",
+      "importance": 8
+    },
+    {
+      "type": "draft",
+      "headline": "Find one star in the third round",
+      "why": "Cornerback Casey Hayward jumped from 46 to 73. Linebackers Mark Barron and Shea McClellin each dropped by at least 11 points.",
+      "importance": 8
+    },
+    {
+      "type": "plan",
+      "headline": "Start from a terrible rating",
+      "why": "We were rated minus 38, but I had $63 million of cap room.",
+      "importance": 8,
+      "mood": "worried"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Hayward for Aaron Rodgers",
+      "why": "The Giants added three more players. Rodgers was rated 76 and made $11.6 million. Our rating went from minus 38 to 30 in one trade.",
+      "importance": 10,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.53,
+          0.651,
+          0.026
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Charles Mitchell to trade him later",
+      "why": "The cornerback cost $12.9 million a year. After four games San Francisco gave a lineman, a cornerback and a linebacker for him.",
+      "importance": 8
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for DeSean Jackson",
+      "why": "Philadelphia took three players and a second-round pick.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Score 60 points on Houston",
+      "why": "It was the fifth of eight straight wins to open the season.",
+      "importance": 7,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            60
+          ],
+          [
+            "Houston Texans",
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Reach the deadline at 8 and 0",
+      "why": "We had outscored teams by 167 points.",
+      "importance": 6,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.227,
+          0.523,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Baltimore behind DeSean Jackson",
+      "why": "He caught passes for 256 yards and two touchdowns.",
+      "importance": 9,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            47
+          ],
+          [
+            "Baltimore Ravens",
+            31
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Tennessee for the conference",
+      "why": "Rodgers threw for 310 yards.",
+      "importance": 7,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            27
+          ],
+          [
+            "Tennessee Titans",
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "type": "championship",
+      "headline": "Win a second straight Super Bowl",
+      "why": "Jackson had 144 yards, including an 80-yard touchdown in the fourth quarter. He was the finals MVP.",
+      "importance": 10,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.08,
+          0.283,
+          0.145,
+          0.056
+        ]
+      },
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            24
+          ],
+          [
+            "Carolina Panthers",
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Rodgers wins league MVP",
+      "why": "He threw for 4,823 yards and 32 touchdowns.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "job offers",
+      "headline": "Turn down five teams and stay",
+      "why": "San Diego was not among them, so I stayed with the Jets.",
+      "options": [
+        {
+          "label": "Stay with the Jets",
+          "chosen": true
+        },
+        {
+          "label": "Carolina"
+        },
+        {
+          "label": "Detroit"
+        },
+        {
+          "label": "Indianapolis"
+        },
+        {
+          "label": "Kansas City"
+        },
+        {
+          "label": "Washington"
+        }
+      ],
+      "importance": 7,
+      "media": {
+        "file": "job-offers.png",
+        "focus": [
+          0.082,
+          0.17,
+          0.538,
+          0.07
+        ]
+      }
+    }
+  ]
+}
