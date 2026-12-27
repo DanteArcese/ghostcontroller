@@ -25,6 +25,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 19 | 1980 | Washington Bullets | 65-17 | **Champions** | The seventh championship and second in a row, after a four-for-one trade with Chicago. |
 | 20 | 1981 | Washington Bullets | 72-10 | **Champions** | The eighth championship and third in a row, after coming back from 3-0 down against Magic Johnson. |
 | 21 | 1982 | Washington Bullets | 67-15 | Lost the conference final | 67 wins and a game seven loss to Magic Johnson and Milwaukee in the conference final. |
+| 22 | 1983 | Washington Bullets | 68-14 | Lost in round 2 | 68 wins and a game seven loss to Boston in round two. |
 
 ## Good to know
 
