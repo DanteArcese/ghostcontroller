@@ -1,0 +1,204 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 24,
+    "label": "1985"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 106,
+    "losses": 56,
+    "playoffs": "final"
+  },
+  "title": "The Angels Come Back to Ruin Everything | ZenGM Baseball Season 24",
+  "summary": "The Mets went for a sixth straight title with Frank Tanana, Harold Baines and three rookie pitchers. They won 106 games and the pennant. Then an old enemy came back after fifteen years.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "trophy",
+      "say": "We have won *five* in a row. Why stop?",
+      "label": "1980 to 1984",
+      "mood": "smug"
+    },
+    {
+      "scene": "draft",
+      "say": "I drafted *three pitchers*. All good already.",
+      "label": "Higuera, Worrell, Burke",
+      "mood": "happy"
+    },
+    {
+      "scene": "rookie",
+      "say": "And I *kept* all three!",
+      "label": "Personal growth",
+      "mood": "happy"
+    },
+    {
+      "scene": "strikeout",
+      "say": "*Frank Tanana* won nineteen games.",
+      "label": "Age 32"
+    },
+    {
+      "scene": "homer",
+      "say": "*Harold Baines* hit forty-two homers.",
+      "label": "And 236 hits",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Montreal chased us *all year*.",
+      "label": "106-56",
+      "score": [
+        [
+          "New York Mets",
+          106
+        ],
+        [
+          "Montreal",
+          96
+        ]
+      ],
+      "note": "Wins"
+    },
+    {
+      "scene": "crush",
+      "say": "We beat *Houston* in five.",
+      "label": "Mets 4, Astros 1",
+      "rival": [
+        "#002D62",
+        "#EB6E1F"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "*Six* pennants in a row!",
+      "label": "1980 to 1985",
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "And then... oh no. *The Angels*.",
+      "label": "Last seen in 1970",
+      "rival": [
+        "#003263",
+        "#BA0021"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "warning",
+      "say": "They waited *fifteen years* for this.",
+      "label": "96-66",
+      "rival": [
+        "#003263",
+        "#BA0021"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "lose",
+      "say": "They beat us in *five*.",
+      "label": "Angels 4, Mets 1",
+      "rival": [
+        "#003263",
+        "#BA0021"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "rival",
+      "say": "Oh, and *Fernando Valenzuela*? Pitcher of the Year.",
+      "label": "For the White Sox",
+      "mood": "sad"
+    },
+    {
+      "scene": "talk",
+      "say": "The Angels lead this rivalry, *three to two*.",
+      "label": "World Series won",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "draft_pick",
+      "headline": "Draft Teddy Higuera, Todd Worrell and Tim Burke",
+      "why": "Higuera is 27 and rated 72, so he went straight into the rotation. The others joined the bullpen.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "re_sign",
+      "headline": "Keep J.R. Richard through 1988",
+      "why": "He is 34 and costs $13.87 million a year, $7 million less than before.",
+      "importance": 4
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 105",
+      "why": "The Angels were second at 70. The game gave us a 60% chance of the title.",
+      "importance": 5,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.604,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lead Montreal by seven and a half",
+      "why": "We were 66 and 32, first in runs and in earned run average. We made no trades.",
+      "importance": 5,
+      "mood": "happy",
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 106 and 56",
+      "why": "Montreal won 96 and still finished ten games back.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Houston for a sixth straight pennant",
+      "why": "The league series is best of seven from this year. We needed only five games.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Lose the World Series to the Angels",
+      "why": "Third baseman Mike Bishop hit .400 with three home runs. We have met the Angels in five World Series and won two. This ends our run of titles at five.",
+      "importance": 10,
+      "mood": "sad",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Fernando Valenzuela is Pitcher of the Year",
+      "why": "He won 17 games for the White Sox. We traded him for Frank Tanana in July 1984.",
+      "importance": 6,
+      "mood": "sad"
+    }
+  ]
+}
