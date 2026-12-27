@@ -36,6 +36,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 30 | 1991 | New York Mets | 110-52 | Lost the pennant series | The Mets spent big on Kevin Brown, Kent Hrbek and Ron Gant and won 110 games. Rickey Henderson was MVP. Then came Cincinnati, a team they had swept two years in a row. |
 | 31 | 1992 | New York Mets | 111-51 | Lost the pennant series | The Mets traded Lou Whitaker away and traded back for him a few months later. They won the East by 21 games, then lost to San Francisco. Baltimore won it all with 84 wins. |
 | 32 | 1993 | New York Mets | 95-67 | Lost the pennant series | Colorado and Florida joined the league and took three expensive Mets. Gary Sheffield arrived for $30 million a year and lasted four months. Then came Cincinnati, again. |
+| 33 | 1994 | New York Mets | 68-46 | **Champions** | The 1994 season stopped at 114 games, but this league still played a World Series. The Mets had Barry Bonds, a cheaper payroll and the MVP, and ended a five-year wait. |
 
 ## Good to know
 
