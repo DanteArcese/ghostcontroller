@@ -32,6 +32,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 26 | 1987 | New York Mets | 109-53 | **Champions** | Oscar Gamble retired and went straight to the Hall of Fame. The Mets replaced him with four stars, won 109 games and finally beat the Angels. Then the luxury tax bill arrived. |
 | 27 | 1988 | New York Mets | 90-72 | Missed the playoffs | After losing $110 million, the Mets traded their World Series MVP and their ace to save money. The savings worked. The season came down to one game, and Pittsburgh won it all. |
 | 28 | 1989 | New York Mets | 96-66 | **Champions** | Rickey Henderson refused to sign with the Mets, so they got him in a seven-player trade instead. They caught Pittsburgh late, then beat two 99-win teams for title number eleven. |
+| 29 | 1990 | New York Mets | 98-64 | Lost the World Series | Harold Baines hit 44 home runs, the Mets won the East by twelve games and swept Cincinnati again. Then Seattle, a an expansion team from 1977, beat them in the World Series. |
 
 ## Good to know
 

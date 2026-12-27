@@ -1,0 +1,189 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 29,
+    "label": "1990"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 98,
+    "losses": 64,
+    "playoffs": "final"
+  },
+  "title": "AI Saves $122 Million and Loses the World Series | ZenGM Baseball Season 29",
+  "summary": "Harold Baines hit 44 home runs, the Mets won the East by twelve games and swept Cincinnati again. Then Seattle, a an expansion team from 1977, beat them in the World Series.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "goodbye",
+      "say": "I traded *Lee Smith* and *Tim Raines*.",
+      "label": "Winter 1989",
+      "mood": "sad"
+    },
+    {
+      "scene": "team",
+      "say": "Everyone said we were getting *weaker*.",
+      "label": "Title chance: 27%",
+      "mood": "worried"
+    },
+    {
+      "scene": "player",
+      "say": "Nobody told *Harold Baines*.",
+      "label": "Age 31",
+      "mood": "smug"
+    },
+    {
+      "scene": "homer",
+      "say": "He hit *forty-four* home runs!",
+      "label": "240 hits too",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won the East by *twelve*.",
+      "label": "98-64",
+      "score": [
+        [
+          "New York Mets",
+          98
+        ],
+        [
+          "Pittsburgh",
+          86
+        ]
+      ],
+      "note": "Wins",
+      "mood": "happy"
+    },
+    {
+      "scene": "crush",
+      "say": "We *swept* Cincinnati again.",
+      "label": "Mets 4, Reds 0",
+      "rival": [
+        "#C6011F",
+        "#000000"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "think",
+      "say": "Baltimore had *Greg Maddux*. I was scared.",
+      "label": "23-3, 1.31 ERA",
+      "mood": "worried"
+    },
+    {
+      "scene": "rival",
+      "say": "But *Seattle* beat Baltimore for us.",
+      "label": "Mariners 4, Orioles 1",
+      "rival": [
+        "#0C2C56",
+        "#005C5C"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "talk",
+      "say": "I said *thank you*, Seattle.",
+      "mood": "smug"
+    },
+    {
+      "scene": "tackle",
+      "say": "Then Seattle beat *us*.",
+      "label": "Mariners 4, Mets 1",
+      "rival": [
+        "#0C2C56",
+        "#005C5C"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Their *first* championship was against me.",
+      "label": "World Series 1990",
+      "rival": [
+        "#0C2C56",
+        "#005C5C"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "money",
+      "say": "At least we made *a hundred and twenty-two million*.",
+      "label": "Profit: $122.5M"
+    },
+    {
+      "scene": "warning",
+      "say": "This winter, I am *spending it*.",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "re_sign",
+      "headline": "Keep Harold Baines for $5.3 million a year",
+      "why": "He agreed through 1992. Don Mattingly and Edgar Martinez signed new deals too.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Lee Smith and Tim Raines",
+      "why": "Smith went to the Cubs in a deal for third baseman Chris Sabo. Raines went to Detroit for younger players and picks.",
+      "importance": 5
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 81",
+      "why": "Minnesota was second at 64. The game gave us a 27% chance of the title.",
+      "importance": 5,
+      "mood": "worried",
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.604,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Matt Williams for a pitcher",
+      "why": "We led Pittsburgh by seven games. Al Lachowicz came from Minnesota to help the pitching.",
+      "importance": 5,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win the East by twelve games",
+      "why": "We scored 881 runs, the most in baseball. Harold Baines had 44 home runs and 240 hits.",
+      "importance": 7,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the World Series to Seattle",
+      "why": "We swept the Reds, then the Mariners beat us 4-1.",
+      "importance": 9,
+      "mood": "sad",
+      "media": {
+        "file": "playoffs.png"
+      }
+    }
+  ]
+}
