@@ -26,6 +26,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The franchise i
 | 20 | 1987 | Minnesota North Stars | 42-28-10 | Lost in round 2 | New goalie Don Edwards led us to the Norris Division title. We beat Edmonton in five games, then lost to Chicago in six, with the last game in overtime. |
 | 21 | 1988 | Minnesota North Stars | 24-45-11 | Missed the playoffs | A summer of selling veterans for prospects backfired with a 1-10-3 start. We chased St. Louis for the last Norris Division spot and missed it by one point. |
 | 22 | 1989 | Minnesota North Stars | 33-36-11 | Lost in round 1 | Traded breakout rookie Dave Reierson for four regulars and got back to the playoffs. We led Los Angeles 2-0, then lost four in a row, three in overtime. |
+| 23 | 1990 | Minnesota North Stars | 32-39-9 | Lost in round 1 | Drafted grown men, flipped breakout defenseman Jamie Huscroft for a new lineup, and lost to Los Angeles in round one after leading 2-0 for the second year in a row. |
 
 ## Good to know
 

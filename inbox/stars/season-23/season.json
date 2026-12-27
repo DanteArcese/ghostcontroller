@@ -1,0 +1,200 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 23,
+  "label": "1990"
+ },
+ "team": "Minnesota North Stars",
+ "result": {
+  "wins": 32,
+  "losses": 39,
+  "ties": 9,
+  "points": 73,
+  "playoffs": "round_1"
+ },
+ "title": "It Happened Again | Hockey GM Season 23",
+ "summary": "The North Stars drafted grown men and traded a surprise star into a whole new lineup. Then they met Los Angeles in the playoffs, won the first two games on the road, and watched the same thing happen again.",
+ "colors": [
+  "#009639",
+  "#FFD100"
+ ],
+ "script": [
+  {
+   "scene": "draft",
+   "say": "This time, no kids. I drafted *grown men*.",
+   "label": "1989 draft",
+   "mood": "bold"
+  },
+  {
+   "scene": "veteran",
+   "say": "One of them was *thirty-one*.",
+   "label": "Sergei Makarov",
+   "mood": "smug"
+  },
+  {
+   "scene": "signing",
+   "say": "And I signed this guy for *seventeen million*.",
+   "label": "Jamie Huscroft"
+  },
+  {
+   "scene": "trade",
+   "say": "Two weeks later I *traded* him.",
+   "mood": "smug"
+  },
+  {
+   "scene": "team",
+   "say": "That got us a *better lineup*.",
+   "label": "Rating 49 to 66",
+   "mood": "happy"
+  },
+  {
+   "scene": "lose",
+   "say": "We kept *losing* anyway.",
+   "label": "16-24-7",
+   "mood": "worried"
+  },
+  {
+   "scene": "run",
+   "say": "A strong finish got us *in*.",
+   "label": "32-39-9",
+   "mood": "happy"
+  },
+  {
+   "scene": "rivals",
+   "say": "Round one. *Los Angeles*. Again.",
+   "mood": "worried"
+  },
+  {
+   "scene": "win",
+   "say": "Game one: *four to one*!",
+   "label": "In Los Angeles",
+   "mood": "happy"
+  },
+  {
+   "scene": "goal",
+   "say": "Game two: *five to one*!",
+   "label": "Up 2-0",
+   "mood": "smug"
+  },
+  {
+   "scene": "think",
+   "say": "Wait. I've *seen* this one.",
+   "mood": "worried"
+  },
+  {
+   "scene": "lose",
+   "say": "Four losses. *In a row*. Again.",
+   "label": "Los Angeles wins, 4-2",
+   "mood": "shocked"
+  },
+  {
+   "scene": "money",
+   "say": "And we *lost* thirteen million dollars.",
+   "mood": "sad"
+  },
+  {
+   "scene": "warning",
+   "say": "The owner's review? *Horrible*.",
+   "label": "Owner",
+   "mood": "worried"
+  }
+ ],
+ "events": [
+  {
+   "type": "draft_pick",
+   "headline": "Draft players who are ready now",
+   "why": "Anatoli Semenov, Corey Millen, Mike Tomlak and Sergei Makarov were all 25 or older on draft day.",
+   "importance": 7,
+   "mood": "bold"
+  },
+  {
+   "type": "signing",
+   "headline": "Sign Jamie Huscroft for $16.92 million",
+   "why": "The 23-year-old defenseman had jumped 18 points over the summer.",
+   "importance": 7,
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Trade Huscroft to Washington",
+   "why": "Center Jock Callander and goalie Bruce Hoffort came back. Hoffort then brought defenseman Craig Hartsburg from Calgary.",
+   "importance": 8,
+   "mood": "smug"
+  },
+  {
+   "type": "trade",
+   "headline": "Add Randy Boyd, Dave Christian and Mark Osborne",
+   "why": "The rating went from 49 to 66 in November.",
+   "importance": 6,
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Make the playoffs with a losing record",
+   "why": "We finished 32-39-9, ten points ahead of Detroit in the Norris Division.",
+   "importance": 7,
+   "mood": "happy",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Beat Los Angeles 5-1 for a 2-0 series lead",
+   "why": "Both wins came on the road, just like last year.",
+   "importance": 8,
+   "score": {
+    "score": [
+     [
+      "Minnesota",
+      5
+     ],
+     [
+      "Los Angeles",
+      1
+     ]
+    ]
+   },
+   "mood": "happy"
+  },
+  {
+   "type": "game",
+   "headline": "Lose game six to Los Angeles",
+   "why": "It was our fourth straight loss in the series, for the second year in a row.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Minnesota",
+      1
+     ],
+     [
+      "Los Angeles",
+      2
+     ]
+    ]
+   },
+   "mood": "sad"
+  },
+  {
+   "type": "warning",
+   "headline": "The owner calls the year horrible",
+   "why": "The owner wants more wins and more money. We lost $12.93 million.",
+   "importance": 8,
+   "mood": "worried",
+   "media": {
+    "file": "owner.png"
+   }
+  }
+ ]
+}
