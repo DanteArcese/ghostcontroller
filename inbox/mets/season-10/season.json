@@ -1,0 +1,208 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 10,
+    "label": "1971"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 117,
+    "losses": 45,
+    "playoffs": "semifinal"
+  },
+  "title": "AI Traded Away Don Drysdale and Instantly Regretted It | ZenGM Baseball Season 10",
+  "summary": "The Mets bought both of the Angels' stars, won 117 games and took the East by 34. Then the Dodgers ended the pennant streak at six, and Don Drysdale won Pitcher of the Year for somebody else.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "How do you beat the *Angels*?",
+      "label": "Lost two World Series in a row"
+    },
+    {
+      "scene": "trade",
+      "say": "You *buy* the Angels.",
+      "label": "July 1971",
+      "mood": "smug"
+    },
+    {
+      "scene": "strikeout",
+      "say": "I traded for their ace, *Bobby Darwin*.",
+      "label": "Rated 83"
+    },
+    {
+      "scene": "player",
+      "say": "And their shortstop, *Jim Fregosi*.",
+      "label": "Last year's series MVP"
+    },
+    {
+      "scene": "rival",
+      "say": "The Angels *missed the playoffs*.",
+      "label": "84-78",
+      "rival": [
+        "#003263",
+        "#BA0021"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "homer",
+      "say": "*Orlando Cepeda* hit fifty homers.",
+      "label": "Age 34",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won the East by *thirty-four*.",
+      "label": "117-45",
+      "score": [
+        [
+          "New York Mets",
+          117
+        ],
+        [
+          "Chicago Cubs",
+          83
+        ]
+      ],
+      "note": "Wins"
+    },
+    {
+      "scene": "rivals",
+      "say": "One problem. *The Dodgers*.",
+      "label": "102-60",
+      "rival": [
+        "#005A9C",
+        "#EF3E42"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "lose",
+      "say": "They beat us in *five*.",
+      "label": "Dodgers 3, Mets 2",
+      "rival": [
+        "#005A9C",
+        "#EF3E42"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "broke",
+      "say": "Six pennants in a row. *No seventh*.",
+      "label": "Streak over",
+      "mood": "sad"
+    },
+    {
+      "scene": "talk",
+      "say": "Remember *Don Drysdale*? I traded him. Too old.",
+      "label": "Traded in 1970"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "He just won *Pitcher of the Year*.",
+      "label": "21-6, 1.33 ERA",
+      "mood": "sad"
+    },
+    {
+      "scene": "money",
+      "say": "We also *lost* fourteen million dollars.",
+      "label": "Profit: -$14.38M",
+      "mood": "worried"
+    },
+    {
+      "scene": "warning",
+      "say": "The owner says I need *more money*.",
+      "label": "This year: Bad"
+    }
+  ],
+  "events": [
+    {
+      "type": "signing",
+      "headline": "Sign Catfish Hunter and Don Money",
+      "why": "Hunter is 24 and Money is 23, and both signed through 1975. We had $811 million and an old team.",
+      "importance": 5
+    },
+    {
+      "type": "trade",
+      "headline": "Trade MVP Ron Fairly for Floyd Weaver",
+      "why": "The rotation was short of arms. Fairly was 33, and Atlanta gave us a starter rated 79 who led the majors with 15 wins by July.",
+      "importance": 7
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 117",
+      "why": "The Angels and Dodgers were next at 84. The game gave us a 53% chance of the title.",
+      "importance": 5,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.604,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lead by 18 and a half at the deadline",
+      "why": "We were 68 and 28, with the most runs and the second fewest allowed.",
+      "importance": 5,
+      "mood": "happy",
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Take Bobby Darwin and Jim Fregosi from the Angels",
+      "why": "They had beaten us in two straight World Series. We gave up Don Mincher, Don Money and Gary Kolb in two trades.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 117 and 45",
+      "why": "We won the East by 34 games. The Angels fell to 84 wins and missed the playoffs.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose to the Dodgers in five",
+      "why": "The Dodgers have league MVP Amos Otis, who hit 45 home runs. They then beat Washington in the World Series. Our streak of pennants ends at six.",
+      "importance": 10,
+      "mood": "sad",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Don Drysdale wins Pitcher of the Year",
+      "why": "He went 21 and 6 with a 1.33 earned run average for Philadelphia. We traded him in the spring of 1970 because he was 33.",
+      "importance": 7,
+      "mood": "sad"
+    },
+    {
+      "type": "warning",
+      "headline": "The owner asks for more money",
+      "why": "We lost $14.38 million because payroll was $259 million and we paid the luxury tax. The owner still rates us excellent overall.",
+      "importance": 5,
+      "mood": "worried"
+    }
+  ]
+}
