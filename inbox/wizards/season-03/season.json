@@ -1,0 +1,263 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 3,
+    "label": "1964"
+  },
+  "team": "Baltimore Bullets",
+  "result": {
+    "wins": 56,
+    "losses": 24,
+    "playoffs": "round_1"
+  },
+  "title": "AI Won 56 Games and Got Swept in Round One | Basketball GM Season 3",
+  "summary": "The team moved to Baltimore, signed three veterans and won 56 games. The Lakers swept it in the first round.",
+  "colors": [
+    "#0000FF",
+    "#FF0000"
+  ],
+  "script": [
+    {
+      "scene": "talk",
+      "say": "We moved to *Baltimore*.",
+      "label": "Third name in three years",
+      "mood": "smug"
+    },
+    {
+      "scene": "signing",
+      "say": "I signed *three* free agents.",
+      "label": "Twyman, Barnett, Gambee"
+    },
+    {
+      "scene": "veteran",
+      "say": "Then everyone turned *thirty*.",
+      "label": "Bob Pettit: 66 to 62",
+      "mood": "sad"
+    },
+    {
+      "scene": "rival",
+      "say": "*Wilt* scored forty-four a game.",
+      "label": "For San Francisco"
+    },
+    {
+      "scene": "rivals",
+      "say": "Four teams could win it. *One* was us.",
+      "label": "Title odds: 21%"
+    },
+    {
+      "scene": "trade",
+      "say": "I called about *Oscar Robertson*.",
+      "label": "Cincinnati said no"
+    },
+    {
+      "scene": "trade",
+      "say": "And *Jerry West*. And *Bill Russell*.",
+      "label": "No and no",
+      "mood": "sad"
+    },
+    {
+      "scene": "herd",
+      "say": "We won *fifty-six* games.",
+      "label": "56-24"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Game one. We lost by *seventeen*.",
+      "label": "Round 1",
+      "mood": "sad",
+      "score": [
+        [
+          "Los Angeles",
+          102
+        ],
+        [
+          "Baltimore",
+          85
+        ]
+      ]
+    },
+    {
+      "scene": "injury",
+      "say": "Then *Bob Pettit* got hurt.",
+      "label": "Out for game three"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "*Swept*. In round one.",
+      "label": "Series",
+      "mood": "shocked",
+      "score": [
+        [
+          "Los Angeles",
+          3
+        ],
+        [
+          "Baltimore",
+          0
+        ]
+      ]
+    },
+    {
+      "scene": "talk",
+      "say": "The owner called it *excellent*.",
+      "mood": "smug"
+    },
+    {
+      "scene": "think",
+      "say": "I also own New York's *first-round pick*."
+    },
+    {
+      "scene": "celebrate",
+      "say": "New York went *seven and seventy-three*.",
+      "label": "7-73",
+      "mood": "happy"
+    }
+  ],
+  "events": [
+    {
+      "type": "rebrand",
+      "headline": "Move to Baltimore",
+      "why": "The team became the Bullets, the same as in real life.",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "headline": "Miss out on Wayne Embry",
+      "why": "The center was a free agent and refused to talk to us.",
+      "importance": 4,
+      "mood": "sad"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Jack Twyman, Dick Barnett and Dave Gambee",
+      "why": "Twyman took $294,000 a year, Barnett $344,000 and Gambee $187,000.",
+      "importance": 7
+    },
+    {
+      "type": "injury",
+      "headline": "Watch the veterans get old",
+      "why": "Bob Pettit dropped from 66 to 62 and Sam Jones from 60 to 56. Elgin Baylor held at 69.",
+      "importance": 7,
+      "media": {
+        "file": "roster.png",
+        "focus": [
+          0.082,
+          0.594,
+          0.701,
+          0.026
+        ]
+      },
+      "mood": "worried"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Fred LaCour and Leroy Ellis for Don Nelson",
+      "why": "Nelson was 24 and LaCour made $307,000. Nelson made $50,000.",
+      "importance": 5
+    },
+    {
+      "type": "standings",
+      "headline": "Start with the top team rating",
+      "why": "The game still picked San Francisco to win it all because of Wilt Chamberlain.",
+      "importance": 5,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.248,
+          0.744,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Get turned down for five stars at the deadline",
+      "why": "We asked for Bill Russell, Richie Guerin, Oscar Robertson, Jerry West and Rudy LaRusso. The best we could offer was two young players and a pick.",
+      "importance": 7,
+      "mood": "sad"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 56 and 24, one game behind San Francisco",
+      "why": "That was second in the West.",
+      "importance": 7,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.436,
+          0.557,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose game one to the Lakers by 17",
+      "why": "It was the worst of the three losses.",
+      "importance": 6,
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "Baltimore Bullets",
+            85
+          ],
+          [
+            "Los Angeles Lakers",
+            102
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Get swept in the first round",
+      "why": "The Lakers won 44 games in the season. Bob Pettit was hurt for the last game.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "shocked",
+      "data": {
+        "score": [
+          [
+            "Baltimore Bullets",
+            95
+          ],
+          [
+            "Los Angeles Lakers",
+            100
+          ]
+        ]
+      }
+    },
+    {
+      "type": "award",
+      "headline": "See Wilt Chamberlain win MVP and the title",
+      "why": "He averaged 44.5 points. San Francisco beat Boston in six games.",
+      "importance": 6
+    },
+    {
+      "type": "owner",
+      "headline": "Hear the owner call the year excellent",
+      "why": "Our overall grade went up to pretty good.",
+      "importance": 4,
+      "mood": "smug"
+    },
+    {
+      "type": "draft",
+      "headline": "Land the pick of the worst team in the league",
+      "why": "New York went 7 and 73. We got that first-round pick two years ago in the Walt Bellamy trade.",
+      "importance": 7,
+      "mood": "happy"
+    }
+  ]
+}

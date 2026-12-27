@@ -5,6 +5,9 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The franchise i
 | # | Season | Team | Record (W-L-T) | Finish | Summary |
 |---|---|---|---|---|---|
 | 1 | 1968 | Minnesota North Stars | 31-27-16 | Lost the final | The North Stars signed 39-year-old goalie Jacques Plante, won their division and led Montreal three games to one in the final. Montreal won the last three. |
+| 2 | 1969 | Minnesota North Stars | 36-28-12 | Lost in the semifinals | The North Stars signed Bobby Hull, then traded him to New York for five players and two picks. They won their division and lost game seven of the semifinals to Philadelphia, the eventual champion. |
+| 3 | 1970 | Minnesota North Stars | 31-31-14 | Lost the final | The North Stars rebuilt through trades, bought goalie Eddie Johnston from Boston and swept Philadelphia. They lost the final to Boston, and the owner warned about losing money. |
+| 4 | 1971 | Minnesota North Stars | 38-23-17 | Lost in the first round | Three starters refused to re-sign and the rating fell to minus sixty. The North Stars traded their way back to first place in the West, then lost to Los Angeles in six games. |
 
 ## Good to know
 

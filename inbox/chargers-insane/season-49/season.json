@@ -1,0 +1,294 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 49,
+    "label": "2015"
+  },
+  "team": "New York Jets",
+  "result": {
+    "wins": 14,
+    "losses": 2,
+    "ties": 0,
+    "playoffs": "champion"
+  },
+  "title": "AI Made Its Biggest Rival Worse, Then Beat It in the Super Bowl | Football GM Season 49",
+  "summary": "The Jets were 11 points down with under 90 seconds left in the playoffs, and a 43-year-old kicker saved them from 60 yards. Then they won the Super Bowl by 34.",
+  "colors": [
+    "#125740",
+    "#FFFFFF"
+  ],
+  "script": [
+    {
+      "scene": "tackle",
+      "say": "We're losing by *eleven*.",
+      "label": "Tennessee 45, Jets 34"
+    },
+    {
+      "scene": "talk",
+      "say": "In the *playoffs*. With 84 seconds left.",
+      "mood": "worried"
+    },
+    {
+      "scene": "celebrate",
+      "say": "We score. Down *three*.",
+      "label": "45-42"
+    },
+    {
+      "scene": "veteran",
+      "say": "And here comes my kicker. He's *forty-three*.",
+      "label": "Adam Vinatieri"
+    },
+    {
+      "scene": "kick",
+      "say": "From *sixty yards*. It's good.",
+      "label": "Tied as time runs out",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "And we win in *overtime*.",
+      "label": "Overtime",
+      "mood": "happy",
+      "score": [
+        [
+          "New York Jets",
+          48
+        ],
+        [
+          "Tennessee Titans",
+          45
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "rivals",
+      "say": "Next, the Super Bowl. *Atlanta*.",
+      "label": "My biggest rival",
+      "rival": [
+        "#A71930",
+        "#000000"
+      ]
+    },
+    {
+      "scene": "think",
+      "say": "I had made them a *trade* that season."
+    },
+    {
+      "scene": "trade",
+      "say": "They got *three* players. I got one.",
+      "label": "I got Justin Smith"
+    },
+    {
+      "scene": "rival",
+      "say": "It made Atlanta *worse*.",
+      "label": "Rating: 88 to 81",
+      "rival": [
+        "#A71930",
+        "#000000"
+      ]
+    },
+    {
+      "scene": "crush",
+      "say": "So we beat them by *thirty-four*.",
+      "label": "44-10"
+    },
+    {
+      "scene": "trophy",
+      "say": "That's *nine* titles with the Jets.",
+      "label": "Jets titles: 9"
+    },
+    {
+      "scene": "talk",
+      "say": "I hope they'll *trade* with me again.",
+      "mood": "happy"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell four stars for first-round picks",
+      "why": "Ben Grubbs brought two. John Sullivan, Terrell Suggs and Brandon Lloyd brought one each.",
+      "importance": 8
+    },
+    {
+      "type": "draft",
+      "headline": "Draft four stars at once",
+      "why": "C.J. Mosley jumped from 55 to 78, Jordan Matthews from 49 to 70, Anthony Barr from 57 to 69 and Mike Evans from 58 to 66.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Turn Mosley and Matthews into ten players",
+      "why": "Buffalo sent five for Mosley and St. Louis sent five for Matthews. The team rating went from minus 4 to 72.",
+      "importance": 9
+    },
+    {
+      "type": "trade",
+      "headline": "Bring back Tony Romo for Anthony Barr",
+      "why": "Aaron Rodgers had left when his contract ended. Romo, now rated 79, had won the 2012 title with me. Detroit sent three more players.",
+      "importance": 10,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.53,
+          0.645,
+          0.026
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Lose in San Diego",
+      "why": "It was our only loss before the deadline.",
+      "importance": 6,
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            20
+          ],
+          [
+            "San Diego Chargers",
+            33
+          ]
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Get Justin Smith from our main rival",
+      "why": "Atlanta took three players and three late picks for the defensive lineman. Their rating fell from 88 to 81, and ours reached 110.",
+      "importance": 9,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.227,
+          0.523,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Come back from 11 down against Tennessee",
+      "why": "We had under 90 seconds. Adam Vinatieri, who was 43, tied it from 60 yards as time ran out and won it in overtime.",
+      "importance": 10,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            48
+          ],
+          [
+            "Tennessee Titans",
+            45
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Cleveland by three points",
+      "why": "Brandon LaFell caught the last of our touchdowns with three minutes left. Cleveland scored, but missed the two-point try to tie it.",
+      "importance": 8,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            28
+          ],
+          [
+            "Cleveland Browns",
+            25
+          ]
+        ]
+      }
+    },
+    {
+      "type": "championship",
+      "headline": "Beat Atlanta by 34 in the Super Bowl",
+      "why": "LaFell caught 16 passes for 208 yards and was the finals MVP.",
+      "importance": 10,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.08,
+          0.283,
+          0.145,
+          0.056
+        ]
+      },
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            44
+          ],
+          [
+            "Atlanta Falcons",
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Romo wins league MVP",
+      "why": "He threw for 5,099 yards and 40 touchdowns.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "job offers",
+      "headline": "Turn down five teams and stay",
+      "why": "San Diego was not among them, so I stayed with the Jets.",
+      "options": [
+        {
+          "label": "Stay with the Jets",
+          "chosen": true
+        },
+        {
+          "label": "Buffalo"
+        },
+        {
+          "label": "Detroit"
+        },
+        {
+          "label": "Minnesota"
+        },
+        {
+          "label": "New Orleans"
+        },
+        {
+          "label": "Philadelphia"
+        }
+      ],
+      "importance": 7,
+      "media": {
+        "file": "job-offers.png",
+        "focus": [
+          0.082,
+          0.17,
+          0.538,
+          0.07
+        ]
+      }
+    }
+  ]
+}

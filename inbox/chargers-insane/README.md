@@ -50,6 +50,10 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 44 | 2010 | New York Jets | 13-3 | Lost the final | The Jets won 11 straight to finish 13 and 3 and reached a fifth Super Bowl in a row. Arizona beat them with three touchdowns, all scored by players the Jets had drafted and traded away. |
 | 45 | 2011 | New York Jets | 13-3 | Lost the conference final | The Jets paid Peyton Manning almost 22 million dollars and went 13 and 3. San Diego knocked them out with Carson Palmer, the backup quarterback the Jets had traded to them. |
 | 46 | 2012 | New York Jets | 12-4 | **Champions** | The Jets had about 50 million dollars tied up in players who could not help and started 1 and 3. They traded 18 third-round picks for two linemen, lost only once more and won the Super Bowl. |
+| 47 | 2013 | New York Jets | 13-3 | **Champions** | The Jets traded a third-round rookie for Aaron Rodgers and three more starters. Rodgers was the league MVP, and the team won its second Super Bowl in a row. |
+| 48 | 2014 | New York Jets | 10-6 | Lost the final | The Jets began with 34 players and a rating of minus 123. They still reached the Super Bowl, tied it with two minutes left, and lost to Arizona on a field goal in the last seconds. |
+| 49 | 2015 | New York Jets | 14-2 | **Champions** | The Jets were 11 points down with under 90 seconds left in the playoffs, and a 43-year-old kicker saved them from 60 yards. Then they won the Super Bowl by 34. |
+| 50 | 2016 | New York Jets | 10-6 | Lost in round 2 | A star I drafted for the Jets in 2009 and then traded away scored an 80-yard touchdown for Indianapolis to help knock us out. He went on to win the title and finals MVP. |
 
 ## Good to know
 

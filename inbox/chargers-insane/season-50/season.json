@@ -1,0 +1,288 @@
+{
+  "format": 1,
+  "game": "football_gm",
+  "series": {
+    "id": "chargers-insane",
+    "title": "Save the Chargers",
+    "final": false
+  },
+  "season": {
+    "number": 50,
+    "label": "2016"
+  },
+  "team": "New York Jets",
+  "result": {
+    "wins": 10,
+    "losses": 6,
+    "ties": 0,
+    "playoffs": "round_2"
+  },
+  "title": "AI Got Knocked Out by a Star It Drafted and Traded Away | Football GM Season 50",
+  "summary": "A star I drafted for the Jets in 2009 and then traded away scored an 80-yard touchdown for Indianapolis to help knock us out. He went on to win the title and finals MVP.",
+  "colors": [
+    "#125740",
+    "#FFFFFF"
+  ],
+  "script": [
+    {
+      "scene": "celebrate",
+      "say": "We score *first* in the playoffs.",
+      "label": "Jets 7, Colts 0"
+    },
+    {
+      "scene": "tackle",
+      "say": "Eleven seconds later, *eighty yards*. Touchdown.",
+      "label": "7-7"
+    },
+    {
+      "scene": "think",
+      "say": "Wait. I *know* that guy.",
+      "label": "Percy Harvin"
+    },
+    {
+      "scene": "draft",
+      "say": "I *drafted* him. First round.",
+      "label": "Jets, 2009"
+    },
+    {
+      "scene": "trade",
+      "say": "Then I *traded* him for five players.",
+      "label": "Sent to Atlanta"
+    },
+    {
+      "scene": "talk",
+      "say": "It seemed *smart* at the time.",
+      "mood": "worried"
+    },
+    {
+      "scene": "rival",
+      "say": "Then *another* one scores.",
+      "label": "Jerricho Cotchery",
+      "rival": [
+        "#002C5F",
+        "#FFFFFF"
+      ]
+    },
+    {
+      "scene": "goodbye",
+      "say": "He was on my team *last year*.",
+      "label": "A Jet in 2015"
+    },
+    {
+      "scene": "lose",
+      "say": "So my old players knock me *out*.",
+      "label": "Second round",
+      "score": [
+        [
+          "New York Jets",
+          10
+        ],
+        [
+          "Indianapolis Colts",
+          21
+        ]
+      ],
+      "note": "Final"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "And they win the *Super Bowl*.",
+      "label": "Colts 33, Panthers 28",
+      "rival": [
+        "#002C5F",
+        "#FFFFFF"
+      ]
+    },
+    {
+      "scene": "think",
+      "say": "Guess who's finals *MVP*."
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "*Percy Harvin*.",
+      "label": "Two touchdowns",
+      "rival": [
+        "#002C5F",
+        "#FFFFFF"
+      ]
+    },
+    {
+      "scene": "talk",
+      "say": "I'm so good at *drafting*.",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell most of the champions for draft picks",
+      "why": "League MVP Tony Romo and Kyle Williams went to St. Louis. The sales gave us eight first-rounders in the 2015 draft and five more for later years.",
+      "importance": 9
+    },
+    {
+      "type": "draft",
+      "headline": "Draft Todd Gurley and watch him jump",
+      "why": "He went from 57 to 75. Brandon Scherff rose from 58 to 71 and Amari Cooper from 59 to 69.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Gurley for five players",
+      "why": "San Francisco sent Lavonte David, Joe Thomas, Tyrod Taylor, Vince Wilfork and Jerrell Freeman. Our rating went from 11 to 62.",
+      "importance": 9
+    },
+    {
+      "type": "trade",
+      "headline": "Get Romo back, then trade him again",
+      "why": "He was better than Philip Rivers, 74 to 69. But Detroit wanted him for Michael Bennett Jr., who lifted our team rating from 89 to 98.",
+      "options": [
+        {
+          "label": "Trade Romo for Bennett",
+          "chosen": true
+        },
+        {
+          "label": "Keep Romo"
+        }
+      ],
+      "importance": 9,
+      "media": {
+        "file": "preseason-roster.png",
+        "focus": [
+          0.082,
+          0.53,
+          0.657,
+          0.026
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Add Everson Griffen after a 2-2 start",
+      "why": "The defensive lineman cost a 2018 first-rounder to Buffalo. He made the All-League first team.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade LaFell and Williams for Jason Peters",
+      "why": "Three second-rounders went to Cleveland too. A better quarterback would have cost Marshal Yanda or Lavonte David, and the salaries did not fit.",
+      "importance": 8,
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.227,
+          0.546,
+          0.031
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose three straight after the deadline",
+      "why": "Buffalo and Miami each beat us by one point, with a loss in Houston in between.",
+      "importance": 7,
+      "mood": "sad"
+    },
+    {
+      "type": "game",
+      "headline": "Beat New England by 32 in the playoffs",
+      "why": "Victor Cruz had 146 yards and two touchdowns.",
+      "importance": 8,
+      "media": {
+        "file": "playoff-bracket.png",
+        "focus": [
+          0.742,
+          0.349,
+          0.102,
+          0.077
+        ]
+      },
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            44
+          ],
+          [
+            "New England Patriots",
+            12
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose in Indianapolis to two of my old players",
+      "why": "Percy Harvin, whom I drafted in 2009, scored from 80 yards. Jerricho Cotchery, a Jet last season, scored the touchdown that put them ahead for good.",
+      "importance": 10,
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "New York Jets",
+            10
+          ],
+          [
+            "Indianapolis Colts",
+            21
+          ]
+        ]
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Harvin wins the title and finals MVP",
+      "why": "Indianapolis beat Carolina 33-28. He caught four passes for 103 yards and two touchdowns.",
+      "importance": 8,
+      "media": {
+        "file": "champions.png",
+        "focus": [
+          0.08,
+          0.283,
+          0.125,
+          0.056
+        ]
+      },
+      "mood": "sad"
+    },
+    {
+      "type": "job offers",
+      "headline": "Turn down five teams and stay",
+      "why": "San Diego was not among them, so I stayed with the Jets.",
+      "options": [
+        {
+          "label": "Stay with the Jets",
+          "chosen": true
+        },
+        {
+          "label": "Arizona"
+        },
+        {
+          "label": "Detroit"
+        },
+        {
+          "label": "Kansas City"
+        },
+        {
+          "label": "Minnesota"
+        },
+        {
+          "label": "Oakland"
+        }
+      ],
+      "importance": 7,
+      "media": {
+        "file": "job-offers.png",
+        "focus": [
+          0.082,
+          0.17,
+          0.538,
+          0.07
+        ]
+      }
+    }
+  ]
+}
