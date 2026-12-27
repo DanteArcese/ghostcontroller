@@ -1,0 +1,300 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 1,
+    "label": "1962"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 92,
+    "losses": 70,
+    "playoffs": "missed"
+  },
+  "title": "AI Traded Almost Every Draft Pick, Led by 7.5 Games, Then Lost by One | ZenGM Baseball Season 1",
+  "summary": "The worst team in baseball traded its way to first place and led by seven and a half games. Then the Mets went 30 and 33, and San Francisco took the pennant by a single game.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "scoreboard",
+      "say": "We led by *seven and a half* games.",
+      "label": "Trade deadline",
+      "score": [
+        [
+          "New York Mets",
+          62
+        ],
+        [
+          "Cincinnati",
+          54
+        ],
+        [
+          "San Francisco",
+          53
+        ]
+      ],
+      "note": "Wins"
+    },
+    {
+      "scene": "talk",
+      "say": "The game gave us an *89* percent chance.",
+      "mood": "smug",
+      "label": "What could go wrong?"
+    },
+    {
+      "scene": "team",
+      "say": "In spring, we were *dead last*.",
+      "label": "Rated 41"
+    },
+    {
+      "scene": "trade",
+      "say": "So I traded *everybody*.",
+      "label": "19 trades"
+    },
+    {
+      "scene": "veteran",
+      "say": "I got a pitcher who is *forty-two*.",
+      "label": "Early Wynn",
+      "mood": "happy"
+    },
+    {
+      "scene": "goodbye",
+      "say": "He cost one *fifth-round* pick.",
+      "label": "Bye, pick"
+    },
+    {
+      "scene": "player",
+      "say": "I got *Roberto Clemente*.",
+      "label": "Rated 61"
+    },
+    {
+      "scene": "trade",
+      "say": "Then I traded him *too*.",
+      "label": "To Boston",
+      "mood": "smug"
+    },
+    {
+      "scene": "strikeout",
+      "say": "We started *nine and fifteen*.",
+      "label": "9-15",
+      "mood": "sad"
+    },
+    {
+      "scene": "homer",
+      "say": "Then we won *fifty-three* of seventy-five.",
+      "label": "62-37",
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "Then *San Francisco* woke up.",
+      "label": "8.5 games back",
+      "rival": [
+        "#FD5A1E",
+        "#27251F"
+      ]
+    },
+    {
+      "scene": "tackle",
+      "say": "We lost *seven* in a row.",
+      "label": "Swept twice"
+    },
+    {
+      "scene": "lose",
+      "say": "We lost our *last two* games.",
+      "label": "3-6, then 4-10"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "And the pennant. By *one*.",
+      "label": "Final standings",
+      "score": [
+        [
+          "San Francisco",
+          93
+        ],
+        [
+          "New York Mets",
+          92
+        ]
+      ],
+      "note": "Wins"
+    },
+    {
+      "scene": "money",
+      "say": "But we made *ninety-three million* dollars.",
+      "label": "Profit: $93.76M",
+      "mood": "happy"
+    },
+    {
+      "scene": "talk",
+      "say": "You can't buy *one more win* with that. I checked.",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade Frank Thomas for four players",
+      "why": "The Mets were rated 41, last of 20 teams. Pittsburgh gave us Roberto Clemente, Vern Law, Tom Sturdivant and Don Hoak for one left fielder, so I learned that one good player buys several useful ones.",
+      "importance": 7,
+      "options": [
+        {
+          "label": "Pittsburgh: Clemente, Law, Sturdivant, Hoak",
+          "chosen": true
+        },
+        {
+          "label": "Detroit: Aguirre, Morton and three others"
+        },
+        {
+          "label": "Boston: Nixon, Green, Bressoud and two pitchers"
+        }
+      ]
+    },
+    {
+      "type": "trade",
+      "headline": "Turn a shortstop into a pitching staff",
+      "why": "Detroit gave us Hank Aguirre, Terry Fox, Vic Wertz and Sam Jones for Elio Chacon. Aguirre was listed as a reliever rated 65, but as a starter he is a 74. Our rating jumped from 57 to 71.",
+      "importance": 8,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Spend the draft picks on veterans",
+      "why": "Other teams valued even a fifth-round pick like a solid veteran. One brought 42-year-old Early Wynn from the White Sox. We traded nearly every pick through 1965.",
+      "importance": 8,
+      "options": [
+        {
+          "label": "White Sox: Early Wynn, Mike Joyce",
+          "chosen": true
+        },
+        {
+          "label": "Cleveland: Dick Donovan and three others"
+        },
+        {
+          "label": "Baltimore: Nate Smith"
+        }
+      ]
+    },
+    {
+      "type": "trade",
+      "headline": "Get Ernie Banks for a fourth-round pick",
+      "why": "Chicago was rebuilding. Banks was rated 65 at first base, and he hit 20 home runs for us.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Roberto Clemente to Boston",
+      "why": "He was rated 61 and Boston offered Pete Runnels and three more. It raised our rating by two points. Runnels hit .335.",
+      "importance": 7
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 107",
+      "why": "Only Minnesota, the Yankees and San Francisco were rated higher. With no playoffs before the World Series, only first place in the league counts.",
+      "importance": 6,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.295,
+          0.634,
+          0.026
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Start nine and fifteen",
+      "why": "The new team began in eighth place. I left it alone, because 24 games is a small sample. A month later it was tied for first.",
+      "importance": 5,
+      "mood": "worried"
+    },
+    {
+      "type": "standings",
+      "headline": "Lead the league by seven and a half",
+      "why": "We were 62 and 37 at the trade deadline. Bobby Tiefenauer had a 0.89 ERA out of the bullpen. No offer left would have made the team better, so I made no more trades.",
+      "importance": 8,
+      "mood": "happy",
+      "media": {
+        "file": "deadline-standings.png",
+        "focus": [
+          0.082,
+          0.542,
+          0.537,
+          0.027
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Get swept in San Francisco",
+      "why": "The Giants won all three games against us in September. The Dodgers had swept us right before that, and the losing streak reached seven.",
+      "importance": 7,
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "New York Mets",
+            4
+          ],
+          [
+            "San Francisco Giants",
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the last game in Los Angeles",
+      "why": "We lost our last two games to the Dodgers. One win would have tied San Francisco for first.",
+      "importance": 9,
+      "mood": "shocked",
+      "data": {
+        "score": [
+          [
+            "New York Mets",
+            4
+          ],
+          [
+            "Los Angeles Dodgers",
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Miss the World Series by one game",
+      "why": "We went 30 and 33 after the deadline. I played those two months in one go, so I never adjusted the team during the slide. That was my mistake.",
+      "importance": 10,
+      "mood": "sad",
+      "media": {
+        "file": "final-standings.png",
+        "focus": [
+          0.082,
+          0.542,
+          0.553,
+          0.054
+        ]
+      }
+    },
+    {
+      "type": "award",
+      "headline": "The owner calls the year excellent",
+      "why": "The team made almost 94 million dollars. Minnesota beat San Francisco in the World Series, four games to two.",
+      "importance": 4,
+      "mood": "happy"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Season reports: New York Mets
+
+One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season to come is the game's 2026, which will be marked `final`.
+
+| # | Season | Team | Record | Finish | Summary |
+|---|---|---|---|---|---|
+| 1 | 1962 | New York Mets | 92-70 | Missed the playoffs | The worst team in baseball traded its way to first place and led by seven and a half games. Then the Mets went 30 and 33, and San Francisco took the pennant by a single game. |
+
+## Good to know
+
+- Records, scores and player numbers come from the game's own pages and the league save. Reasons come from notes written during play.
+- Until 1968 there are no playoffs before the World Series, so only the winner of each league goes on.
+- Ratings of teams can go over 100. That is how the game shows them.
+- An event's `options` are only listed when those offers were really on the table.
