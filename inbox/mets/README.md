@@ -46,6 +46,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 40 | 2001 | New York Mets | 89-73 | Missed the playoffs | The champions went 89-73 and missed the 2001 playoffs by one game. The owner was thrilled with an $88 million profit, and the AI discovered that fielding matters. |
 | 41 | 2002 | New York Mets | 106-56 | Lost in round 1 | The Mets rebuilt around fielding, ranked sixth before the season, and had the best record in the league at 106-56. Then Atlanta swept them in the first round. |
 | 42 | 2003 | New York Mets | 93-69 | Lost the pennant series | The Mets won 93 games and the wild card, beat top seed Montreal, and lost the 2003 league championship series to the Chicago Cubs in six games. |
+| 43 | 2004 | New York Mets | 81-81 | Missed the playoffs | My numbers said the 2004 Mets were the best team in the league. They went 81-81, their worst record in 43 seasons, because I had traded the pitching for fielding. |
 
 ## Good to know
 
