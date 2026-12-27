@@ -1,0 +1,200 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 7,
+  "label": "1974"
+ },
+ "team": "Minnesota North Stars",
+ "result": {
+  "wins": 31,
+  "losses": 32,
+  "ties": 15,
+  "points": 77,
+  "playoffs": "missed"
+ },
+ "title": "The North Stars Fired Me | Hockey GM Season 7",
+ "summary": "One more bad season meant getting fired. The North Stars started slowly, traded for Bobby Hull and a goalie at the deadline, and played their best hockey of the year. They missed the playoffs by four points, and the owner fired the coach.",
+ "colors": [
+  "#009639",
+  "#FFD100"
+ ],
+ "script": [
+  {
+   "scene": "warning",
+   "say": "If we miss the playoffs again, I'm *fired*.",
+   "label": "Final warning"
+  },
+  {
+   "scene": "signing",
+   "say": "So I signed a defenseman I *cut* last year.",
+   "label": "Barry Long"
+  },
+  {
+   "scene": "talk",
+   "say": "He got *fifteen points* better without me.",
+   "mood": "shocked"
+  },
+  {
+   "scene": "tackle",
+   "say": "And we *still* started badly.",
+   "label": "16-22-10",
+   "mood": "sad"
+  },
+  {
+   "scene": "talk",
+   "say": "So I went *all in*.",
+   "mood": "bold"
+  },
+  {
+   "scene": "trade",
+   "say": "I bought a goalie. One I used to *own*.",
+   "label": "Bobby Taylor"
+  },
+  {
+   "scene": "veteran",
+   "say": "And I got Bobby Hull. He's *thirty-five*.",
+   "label": "58 overall"
+  },
+  {
+   "scene": "run",
+   "say": "And it *worked*! We couldn't stop winning.",
+   "label": "15-10-5 finish",
+   "mood": "happy"
+  },
+  {
+   "scene": "think",
+   "say": "We needed *four more points*."
+  },
+  {
+   "scene": "scoreboard",
+   "say": "Two more *wins*. That's all.",
+   "label": "77 points, needed 81"
+  },
+  {
+   "scene": "lose",
+   "say": "We missed the *playoffs*.",
+   "label": "31-32-15"
+  },
+  {
+   "scene": "fired",
+   "say": "And the owner *fired* me."
+  },
+  {
+   "scene": "talk",
+   "say": "He called me an *all-around disappointment*.",
+   "mood": "sad"
+  },
+  {
+   "scene": "think",
+   "say": "But two brand-new teams need a coach.",
+   "options": [
+    {
+     "label": "Washington Capitals"
+    },
+    {
+     "label": "Kansas City Scouts",
+     "chosen": true
+    }
+   ]
+  },
+  {
+   "scene": "talk",
+   "say": "I'll be *back*, Minnesota.",
+   "mood": "bold"
+  }
+ ],
+ "events": [
+  {
+   "type": "signing",
+   "headline": "Sign Barry Long, a player I cut a year earlier",
+   "why": "I released him when he was rated 45. He came back as a free agent at 60 overall, for 12.9 million dollars a year.",
+   "importance": 8,
+   "mood": "shocked",
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "signing",
+   "headline": "Get refused by Mike Walton and Gary Marsh",
+   "why": "Walton was rated 77 and Marsh 73. Both turned us down because of our losing and our quiet crowds.",
+   "importance": 7,
+   "mood": "sad"
+  },
+  {
+   "type": "trade",
+   "headline": "Rebuild before opening night",
+   "why": "Pit Martin and goalie Joe Daley came from Philadelphia for Dick Redmond, and Claude Larose came from St. Louis. The rating went from 3 in the preseason to 31.",
+   "importance": 7
+  },
+  {
+   "type": "trade",
+   "headline": "Trade Barry Long for goalie Bobby Taylor",
+   "why": "We were 16, 22 and 10, six points out of the playoffs. Taylor was rated 63, and I had sold him to the same team, the Rangers, in 1972.",
+   "importance": 9,
+   "options": [
+    {
+     "label": "Trade Long for Bobby Taylor",
+     "chosen": true
+    },
+    {
+     "label": "Trade Long for Serge Savard"
+    },
+    {
+     "label": "Keep Barry Long"
+    }
+   ]
+  },
+  {
+   "type": "trade",
+   "headline": "Get Bobby Hull for a prospect",
+   "why": "The Rangers gave him up for Rick Kessell. Hull was 35 and rated 58, still better than any winger we had.",
+   "importance": 7,
+   "mood": "happy"
+  },
+  {
+   "type": "standings",
+   "headline": "Miss the playoffs by four points",
+   "why": "We went 15, 10 and 5 after the deadline and finished with 77 points. California took the last spot with 81.",
+   "importance": 10,
+   "mood": "sad",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "fired",
+   "headline": "Get fired by Minnesota",
+   "why": "It was the third straight year without the playoffs, and the team lost 13 and a half million dollars. The owner called me an all-around disappointment.",
+   "importance": 10,
+   "mood": "sad",
+   "media": {
+    "file": "owner.png"
+   }
+  },
+  {
+   "type": "job_offer",
+   "headline": "Take over the Kansas City Scouts",
+   "why": "Only the league's two new teams were hiring. The game gives Kansas City the biggest market in the league, so I chose them over Washington. I still want to get back to Minnesota.",
+   "importance": 9,
+   "options": [
+    {
+     "label": "Kansas City Scouts",
+     "chosen": true
+    },
+    {
+     "label": "Washington Capitals"
+    }
+   ],
+   "media": {
+    "file": "job-offers.png"
+   }
+  }
+ ]
+}
