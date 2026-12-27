@@ -40,6 +40,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The franchise i
 | 34 | 2001 | Nashville Predators | 50-23-9 | Lost the Stanley Cup Final | Rookie goalie Mathieu Garon and the players bought with the other rookie goalie won 50 games. Nashville beat Chicago, Edmonton and Anaheim, then lost a six-game final to New Jersey. The team also made about 18 million dollars. |
 | 35 | 2002 | Nashville Predators | 53-21-7-1 | **Champions** | Nashville had the best record and the best rating in the league, beat Dallas in the first round, and won a seven-game final against the Islanders in overtime after blowing a 3-0 series lead. It is the fourth title of the series. |
 | 36 | 2003 | Nashville Predators | 49-18-11-4 | First in the West, lost the conference final | Nashville had the best rating in the league and the best record in the West, then lost a seven-game conference final to Anaheim. Five teams offered the coach a job, but Dallas did not, so the coach stayed. Florida won the title. |
+| 37 | 2004 | Nashville Predators | 39-26-15-2 | Fourth in the West, lost the conference final | Nashville climbed from eighth to fourth after rebuilding through trades, then lost a seven-game conference final to Anaheim for the second year in a row. Anaheim won the title. Five teams offered the coach a job, but Dallas did not, so the coach stayed. |
 
 ## Good to know
 
