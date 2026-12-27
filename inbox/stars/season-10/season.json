@@ -1,0 +1,204 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 10,
+  "label": "1977"
+ },
+ "team": "Colorado Rockies",
+ "result": {
+  "wins": 39,
+  "losses": 25,
+  "ties": 16,
+  "points": 94,
+  "playoffs": "semifinal"
+ },
+ "title": "We Led Three Games to One | Hockey GM Season 10",
+ "summary": "The Kansas City Scouts moved to Denver and became the Colorado Rockies. The team won its division, finally beat Atlanta, and led Boston three games to one with a trip to the final on the line.",
+ "colors": [
+  "#1C4C9C",
+  "#C8102E"
+ ],
+ "script": [
+  {
+   "scene": "team",
+   "say": "New city, new name. We're the *Colorado Rockies*.",
+   "label": "Moved from Kansas City"
+  },
+  {
+   "scene": "talk",
+   "say": "Then summer ended, and everybody got *old*.",
+   "mood": "shocked"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "We dropped from eighty to *thirty-three*.",
+   "label": "Preseason rating"
+  },
+  {
+   "scene": "trade",
+   "say": "So I spent *four years* of draft picks.",
+   "mood": "worried"
+  },
+  {
+   "scene": "lineup",
+   "say": "And we were good *again*.",
+   "label": "Rating: 69"
+  },
+  {
+   "scene": "win",
+   "say": "First place at the *deadline*.",
+   "label": "25-13-10",
+   "mood": "happy"
+  },
+  {
+   "scene": "rivals",
+   "say": "In the playoffs, we got *Atlanta* again.",
+   "label": "They beat us last year"
+  },
+  {
+   "scene": "celebrate",
+   "say": "This time, we *crushed* them.",
+   "label": "4 games to 1"
+  },
+  {
+   "scene": "goal",
+   "say": "Next was Boston, and we went up *three to one*.",
+   "mood": "bold"
+  },
+  {
+   "scene": "think",
+   "say": "One more win, and we're in the *final*."
+  },
+  {
+   "scene": "lose",
+   "say": "Then we lost in *overtime*.",
+   "label": "Game five"
+  },
+  {
+   "scene": "lose",
+   "say": "Game six. Overtime. We *lost* again.",
+   "label": "3-2 Boston"
+  },
+  {
+   "scene": "lose",
+   "say": "And game seven wasn't *close*.",
+   "label": "5-1 Boston"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "Boston *won it all*."
+  },
+  {
+   "scene": "talk",
+   "say": "I'm starting to hate *overtime*.",
+   "mood": "angry"
+  }
+ ],
+ "events": [
+  {
+   "type": "standings",
+   "headline": "Move to Denver",
+   "why": "The Kansas City Scouts became the Colorado Rockies, just as they did in real life.",
+   "importance": 7
+  },
+  {
+   "type": "standings",
+   "headline": "Watch the whole team get older",
+   "why": "After the summer ratings update we were rated 33. Ron Ellis fell from 59 to 51, and Marcel Dionne slipped from 77 to 74.",
+   "importance": 7,
+   "mood": "worried"
+  },
+  {
+   "type": "trade",
+   "headline": "Rebuild the defense before opening night",
+   "why": "I used draft picks and a few young players to get Tom Reid from St. Louis and Mike Christie from Toronto. The rating climbed to 69.",
+   "importance": 8,
+   "media": {
+    "file": "power-rankings.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Get Clark Gillies back",
+   "why": "Buffalo gave up Gillies and Bill Fairbairn for Richard Grenier. I had traded Gillies to Buffalo eight months before.",
+   "importance": 6,
+   "mood": "smug"
+  },
+  {
+   "type": "standings",
+   "headline": "Win the division again",
+   "why": "We finished 39, 25 and 16 with 94 points, three behind Toronto for the best record.",
+   "importance": 7,
+   "mood": "happy",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Knock out Atlanta in five games",
+   "why": "The Flames beat us in seven games the year before and won the title. We won the clincher 4 to 3 in overtime.",
+   "importance": 8,
+   "score": {
+    "score": [
+     [
+      "Colorado",
+      4
+     ],
+     [
+      "Atlanta",
+      3
+     ]
+    ]
+   },
+   "mood": "happy"
+  },
+  {
+   "type": "game",
+   "headline": "Take a three to one lead on Boston",
+   "why": "We won game four 7 to 2 in Boston.",
+   "importance": 9,
+   "score": {
+    "score": [
+     [
+      "Colorado",
+      7
+     ],
+     [
+      "Boston",
+      2
+     ]
+    ]
+   },
+   "mood": "happy"
+  },
+  {
+   "type": "game",
+   "headline": "Lose three straight to Boston",
+   "why": "Game five was 3 to 1, game six was 3 to 2 in overtime, and game seven was 5 to 1 in our building. Boston went on to win the title.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Colorado",
+      1
+     ],
+     [
+      "Boston",
+      5
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "playoffs.png"
+   }
+  }
+ ]
+}
