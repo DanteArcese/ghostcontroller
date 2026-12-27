@@ -1,0 +1,208 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 19,
+    "label": "1980"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 109,
+    "losses": 53,
+    "playoffs": "champion"
+  },
+  "title": "AI Mets Finally Win It All Again, in Game Seven | ZenGM Baseball Season 19",
+  "summary": "J.R. Richard said no to the Mets, so the Mets traded for him anyway. They won 109 games, swept Houston and beat the White Sox in game seven, with Paul Molitor as the hero.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "goodbye",
+      "say": "Our ace, J.R. Richard, *refused to stay*.",
+      "label": "Winter 1979",
+      "mood": "sad"
+    },
+    {
+      "scene": "signing",
+      "say": "He signed with *Cincinnati*.",
+      "label": "Through 1984",
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "But he forgot one thing. *Trades*.",
+      "label": "July 1980",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "So he is a Met *again*. Through 1984.",
+      "label": "Welcome back",
+      "mood": "happy"
+    },
+    {
+      "scene": "lineup",
+      "say": "This year I have *seventeen pitchers*.",
+      "label": "No outfielders needed"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won the East by *twenty-four*.",
+      "label": "109-53",
+      "score": [
+        [
+          "New York Mets",
+          109
+        ],
+        [
+          "Chicago Cubs",
+          85
+        ]
+      ],
+      "note": "Wins",
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "First up, *Houston*. You know them.",
+      "label": "Beat us three times",
+      "rival": [
+        "#002D62",
+        "#EB6E1F"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "crush",
+      "say": "We *swept* them!",
+      "label": "Mets 3, Astros 0",
+      "rival": [
+        "#002D62",
+        "#EB6E1F"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "Then the *White Sox* took us to game seven.",
+      "label": "96-66",
+      "rival": [
+        "#27251F",
+        "#C4CED4"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "rookie",
+      "say": "Remember *Paul Molitor*? I drafted him. And *kept* him.",
+      "label": "76th pick, 1977"
+    },
+    {
+      "scene": "homer",
+      "say": "He hit *three seventy-five*. Series MVP!",
+      "label": "Two homers",
+      "mood": "happy"
+    },
+    {
+      "scene": "trophy",
+      "say": "We are the *champions*!",
+      "label": "Title number four",
+      "mood": "happy"
+    },
+    {
+      "scene": "talk",
+      "say": "Rickey Henderson won an MVP too. *For Texas*.",
+      "label": "Let us not discuss it",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "release",
+      "headline": "J.R. Richard refuses to re-sign",
+      "why": "He asked for $21.17 million a year but would not sign with us at any price. He went to Cincinnati.",
+      "importance": 6,
+      "mood": "sad"
+    },
+    {
+      "type": "re_sign",
+      "headline": "Keep Paul Molitor through 1981",
+      "why": "He is 23 and costs $4.51 million a year. We drafted him 76th in 1977.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 95",
+      "why": "The White Sox were second at 74. The game gave us a 51% chance of the title.",
+      "importance": 5,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.604,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lead the Cubs by seven and a half",
+      "why": "We were 64 and 33, second in both runs scored and runs allowed.",
+      "importance": 5,
+      "mood": "happy",
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for J.R. Richard again",
+      "why": "Cincinnati took John Milner and pitchers John Poloni, Bob Apodaca and Bill Campbell. Richard's contract runs through 1984.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 109 and 53",
+      "why": "We allowed 580 runs, the fewest in baseball, and won the East by 24 games.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Sweep Houston",
+      "why": "The Astros had beaten us in 1976, 1977 and 1978. This was our tenth pennant.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat the White Sox in game seven",
+      "why": "It is our fourth title and the first since 1973. Paul Molitor hit .375 and was the series MVP.",
+      "importance": 10,
+      "mood": "happy",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Rickey Henderson is the American League MVP",
+      "why": "He hit .375 with 31 home runs for Texas, two years after we drafted him and traded him.",
+      "importance": 6,
+      "mood": "sad"
+    }
+  ]
+}
