@@ -1,0 +1,190 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 33,
+    "label": "1994"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 68,
+    "losses": 46,
+    "playoffs": "champion"
+  },
+  "title": "AI Wins the World Series That Never Happened in 1994 | ZenGM Baseball Season 33",
+  "summary": "The 1994 season stopped at 114 games, but this league still played a World Series. The Mets had Barry Bonds, a cheaper payroll and the MVP, and ended a five-year wait.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "broke",
+      "say": "I had to *cut* the payroll again.",
+      "label": "After three losing years for the bank",
+      "mood": "worried"
+    },
+    {
+      "scene": "trade",
+      "say": "So I traded for *Barry Bonds*.",
+      "label": "From Toronto",
+      "mood": "smug"
+    },
+    {
+      "scene": "talk",
+      "say": "He said *no* to me once. Toronto said yes.",
+      "mood": "smug"
+    },
+    {
+      "scene": "signing",
+      "say": "*Ron Gant* came back from Colorado.",
+      "label": "They took him in the expansion draft",
+      "mood": "happy"
+    },
+    {
+      "scene": "strikeout",
+      "say": "*Bret Saberhagen* went sixteen and four.",
+      "label": "1.54 ERA",
+      "mood": "happy"
+    },
+    {
+      "scene": "trophy",
+      "say": "He was *MVP*. As a pitcher!",
+      "label": "National League MVP"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "The season was only *a hundred and fourteen* games.",
+      "label": "68-46",
+      "score": [
+        [
+          "New York Mets",
+          68
+        ],
+        [
+          "Montreal",
+          61
+        ]
+      ],
+      "note": "Wins"
+    },
+    {
+      "scene": "rivals",
+      "say": "St. Louis had *the same record*.",
+      "label": "68-46",
+      "rival": [
+        "#C41E3A",
+        "#0C2340"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "run",
+      "say": "It took us *seven games*.",
+      "label": "Mets 4, Cardinals 3",
+      "rival": [
+        "#C41E3A",
+        "#0C2340"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "crush",
+      "say": "Boston took only *four*.",
+      "label": "Mets 4, Red Sox 0",
+      "rival": [
+        "#BD3039",
+        "#0C2340"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "Championship number *twelve*!",
+      "label": "First since 1989",
+      "mood": "happy"
+    },
+    {
+      "scene": "think",
+      "say": "In real life, *nobody* won in 1994.",
+      "label": "The strike cancelled the World Series"
+    },
+    {
+      "scene": "talk",
+      "say": "You are *welcome*, baseball.",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade for Barry Bonds",
+      "why": "He refused to sign with us in 1990. Toronto took Kent Hrbek, Kal Daniels and Keith Lockhart for him.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Bring back Ron Gant and Craig Biggio",
+      "why": "Colorado took Gant in the expansion draft. We drafted Biggio in 1987 and then traded him.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 88",
+      "why": "Cincinnati was second at 59, and our payroll was down to $218 million. The game gave us a 46% chance of the title.",
+      "importance": 5,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.611,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lead by six and a half at the deadline",
+      "why": "Florida was second in only its second season. I got no offer worth taking.",
+      "importance": 4,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win the East at 68 and 46",
+      "why": "The season had 114 games, like the real one in 1994.",
+      "importance": 5,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Bret Saberhagen wins two awards",
+      "why": "He was MVP and Pitcher of the Year with a 16-4 record and a 1.54 ERA.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Sweep Boston for a twelfth title",
+      "why": "St. Louis pushed us to seven games first. Kevin Brown was the World Series MVP.",
+      "importance": 10,
+      "mood": "happy",
+      "media": {
+        "file": "playoffs.png"
+      }
+    }
+  ]
+}

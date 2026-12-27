@@ -1,0 +1,193 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 32,
+    "label": "1993"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 95,
+    "losses": 67,
+    "playoffs": "semifinal"
+  },
+  "title": "AI Pays $30 Million a Year for a Star, Trades Him in July | ZenGM Baseball Season 32",
+  "summary": "Colorado and Florida joined the league and took three expensive Mets. Gary Sheffield arrived for $30 million a year and lasted four months. Then came Cincinnati, again.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "rivals",
+      "say": "*Two new teams* joined the league.",
+      "label": "Colorado and Florida, 1993",
+      "rival": [
+        "#33006F",
+        "#000000"
+      ]
+    },
+    {
+      "scene": "goodbye",
+      "say": "They took *Ron Gant* from me.",
+      "label": "To the Colorado Rockies",
+      "mood": "sad"
+    },
+    {
+      "scene": "money",
+      "say": "So I gave *Gary Sheffield* the money.",
+      "label": "$30M a year",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "*Rickey Henderson* went to Detroit.",
+      "label": "For Mark McGwire and more",
+      "mood": "sad"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "In July we led by *one game*.",
+      "label": "Three teams in the race",
+      "score": [
+        [
+          "New York Mets",
+          56
+        ],
+        [
+          "Pittsburgh",
+          55
+        ]
+      ],
+      "note": "Wins",
+      "mood": "worried"
+    },
+    {
+      "scene": "think",
+      "say": "I looked at our pitching. I *panicked*.",
+      "label": "Tenth in ERA",
+      "mood": "worried"
+    },
+    {
+      "scene": "signing",
+      "say": "I traded Sheffield for *Jaime Martinez*.",
+      "label": "To Pittsburgh",
+      "mood": "smug"
+    },
+    {
+      "scene": "talk",
+      "say": "Yes, to the team *right behind us*.",
+      "mood": "smug"
+    },
+    {
+      "scene": "run",
+      "say": "We won the East by *eleven*.",
+      "label": "95-67",
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "Then it was *Cincinnati*. Again.",
+      "label": "Fourth time in five years",
+      "rival": [
+        "#C6011F",
+        "#000000"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "lose",
+      "say": "They beat us in *six*. Again.",
+      "label": "Reds 4, Mets 2",
+      "rival": [
+        "#C6011F",
+        "#000000"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "broke",
+      "say": "We lost *sixty-six million* dollars.",
+      "label": "Third bad year in a row",
+      "mood": "worried"
+    },
+    {
+      "scene": "warning",
+      "say": "The owner is starting to *notice*.",
+      "label": "Overall: pretty good",
+      "mood": "worried"
+    }
+  ],
+  "events": [
+    {
+      "type": "signing",
+      "headline": "Sign Gary Sheffield and Bret Saberhagen",
+      "why": "Sheffield is 24 and costs $30 million a year. The expansion draft had taken $62 million off our payroll.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Rickey Henderson to Detroit",
+      "why": "He is 34 and was MVP in 1991. We got Mark McGwire, pitcher Jeff Fassero and three others.",
+      "importance": 7,
+      "mood": "sad"
+    },
+    {
+      "type": "plan",
+      "headline": "Open the season rated 87",
+      "why": "The Cubs were second at 62. The game gave us a 45% chance of the title.",
+      "importance": 4,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.604,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Gary Sheffield to Pittsburgh",
+      "why": "We led the Pirates by one game and our pitching was tenth. Mark McGwire went too, and starter Jaime Martinez came back.",
+      "importance": 9,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win the East by eleven games",
+      "why": "We finished 95 and 67. Colorado went 81-81 in its first year and Florida 72-90.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose to Cincinnati in six games",
+      "why": "It is the second time in three years. Texas beat the Reds in the World Series.",
+      "importance": 9,
+      "mood": "sad",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "warning",
+      "headline": "The owner wants more money",
+      "why": "We lost $66.4 million. The overall view fell to pretty good.",
+      "importance": 6,
+      "mood": "worried"
+    }
+  ]
+}

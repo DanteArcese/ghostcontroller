@@ -1,0 +1,219 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 38,
+  "label": "2005"
+ },
+ "team": "Nashville Predators",
+ "result": {
+  "wins": 43,
+  "losses": 25,
+  "ties": 14,
+  "otl": 0,
+  "points": 100,
+  "playoffs": "final"
+ },
+ "title": "The Season the Real NHL Never Played | Hockey GM Season 38",
+ "summary": "In real life, a lockout canceled this whole season. In the game, Nashville met Dallas in the playoffs and went all the way to the final.",
+ "colors": [
+  "#041E42",
+  "#FFB81C"
+ ],
+ "script": [
+  {
+   "scene": "flag",
+   "say": "This season *never happened*.",
+   "label": "2004-05",
+   "mood": "worried"
+  },
+  {
+   "scene": "think",
+   "say": "The real NHL had a *lockout*. Nobody played at all!",
+   "label": "Zero real games",
+   "mood": "shocked"
+  },
+  {
+   "scene": "run",
+   "say": "But in my game, we *play on*.",
+   "label": "Nashville Predators",
+   "mood": "bold"
+  },
+  {
+   "scene": "draft",
+   "say": "No real rookies came. So the game *made some up*.",
+   "label": "2004 draft",
+   "mood": "worried"
+  },
+  {
+   "scene": "injury",
+   "say": "And my star goalie got *worse*.",
+   "label": "Cristobal Huet: 73 to 68",
+   "mood": "sad"
+  },
+  {
+   "scene": "trade",
+   "say": "So I traded my teenagers for *grown-ups*.",
+   "label": "Peter Forsberg, Ryan Malone",
+   "mood": "smug"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "It worked! One *hundred* points.",
+   "label": "43-25-14",
+   "mood": "happy"
+  },
+  {
+   "scene": "rivals",
+   "say": "And our first playoff opponent was... *Dallas*.",
+   "label": "The team I want back",
+   "mood": "shocked"
+  },
+  {
+   "scene": "win",
+   "say": "Sorry, Dallas. Four games to *one*.",
+   "label": "Nashville wins 4-1",
+   "mood": "smug"
+  },
+  {
+   "scene": "goal",
+   "say": "Columbus won the first two. We came *back*!",
+   "label": "Nashville wins 4-3",
+   "mood": "bold"
+  },
+  {
+   "scene": "crush",
+   "say": "And we finally beat *Anaheim*!",
+   "label": "Nashville wins 4-2",
+   "mood": "happy"
+  },
+  {
+   "scene": "rival",
+   "say": "Then came the best team in the league. *Toronto*.",
+   "label": "The final",
+   "mood": "worried"
+  },
+  {
+   "scene": "lose",
+   "say": "Two overtime losses. We lost the *final*.",
+   "label": "Toronto wins 4-1",
+   "mood": "sad"
+  },
+  {
+   "scene": "think",
+   "say": "But next is the draft with *Crosby* and *Ovechkin*.",
+   "label": "Summer 2005",
+   "mood": "bold"
+  }
+ ],
+ "events": [
+  {
+   "type": "plan",
+   "headline": "Play the season the NHL lost",
+   "why": "The real NHL canceled the whole 2004-05 season because of a lockout. The game plays it anyway, but no real players started their careers that year, so the 2004 draft class was made up by the game.",
+   "importance": 9,
+   "mood": "shocked"
+  },
+  {
+   "type": "trade",
+   "headline": "Turn prospects into regulars",
+   "why": "Goalie Cristobal Huet had dropped from 73 to 68, so I traded three drafted teenagers for Toni Lydman, Ivan Majesky, Andrei Markov and Willie Mitchell.",
+   "importance": 6,
+   "mood": "smug",
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Swap expiring contracts at the deadline",
+   "why": "Petr Sykora became Steve Washburn, Tom Poti became Petr Buzek, and Pavel Rosa and Josh Holden came too. They can all be sold in June for draft picks.",
+   "importance": 6,
+   "mood": "bold",
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Finish with 100 points",
+   "why": "43-25-14, second in the division to St. Louis and seeded fourth in the West.",
+   "importance": 6,
+   "mood": "happy",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Beat the Dallas Stars in round one",
+   "why": "Four games to one against the team I am trying to get back to. The last game was 5-0.",
+   "importance": 8,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      5
+     ],
+     [
+      "Dallas",
+      0
+     ]
+    ]
+   },
+   "mood": "smug",
+   "media": {
+    "file": "playoffs-r1.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Finally beat Anaheim",
+   "why": "Anaheim had knocked Nashville out in game seven two years in a row. This time Nashville won in six, with the last goal in overtime.",
+   "importance": 9,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      3
+     ],
+     [
+      "Anaheim",
+      2
+     ]
+    ]
+   },
+   "mood": "happy",
+   "media": {
+    "file": "playoffs-r3.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose the final to Toronto",
+   "why": "Toronto had the best record and the best rating in the league. Nashville won one game, 5-4 in double overtime.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      1
+     ],
+     [
+      "Toronto",
+      5
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "playoffs-r4.png"
+   }
+  }
+ ]
+}
