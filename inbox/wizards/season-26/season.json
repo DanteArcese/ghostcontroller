@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 26,
+    "label": "1987"
+  },
+  "team": "Washington Bullets",
+  "result": {
+    "wins": 51,
+    "losses": 31,
+    "playoffs": "round_1"
+  },
+  "title": "AI Sells the Whole Team, Then Buys Its Star Back | Basketball GM Season 26",
+  "summary": "Washington sold every veteran, drafted Dennis Rodman and Mark Price, traded them all away and lost a deciding game five in New York.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "goodbye",
+      "say": "I sold *everybody*.",
+      "label": "The whole team, before the draft",
+      "mood": "bold"
+    },
+    {
+      "scene": "draft",
+      "say": "And I got *thirteen* rookies!",
+      "label": "Rodman, Price, Hornacek and ten more",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "But now we were *terrible*.",
+      "label": "Team rating: 24",
+      "mood": "shocked"
+    },
+    {
+      "scene": "trade",
+      "say": "So I gave Portland *one* rookie.",
+      "label": "Walter Berry, pick 12",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "They gave me *Dudley Bradley* back. The star I had just sold them!",
+      "mood": "happy"
+    },
+    {
+      "scene": "run",
+      "say": "Six trades later, we were *good* again.",
+      "label": "Team rating: 74, fourth in the league",
+      "mood": "happy"
+    },
+    {
+      "scene": "veteran",
+      "say": "At the deadline, *Moses Malone* came back too.",
+      "label": "He is thirty-two now",
+      "mood": "happy"
+    },
+    {
+      "scene": "broke",
+      "say": "And then we stopped winning. *Again*.",
+      "label": "17 wins, 16 losses",
+      "mood": "worried"
+    },
+    {
+      "scene": "rival",
+      "say": "Round one. New York. *Clarence Kea*.",
+      "label": "Best player in the league, 40 points a game",
+      "mood": "worried"
+    },
+    {
+      "scene": "lose",
+      "say": "We were down *two games to none*.",
+      "mood": "sad"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We won game three. And game *four*!",
+      "label": "The series is tied, 2 to 2",
+      "mood": "shocked",
+      "score": [
+        [
+          "Washington",
+          127
+        ],
+        [
+          "New York",
+          124
+        ]
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Game five was not close.",
+      "label": "Out in round one",
+      "mood": "sad",
+      "score": [
+        [
+          "New York",
+          119
+        ],
+        [
+          "Washington",
+          100
+        ]
+      ]
+    },
+    {
+      "scene": "think",
+      "say": "Good players are *not enough*. I need a star.",
+      "mood": "worried"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell the whole team before the draft",
+      "why": "Eight trades brought eight first-round picks.",
+      "importance": 8,
+      "mood": "bold"
+    },
+    {
+      "type": "draft",
+      "headline": "Draft Dennis Rodman, Mark Price and Jeff Hornacek",
+      "why": "We took thirteen rookies. None of the three played a game for us.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "signing",
+      "headline": "Give Reggie King 1.5 million dollars a year",
+      "why": "He was the only good player who wanted to come.",
+      "importance": 5
+    },
+    {
+      "type": "trade",
+      "headline": "Get Dudley Bradley back for a rookie",
+      "why": "We sold him to Portland in the summer. Joe Dumars came back with him, for Walter Berry.",
+      "importance": 9,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Sedale Threatt, Mike Gminski and Kyle Macy",
+      "why": "Chicago and San Antonio took young players for them.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start with an 8 percent title chance",
+      "why": "Atlanta led with 38 percent.",
+      "importance": 5,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.248,
+          0.745,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Bring back Moses Malone",
+      "why": "Golden State took Reggie King and his big contract.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish fifth in the East at 51 and 31",
+      "why": "It was our lowest win total in 26 seasons.",
+      "importance": 7,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.333,
+          0.552,
+          0.03
+        ]
+      },
+      "mood": "worried"
+    },
+    {
+      "type": "game",
+      "headline": "Come back from two games down",
+      "why": "We beat New York 128 to 123 and then 127 to 124.",
+      "importance": 8,
+      "mood": "shocked",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            127
+          ],
+          [
+            "New York Knicks",
+            124
+          ]
+        ]
+      }
+    },
+    {
+      "type": "loss",
+      "headline": "Lose game five in New York",
+      "why": "Out in round one for the second year in a row.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            100
+          ],
+          [
+            "New York Knicks",
+            119
+          ]
+        ]
+      }
+    }
+  ]
+}
