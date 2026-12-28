@@ -1,0 +1,216 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 61,
+    "label": "2022"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 102,
+    "losses": 60,
+    "playoffs": "round_2"
+  },
+  "title": "One Dropped Ball in the Eighth Inning | ZenGM Baseball Season 61",
+  "summary": "The Mets traded Trea Turner for a younger lineup and won 102 games in 2022. Bryce Harper made an error in the eighth inning, and an 82-win Atlanta team knocked them out.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "signing",
+      "say": "*Bryce Harper* signed through 2026.",
+      "label": "$30 million a year",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "I traded *Trea Turner* for a twenty-one-year-old.",
+      "label": "Wander Franco, from the Dodgers",
+      "mood": "smug"
+    },
+    {
+      "scene": "talk",
+      "say": "Then I traded the *twenty-one-year-old*.",
+      "label": "To Milwaukee",
+      "mood": "smug"
+    },
+    {
+      "scene": "homer",
+      "say": "That got me *Yordan Alvarez*.",
+      "label": "36 home runs, 209 hits",
+      "mood": "happy"
+    },
+    {
+      "scene": "run",
+      "say": "We scored *nine hundred runs*.",
+      "label": "Most in the league",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "One hundred two wins. *Eighteen* East titles in a row.",
+      "label": "102-60",
+      "mood": "smug"
+    },
+    {
+      "scene": "rival",
+      "say": "First we played *Atlanta*. Eighty-two wins.",
+      "label": "Division Series",
+      "rival": [
+        "#CE1141",
+        "#13274F"
+      ],
+      "mood": "smug"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "They won *two of three*.",
+      "label": "Division Series",
+      "score": [
+        [
+          "Atlanta",
+          2
+        ],
+        [
+          "New York Mets",
+          1
+        ]
+      ],
+      "note": "Games",
+      "mood": "worried"
+    },
+    {
+      "scene": "player",
+      "say": "We led four to one in the *eighth*.",
+      "label": "Game 4",
+      "mood": "happy"
+    },
+    {
+      "scene": "catch",
+      "say": "Then a ball got past *Bryce Harper*.",
+      "label": "Error, 4-4",
+      "mood": "shocked"
+    },
+    {
+      "scene": "lose",
+      "say": "They scored *one more*.",
+      "label": "5-4, Atlanta",
+      "rival": [
+        "#CE1141",
+        "#13274F"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "*Texas* won the World Series.",
+      "label": "4-2 over Atlanta",
+      "rival": [
+        "#003278",
+        "#C0111F"
+      ]
+    },
+    {
+      "scene": "talk",
+      "say": "Harper. You're signed through *2026*.",
+      "mood": "worried"
+    }
+  ],
+  "events": [
+    {
+      "type": "re_sign",
+      "headline": "Bryce Harper signs through 2026",
+      "why": "He is 29, rated 94, and the reigning MVP. He costs $30 million a year.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Trea Turner to the Dodgers",
+      "why": "He is 29 and rated 91. We got outfielder Ian Happ, rated 77, Wander Franco, who is 21 and rated 68, and two first-round picks.",
+      "importance": 9,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Wander Franco for Yordan Alvarez",
+      "why": "Milwaukee also gave us Brandon Woodruff, a starter rated 68. Alvarez is 25 and one of the best hitters in the league.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Luiz Gohara",
+      "why": "He is a 25-year-old starter rated 71, signed through 2026 at $24.5 million a year. He won 17 games.",
+      "importance": 6
+    },
+    {
+      "type": "plan",
+      "headline": "Open with a 46% chance of the title",
+      "why": "We were rated 95, and Oakland was second at 61.",
+      "importance": 5,
+      "mood": "smug",
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.617,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lead the league at the deadline",
+      "why": "We were 60-37 with the most runs. Trea Turner led the league in home runs and hits for the Dodgers.",
+      "importance": 4,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win 102 games",
+      "why": "It was an eighteenth straight East title, and we scored 900 runs.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Atlanta knocks us out",
+      "why": "We led 4-1 in the eighth inning of the last game. They scored four runs, one of them on Bryce Harper's error, and won 5-4.",
+      "importance": 10,
+      "mood": "sad",
+      "media": {
+        "file": "elimination-game.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Texas wins the World Series",
+      "why": "Atlanta got all the way there after beating us, and lost 4-2.",
+      "importance": 4,
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "warning",
+      "headline": "Lose $13 million",
+      "why": "The payroll cost more than we earned. The owner is happy with the winning but wants more money.",
+      "importance": 4,
+      "mood": "worried"
+    }
+  ]
+}

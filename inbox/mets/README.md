@@ -64,6 +64,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 58 | 2019 | New York Mets | 94-68 | **Champions** | The Mets filled the field with designated hitters, allowed 721 runs, and slipped to third seed in 2019. Then they scored their way past three teams for their 21st World Series title. |
 | 59 | 2020 | New York Mets | 43-17 | Lost the World Series | The 2020 season was only 60 games long. The Mets won 43 of them behind Bryce Harper, then lost the World Series to the White Sox on another Ryan Zimmerman home run. |
 | 60 | 2021 | New York Mets | 102-60 | **Champions** | Bryce Harper hit 48 home runs, a minimum-wage hitter was Finals MVP, and the 2021 Mets swept the 100-win Angels for their 22nd World Series title. |
+| 61 | 2022 | New York Mets | 102-60 | Lost in round 2 | The Mets traded Trea Turner for a younger lineup and won 102 games in 2022. Bryce Harper made an error in the eighth inning, and an 82-win Atlanta team knocked them out. |
 
 ## Good to know
 
