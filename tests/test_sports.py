@@ -127,10 +127,9 @@ def test_the_cartoon_is_told_the_sport_and_indoor_light(cfg):
 def test_each_series_has_its_own_library_folder(cfg, write, write_season, monkeypatch):
     made = []
     monkeypatch.setattr(pipeline, "_short", lambda cfg, store, voice, s: made.append(s.key))
-    monkeypatch.setattr(pipeline, "_long", lambda cfg, store, voice, name, group: made.append(name))
     seasons = [report.load(write_season(1)), write("basketball_gm", 1, series="wizards"), write("zengm_hockey", 1, series="stars", final=True)]
     assert pipeline.make(cfg, Store(cfg.library), seasons) == []
-    assert made == ["football_gm/run/season-01", "basketball_gm/wizards/season-01", "zengm_hockey/stars/season-01", "zengm_hockey/stars"]
+    assert made == ["football_gm/run/season-01", "basketball_gm/wizards/season-01", "zengm_hockey/stars/season-01"]
 
 
 def video(key):

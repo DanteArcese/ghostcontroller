@@ -5,7 +5,7 @@ Makes and posts videos for [@GhostController](https://www.youtube.com/@GhostCont
 The games are played in other projects. Each one writes a small report per season: what happened, why the AI did it, and any screenshots or clips. This project turns those reports into:
 
 - a **Short** for every season, where cartoon ghosts act out what happened
-- a **full video** for every finished series, telling the story of the whole run: highs, lows, and the players' careers next to real life
+- a **full video** for every finished series that has a script, telling the story of the whole run: highs, lows, and the players' careers next to real life
 
 An AI voice explains each decision. Shorts also show the words on screen for people watching muted. Titles, descriptions and thumbnails are generated too. Videos are uploaded as private and scheduled to go public at the times you choose.
 
@@ -91,7 +91,7 @@ From then on, `ghost run` does both steps: it makes anything new, then uploads a
 - **Full videos come last.** A series' full video gets the first `long_times` slot after the last of its Shorts, whichever was made first.
 - **Shorts thumbnails** can only be set once YouTube finishes processing. If that takes over 10 minutes, the next `ghost upload` sets it.
 - **Funnier Shorts** come from the `script` in each season report. Without one, a Short just tells the biggest events.
-- **Full videos** are made from a script in [films/](films/), named after the series, such as `films/chargers-insane.md`. [docs/FILMS.md](docs/FILMS.md) explains how to write or change one. A finished series without a script gets a plain video that shows every event.
+- **Full videos** are made from a script in [films/](films/), named after the series, such as `films/chargers-insane.md`. [docs/FILMS.md](docs/FILMS.md) explains how to write or change one. A finished series gets no full video until its script is there.
 - **Voice:** change `voice` in `ghost.toml`. Videos not yet uploaded are remade with the new voice.
 - **Music:** set `music` in `ghost.toml` to a track you have the rights to, and it plays quietly under the voice.
 - **Limits:** Google allows 100 uploads per day per project. The channel itself may have a lower limit.

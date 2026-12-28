@@ -43,6 +43,14 @@ class Store:
 
     def put(self, video: Video) -> None:
         self.videos[video.key] = video
+        self._save()
+
+    def drop(self, key: str) -> None:
+        """Forget a video. Its files stay."""
+        del self.videos[key]
+        self._save()
+
+    def _save(self) -> None:
         self.library.mkdir(parents=True, exist_ok=True)
         tmp = self.path.with_suffix(".tmp")
         tmp.write_text(json.dumps([asdict(v) for v in self.videos.values()], indent=2), encoding="utf-8")

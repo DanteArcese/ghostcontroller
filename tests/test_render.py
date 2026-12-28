@@ -9,7 +9,7 @@ from ghostcontroller import cartoon, draw, games, pipeline, render, report
 from ghostcontroller.games import Beat
 from ghostcontroller.render import WIDE, Scene
 from ghostcontroller.report import Media
-from ghostcontroller.store import Store
+from ghostcontroller.store import Store, Video
 from ghostcontroller.voice import Narrator, Speech
 
 
@@ -48,7 +48,16 @@ def quick(monkeypatch):
     monkeypatch.setattr(Narrator, "_speak", lambda self, text, speed: np.sin(np.arange(2400, dtype=np.float32) / 9))
 
 
-def test_season_and_series_make_the_right_videos(cfg, write_season, quick, tmp_path):
+def test_season_and_series_make_the_right_videos(cfg, write_season, quick, monkeypatch):
+    def make_film(cfg, store, voice, name, group, script):
+        pipeline._long(cfg, store, voice, name, group)  # quick, and test_film.py covers the real one
+        video = store.videos[f"{name}/long"]
+        video.fingerprint = pipeline._film_print(cfg, script, group)
+        store.put(video)
+
+    monkeypatch.setattr(pipeline, "_film", make_film)
+    (cfg.root / "films").mkdir()
+    (cfg.root / "films" / "run.md").write_text("# A Title\n\n[[talk]]\nHello.\n")
     write_season(1)
     write_season(2, final=True, playoffs="champion")
     seasons, errors = report.find(cfg.report_folders)
@@ -67,6 +76,23 @@ def test_season_and_series_make_the_right_videos(cfg, write_season, quick, tmp_p
     stamp = {k: (cfg.library / v.file).stat().st_mtime_ns for k, v in store.videos.items()}
     pipeline.make(cfg, Store(cfg.library), seasons)
     assert stamp == {k: (cfg.library / v.file).stat().st_mtime_ns for k, v in store.videos.items()}
+
+
+def test_no_full_video_without_a_script(cfg, write_season, quick, capsys):
+    write_season(1, final=True)
+    seasons = report.find(cfg.report_folders)[0]
+    store = Store(cfg.library)
+    key = "football_gm/run/long"
+    old = Video(key, "long", "Old", "d", [], "x.mp4", "x.jpg", "f")
+    store.put(old)
+    assert not pipeline.make(cfg, store, seasons)
+    assert set(Store(cfg.library).videos) == {"football_gm/run/season-01/short"}
+    assert "waits for a script: films/run.md" in capsys.readouterr().out
+    # One that is on YouTube already is still remembered, so nothing uploads twice.
+    old.status = "uploaded"
+    store.put(old)
+    pipeline.make(cfg, store, seasons)
+    assert key in Store(cfg.library).videos
 
 
 def test_final_series_with_a_gap_is_reported(cfg, write_season, quick):

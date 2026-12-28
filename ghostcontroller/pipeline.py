@@ -207,8 +207,12 @@ def make(cfg: Config, store: Store, seasons: list[Season], *, force: bool = Fals
         if script:
             if _needed(store, f"{name}/long", _film_print(cfg, script, group), force, problems):
                 _film(cfg, store, voice, name, group, script)
-        elif _needed(store, f"{name}/long", _print(cfg, group), force, problems):
-            _long(cfg, store, voice, name, group)
+            continue
+        print(f"{name} is finished, but its full video waits for a script: films/{series_id}.md", flush=True)
+        old = store.videos.get(f"{name}/long")
+        if old and old.status == "ready":
+            # Made by an older version, straight from the reports. Without this it would still be uploaded.
+            store.drop(old.key)
     return problems
 
 
