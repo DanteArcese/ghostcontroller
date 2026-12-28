@@ -1,0 +1,266 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 27,
+    "label": "1988"
+  },
+  "team": "Washington Bullets",
+  "result": {
+    "wins": 46,
+    "losses": 36,
+    "playoffs": "semifinal"
+  },
+  "title": "Michael Jordan and Magic Johnson Refuse to Play for the AI | Basketball GM Season 27",
+  "summary": "Two superstars said no because Washington trades everybody, and then a team without a star knocked out the three-time champion.",
+  "colors": [
+    "#d50032",
+    "#003da5"
+  ],
+  "script": [
+    {
+      "scene": "money",
+      "say": "I had *four million dollars* to spend.",
+      "label": "The whole team was sold",
+      "mood": "happy"
+    },
+    {
+      "scene": "shot",
+      "say": "And *Michael Jordan* was a free agent. So was *Magic Johnson*!",
+      "mood": "shocked"
+    },
+    {
+      "scene": "broke",
+      "say": "They both said *no*.",
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "Why? They are *afraid* I will trade them.",
+      "label": "Okay. That is fair.",
+      "mood": "worried"
+    },
+    {
+      "scene": "trade",
+      "say": "So I traded for *Kelly Tripucka*, *Albert King* and *Don Collins*.",
+      "label": "No stars, just a team",
+      "mood": "bold"
+    },
+    {
+      "scene": "run",
+      "say": "It did not go well. *Twenty-four and twenty-four*.",
+      "label": "Tenth in the East",
+      "mood": "worried"
+    },
+    {
+      "scene": "veteran",
+      "say": "Then I got *Walter Davis*. He is thirty-four.",
+      "label": "From the Lakers, at the deadline",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We lost the first two games to New Jersey. Then we won *three in a row*!",
+      "label": "Game 5, round one",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          111
+        ],
+        [
+          "New Jersey",
+          103
+        ]
+      ]
+    },
+    {
+      "scene": "rival",
+      "say": "Next was *Atlanta*. Champions three years in a row.",
+      "mood": "worried"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We beat them *four games to one*!",
+      "label": "Game 4, round two",
+      "mood": "shocked",
+      "score": [
+        [
+          "Washington",
+          112
+        ],
+        [
+          "Atlanta",
+          86
+        ]
+      ]
+    },
+    {
+      "scene": "rival",
+      "say": "And then came New York, with *Clarence Kea*.",
+      "label": "The best player in the league",
+      "mood": "worried"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "They swept us, and won the *title*.",
+      "label": "Game 4, conference final",
+      "mood": "sad",
+      "score": [
+        [
+          "New York",
+          136
+        ],
+        [
+          "Washington",
+          101
+        ]
+      ]
+    },
+    {
+      "scene": "think",
+      "say": "So maybe I should *trade less*.",
+      "mood": "worried"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell the veterans for seven first-round picks",
+      "why": "Tellis Frank, Greg Anderson, Horace Grant, Muggsy Bogues and Reggie Lewis were among the picks.",
+      "importance": 6,
+      "mood": "bold"
+    },
+    {
+      "type": "news",
+      "headline": "Michael Jordan refuses to sign",
+      "why": "He was worried that we would trade him away. He joined Philadelphia.",
+      "importance": 10,
+      "mood": "sad"
+    },
+    {
+      "type": "news",
+      "headline": "Magic Johnson refuses too",
+      "why": "He went back to Milwaukee.",
+      "importance": 8,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade the rookies for a new team",
+      "why": "Kelly Tripucka, Albert King, Elston Turner, Don Collins and Sedale Threatt all came in the fall.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start with a 4 percent title chance",
+      "why": "Atlanta led with 37 percent.",
+      "importance": 5,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.277,
+          0.745,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Reach the deadline at 24 and 24",
+      "why": "Tenth in the East, outside the playoff places.",
+      "importance": 7,
+      "mood": "worried"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Walter Davis and Darren Daye from the Lakers",
+      "why": "We won 22 of the next 34 games.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 46 and 36",
+      "why": "It was our lowest win total in 27 seasons.",
+      "importance": 6,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.333,
+          0.542,
+          0.03
+        ]
+      },
+      "mood": "worried"
+    },
+    {
+      "type": "game",
+      "headline": "Come back from two games down against New Jersey",
+      "why": "We won game five on the road.",
+      "importance": 9,
+      "mood": "happy",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            111
+          ],
+          [
+            "New Jersey Nets",
+            103
+          ]
+        ]
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Knock out Atlanta 4 to 1",
+      "why": "The Hawks had won three titles in a row.",
+      "importance": 10,
+      "mood": "shocked",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            112
+          ],
+          [
+            "Atlanta Hawks",
+            86
+          ]
+        ]
+      }
+    },
+    {
+      "type": "loss",
+      "headline": "Get swept by New York in the conference final",
+      "why": "Clarence Kea and the Knicks went on to win the title.",
+      "importance": 9,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "sad",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            101
+          ],
+          [
+            "New York Knicks",
+            136
+          ]
+        ]
+      }
+    }
+  ]
+}
