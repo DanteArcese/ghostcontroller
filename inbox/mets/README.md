@@ -50,6 +50,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 44 | 2005 | New York Mets | 102-60 | **Champions** | A year after their worst season, the Mets signed Johan Santana, won 102 games, survived Philadelphia, and beat Toronto 4-1 in the 2005 World Series. |
 | 45 | 2006 | New York Mets | 98-64 | **Champions** | Adrian Beltre signed for $30 million a year, won MVP, hit .593 in the World Series, and led the 98-64 Mets to a second title in a row. |
 | 46 | 2007 | New York Mets | 95-67 | Lost the World Series | The Mets traded MVP Adrian Beltre to Boston, won the East for the third year in a row, and met him in the 2007 World Series. Boston won in six. |
+| 47 | 2008 | New York Mets | 95-67 | **Champions** | The 95-67 Mets won a fourth straight East title, swept Washington, beat San Diego, and beat the New York Yankees 4-2 in the 2008 World Series. |
 
 ## Good to know
 
