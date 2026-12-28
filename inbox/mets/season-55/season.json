@@ -1,0 +1,209 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 55,
+    "label": "2016"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 107,
+    "losses": 55,
+    "playoffs": "champion"
+  },
+  "title": "Mike Trout Said No, So We Beat Him | ZenGM Baseball Season 55",
+  "summary": "Mike Trout refused to talk to the Mets and signed with Detroit. The Mets won 107 games and beat his team in the 2016 World Series for their 20th title.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "talk",
+      "say": "The *best player* in baseball was free.",
+      "label": "Mike Trout, 24, rated 94",
+      "mood": "happy"
+    },
+    {
+      "scene": "goodbye",
+      "say": "He *refused* to talk to me.",
+      "label": "Signed with Detroit",
+      "rival": [
+        "#0C2340",
+        "#FA4616"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "signing",
+      "say": "So I signed *Paul Goldschmidt*.",
+      "label": "Age 28, rated 76"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "By July we had *sixty-nine* wins.",
+      "label": "July 2016",
+      "score": [
+        [
+          "New York Mets",
+          69
+        ],
+        [
+          "Pittsburgh",
+          60
+        ]
+      ],
+      "note": "Wins",
+      "mood": "happy"
+    },
+    {
+      "scene": "veteran",
+      "say": "*Hanley Ramirez* is thirty-three. He led us in everything.",
+      "label": "34 home runs, 204 hits",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "*One hundred seven* wins.",
+      "label": "107-55",
+      "mood": "happy"
+    },
+    {
+      "scene": "crush",
+      "say": "We beat San Diego and *Pittsburgh*.",
+      "label": "3-0 and 4-2",
+      "rival": [
+        "#FDB827",
+        "#27251F"
+      ]
+    },
+    {
+      "scene": "rivals",
+      "say": "Then *Detroit*. And Mike Trout.",
+      "label": "World Series",
+      "rival": [
+        "#0C2340",
+        "#FA4616"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "homer",
+      "say": "*Buster Posey* hit five home runs.",
+      "label": "In six games",
+      "mood": "happy"
+    },
+    {
+      "scene": "catch",
+      "say": "We led five to nothing. It ended *five to four*.",
+      "label": "Game 6",
+      "mood": "worried"
+    },
+    {
+      "scene": "trophy",
+      "say": "*Champions!* Twenty titles.",
+      "label": "World Series, 4-2",
+      "mood": "happy"
+    },
+    {
+      "scene": "talk",
+      "say": "Mike. The *offer* still stands.",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "plan",
+      "headline": "Mike Trout refuses to negotiate",
+      "why": "He was 24, rated 94, and a free agent asking for $30 million a year. He would not talk to us and signed with Detroit.",
+      "importance": 8,
+      "mood": "sad"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Paul Goldschmidt",
+      "why": "He is a 28-year-old first baseman rated 76. He signed through 2020 at $24.9 million a year.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "draft_pick",
+      "headline": "Draft Kenta Maeda",
+      "why": "He is 27 and already rated 69, so he goes straight into the rotation for $9.8 million a year.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Ryan Zimmerman to Baltimore",
+      "why": "He was the 2014 MVP but is now 31. We got Stephen Drew, who plays second and short, and two first-round picks.",
+      "importance": 6
+    },
+    {
+      "type": "plan",
+      "headline": "Open with a 34% chance of the title",
+      "why": "We were rated 83 and Detroit was second at 60.",
+      "importance": 4,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.617,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Start 69-27",
+      "why": "We had the best record in the league at the deadline and had allowed the fewest runs.",
+      "importance": 5,
+      "mood": "happy",
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win 107 games",
+      "why": "It was a twelfth straight East title, with no other East team in the playoffs.",
+      "importance": 7,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Reach the World Series",
+      "why": "We swept San Diego and beat Pittsburgh 4-2. The fifth game was 12-3.",
+      "importance": 6,
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Win the 2016 World Series",
+      "why": "We beat Mike Trout and Detroit 4-2. We led the last game 5-0 and held on to win 5-4.",
+      "importance": 10,
+      "mood": "happy",
+      "media": {
+        "file": "world-series.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Buster Posey is Finals MVP",
+      "why": "He hit five home runs in six games and batted .435.",
+      "importance": 8,
+      "mood": "happy"
+    }
+  ]
+}
