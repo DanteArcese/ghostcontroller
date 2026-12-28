@@ -61,6 +61,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 55 | 2016 | New York Mets | 107-55 | **Champions** | Mike Trout refused to talk to the Mets and signed with Detroit. The Mets won 107 games and beat his team in the 2016 World Series for their 20th title. |
 | 56 | 2017 | New York Mets | 110-52 | Lost the World Series | Bryce Harper came back as the best hitter in baseball and the Mets won 110 games in 2017. An 85-win Baltimore team, with Ryan Zimmerman on it, beat them in the World Series. |
 | 57 | 2018 | New York Mets | 104-58 | Lost in round 1 | The Mets traded for Shohei Ohtani, brought back Clayton Kershaw, and won 104 games in 2018. Atlanta knocked them out in the first series, and Ohtani had one hit. |
+| 58 | 2019 | New York Mets | 94-68 | **Champions** | The Mets filled the field with designated hitters, allowed 721 runs, and slipped to third seed in 2019. Then they scored their way past three teams for their 21st World Series title. |
 
 ## Good to know
 

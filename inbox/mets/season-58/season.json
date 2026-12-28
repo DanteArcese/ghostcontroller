@@ -1,0 +1,214 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 58,
+    "label": "2019"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 94,
+    "losses": 68,
+    "playoffs": "champion"
+  },
+  "title": "The Worst Outfield in Baseball Wins It All | ZenGM Baseball Season 58",
+  "summary": "The Mets filled the field with designated hitters, allowed 721 runs, and slipped to third seed in 2019. Then they scored their way past three teams for their 21st World Series title.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "lineup",
+      "say": "I filled the field with *designated hitters*.",
+      "label": "2019",
+      "mood": "smug"
+    },
+    {
+      "scene": "homer",
+      "say": "They hit *everything*.",
+      "label": "865 runs scored",
+      "mood": "happy"
+    },
+    {
+      "scene": "catch",
+      "say": "They caught almost *nothing*.",
+      "label": "721 runs allowed",
+      "mood": "worried"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "For once, we were not the *top seed*.",
+      "label": "Final 2019",
+      "score": [
+        [
+          "San Diego",
+          101
+        ],
+        [
+          "Pittsburgh",
+          96
+        ],
+        [
+          "New York Mets",
+          94
+        ]
+      ],
+      "note": "Wins"
+    },
+    {
+      "scene": "crush",
+      "say": "We beat *Pittsburgh* anyway.",
+      "label": "Division Series, 3-1",
+      "rival": [
+        "#FDB827",
+        "#27251F"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "We beat *San Diego*. A hundred one wins.",
+      "label": "League championship, 4-2",
+      "rival": [
+        "#2F241D",
+        "#FFC425"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "In Boston we were down *five to two*.",
+      "label": "World Series, Game 5",
+      "rival": [
+        "#BD3039",
+        "#0C2340"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "run",
+      "say": "Then we scored *six* in one inning.",
+      "label": "Seventh inning",
+      "mood": "shocked"
+    },
+    {
+      "scene": "player",
+      "say": "*Paul Goldschmidt* cleared the bases.",
+      "label": "8-5",
+      "mood": "happy"
+    },
+    {
+      "scene": "trophy",
+      "say": "*Champions!* Twenty-one titles.",
+      "label": "World Series, 4-1",
+      "mood": "happy"
+    },
+    {
+      "scene": "money",
+      "say": "And we made *one hundred eight million*.",
+      "label": "2019 profit",
+      "mood": "happy"
+    },
+    {
+      "scene": "think",
+      "say": "I could buy a *glove* with that.",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade for Zack Wheeler",
+      "why": "He is 28 and rated 71. Atlanta wanted Francisco Liriano, who is 35, and three prospects.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Anthony Rendon after one season",
+      "why": "He costs $27.4 million a year. Miami gave us Rafael Devers, who is 23 and hits almost as well for $3.2 million, starter Merrill Kelly, and two first-round picks.",
+      "importance": 8,
+      "mood": "smug"
+    },
+    {
+      "type": "draft_pick",
+      "headline": "Draft Fernando Tatis and trade him",
+      "why": "He is 19 and rated 52. Detroit took him with Pablo Sandoval and a pick, and gave us two first-round picks, Aaron Hicks, and Julio Urias.",
+      "importance": 6
+    },
+    {
+      "type": "signing",
+      "headline": "David Wright signs again",
+      "why": "He is 36, and this is his third time as a Met. He costs $7.3 million a year.",
+      "importance": 5,
+      "mood": "happy"
+    },
+    {
+      "type": "plan",
+      "headline": "Open with a 38% chance of the title",
+      "why": "We were rated 87, and Detroit was second at 68.",
+      "importance": 4,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.617,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Allow 431 runs by the deadline",
+      "why": "That was only 22nd best in the league. Our outfielders were the worst fielders of any team.",
+      "importance": 6,
+      "mood": "worried",
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win the East with 94",
+      "why": "It was a fifteenth straight title in the East, but it ended eight straight seasons of 100 wins.",
+      "importance": 6,
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat San Diego in six",
+      "why": "They won 101 games. We scored 19 runs in the first two games.",
+      "importance": 7,
+      "mood": "happy",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Win the 2019 World Series",
+      "why": "We beat Boston 4-1. We trailed the last game 5-2 and scored six runs in the seventh inning to win 8-6.",
+      "importance": 10,
+      "mood": "happy",
+      "media": {
+        "file": "world-series.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Paul Goldschmidt is Finals MVP",
+      "why": "He hit .542, and his bases-loaded double won the last game.",
+      "importance": 7,
+      "mood": "happy"
+    }
+  ]
+}
