@@ -66,6 +66,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 60 | 2021 | New York Mets | 102-60 | **Champions** | Bryce Harper hit 48 home runs, a minimum-wage hitter was Finals MVP, and the 2021 Mets swept the 100-win Angels for their 22nd World Series title. |
 | 61 | 2022 | New York Mets | 102-60 | Lost in round 2 | The Mets traded Trea Turner for a younger lineup and won 102 games in 2022. Bryce Harper made an error in the eighth inning, and an 82-win Atlanta team knocked them out. |
 | 62 | 2023 | New York Mets | 121-41 | Lost in round 2 | The 2023 Mets went 121-41 and scored 1,026 runs. Atlanta, who finished 32 games behind them, knocked them out in four games. |
+| 63 | 2024 | New York Mets | 119-43 | **Champions** | The 2024 Mets won 119 games and all 11 playoff games for their 23rd World Series title. They also lost $126 million, and the owner threatened to fire the general manager. |
 
 ## Good to know
 
