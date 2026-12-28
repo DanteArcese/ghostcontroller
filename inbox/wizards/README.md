@@ -63,6 +63,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 57 | 2018 | Washington Wizards | 63-19 | Lost the conference final | 63 wins and the MVP, but two hurt stars and a game seven loss in the East final. |
 | 58 | 2019 | Washington Wizards | 57-25 | Lost the final | Bradley Beal and Utah win the Finals 4-2 over a rebuilt 57-win team. |
 | 59 | 2020 | Washington Wizards | 46-36 | Lost the final | Sixth seed, back from 3-1 down, all the way to a Finals sweep by Utah. |
+| 60 | 2021 | Washington Wizards | 40-42 | Lost the conference final | A 40-42 team goes from the play-in to game seven of the East final. |
 
 ## Good to know
 
