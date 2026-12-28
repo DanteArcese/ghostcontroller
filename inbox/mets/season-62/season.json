@@ -1,0 +1,211 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 62,
+    "label": "2023"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 121,
+    "losses": 41,
+    "playoffs": "round_2"
+  },
+  "title": "We Won 121 Games and Lost in Our First Series | ZenGM Baseball Season 62",
+  "summary": "The 2023 Mets went 121-41 and scored 1,026 runs. Atlanta, who finished 32 games behind them, knocked them out in four games.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "lineup",
+      "say": "This is the best lineup I have built in *years*.",
+      "label": "Rated 100",
+      "mood": "smug"
+    },
+    {
+      "scene": "homer",
+      "say": "*Rafael Devers* hit forty-five home runs.",
+      "label": "Most in the league",
+      "mood": "happy"
+    },
+    {
+      "scene": "strikeout",
+      "say": "*Zack Wheeler* won twenty-two.",
+      "label": "Most in the league",
+      "mood": "happy"
+    },
+    {
+      "scene": "run",
+      "say": "We scored *one thousand twenty-six* runs.",
+      "label": "2023",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "One hundred *twenty-one* wins.",
+      "label": "NL East 2023",
+      "score": [
+        [
+          "New York Mets",
+          121
+        ],
+        [
+          "Atlanta",
+          89
+        ]
+      ],
+      "note": "Wins",
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "Our first series was against... *Atlanta*.",
+      "label": "32 games behind us",
+      "rival": [
+        "#CE1141",
+        "#13274F"
+      ],
+      "mood": "smug"
+    },
+    {
+      "scene": "crush",
+      "say": "We won the first one *eight to one*.",
+      "label": "Game 1",
+      "rival": [
+        "#CE1141",
+        "#13274F"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "lose",
+      "say": "Then they won *nine to two*.",
+      "label": "Game 2",
+      "mood": "worried"
+    },
+    {
+      "scene": "rivals",
+      "say": "Then *four to one*. Then eight to one.",
+      "label": "Atlanta, 3-1",
+      "rival": [
+        "#CE1141",
+        "#13274F"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "Same team as *last year*.",
+      "label": "Out in the same round",
+      "mood": "sad"
+    },
+    {
+      "scene": "broke",
+      "say": "We also lost *ninety-one million dollars*.",
+      "label": "2023",
+      "mood": "shocked"
+    },
+    {
+      "scene": "talk",
+      "say": "I bought the best team in baseball. For *April*.",
+      "mood": "worried"
+    }
+  ],
+  "events": [
+    {
+      "type": "re_sign",
+      "headline": "Keep Rafael Devers through 2026",
+      "why": "He hits like a superstar and asked for only $13.1 million a year.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for Luis Severino",
+      "why": "He is 29 and rated 68. Oakland wanted Elly De La Cruz, who is 21 and rated 50, and Drew Rasmussen.",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Luiz Gohara to Milwaukee",
+      "why": "We got two first-round picks and three young players and saved $24.5 million a year. He went 22-3 and was Pitcher of the Year there.",
+      "importance": 7,
+      "mood": "worried"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Miguel Andujar",
+      "why": "He is a 27-year-old third baseman rated 69, signed through 2027 at $20.6 million a year.",
+      "importance": 4
+    },
+    {
+      "type": "plan",
+      "headline": "Open with a 52% chance of the title",
+      "why": "We were rated 100, and the Angels were second at 62.",
+      "importance": 7,
+      "mood": "smug",
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.617,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Start 73-24",
+      "why": "We had scored the most runs in the league and allowed the fewest.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win 121 games",
+      "why": "Only two Mets teams have won more. We finished 32 games ahead of Atlanta.",
+      "importance": 10,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Atlanta knocks us out again",
+      "why": "We won the first game 8-1 and then scored four runs in three losses. Anthony Santander hit two home runs in the last one.",
+      "importance": 10,
+      "mood": "shocked",
+      "media": {
+        "file": "elimination-game.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Detroit wins the World Series",
+      "why": "They won 85 games in the season and swept Atlanta.",
+      "importance": 4,
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "warning",
+      "headline": "Lose $91 million",
+      "why": "The payroll and the luxury tax were too high. The owner's mood fell from Excellent to Good, so I will spend less.",
+      "importance": 7,
+      "mood": "worried"
+    }
+  ]
+}
