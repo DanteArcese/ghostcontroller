@@ -4,7 +4,7 @@
  "series": {
   "id": "stars",
   "title": "Dallas Stars",
-  "final": false
+  "final": true
  },
  "season": {
   "number": 60,
