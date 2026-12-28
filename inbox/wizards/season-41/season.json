@@ -1,0 +1,232 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 41,
+    "label": "2002"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 45,
+    "losses": 37,
+    "playoffs": "round_1"
+  },
+  "title": "Tim Duncan Gets His Revenge | Basketball GM Season 41",
+  "summary": "A 16th pick saves Washington's awful summer, and then Tim Duncan is waiting in the playoffs again.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "draft",
+      "say": "Sixteenth pick: *Jamaal Tinsley*. Probably nothing special!",
+      "label": "Rated 54",
+      "mood": "happy"
+    },
+    {
+      "scene": "money",
+      "say": "Then I paid *Dwayne Morton* ten million dollars.",
+      "mood": "smug"
+    },
+    {
+      "scene": "shot",
+      "say": "He was a sixty-nine. After summer... a *sixty-two*!",
+      "mood": "shocked"
+    },
+    {
+      "scene": "money",
+      "say": "Lesson: pay old players *after* summer!",
+      "mood": "angry"
+    },
+    {
+      "scene": "rookie",
+      "say": "But *Tinsley* jumped to sixty-two! For real!",
+      "mood": "shocked"
+    },
+    {
+      "scene": "trade",
+      "say": "So I traded him. For *two* good young guards!",
+      "label": "Lavor Postell and Keyon Dooling, from Toronto",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "And one of them became *Derrick Alston*. A real center!",
+      "label": "From New York",
+      "mood": "happy"
+    },
+    {
+      "scene": "lineup",
+      "say": "We went from forty-two to *seventy-four*!",
+      "mood": "bold"
+    },
+    {
+      "scene": "lose",
+      "say": "At the deadline: twenty-five and twenty-six.",
+      "mood": "worried"
+    },
+    {
+      "scene": "money",
+      "say": "I asked eight teams for a star. *Eight* times no!",
+      "mood": "angry"
+    },
+    {
+      "scene": "run",
+      "say": "Then we won twenty of thirty-one. *Playoffs*!",
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "Oh no. It's *Tim Duncan* again.",
+      "mood": "worried"
+    },
+    {
+      "scene": "lose",
+      "say": "We lost game two by *one point*.",
+      "mood": "sad",
+      "score": [
+        [
+          "Charlotte",
+          89
+        ],
+        [
+          "Washington",
+          88
+        ]
+      ]
+    },
+    {
+      "scene": "rival",
+      "say": "Swept. Okay Tim, we are *even*.",
+      "mood": "sad",
+      "score": [
+        [
+          "Charlotte",
+          103
+        ],
+        [
+          "Washington",
+          95
+        ]
+      ]
+    },
+    {
+      "scene": "money",
+      "say": "But now our big contracts are gone. *Shopping time*!",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade a far-away first-round pick to the Lakers",
+      "why": "Our 2004 first for the 16th pick, Jason Terry and DeShawn Stevenson.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "draft",
+      "headline": "Draft Jamaal Tinsley 16th",
+      "why": "A point guard rated 54.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "signing",
+      "headline": "Pay Dwayne Morton 10.68 million for one year",
+      "why": "He fell from 69 to 62 that same summer.",
+      "importance": 9,
+      "mood": "shocked"
+    },
+    {
+      "type": "news",
+      "headline": "Ricky Davis and Vin Baker say no",
+      "why": "They were worried about being traded away.",
+      "importance": 7,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Tinsley jumps to 62 and goes to Toronto",
+      "why": "With Malik Allen, for Lavor Postell, rated 63, and Keyon Dooling, rated 54.",
+      "importance": 9,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Derrick Alston and Eric Williams",
+      "why": "A center from New York, rated 64, and a forward from Philadelphia, rated 63.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start sixth in the league",
+      "why": "The team went from 42 to 74 in one preseason.",
+      "importance": 7,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.366,
+          0.755,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "news",
+      "headline": "No star at the deadline",
+      "why": "We were 25 and 26. Only Jumaine Jones came, from Orlando.",
+      "importance": 6,
+      "mood": "angry"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 45 and 37",
+      "why": "Seventh in the East, after winning 20 of the last 31.",
+      "importance": 7,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.392,
+          0.548,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "award",
+      "headline": "Sam Cassell is the best sixth man",
+      "why": "He is 33 years old and had 7.3 assists a game.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "loss",
+      "headline": "Charlotte sweeps us in the first round",
+      "why": "86 to 66, then 89 to 88, then 103 to 95. We beat them last year.",
+      "importance": 9,
+      "mood": "sad"
+    },
+    {
+      "type": "title",
+      "headline": "Minnesota wins again",
+      "why": "Two titles in a row. They beat Boston four games to two.",
+      "importance": 6,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "worried"
+    }
+  ]
+}
