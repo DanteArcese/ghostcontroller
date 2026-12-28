@@ -1,0 +1,232 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 57,
+  "label": "2024"
+ },
+ "team": "Montreal Canadiens",
+ "result": {
+  "wins": 48,
+  "losses": 29,
+  "ties": 0,
+  "otl": 5,
+  "points": 101,
+  "playoffs": "round_1"
+ },
+ "title": "The Best-Rated Team Can't Win A One-Goal Game | Hockey GM Season 57",
+ "summary": "Montreal traded for a star goalie and became the highest-rated team in the league. Then every game against New Jersey came down to one goal.",
+ "colors": [
+  "#AF1E2D",
+  "#192168"
+ ],
+ "script": [
+  {
+   "scene": "save",
+   "say": "I got a *star goalie*!",
+   "label": "Janis Helmanis, 74",
+   "mood": "shocked"
+  },
+  {
+   "scene": "trade",
+   "say": "He cost one teenager and a pick from *2027*.",
+   "label": "Montreal Canadiens",
+   "mood": "smug"
+  },
+  {
+   "scene": "money",
+   "say": "Seventeen million dollars. *Fine*.",
+   "label": "Helmanis's salary",
+   "mood": "worried"
+  },
+  {
+   "scene": "trade",
+   "say": "Two more kids for a young *star*.",
+   "label": "Ken Larouche, center, 64",
+   "mood": "happy"
+  },
+  {
+   "scene": "goodbye",
+   "say": "I traded him the *same day*.",
+   "label": "For two centers",
+   "mood": "smug"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "We went from *worst* to *first*.",
+   "label": "Rating: -44 to 74",
+   "mood": "bold"
+  },
+  {
+   "scene": "think",
+   "say": "So why are we only *seventh*?",
+   "label": "48-29-5",
+   "mood": "worried"
+  },
+  {
+   "scene": "rivals",
+   "say": "New Jersey. We lost by *one*.",
+   "label": "Game 1",
+   "mood": "sad"
+  },
+  {
+   "scene": "lose",
+   "say": "Then we lost by one *again*.",
+   "label": "Game 2",
+   "mood": "sad"
+  },
+  {
+   "scene": "celebrate",
+   "say": "Five to nothing! We're *back*!",
+   "label": "Game 3",
+   "mood": "happy"
+  },
+  {
+   "scene": "lose",
+   "say": "Lost by one. Then by one in *overtime*.",
+   "label": "Series over, 4-1",
+   "mood": "shocked"
+  },
+  {
+   "scene": "money",
+   "say": "The owner wants more *money*.",
+   "label": "This year: Bad",
+   "mood": "worried"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "*Minnesota* won the Cup.",
+   "label": "Wild",
+   "mood": "sad"
+  },
+  {
+   "scene": "think",
+   "say": "One goalie isn't a *team*.",
+   "label": "Three seasons left",
+   "mood": "bold"
+  }
+ ],
+ "events": [
+  {
+   "type": "draft_pick",
+   "headline": "Draft two star teenagers",
+   "why": "Winger John Hammarström at sixth and defenseman Charlie Scott at eleventh.",
+   "importance": 6,
+   "mood": "happy",
+   "media": {
+    "file": "draft.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Trade for goalie Janis Helmanis",
+   "why": "Carolina took defenseman Nehemie Cheng and a 2027 first-round pick.",
+   "importance": 9,
+   "mood": "shocked",
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Become the highest-rated team",
+   "why": "From -44 on opening morning to 74 after the November trades. Tampa Bay was next at 57.",
+   "importance": 8,
+   "mood": "bold",
+   "media": {
+    "file": "rankings-november.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Finish seventh in the East",
+   "why": "48-29-5 and 101 points.",
+   "importance": 6,
+   "mood": "worried",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Win Game 3 with a shutout",
+   "why": "The only win of the series.",
+   "importance": 7,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      5
+     ],
+     [
+      "New Jersey Devils",
+      0
+     ]
+    ]
+   },
+   "mood": "happy",
+   "media": {
+    "file": "round1-game3.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose Game 4 by one goal",
+   "why": "New Jersey scored a power-play goal early in the third.",
+   "importance": 7,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      3
+     ],
+     [
+      "New Jersey Devils",
+      4
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "round1-game4.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose the series in overtime",
+   "why": "Montreal came back from 4-1 down to tie it.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      4
+     ],
+     [
+      "New Jersey Devils",
+      5
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "round1-game5.png"
+   }
+  },
+  {
+   "type": "milestone",
+   "headline": "Minnesota wins the Stanley Cup",
+   "why": "The Wild beat New Jersey 4-1 in the Final.",
+   "importance": 6,
+   "mood": "sad",
+   "media": {
+    "file": "playoffs-r4.png"
+   }
+  }
+ ]
+}
