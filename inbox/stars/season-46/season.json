@@ -1,0 +1,207 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 46,
+  "label": "2013"
+ },
+ "team": "Nashville Predators",
+ "result": {
+  "wins": 27,
+  "losses": 16,
+  "ties": 0,
+  "otl": 5,
+  "points": 59,
+  "playoffs": "round_2"
+ },
+ "title": "The Short Season | Hockey GM Season 46",
+ "summary": "The 2013 lockout cut the season to 48 games. Nashville traded its draft class for a whole new team and had to climb fast to save the job.",
+ "colors": [
+  "#041E42",
+  "#FFB81C"
+ ],
+ "script": [
+  {
+   "scene": "warning",
+   "say": "The owner is *angry*. I need the playoffs!",
+   "label": "Nashville Predators",
+   "mood": "worried"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "And this year has only *48* games.",
+   "label": "The 2013 lockout",
+   "mood": "shocked"
+  },
+  {
+   "scene": "draft",
+   "say": "I drafted *nine* players in June.",
+   "label": "Six are goalies",
+   "mood": "smug"
+  },
+  {
+   "scene": "trade",
+   "say": "Winnipeg gave me Henrik *Lundqvist* for one.",
+   "label": "Goalie, rated 67",
+   "mood": "happy"
+  },
+  {
+   "scene": "tackle",
+   "say": "Philadelphia gave me a *monster* on defense.",
+   "label": "Anton Babchuk, 67",
+   "mood": "bold"
+  },
+  {
+   "scene": "team",
+   "say": "Now we're rated *second*!",
+   "label": "From 49 to 82",
+   "mood": "happy"
+  },
+  {
+   "scene": "think",
+   "say": "But halfway in, we're only *ninth*.",
+   "label": "14-10-3",
+   "mood": "worried"
+  },
+  {
+   "scene": "signing",
+   "say": "So I got one more *scorer*.",
+   "label": "Joffrey Lupul",
+   "mood": "bold"
+  },
+  {
+   "scene": "run",
+   "say": "And we climbed all the way to *second*!",
+   "label": "Central Division champs",
+   "mood": "happy"
+  },
+  {
+   "scene": "win",
+   "say": "We beat St. Louis in *seven*.",
+   "label": "4-1 in Game 7",
+   "mood": "happy"
+  },
+  {
+   "scene": "goal",
+   "say": "We beat Edmonton in *overtime*!",
+   "label": "Game one",
+   "mood": "happy"
+  },
+  {
+   "scene": "broke",
+   "say": "Then we lost four in a *row*.",
+   "label": "Two in overtime",
+   "mood": "sad"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "And *Dallas* won the title. Again!",
+   "label": "Two in three years",
+   "mood": "shocked"
+  },
+  {
+   "scene": "money",
+   "say": "At least the owner is only *mad* now.",
+   "label": "Coming up: season 47",
+   "mood": "worried"
+  }
+ ],
+ "events": [
+  {
+   "type": "draft_pick",
+   "headline": "Draft six goalies again",
+   "why": "Darcy Kuemper went 3rd and Petr Mrazek 6th. Jeff Frazee, the 9th pick, jumped from 59 to 66 before the season.",
+   "importance": 7,
+   "mood": "smug",
+   "media": {
+    "file": "draft.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Trade Petr Mrazek for Henrik Lundqvist",
+   "why": "Winnipeg sent the goalie and defenseman Martin Lojek, and also took Rich Peverley's big contract.",
+   "importance": 9,
+   "mood": "happy"
+  },
+  {
+   "type": "trade",
+   "headline": "Turn the draft class into a new team",
+   "why": "Jeff Frazee brought Anton Babchuk, Ilya Kovalchuk and Rob McVicar. Tyler Johnson brought Darryl Boyce and Sergey Tkachenko. The rating went from 49 to 82.",
+   "importance": 8,
+   "mood": "bold",
+   "media": {
+    "file": "rankings-november.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Win the Central in a 48-game season",
+   "why": "Nashville went from 9th at the deadline to 27-16-5 and the second seed in the West.",
+   "importance": 8,
+   "mood": "happy",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Beat St. Louis in Game 7",
+   "why": "The Blues had won three straight to force it.",
+   "importance": 9,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      4
+     ],
+     [
+      "St. Louis",
+      1
+     ]
+    ]
+   },
+   "mood": "happy",
+   "media": {
+    "file": "r1-game7.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose Game 5 to Edmonton in overtime",
+   "why": "The Oilers won the series 4-1, and two of the four losses came in overtime.",
+   "importance": 9,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      2
+     ],
+     [
+      "Edmonton",
+      3
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "r2-game5.png"
+   }
+  },
+  {
+   "type": "warning",
+   "headline": "The owner worries about money",
+   "why": "The season was called bad, up from horrible. The team lost about 3.7 million dollars.",
+   "importance": 6,
+   "mood": "worried",
+   "media": {
+    "file": "owner.png"
+   }
+  }
+ ]
+}

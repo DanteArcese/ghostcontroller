@@ -49,6 +49,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The franchise i
 | 43 | 2010 | Nashville Predators | 35-34-0-13 | Missed the playoffs | One year after the title, Nashville was rated second in the league and still finished 11th in the West at 35-34-13. The owner called the season horrible and warned that a couple more like it would mean a firing. The Rangers won the title. |
 | 44 | 2011 | Nashville Predators | 44-29-0-9 | Lost the conference final to Dallas in seven games | Nashville rebuilt with better wingers and defensemen, won the Central Division and reached the conference final. It led Dallas 3-2 and lost the last two games. The Stars went on to win the title. |
 | 45 | 2012 | Nashville Predators | 38-33-0-11 | Missed the playoffs by two points | Nashville traded breakout goalie Brian Foster for four regulars and was rated third, but could not score and was last in the West at the deadline. New scorers led a 19-11-3 finish that came up two points short. Foster won Goalie of the Year with Detroit. |
+| 46 | 2013 | Nashville Predators | 27-16-0-5 | Lost in the second round to Edmonton, 4-1 | In a season cut to 48 games by the lockout, Nashville turned its draft class into Henrik Lundqvist, Anton Babchuk and eight more regulars, won the Central Division and beat St. Louis in seven games. Edmonton won the second round 4-1, and Dallas won the title. |
 
 ## Good to know
 
