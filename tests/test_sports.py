@@ -42,7 +42,7 @@ def write(tmp_path):
 
 def test_every_game_is_found_with_its_sport():
     found = {g.key: g.sport for g in games.all_games()}
-    assert found == {"football_gm": "football", **NEW}
+    assert found == {"football_gm": "football", "chess": "football", **NEW}
 
 
 @pytest.mark.parametrize("key", NEW)
@@ -184,6 +184,7 @@ def test_the_repo_settings_post_the_chargers_first():
         "basketball_gm/wizards",
         "zengm_baseball/mets",
         "zengm_hockey/stars",
+        "chess/ghost-chess",
     ]
 
 

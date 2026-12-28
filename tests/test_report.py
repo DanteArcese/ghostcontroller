@@ -63,4 +63,4 @@ def test_short_titles(write_season, playoffs, title):
 
 def test_unknown_game():
     with pytest.raises(GhostError, match="No game module"):
-        games.get("chess")
+        games.get("checkers")

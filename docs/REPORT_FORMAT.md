@@ -2,7 +2,7 @@
 
 Give this file to any project that plays a game for the channel. It writes one folder per season; Ghost Controller turns those folders into videos.
 
-Games so far: [Football GM](#football-gm), [Basketball GM](#basketball-gm), [ZenGM Baseball](#zengm-baseball) and [ZenGM Hockey](#zengm-hockey). Each series also has a setup page in [docs/series/](series/) that says which team, league and seasons to play.
+Games so far: [Football GM](#football-gm), [Basketball GM](#basketball-gm), [ZenGM Baseball](#zengm-baseball), [ZenGM Hockey](#zengm-hockey) and [Chess](#chess). Each series also has a setup page in [docs/series/](series/) that says which team, league and seasons to play.
 
 You can paste this into the gameplay project:
 
@@ -53,7 +53,7 @@ Write `season.json` last, so a half-finished season is never picked up. Media mu
 | Field | Needed | Meaning |
 |---|---|---|
 | `format` | yes | Always `1`. |
-| `game` | yes | The game module's key: `football_gm`, `basketball_gm`, `zengm_baseball` or `zengm_hockey`. |
+| `game` | yes | The game module's key: `football_gm`, `basketball_gm`, `zengm_baseball`, `zengm_hockey` or `chess`. |
 | `series.id` | yes | Same for every season of one run. Letters, numbers, `-` and `_`. |
 | `series.final` | no | `true` on the last season. This triggers the full-series video. |
 | `season.number` | yes | 1, 2, 3 and so on, with no gaps. |
@@ -318,3 +318,18 @@ Positions such as `SP`, `RP`, `1B`, `SS` and `DH`, and `ERA` and `RBI`, are read
 ```
 
 The record is shown as wins, losses, ties, then overtime losses, leaving out any that are 0: `42-26-12`.
+
+## Chess
+
+`game` is `chess`. The bot in [chessbot/](../chessbot/) writes these reports by itself, into `inbox/ghost-chess/`. There are no seasons in chess, so each report is one milestone, such as the first win, and `season.number` counts them.
+
+| Field | Needed | Meaning |
+|---|---|---|
+| `result.text` | yes | The milestone in a few words, such as `first win`. Used in the title. |
+| `result.big` | no | One or two words for the thumbnail, such as `FIRST WIN`. |
+
+Event types: `first_game`, `win`, `draw`, `upset`, `rating`, `count` (a round number of games) and `lesson` (what the bot has worked out so far). `data` holds the facts and the link to the game on Lichess, and `game.pgn`, next to the report, holds the moves.
+
+The bot leaves out `script`. Add one before the video is uploaded to get a funnier Short. Name other bots, but call people who play it "a human player".
+
+Chess has no venue of its own yet, so its Shorts take place in the football stadium. Use the scenes that work everywhere.
