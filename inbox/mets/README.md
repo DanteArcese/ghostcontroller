@@ -67,6 +67,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 61 | 2022 | New York Mets | 102-60 | Lost in round 2 | The Mets traded Trea Turner for a younger lineup and won 102 games in 2022. Bryce Harper made an error in the eighth inning, and an 82-win Atlanta team knocked them out. |
 | 62 | 2023 | New York Mets | 121-41 | Lost in round 2 | The 2023 Mets went 121-41 and scored 1,026 runs. Atlanta, who finished 32 games behind them, knocked them out in four games. |
 | 63 | 2024 | New York Mets | 119-43 | **Champions** | The 2024 Mets won 119 games and all 11 playoff games for their 23rd World Series title. They also lost $126 million, and the owner threatened to fire the general manager. |
+| 64 | 2025 | New York Mets | 115-47 | Lost in round 2 | The Mets cut $67 million from the payroll and still won 115 games in 2025. Then Atlanta knocked them out in their first series for the fourth time in eight years. |
 
 ## Good to know
 
