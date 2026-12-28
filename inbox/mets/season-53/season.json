@@ -1,0 +1,225 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 53,
+    "label": "2014"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 105,
+    "losses": 57,
+    "playoffs": "final"
+  },
+  "title": "The Subway Series Ends on an Old Trade | ZenGM Baseball Season 53",
+  "summary": "The Mets won 105 games and met the Yankees in the 2014 World Series. They led 6-3 in the ninth inning of the last game, and a shortstop they once traded beat them in the eleventh.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "practice",
+      "say": "This year I set the *pitching order* myself.",
+      "label": "2014",
+      "mood": "smug"
+    },
+    {
+      "scene": "strikeout",
+      "say": "*James Paxton* stopped closing and started.",
+      "label": "21 wins, most in the league",
+      "mood": "happy"
+    },
+    {
+      "scene": "homer",
+      "say": "*Ryan Zimmerman* hit forty home runs.",
+      "label": "National League MVP",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "One hundred five wins. *Ten* East titles in a row.",
+      "label": "105-57",
+      "mood": "happy"
+    },
+    {
+      "scene": "crush",
+      "say": "We beat *Chicago* in five.",
+      "label": "League championship, 4-1",
+      "rival": [
+        "#0E3386",
+        "#CC3433"
+      ]
+    },
+    {
+      "scene": "rivals",
+      "say": "Then we met the *Yankees*.",
+      "label": "World Series",
+      "rival": [
+        "#0C2340",
+        "#C4CED4"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Down three games to two, we led by *three*.",
+      "label": "Game 6, ninth inning",
+      "score": [
+        [
+          "New York Mets",
+          6
+        ],
+        [
+          "Yankees",
+          3
+        ]
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "They hit a *three-run homer*.",
+      "label": "6-6",
+      "rival": [
+        "#0C2340",
+        "#C4CED4"
+      ],
+      "mood": "shocked"
+    },
+    {
+      "scene": "run",
+      "say": "We scored again in the *eleventh*.",
+      "label": "7-6",
+      "mood": "happy"
+    },
+    {
+      "scene": "lose",
+      "say": "*Eduardo Nunez* ended it.",
+      "label": "Two-run homer, 8-7",
+      "rival": [
+        "#0C2340",
+        "#C4CED4"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "Nunez. That name sounds *familiar*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "talk",
+      "say": "I *traded* him to them.",
+      "label": "After the 2009 season",
+      "mood": "shocked"
+    },
+    {
+      "scene": "broke",
+      "say": "We also lost *forty million dollars*.",
+      "label": "2014",
+      "mood": "worried"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade Johan Santana for two starters",
+      "why": "Santana was 34. Arizona gave us David Price and Jeff Samardzija, both 28 and both good enough to start.",
+      "importance": 8
+    },
+    {
+      "type": "trade",
+      "headline": "Get George Springer from the Dodgers",
+      "why": "We gave up Carlos Gomez and a first-round pick. Springer costs $2.2 million a year and rates as one of our best hitters.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade a first pick for Troy Tulowitzki",
+      "why": "Jose Abreu had just been drafted. The White Sox gave us a 30-year-old shortstop rated 66 for him.",
+      "importance": 5
+    },
+    {
+      "type": "plan",
+      "headline": "Set the pitching order by hand",
+      "why": "The game's automatic order makes a good starter the closer. I moved Ben Sheets, rated 66, up to fourth starter.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "plan",
+      "headline": "Open with a 35% chance of the title",
+      "why": "We were rated 84. The White Sox and Arizona were next at 57.",
+      "importance": 4,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.644,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Add Dexter Fowler at the deadline",
+      "why": "We were 62-35, and Detroit wanted Aaron Hicks. We got a better center fielder now and two first-round picks.",
+      "importance": 5,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win 105 games",
+      "why": "It was a tenth straight East title, 19 games ahead of Washington.",
+      "importance": 7,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Ryan Zimmerman is the MVP",
+      "why": "He hit .335 with 40 home runs, the most in the league.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Reach the World Series",
+      "why": "We beat Washington 3-1 and the Cubs 4-1 to get there.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the World Series to the Yankees",
+      "why": "We led 6-3 in the ninth inning of the sixth game and lost 8-7 in the eleventh. Eduardo Nunez, whom I once traded to them, hit the last home run.",
+      "importance": 10,
+      "mood": "sad",
+      "media": {
+        "file": "world-series.png"
+      }
+    },
+    {
+      "type": "warning",
+      "headline": "Lose $40 million",
+      "why": "The luxury tax alone was about $98 million. The owner loves the winning and wants more money.",
+      "importance": 6,
+      "mood": "worried"
+    }
+  ]
+}
