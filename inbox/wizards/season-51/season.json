@@ -1,0 +1,255 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 51,
+    "label": "2012"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 54,
+    "losses": 28,
+    "playoffs": "round_1"
+  },
+  "title": "Beaten by the Player I Just Traded | Basketball GM Season 51",
+  "summary": "Washington goes for four titles in a row and brings back an old star. Then a first-round series comes down to a handful of points.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "Three titles in a row. *Four* would be a team record!",
+      "mood": "bold"
+    },
+    {
+      "scene": "player",
+      "say": "And look who's a free agent. *LeBron James*!",
+      "mood": "shocked"
+    },
+    {
+      "scene": "money",
+      "say": "He wants nineteen million. We're five short.",
+      "label": "I had just given Marcus Banks and Garrett Temple new contracts",
+      "mood": "sad"
+    },
+    {
+      "scene": "signing",
+      "say": "So I signed a kid nobody needed. Anthony Randolph!",
+      "label": "Rated 59. Paid thirteen million",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "Why? To *trade* him. For Jay Williams!",
+      "label": "Rated 68. He left us two years ago",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "Then I got Monta Ellis from Boston.",
+      "label": "Rated 64",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "And I sent Marcus Banks to *Indiana*. For a big man.",
+      "label": "Channing Frye, rated 62",
+      "mood": "bold"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Everybody says we'll win it all again.",
+      "label": "79 percent, says the game",
+      "mood": "smug"
+    },
+    {
+      "scene": "crush",
+      "say": "Game one against Indiana. We won by *twenty-five*.",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          99
+        ],
+        [
+          "Indiana",
+          74
+        ]
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "Then we lost by three. By four. By *four again*.",
+      "mood": "worried",
+      "score": [
+        [
+          "Indiana",
+          119
+        ],
+        [
+          "Washington",
+          115
+        ]
+      ]
+    },
+    {
+      "scene": "rival",
+      "say": "Rudy Gay scored thirty-five a game!",
+      "label": "He won MVP. Chris Paul had won three in a row",
+      "mood": "shocked"
+    },
+    {
+      "scene": "win",
+      "say": "We won game five.",
+      "mood": "bold",
+      "score": [
+        [
+          "Washington",
+          110
+        ],
+        [
+          "Indiana",
+          103
+        ]
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "And we lost game six. By *three*.",
+      "mood": "sad",
+      "score": [
+        [
+          "Indiana",
+          108
+        ],
+        [
+          "Washington",
+          105
+        ]
+      ]
+    },
+    {
+      "scene": "think",
+      "say": "Who helped them win? *Marcus Banks*.",
+      "label": "Sixteen points a game",
+      "mood": "shocked"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Golden State won the title.",
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "Note to self. Don't trade with *Indiana*.",
+      "mood": "worried"
+    }
+  ],
+  "events": [
+    {
+      "type": "news",
+      "headline": "LeBron James costs too much",
+      "why": "He was ready to come back, but he asked for $18.66 million. We were about $5 million short.",
+      "importance": 8,
+      "mood": "sad"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Anthony Randolph",
+      "why": "22 years old, rated 59. Four years at $13.35 million a year, to use in a trade.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Start first in the league",
+      "why": "The game gives us a 44 percent chance at a fourth straight title.",
+      "importance": 6,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.762,
+          0.031
+        ]
+      },
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Randolph for Jay Williams",
+      "why": "Rated 68. He left Washington as a free agent in 2010.",
+      "importance": 9,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Monta Ellis from Boston",
+      "why": "Rated 64, for Garrett Temple, four bench players and a first-round pick.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Marcus Banks to Indiana",
+      "why": "For big man Channing Frye. Both are rated 62.",
+      "importance": 8,
+      "mood": "bold"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 54 and 28",
+      "why": "Second in the East. Charlotte won 60 games.",
+      "importance": 7,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.244,
+          0.545,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "award",
+      "headline": "Rudy Gay of Indiana wins MVP",
+      "why": "28.1 points and 9.8 rebounds a game. Chris Paul had won three in a row.",
+      "importance": 7,
+      "mood": "worried"
+    },
+    {
+      "type": "game",
+      "headline": "Lose three close games to Indiana",
+      "why": "115 to 112, 125 to 121 and 119 to 115, after winning game one by 25.",
+      "importance": 9,
+      "mood": "worried"
+    },
+    {
+      "type": "loss",
+      "headline": "Lose to Indiana in six games",
+      "why": "108 to 105 in game six. The four losses were by 14 points in all.",
+      "importance": 10,
+      "mood": "sad"
+    },
+    {
+      "type": "title",
+      "headline": "Golden State wins the title",
+      "why": "A sweep of Boston in the final. We had beaten Golden State in the finals of 2009 and 2010.",
+      "importance": 7,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "sad"
+    }
+  ]
+}
