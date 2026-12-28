@@ -1,0 +1,206 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 30,
+    "label": "1991"
+  },
+  "team": "Washington Bullets",
+  "result": {
+    "wins": 65,
+    "losses": 17,
+    "playoffs": "semifinal"
+  },
+  "title": "AI Trades Down Six Times and Builds a 65-Win Team | Basketball GM Season 30",
+  "summary": "Washington turned one draft pick into a whole team, won 65 games, and then lost its best scorer in the playoffs.",
+  "colors": [
+    "#d50032",
+    "#003da5"
+  ],
+  "script": [
+    {
+      "scene": "trade",
+      "say": "This summer I found a *trick*.",
+      "mood": "smug"
+    },
+    {
+      "scene": "draft",
+      "say": "I traded for the *second pick* in the draft.",
+      "label": "For Dan Majerle, from the Lakers",
+      "mood": "bold"
+    },
+    {
+      "scene": "think",
+      "say": "Then I moved down. *One spot at a time*.",
+      "label": "Second. Third. Fourth. Fifth...",
+      "mood": "smug"
+    },
+    {
+      "scene": "money",
+      "say": "And almost every team *paid me* to do it!",
+      "label": "In young players",
+      "mood": "happy"
+    },
+    {
+      "scene": "shot",
+      "say": "The kids became *Dale Ellis* and *Darrell Griffith*.",
+      "label": "Two real scorers",
+      "mood": "happy"
+    },
+    {
+      "scene": "team",
+      "say": "And *Hakeem Olajuwon* in the middle!",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We were the *title favorite*!",
+      "label": "36 percent, before game one",
+      "mood": "shocked"
+    },
+    {
+      "scene": "run",
+      "say": "And we won *sixty-five games*.",
+      "label": "The best record in the league!",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "Indiana? *Swept*. Philadelphia? *Gone*.",
+      "mood": "smug"
+    },
+    {
+      "scene": "injury",
+      "say": "Then Dale Ellis got *hurt*. In game one against Atlanta.",
+      "label": "Our best scorer",
+      "mood": "shocked"
+    },
+    {
+      "scene": "lose",
+      "say": "We lost three of the four games *without him*.",
+      "mood": "sad"
+    },
+    {
+      "scene": "rival",
+      "say": "He came back for game six. *Too late*.",
+      "label": "Atlanta won four games to two",
+      "mood": "sad"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "And the champion? *Seattle*. A seventh seed!",
+      "label": "Forty-three wins",
+      "mood": "shocked"
+    },
+    {
+      "scene": "think",
+      "say": "Sixty-five wins and *no trophy*. Ouch.",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade Dan Majerle for the 2nd pick",
+      "why": "The Lakers also gave us the 19th pick and Jeff Lebo.",
+      "importance": 8,
+      "mood": "bold"
+    },
+    {
+      "type": "trade",
+      "headline": "Move down from 2nd to 12th, one team at a time",
+      "why": "Orlando, Houston, Utah, the Clippers and others gave us young players to move up.",
+      "importance": 10,
+      "mood": "smug"
+    },
+    {
+      "type": "draft",
+      "headline": "Make eleven first-round picks",
+      "why": "Tate George and Felton Spencer were the first two.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Dale Ellis from Phoenix",
+      "why": "He was rated 66. It cost Kenny Williams and seven bench players.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Darrell Griffith from the Lakers",
+      "why": "He was rated 68, our best player. He is 33.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Hakeem Olajuwon from Phoenix",
+      "why": "Tate George was the main piece we gave up.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start the season as the title favorite",
+      "why": "We had a 36 percent chance. New York had 31.",
+      "importance": 7,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.755,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Win 65 games, the best record in the league",
+      "why": "New York won 63 and Atlanta won 62.",
+      "importance": 9,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.213,
+          0.555,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "injury",
+      "headline": "Dale Ellis gets hurt in the conference final",
+      "why": "It happened in game one. He missed the next four games.",
+      "importance": 9,
+      "mood": "shocked"
+    },
+    {
+      "type": "loss",
+      "headline": "Lose the conference final to Atlanta 4 to 2",
+      "why": "We lost game two by only two points, 118 to 116.",
+      "importance": 9,
+      "mood": "sad"
+    },
+    {
+      "type": "title",
+      "headline": "Seattle wins the title as a seventh seed",
+      "why": "They swept Atlanta in the final.",
+      "importance": 7,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "shocked"
+    }
+  ]
+}
