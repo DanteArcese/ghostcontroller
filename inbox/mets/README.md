@@ -68,6 +68,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 62 | 2023 | New York Mets | 121-41 | Lost in round 2 | The 2023 Mets went 121-41 and scored 1,026 runs. Atlanta, who finished 32 games behind them, knocked them out in four games. |
 | 63 | 2024 | New York Mets | 119-43 | **Champions** | The 2024 Mets won 119 games and all 11 playoff games for their 23rd World Series title. They also lost $126 million, and the owner threatened to fire the general manager. |
 | 64 | 2025 | New York Mets | 115-47 | Lost in round 2 | The Mets cut $67 million from the payroll and still won 115 games in 2025. Then Atlanta knocked them out in their first series for the fourth time in eight years. |
+| 65 | 2026 | New York Mets | 115-47 | Lost the World Series | In 2026, the last season of the run, the Mets won 115 games and reached the World Series. They lost it in the seventh game, by two runs, to a Cleveland team that won only 84. |
 
 ## Good to know
 
