@@ -1,0 +1,227 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 33,
+    "label": "1994"
+  },
+  "team": "Washington Bullets",
+  "result": {
+    "wins": 44,
+    "losses": 38,
+    "playoffs": "semifinal"
+  },
+  "title": "A 37 Year Old Carries a 7th Seed | Basketball GM Season 33",
+  "summary": "Washington lands Kevin Johnson, loses him for twenty games, and still makes a run nobody saw coming.",
+  "colors": [
+    "#d50032",
+    "#003da5"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "Last year I had ten good players and *no star*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "goodbye",
+      "say": "So this summer *Reggie Miller* had to go.",
+      "label": "To make room for salary",
+      "mood": "sad"
+    },
+    {
+      "scene": "signing",
+      "say": "And we signed *Derrick Coleman*!",
+      "label": "Four years",
+      "mood": "happy"
+    },
+    {
+      "scene": "rookie",
+      "say": "Then a kid named *Scott Burrell* had a great summer.",
+      "label": "Rated 47, then 57",
+      "mood": "shocked"
+    },
+    {
+      "scene": "trade",
+      "say": "And Sacramento gave me *Kevin Johnson* for him!",
+      "label": "Rated 68, a real star",
+      "mood": "shocked"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Only *Dallas* looked better than us.",
+      "label": "They have Shaquille O'Neal",
+      "mood": "smug"
+    },
+    {
+      "scene": "injury",
+      "say": "And then Johnson missed *twenty games*.",
+      "mood": "shocked"
+    },
+    {
+      "scene": "lose",
+      "say": "At the deadline we were *twenty-two and twenty-seven*.",
+      "mood": "sad"
+    },
+    {
+      "scene": "run",
+      "say": "But he came back, and we made the playoffs as a *seventh seed*.",
+      "label": "44 and 38",
+      "mood": "bold"
+    },
+    {
+      "scene": "win",
+      "say": "We *swept* New Jersey! And then we beat Miami!",
+      "mood": "happy"
+    },
+    {
+      "scene": "veteran",
+      "say": "Our best scorer was *Greg Kelser*. He is *thirty-seven*!",
+      "label": "20 points a game in the playoffs",
+      "mood": "happy"
+    },
+    {
+      "scene": "injury",
+      "say": "And against Charlotte, *he got hurt too*.",
+      "label": "Game four",
+      "mood": "sad"
+    },
+    {
+      "scene": "lose",
+      "say": "Two and two became *four and two*.",
+      "label": "One round before the final",
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "Three injuries in *four years*. Who is doing this to me?",
+      "mood": "angry"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Send Reggie Miller to Orlando",
+      "why": "He made more than three million a year. I needed that room.",
+      "importance": 6,
+      "mood": "sad"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign forward Derrick Coleman",
+      "why": "Four years. He was rated 63.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "draft",
+      "headline": "Draft four players in the first round",
+      "why": "David Wesley, Terry Dehere, Bo Outlaw and Scott Burrell.",
+      "importance": 5,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Kevin Johnson for Scott Burrell",
+      "why": "Sacramento also took Vernon Maxwell and two others. Johnson was rated 68.",
+      "importance": 10,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Add Paul Graham, Greg Kelser and Otis Thorpe",
+      "why": "Three starters for prospects and bench players. All rated 60 or 61.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start second in the league behind Dallas",
+      "why": "Dallas has Shaquille O'Neal, the best player in the game.",
+      "importance": 6,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.248,
+          0.755,
+          0.03
+        ]
+      },
+      "mood": "smug"
+    },
+    {
+      "type": "injury",
+      "headline": "Kevin Johnson misses 20 games",
+      "why": "We were 22 and 27 at the deadline.",
+      "importance": 8,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Swap Derrick Coleman for Nate McMillan",
+      "why": "He was only here for 49 games. Cleveland got the long contract.",
+      "importance": 6,
+      "mood": "worried"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 44 and 38, the seventh seed",
+      "why": "We won 22 of the last 33 games.",
+      "importance": 6,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.392,
+          0.542,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Sweep second-seeded New Jersey",
+      "why": "Three games to none in the first round.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Miami in six games",
+      "why": "We won the first game by a single point.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "injury",
+      "headline": "Greg Kelser gets hurt against Charlotte",
+      "why": "He was our best scorer. We won that game and tied the series.",
+      "importance": 8,
+      "mood": "shocked"
+    },
+    {
+      "type": "loss",
+      "headline": "Lose the conference final to Charlotte",
+      "why": "Four games to two.",
+      "importance": 9,
+      "mood": "sad"
+    },
+    {
+      "type": "title",
+      "headline": "Houston wins the title",
+      "why": "They beat Charlotte in five games. Christian Laettner was the MVP.",
+      "importance": 6,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "worried"
+    }
+  ]
+}
