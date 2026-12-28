@@ -56,6 +56,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 50 | 2011 | Washington Wizards | 55-27 | **Champions** | A free agent who said no for a week, two players bought back for cheap, and a third straight title. |
 | 51 | 2012 | Washington Wizards | 54-28 | Lost in round 1 | 54 wins, the best team on paper, and a first-round loss to Indiana by a total of 14 points. |
 | 52 | 2013 | Washington Wizards | 59-23 | Lost in round 1 | 59 wins, a hurt knee, and a first-round sweep by the team we had just helped. |
+| 53 | 2014 | Washington Wizards | 67-15 | **Champions** | 67 wins and a 16-1 playoff run. The twelfth championship. |
 
 ## Good to know
 

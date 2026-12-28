@@ -1,0 +1,229 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 53,
+    "label": "2014"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 67,
+    "losses": 15,
+    "playoffs": "champion"
+  },
+  "title": "I Traded the Best Player in the League | Basketball GM Season 53",
+  "summary": "Washington gives away its biggest star and gets a whole team back. Then that team loses one playoff game all spring.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "Swept in round one. Time for a *new plan*.",
+      "mood": "bold"
+    },
+    {
+      "scene": "signing",
+      "say": "New big man! Greg Monroe, twenty-four!",
+      "label": "Rated 71",
+      "mood": "happy"
+    },
+    {
+      "scene": "broke",
+      "say": "But my team has *five* players.",
+      "mood": "worried"
+    },
+    {
+      "scene": "talk",
+      "say": "And one of them is Maciej Lampe, a *superstar*.",
+      "label": "Rated 77",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "So I traded him. To *Charlotte*. Yes, them again.",
+      "mood": "smug"
+    },
+    {
+      "scene": "lineup",
+      "say": "One star became *four players* and a pile of picks.",
+      "label": "Conley, Singleton, Daye and Ayres",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "Then I swapped those for even *more* players!",
+      "label": "Farmar, Bender, Perkins, Douglas",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Our chance to win it all: *eighty-nine* percent!",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "Two weeks in, I got *Dwight Howard* too.",
+      "label": "For Greg Monroe",
+      "mood": "smug"
+    },
+    {
+      "scene": "win",
+      "say": "Sixty-seven wins!",
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "Lampe won MVP for Charlotte. *Oops*.",
+      "label": "29 points a game",
+      "mood": "shocked"
+    },
+    {
+      "scene": "crush",
+      "say": "Boston, swept. Charlotte, *swept*. Cleveland, swept.",
+      "mood": "bold"
+    },
+    {
+      "scene": "lose",
+      "say": "One loss. *One*. In Dallas.",
+      "mood": "worried",
+      "score": [
+        [
+          "Dallas",
+          122
+        ],
+        [
+          "Washington",
+          118
+        ]
+      ]
+    },
+    {
+      "scene": "crush",
+      "say": "So we beat them by *twelve*.",
+      "mood": "bold",
+      "score": [
+        [
+          "Washington",
+          98
+        ],
+        [
+          "Dallas",
+          86
+        ]
+      ]
+    },
+    {
+      "scene": "trophy",
+      "say": "Champions! Title number *twelve*!",
+      "label": "16 wins, 1 loss",
+      "mood": "happy"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Send Monta Ellis to Philadelphia",
+      "why": "It makes just enough cap room for a star. Nine bench players go to New Orleans for nothing.",
+      "importance": 6,
+      "mood": "bold"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Greg Monroe",
+      "why": "A center rated 72, 23 years old. Five years at $17.57 million a year.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Maciej Lampe to Charlotte",
+      "why": "The 77 brings Mike Conley (72), Chris Singleton (65), two more players, two first-round picks and four second-round picks.",
+      "importance": 10,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Turn Conley into a deeper team",
+      "why": "Jordan Farmar (70), Toney Douglas (60) and two first-round picks come from San Antonio.",
+      "importance": 8,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Bender and Perkins",
+      "why": "Jonathan Bender (65) comes from Brooklyn and Kendrick Perkins (63) from Oklahoma City.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start as the big favorite",
+      "why": "We rate 109. The Lakers are next at 90.",
+      "importance": 8,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.762,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Monroe for Dwight Howard",
+      "why": "Boston gives a center rated 74, Kelly Olynyk and two second-round picks.",
+      "importance": 9,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 67 and 15",
+      "why": "The best record in the league, eight wins ahead of Golden State.",
+      "importance": 8,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.213,
+          0.545,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "award",
+      "headline": "Maciej Lampe wins MVP for Charlotte",
+      "why": "29.0 points and 10.3 rebounds a game. Chris Paul makes the first team.",
+      "importance": 6,
+      "mood": "shocked"
+    },
+    {
+      "type": "game",
+      "headline": "Sweep the whole East",
+      "why": "Boston, Charlotte and Cleveland do not win one game against us.",
+      "importance": 9,
+      "mood": "bold"
+    },
+    {
+      "type": "title",
+      "headline": "Beat Dallas for the title",
+      "why": "Four games to one. Chris Paul averages 23.3 points and 11.2 assists in the playoffs.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "happy"
+    }
+  ]
+}
