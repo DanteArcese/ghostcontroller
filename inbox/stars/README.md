@@ -48,6 +48,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The franchise i
 | 42 | 2009 | Nashville Predators | 51-25-0-6 | **Champions** | Nashville traded a drafted goalie for the champions' goalie, had the best rating in the league, and went 16-4 in the playoffs with a sweep of Philadelphia in the final. It is the fifth title of the series and the second for Nashville. The club still lost about $6.5 million. |
 | 43 | 2010 | Nashville Predators | 35-34-0-13 | Missed the playoffs | One year after the title, Nashville was rated second in the league and still finished 11th in the West at 35-34-13. The owner called the season horrible and warned that a couple more like it would mean a firing. The Rangers won the title. |
 | 44 | 2011 | Nashville Predators | 44-29-0-9 | Lost the conference final to Dallas in seven games | Nashville rebuilt with better wingers and defensemen, won the Central Division and reached the conference final. It led Dallas 3-2 and lost the last two games. The Stars went on to win the title. |
+| 45 | 2012 | Nashville Predators | 38-33-0-11 | Missed the playoffs by two points | Nashville traded breakout goalie Brian Foster for four regulars and was rated third, but could not score and was last in the West at the deadline. New scorers led a 19-11-3 finish that came up two points short. Foster won Goalie of the Year with Detroit. |
 
 ## Good to know
 
