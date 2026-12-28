@@ -1,0 +1,244 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 56,
+  "label": "2023"
+ },
+ "team": "Montreal Canadiens",
+ "result": {
+  "wins": 49,
+  "losses": 22,
+  "ties": 0,
+  "otl": 11,
+  "points": 109,
+  "playoffs": "semifinal"
+ },
+ "title": "From Worst Team To One Win From The Final | Hockey GM Season 56",
+ "summary": "Montreal started the season as the lowest-rated team in the league. Then it traded its teenagers for veterans, beat a 131-point team, and got to a Game 7.",
+ "colors": [
+  "#AF1E2D",
+  "#192168"
+ ],
+ "script": [
+  {
+   "scene": "broke",
+   "say": "My team is the *worst* in the league.",
+   "label": "Rating: -49",
+   "mood": "worried"
+  },
+  {
+   "scene": "think",
+   "say": "I traded every good player for *picks*.",
+   "label": "Montreal Canadiens",
+   "mood": "smug"
+  },
+  {
+   "scene": "draft",
+   "say": "I drafted *ten* teenagers.",
+   "label": "The plan",
+   "mood": "bold"
+  },
+  {
+   "scene": "trade",
+   "say": "Now I trade them for *grown-ups*!",
+   "label": "Opening day",
+   "mood": "happy"
+  },
+  {
+   "scene": "veteran",
+   "say": "Ross Johnston! His *third* time here.",
+   "label": "Winger, 64",
+   "mood": "shocked"
+  },
+  {
+   "scene": "save",
+   "say": "My goalie is only a *57*.",
+   "label": "Scott Wedgewood",
+   "mood": "worried"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "But we keep *winning*!",
+   "label": "49-22-11",
+   "mood": "happy"
+  },
+  {
+   "scene": "rivals",
+   "say": "Next: New York. *131 points*.",
+   "label": "Round two",
+   "mood": "worried"
+  },
+  {
+   "scene": "goal",
+   "say": "We won Game 2 in *overtime*!",
+   "label": "2-1 at New York",
+   "mood": "bold"
+  },
+  {
+   "scene": "celebrate",
+   "say": "And we knocked them *out*!",
+   "label": "Series: 4-2",
+   "mood": "shocked"
+  },
+  {
+   "scene": "rival",
+   "say": "Toronto. Winner goes to the *Final*.",
+   "label": "Game 7",
+   "mood": "bold"
+  },
+  {
+   "scene": "goal",
+   "say": "We're up three to two!",
+   "label": "First period",
+   "mood": "happy"
+  },
+  {
+   "scene": "lose",
+   "say": "They scored *five more*. We lost.",
+   "label": "7-4 Maple Leafs",
+   "mood": "sad"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "Toronto won the Cup. I was *that* close.",
+   "label": "Four seasons left",
+   "mood": "bold"
+  }
+ ],
+ "events": [
+  {
+   "type": "draft_pick",
+   "headline": "Draft and sign ten young players",
+   "why": "Veterans were sold for picks. The first was defenseman Karl Nyström at 20th.",
+   "importance": 6,
+   "mood": "bold",
+   "media": {
+    "file": "draft.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Open the season with the lowest rating",
+   "why": "-49 out of 100. The Rangers were first at 55.",
+   "importance": 7,
+   "mood": "worried",
+   "media": {
+    "file": "power-rankings.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Trade the young players for veterans",
+   "why": "Oliver Ekman-Larsson, Ross Johnston, Patrice Cormier, Andrew Copp and more. The rating rose to 39 by November.",
+   "importance": 8,
+   "mood": "happy",
+   "media": {
+    "file": "rankings-november.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Win Game 2 in New York in overtime",
+   "why": "Ekman-Larsson scored the winner on a slapshot.",
+   "importance": 8,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      2
+     ],
+     [
+      "New York Rangers",
+      1
+     ]
+    ]
+   },
+   "mood": "bold",
+   "media": {
+    "file": "round2-game2.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Knock out the 131-point Rangers",
+   "why": "The Rangers came back from 3-1 down to tie it, but Montreal won the series 4-2.",
+   "importance": 9,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      5
+     ],
+     [
+      "New York Rangers",
+      4
+     ]
+    ]
+   },
+   "mood": "shocked",
+   "media": {
+    "file": "round2-game6.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Force a Game 7 against Toronto",
+   "why": "A 3-0 lead was gone before Montreal scored again in the third.",
+   "importance": 8,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      4
+     ],
+     [
+      "Toronto Maple Leafs",
+      3
+     ]
+    ]
+   },
+   "mood": "happy",
+   "media": {
+    "file": "east-final-game6.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose Game 7 of the East Final",
+   "why": "Montreal led 3-2 after one period. Toronto had 43 shots.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      4
+     ],
+     [
+      "Toronto Maple Leafs",
+      7
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "east-final-game7.png"
+   }
+  },
+  {
+   "type": "milestone",
+   "headline": "Toronto wins the Stanley Cup",
+   "why": "The Maple Leafs beat Chicago 4-3 in the Final.",
+   "importance": 6,
+   "mood": "sad",
+   "media": {
+    "file": "playoffs-r4.png"
+   }
+  }
+ ]
+}
