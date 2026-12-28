@@ -31,6 +31,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 25 | 1986 | Washington Bullets | 53-29 | Lost in round 1 | A 34-15 start, 53 wins and a first-round loss to Magic Johnson. |
 | 26 | 1987 | Washington Bullets | 51-31 | Lost in round 1 | A complete rebuild, 51 wins and a five-game loss to New York. |
 | 27 | 1988 | Washington Bullets | 46-36 | Lost the conference final | Jordan and Magic said no, 46 wins, and an upset of three-time champion Atlanta. |
+| 28 | 1989 | Washington Bullets | 40-42 | Missed the playoffs | A first losing season at 40-42, and two first-round picks for the future. |
 
 ## Good to know
 
