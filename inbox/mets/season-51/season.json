@@ -1,0 +1,209 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 51,
+    "label": "2012"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 101,
+    "losses": 61,
+    "playoffs": "final"
+  },
+  "title": "Three Runs in the Whole World Series | ZenGM Baseball Season 51",
+  "summary": "The Mets drafted Bryce Harper, brought back David Wright, and won 101 games. Then they scored three runs in four games and Texas swept the 2012 World Series.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "draft",
+      "say": "I drafted *Bryce Harper*.",
+      "label": "Age 19, first round",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "I traded Adrian Beltre *again*.",
+      "label": "One season later",
+      "mood": "smug"
+    },
+    {
+      "scene": "signing",
+      "say": "And brought back *David Wright*.",
+      "label": "The MVP I traded in 2009",
+      "mood": "happy"
+    },
+    {
+      "scene": "homer",
+      "say": "Wright had the most *hits* in the league.",
+      "label": "223 hits, 37 home runs",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "One hundred one wins. *Eight* East titles in a row.",
+      "label": "101-61"
+    },
+    {
+      "scene": "team",
+      "say": "The playoffs got *bigger*.",
+      "label": "Two wild cards in each league"
+    },
+    {
+      "scene": "crush",
+      "say": "We beat Miami. We beat *San Francisco*.",
+      "label": "3-1 and 4-3",
+      "rival": [
+        "#FD5A1E",
+        "#27251F"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "Then *Texas*, in the World Series.",
+      "label": "90-72",
+      "rival": [
+        "#003278",
+        "#C0111F"
+      ],
+      "mood": "smug"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We scored zero. Then two. Then *zero*.",
+      "label": "World Series",
+      "score": [
+        [
+          "Texas",
+          3
+        ],
+        [
+          "New York Mets",
+          0
+        ]
+      ],
+      "note": "Games",
+      "mood": "worried"
+    },
+    {
+      "scene": "strikeout",
+      "say": "Then *one*. One run.",
+      "label": "2-1, Texas",
+      "mood": "sad"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "They swept us by *five runs* in total.",
+      "label": "World Series, 4-0",
+      "rival": [
+        "#003278",
+        "#C0111F"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "money",
+      "say": "We also lost *twenty million dollars*.",
+      "label": "2012",
+      "mood": "worried"
+    },
+    {
+      "scene": "talk",
+      "say": "The owner would like some of it *back*.",
+      "mood": "worried"
+    }
+  ],
+  "events": [
+    {
+      "type": "draft_pick",
+      "headline": "Draft Bryce Harper",
+      "why": "He is a 19-year-old outfielder rated 62, and the scouts expect 84.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get David Wright back",
+      "why": "Seattle sent him, starter Michael Pineda and two first-round picks. We gave up Adrian Beltre, Corey Kluber, and two others.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Billy Butler",
+      "why": "He is a 25-year-old first baseman rated 69. He signed through 2016 at $23.3 million a year.",
+      "importance": 6
+    },
+    {
+      "type": "plan",
+      "headline": "Open with a 36% chance of the title",
+      "why": "We were rated 84, and Minnesota was second at 67.",
+      "importance": 5,
+      "mood": "smug",
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.644,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Sit a game behind Miami",
+      "why": "We were 58-39 at the deadline with the fewest runs allowed in the league.",
+      "importance": 4,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win 101 games",
+      "why": "It was an eighth straight East title, by nine games over Miami.",
+      "importance": 7,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat San Francisco in seven",
+      "why": "We won the last game 4-1 and went to the World Series.",
+      "importance": 8,
+      "mood": "happy",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Swept in the World Series",
+      "why": "Texas won 1-0, 3-2, 2-0, and 2-1. We allowed eight runs in four games and lost all of them.",
+      "importance": 10,
+      "mood": "sad",
+      "media": {
+        "file": "world-series.png"
+      }
+    },
+    {
+      "type": "warning",
+      "headline": "The owner needs more money",
+      "why": "We lost $19.9 million. He is still very happy overall.",
+      "importance": 5,
+      "mood": "worried"
+    }
+  ]
+}
