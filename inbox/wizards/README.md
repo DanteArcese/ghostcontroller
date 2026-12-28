@@ -45,6 +45,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 39 | 2000 | Washington Wizards | 42-40 | Lost in round 1 | Two stars signed, one traded by accident, and no big men: 42 wins and a first-round sweep. |
 | 40 | 2001 | Washington Wizards | 43-39 | Lost in round 2 | Tim Duncan said no, so we knocked him out: 43 wins and a second-round loss to Milwaukee. |
 | 41 | 2002 | Washington Wizards | 45-37 | Lost in round 1 | A lucky 16th pick rebuilt the team, but Tim Duncan's Charlotte swept us: 45 wins. |
+| 42 | 2003 | Washington Wizards | 52-30 | Lost in round 1 | The title favorite with 52 wins, and out in the first round after leading Atlanta 3-2. |
 
 ## Good to know
 
