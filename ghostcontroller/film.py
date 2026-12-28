@@ -255,6 +255,10 @@ def plan(film: Film, seasons: list[Season], sport: str, voice: Narrator, words: 
             sounds = [] if "still" in shot.keys else sounds
             crowd.append((now, count / FPS, 0.0 if keep["music"] == "none" else loud * 0.8))
             effects += [(now + a, name) for a, name in sounds]
+            if shot.kind == "slowkick":  # the ball leaves at 12% of the shot, and then all you hear is a heart
+                kick = now + 0.12 * count / FPS
+                effects.append((kick, "thud"))
+                effects += [(t, "heartbeat") for t in np.arange(kick + 0.7, now + count / FPS - 0.5, 1.0)]
             if "label" in shot.keys:
                 effects.append((now + 0.25, "pop"))
         cuts = max(1, round(count / FPS / SPLIT)) if shot.kind == "talk" else 1

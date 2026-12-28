@@ -64,7 +64,17 @@ def _fanfare() -> np.ndarray:
     return np.concatenate(out)
 
 
+def _heartbeat() -> np.ndarray:
+    out = np.zeros(round(0.5 * RATE), np.float32)
+    for at, loud in ((0.0, 0.5), (0.24, 0.34)):
+        t = np.arange(round(0.2 * RATE)) / RATE
+        beat = np.sin(2 * np.pi * (75 * t - 60 * t**2)) * np.exp(-t * 18) * np.minimum(1, t * 200) * loud
+        out[round(at * RATE) :][: len(beat)] += beat.astype(np.float32)
+    return out
+
+
 EFFECTS = {
+    "heartbeat": _heartbeat,
     "swish": _swish,
     "pop": _pop,
     "thud": _thud,
