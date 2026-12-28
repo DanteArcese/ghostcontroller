@@ -1,0 +1,235 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 43,
+    "label": "2004"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 49,
+    "losses": 33,
+    "playoffs": "round_1"
+  },
+  "title": "Kobe Bryant Is a Wizard Now | Basketball GM Season 43",
+  "summary": "Washington misses out on LeBron James, trades its best player for Kobe Bryant and three kids, and learns what it is missing.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "draft",
+      "say": "*LeBron James* is in this draft! I need him!",
+      "label": "Potential 88",
+      "mood": "shocked"
+    },
+    {
+      "scene": "money",
+      "say": "I offered three starters. Philadelphia said *no*.",
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "Then I waited for a cheaper *Quentin Richardson*.",
+      "mood": "smug"
+    },
+    {
+      "scene": "lose",
+      "say": "Sacramento did not wait. *Oops*.",
+      "mood": "shocked"
+    },
+    {
+      "scene": "shot",
+      "say": "And over the summer, *Allen Iverson* fell to fifty-six.",
+      "label": "He was a 62",
+      "mood": "sad"
+    },
+    {
+      "scene": "trade",
+      "say": "Okay. Big trade! Our best player for *Kobe Bryant*!",
+      "label": "Plus Gerald Wallace, Tito Maddox and Kirk Hinrich",
+      "mood": "bold"
+    },
+    {
+      "scene": "trade",
+      "say": "And *Grant Hill* is back! I keep doing this.",
+      "label": "For Iverson and Hinrich",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "From rated sixty to *eighty-three*.",
+      "mood": "smug"
+    },
+    {
+      "scene": "run",
+      "say": "Thirty-one and seventeen! *Third* in the East!",
+      "mood": "happy"
+    },
+    {
+      "scene": "lineup",
+      "say": "But we have no real *point guard*.",
+      "label": "Four teams said no",
+      "mood": "worried"
+    },
+    {
+      "scene": "rivals",
+      "say": "First round: *Indiana*. Same record as us.",
+      "mood": "bold"
+    },
+    {
+      "scene": "lose",
+      "say": "They won game one by twenty.",
+      "mood": "shocked",
+      "score": [
+        [
+          "Indiana",
+          95
+        ],
+        [
+          "Washington",
+          75
+        ]
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "And two. And three. And *four*.",
+      "mood": "sad",
+      "score": [
+        [
+          "Indiana",
+          102
+        ],
+        [
+          "Washington",
+          95
+        ]
+      ]
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Chicago won it all.",
+      "label": "68 wins",
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "I have nine good players. I need one *great* one.",
+      "mood": "bold"
+    }
+  ],
+  "events": [
+    {
+      "type": "draft",
+      "headline": "Philadelphia keeps the LeBron James pick",
+      "why": "We offered Lavor Postell, Michael Smith and Derrick Alston, rated 69, 67 and 65.",
+      "importance": 9,
+      "mood": "sad"
+    },
+    {
+      "type": "news",
+      "headline": "Quentin Richardson signs with Sacramento",
+      "why": "I waited four weeks for a lower price. He is rated 68 and 24 years old.",
+      "importance": 8,
+      "mood": "shocked"
+    },
+    {
+      "type": "news",
+      "headline": "Allen Iverson falls from 62 to 56",
+      "why": "And Derrick Alston from 65 to 60.",
+      "importance": 7,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Lavor Postell to Utah for Kobe Bryant",
+      "why": "Plus Gerald Wallace, Tito Maddox and Kirk Hinrich.",
+      "importance": 10,
+      "mood": "bold"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Grant Hill back from Denver",
+      "why": "Rated 66. We had traded him there a year before.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Isaiah Rider and Evan Eschmeyer",
+      "why": "A guard from Houston and a center from the Clippers.",
+      "importance": 5,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start fifth in the league",
+      "why": "The team was rated 60 before the trades and 83 after them.",
+      "importance": 7,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.337,
+          0.755,
+          0.03
+        ]
+      },
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Get David West and Glenn Robinson from New York",
+      "why": "For Gerald Wallace and Isaiah Rider, at the deadline.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "news",
+      "headline": "Four teams keep their point guards",
+      "why": "Boston, Detroit, Toronto and Milwaukee all said no.",
+      "importance": 5,
+      "mood": "worried"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 49 and 33",
+      "why": "Fifth in the East.",
+      "importance": 7,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.333,
+          0.553,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "loss",
+      "headline": "Indiana sweeps us in the first round",
+      "why": "95 to 75, 112 to 86, 110 to 93 and 102 to 95.",
+      "importance": 9,
+      "mood": "sad"
+    },
+    {
+      "type": "title",
+      "headline": "Chicago wins the title",
+      "why": "68 wins, then four games to one over Seattle.",
+      "importance": 6,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "sad"
+    }
+  ]
+}
