@@ -1,0 +1,252 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 50,
+    "label": "2011"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 55,
+    "losses": 27,
+    "playoffs": "champion"
+  },
+  "title": "I Gave Away My Team to Get One Player | Basketball GM Season 50",
+  "summary": "Washington empties its roster for a center who keeps saying no, buys two of its own players back for cheap, and goes for three titles in a row.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "Two titles in a row. I want *three*.",
+      "mood": "bold"
+    },
+    {
+      "scene": "player",
+      "say": "I need a big man. *Maciej Lampe*, rated 72!",
+      "mood": "happy"
+    },
+    {
+      "scene": "broke",
+      "say": "He wants nineteen million. And he says *no*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "think",
+      "say": "But only a few teams can pay him. So I made a *plan*.",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "I sent them my own players.",
+      "label": "Marcus Banks, Rodney White, Nic Thompson",
+      "mood": "smug"
+    },
+    {
+      "scene": "money",
+      "say": "Now they can't afford him. *Oops*.",
+      "mood": "smug"
+    },
+    {
+      "scene": "practice",
+      "say": "Day one. No. Day two. *No*. Day five. NO.",
+      "mood": "worried"
+    },
+    {
+      "scene": "signing",
+      "say": "Day eight. *Yes*!",
+      "label": "Five years, $18.7 million a year",
+      "mood": "happy"
+    },
+    {
+      "scene": "crush",
+      "say": "Then he got even better. Seventy-*seven*!",
+      "mood": "shocked"
+    },
+    {
+      "scene": "trade",
+      "say": "And I bought Banks and Thompson *back*. For almost nothing.",
+      "mood": "smug"
+    },
+    {
+      "scene": "win",
+      "say": "Fifty-five wins. First in the East!",
+      "label": "Chris Paul is MVP. *Again*",
+      "mood": "happy"
+    },
+    {
+      "scene": "lose",
+      "say": "But then Chicago beat us by *thirty-five*!",
+      "label": "They led two games to one",
+      "mood": "shocked",
+      "score": [
+        [
+          "Chicago",
+          115
+        ],
+        [
+          "Washington",
+          80
+        ]
+      ]
+    },
+    {
+      "scene": "win",
+      "say": "So we won the next three.",
+      "mood": "bold",
+      "score": [
+        [
+          "Washington",
+          99
+        ],
+        [
+          "Chicago",
+          81
+        ]
+      ]
+    },
+    {
+      "scene": "crush",
+      "say": "And we beat Boston by *forty-eight*.",
+      "mood": "smug",
+      "score": [
+        [
+          "Washington",
+          132
+        ],
+        [
+          "Boston",
+          84
+        ]
+      ]
+    },
+    {
+      "scene": "win",
+      "say": "In the final, Houston never won a game.",
+      "label": "Four games to none",
+      "mood": "bold",
+      "score": [
+        [
+          "Washington",
+          124
+        ],
+        [
+          "Houston",
+          110
+        ]
+      ]
+    },
+    {
+      "scene": "trophy",
+      "say": "*Three* in a row! Eleven titles!",
+      "mood": "happy"
+    }
+  ],
+  "events": [
+    {
+      "type": "news",
+      "headline": "Jay Williams leaves for Phoenix",
+      "why": "He was the second star last year. He would not sign again.",
+      "importance": 6,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Send three starters to other teams",
+      "why": "Marcus Banks to Sacramento, Rodney White to Milwaukee, Nic Thompson to Portland. Now those teams can't pay Maciej Lampe.",
+      "importance": 9,
+      "mood": "smug"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Maciej Lampe",
+      "why": "A center rated 72. He said no for seven days. Five years at $18.69 million a year.",
+      "importance": 10,
+      "mood": "happy"
+    },
+    {
+      "type": "news",
+      "headline": "Maciej Lampe grows from 72 to 77",
+      "why": "Garrett Temple, the throw-in for Thompson, grows from 54 to 63.",
+      "importance": 8,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Banks and Thompson back",
+      "why": "Banks for backup David Lee. Thompson for five bench players and two first-round picks.",
+      "importance": 8,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Start first in the league",
+      "why": "The game gives us an 81 percent chance at a third straight title.",
+      "importance": 6,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.762,
+          0.031
+        ]
+      },
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 55 and 27",
+      "why": "The top seed in the East, one game ahead of Boston.",
+      "importance": 7,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.213,
+          0.551,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "award",
+      "headline": "Chris Paul wins his third straight MVP",
+      "why": "26.5 points and 12.0 assists a game.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Come back to beat Chicago",
+      "why": "Down two games to one after a 115 to 80 loss, then three wins in a row.",
+      "importance": 9,
+      "mood": "bold"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Charlotte and Boston",
+      "why": "Four games to one, both times. The last one was 132 to 84.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "title",
+      "headline": "Sweep Houston for a third straight title",
+      "why": "124 to 110, 111 to 94, 96 to 88 and 105 to 103. The eleventh title.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "happy"
+    }
+  ]
+}
