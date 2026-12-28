@@ -1,0 +1,251 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 48,
+    "label": "2009"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 68,
+    "losses": 14,
+    "playoffs": "champion"
+  },
+  "title": "I Traded LeBron James and Won the Title | Basketball GM Season 48",
+  "summary": "Washington signs Chris Paul, LeBron James suddenly gets worse, and one risky trade ends a 28-year wait for a championship.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "No title since 1981. It's time for something *big*.",
+      "mood": "bold"
+    },
+    {
+      "scene": "signing",
+      "say": "Hello, *Chris Paul*!",
+      "label": "Rated 78, five years",
+      "mood": "happy"
+    },
+    {
+      "scene": "team",
+      "say": "Paul *and* LeBron. Together!",
+      "mood": "smug"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Then summer ended. Paul went *up* to 83.",
+      "label": "The best player in the league",
+      "mood": "happy"
+    },
+    {
+      "scene": "broke",
+      "say": "And LeBron went *down*. From 77 to 71.",
+      "mood": "shocked"
+    },
+    {
+      "scene": "think",
+      "say": "But the other teams still think he's a superstar.",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "So I did it. I traded *LeBron James*.",
+      "label": "To Memphis for Jason Richardson, Derrick Rose and two more",
+      "mood": "bold"
+    },
+    {
+      "scene": "trade",
+      "say": "Then I traded Rose for *Shawn Marion*!",
+      "label": "Rated 69, plus Mehmet Okur and Corey Brewer",
+      "mood": "smug"
+    },
+    {
+      "scene": "lineup",
+      "say": "Now we're the best team in the league. By *a lot*.",
+      "label": "105 against Chicago's 92",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "We won *sixty-eight* games!",
+      "label": "Chris Paul won MVP",
+      "mood": "happy"
+    },
+    {
+      "scene": "lose",
+      "say": "Then we lost game one to Miami. In *overtime*.",
+      "mood": "worried",
+      "score": [
+        [
+          "Miami",
+          120
+        ],
+        [
+          "Washington",
+          115
+        ]
+      ]
+    },
+    {
+      "scene": "crush",
+      "say": "So we won game two by *forty*.",
+      "mood": "angry",
+      "score": [
+        [
+          "Washington",
+          112
+        ],
+        [
+          "Miami",
+          72
+        ]
+      ]
+    },
+    {
+      "scene": "win",
+      "say": "Boston? Gone. Indiana? *Gone*.",
+      "label": "Four games to one, four games to two",
+      "mood": "smug"
+    },
+    {
+      "scene": "rival",
+      "say": "The final. Golden State. With *Jamal Crawford*.",
+      "label": "I gave them Jamal Crawford",
+      "mood": "worried"
+    },
+    {
+      "scene": "crush",
+      "say": "We *swept* them.",
+      "label": "Four games to none",
+      "mood": "bold",
+      "score": [
+        [
+          "Washington",
+          139
+        ],
+        [
+          "Golden State",
+          109
+        ]
+      ]
+    },
+    {
+      "scene": "trophy",
+      "say": "*Champions*! After twenty-eight years!",
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "Thanks, LeBron.",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "signing",
+      "headline": "Sign Chris Paul",
+      "why": "Rated 78 with room to grow to 84. Five years at $17.36 million a year.",
+      "importance": 10,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Turn Richard Hamilton into four players",
+      "why": "Tamar Slay, Mardy Collins, Luis Scola and Brandon Bass, from Minnesota.",
+      "importance": 6,
+      "mood": "smug"
+    },
+    {
+      "type": "news",
+      "headline": "LeBron James drops from 77 to 71",
+      "why": "Chris Paul goes the other way, from 78 to 83, the best rating in the league.",
+      "importance": 9,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade LeBron James to Memphis",
+      "why": "For Jason Richardson, rated 68, young Derrick Rose, Kyle Weaver and Mike Harris.",
+      "importance": 10,
+      "mood": "bold"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Shawn Marion and Mehmet Okur",
+      "why": "New Orleans takes Derrick Rose and Caron Butler, and sends Corey Brewer too.",
+      "importance": 9,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Start first in the league",
+      "why": "The game gives us an 85 percent chance at the title.",
+      "importance": 7,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.762,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 68 and 14",
+      "why": "The best record in the league, two games ahead of Chicago.",
+      "importance": 8,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.213,
+          0.553,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "award",
+      "headline": "Chris Paul wins MVP and best defender",
+      "why": "22.4 points and 13.0 assists a game.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Lose game one to Miami, then win four straight",
+      "why": "120 to 115 in overtime, then 112 to 72.",
+      "importance": 7,
+      "mood": "worried"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Boston and Indiana",
+      "why": "Four games to one and four games to two, after losing game one both times.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "title",
+      "headline": "Sweep Golden State for the title",
+      "why": "111 to 102, 139 to 109, 112 to 85 and 115 to 102. The ninth title, and the first since 1981.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "happy"
+    }
+  ]
+}
