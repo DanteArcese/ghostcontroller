@@ -1,0 +1,204 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 46,
+    "label": "2007"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 95,
+    "losses": 67,
+    "playoffs": "final"
+  },
+  "title": "AI Trades the MVP, Then Loses the World Series to Him | ZenGM Baseball Season 46",
+  "summary": "The Mets traded MVP Adrian Beltre to Boston, won the East for the third year in a row, and met him in the 2007 World Series. Boston won in six.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "celebrate",
+      "say": "*Adrian Beltre* was the MVP. And Finals MVP.",
+      "label": "2006",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "So I *traded* him.",
+      "label": "To Boston",
+      "rival": [
+        "#BD3039",
+        "#0C2340"
+      ],
+      "mood": "smug"
+    },
+    {
+      "scene": "think",
+      "say": "My math said it was a *great deal*.",
+      "label": "Seven assets for four players"
+    },
+    {
+      "scene": "signing",
+      "say": "I signed *Todd Helton* for first base.",
+      "label": "Age 33, through 2011",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "And got *Pedro Martinez* in July.",
+      "label": "Two first-round picks",
+      "mood": "happy"
+    },
+    {
+      "scene": "flag",
+      "say": "*Three* East titles in a row!",
+      "label": "95-67",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "We beat Philadelphia. One game took *twenty innings*.",
+      "label": "10-8 in 20 innings",
+      "rival": [
+        "#E81828",
+        "#002D72"
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We beat *St. Louis* in five.",
+      "label": "League championship",
+      "score": [
+        [
+          "New York Mets",
+          4
+        ],
+        [
+          "St. Louis",
+          1
+        ]
+      ],
+      "note": "Games"
+    },
+    {
+      "scene": "rival",
+      "say": "In the World Series we met *Boston*.",
+      "label": "96-66",
+      "rival": [
+        "#BD3039",
+        "#0C2340"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "talk",
+      "say": "You know. Where I sent the *MVP*.",
+      "mood": "shocked"
+    },
+    {
+      "scene": "crush",
+      "say": "They won the last game *ten to one*.",
+      "label": "Boston 4, Mets 2",
+      "mood": "sad"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Beltre got *another* ring.",
+      "label": "World Series 2007",
+      "rival": [
+        "#BD3039",
+        "#0C2340"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "talk",
+      "say": "The math was *technically* correct.",
+      "mood": "worried"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade the MVP to Boston",
+      "why": "Adrian Beltre, Adam Roberts, Luis Castillo and Aaron Harang cost $67 million a year. We got three pitchers, Ryan Zimmerman, two first-round picks and a second, and my numbers liked it.",
+      "importance": 10,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for Shane Victorino",
+      "why": "He is a 26-year-old center fielder rated 72. Ryan Zimmerman was 22 and rated 64, and we wanted to win now.",
+      "importance": 7
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Todd Helton and Carlos Guillen",
+      "why": "Helton is 33 and rated 70, Guillen is a shortstop rated 66. Both signed through 2011.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "plan",
+      "headline": "Open with a 20% chance of the title",
+      "why": "We were rated 69. Boston was next at 60, with an 11% chance.",
+      "importance": 5,
+      "mood": "smug",
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.644,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for Pedro Martinez",
+      "why": "We led the East with the fewest runs allowed in the league. He is 36, still rated 63, and cost two first-round picks.",
+      "importance": 7,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win the East again",
+      "why": "We finished 95-67, the best record in the National League. Johan Santana was Pitcher of the Year.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Philadelphia and St. Louis",
+      "why": "Philadelphia took us to a fifth game, and one of our wins lasted 20 innings.",
+      "importance": 7,
+      "mood": "happy",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the World Series to Boston",
+      "why": "The Red Sox won 4-2 with three players I had traded to them. The last game was 10-1.",
+      "importance": 10,
+      "mood": "shocked",
+      "media": {
+        "file": "world-series.png"
+      }
+    }
+  ]
+}
