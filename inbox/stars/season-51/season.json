@@ -1,0 +1,232 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 51,
+  "label": "2018"
+ },
+ "team": "Montreal Canadiens",
+ "result": {
+  "wins": 52,
+  "losses": 20,
+  "ties": 0,
+  "otl": 10,
+  "points": 114,
+  "playoffs": "round_2"
+ },
+ "title": "I Traded The Playoff MVP | Hockey GM Season 51",
+ "summary": "The champions sold almost the whole team, won the most games in the league and traded their MVP goalie. Then one Game 7 ended it, and the Dallas Stars won the Cup.",
+ "colors": [
+  "#AF1E2D",
+  "#192168"
+ ],
+ "script": [
+  {
+   "scene": "team",
+   "say": "We're the *champions*!",
+   "label": "Montreal Canadiens",
+   "mood": "happy"
+  },
+  {
+   "scene": "goodbye",
+   "say": "So I sold almost *everybody*.",
+   "label": "Summer of 2017",
+   "mood": "smug"
+  },
+  {
+   "scene": "draft",
+   "say": "Nine first-round picks. In *one* draft.",
+   "label": "Everyone was worth one",
+   "mood": "bold"
+  },
+  {
+   "scene": "rookie",
+   "say": "My new goalies got *way* better.",
+   "label": "50 to 60 and 63 to 69",
+   "mood": "happy"
+  },
+  {
+   "scene": "trade",
+   "say": "So I traded them for a *whole new* team.",
+   "label": "Two weeks in",
+   "mood": "bold"
+  },
+  {
+   "scene": "team",
+   "say": "We're rated *102*. Second best is 66.",
+   "label": "Not even close",
+   "mood": "shocked"
+  },
+  {
+   "scene": "trade",
+   "say": "Then I traded the *playoff MVP*.",
+   "label": "Thomas McCollum, goalie",
+   "mood": "worried"
+  },
+  {
+   "scene": "think",
+   "say": "His contract was ending. He'd leave for *nothing*.",
+   "label": "For Dustin Jeffrey, center, 70",
+   "mood": "worried"
+  },
+  {
+   "scene": "run",
+   "say": "Best record in the *league*!",
+   "label": "52-20-10",
+   "mood": "happy"
+  },
+  {
+   "scene": "goal",
+   "say": "We beat Detroit *ten to one*!",
+   "label": "Round one, Game 3",
+   "mood": "shocked"
+  },
+  {
+   "scene": "lose",
+   "say": "Then Tampa Bay beats us by one. *Four* times.",
+   "label": "Series: 4-3 Lightning",
+   "mood": "sad"
+  },
+  {
+   "scene": "think",
+   "say": "And guess who won the *Cup*.",
+   "label": "Oh no",
+   "mood": "worried"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "The *Dallas Stars*. My old team!",
+   "label": "Champions",
+   "mood": "shocked"
+  },
+  {
+   "scene": "rookie",
+   "say": "Next year I have the number one pick.",
+   "label": "Jacques Grant, goalie. Coming up: season 52",
+   "mood": "bold"
+  }
+ ],
+ "events": [
+  {
+   "type": "draft_pick",
+   "headline": "Sell the champions for picks",
+   "why": "Derick Brassard, Wade Megan, Jack Hillen and most of the title team became nine first-round picks. The Vegas Golden Knights took winger Petr Kalus in the expansion draft.",
+   "importance": 8,
+   "mood": "bold",
+   "media": {
+    "file": "draft.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Trade two young goalies for six regulars",
+   "why": "Adin Hill brought Mathieu Perreault, Jamie Arniel and James Van Riemsdyk from Los Angeles. Casey DeSmith brought Brad Malone, J.T. Miller and Nick Drazenovic from San Jose. The rating went from 55 to 102.",
+   "importance": 9,
+   "mood": "shocked",
+   "media": {
+    "file": "rankings-november.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Trade the playoff MVP",
+   "why": "Thomas McCollum's contract was ending, so Winnipeg got him for centers Dustin Jeffrey, 70, and Brock Nelson, 66, and two prospects. Those prospects then brought goalie Aaron Dell, 68, from the Rangers.",
+   "importance": 9,
+   "mood": "worried",
+   "media": {
+    "file": "rankings-deadline.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Finish with the best record in the league",
+   "why": "52-20-10 and 114 points.",
+   "importance": 7,
+   "mood": "happy",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Beat Detroit 10-1",
+   "why": "Montreal had lost the first two games of the series.",
+   "importance": 8,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      10
+     ],
+     [
+      "Detroit",
+      1
+     ]
+    ]
+   },
+   "mood": "shocked",
+   "media": {
+    "file": "r1-game3.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Win Game 7 against Detroit",
+   "why": "Four goals in the first period settled it.",
+   "importance": 7,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      6
+     ],
+     [
+      "Detroit",
+      3
+     ]
+    ]
+   },
+   "mood": "happy",
+   "media": {
+    "file": "r1-game7.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose Game 7 to Tampa Bay",
+   "why": "Brock Nelson made it 3-2 with six minutes left, but the tying goal never came. All four losses in the series were by one goal.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      2
+     ],
+     [
+      "Tampa Bay",
+      3
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "r2-game7.png"
+   }
+  },
+  {
+   "type": "milestone",
+   "headline": "Dallas wins the Stanley Cup",
+   "why": "The Stars finished 46-28-8 and went all the way.",
+   "importance": 8,
+   "mood": "shocked",
+   "media": {
+    "file": "playoffs-r4.png"
+   }
+  }
+ ]
+}
