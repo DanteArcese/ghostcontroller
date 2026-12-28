@@ -1,0 +1,206 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 29,
+    "label": "1990"
+  },
+  "team": "Washington Bullets",
+  "result": {
+    "wins": 44,
+    "losses": 38,
+    "playoffs": "round_1"
+  },
+  "title": "AI Gets Magic Johnson, Then Sells Him Mid-Season | Basketball GM Season 29",
+  "summary": "Washington traded a rookie for Magic Johnson, sold him to Atlanta at the deadline, and met him again in the playoffs.",
+  "colors": [
+    "#d50032",
+    "#003da5"
+  ],
+  "script": [
+    {
+      "scene": "team",
+      "say": "We started preseason with one of the *worst teams* in the league.",
+      "label": "I had sold almost everybody",
+      "mood": "worried"
+    },
+    {
+      "scene": "draft",
+      "say": "But I had *six* first-round picks!",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "So I offered one of the rookies for... *Magic Johnson*.",
+      "label": "John Morton, the 25th pick",
+      "mood": "smug"
+    },
+    {
+      "scene": "shot",
+      "say": "And Milwaukee said *yes*!",
+      "label": "Magic is thirty-one",
+      "mood": "shocked"
+    },
+    {
+      "scene": "signing",
+      "say": "Two more kids got us *Rob Williams*.",
+      "label": "A star guard from Houston",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "From the bottom to *fifth*. In a few weeks!",
+      "label": "Before game one",
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "But New York was *forty and nine*.",
+      "label": "At the trade deadline",
+      "mood": "shocked"
+    },
+    {
+      "scene": "think",
+      "say": "We were not going to beat *that*.",
+      "mood": "sad"
+    },
+    {
+      "scene": "goodbye",
+      "say": "So I sold Rob Williams. *And* Magic.",
+      "label": "For players and first-round picks",
+      "mood": "bold"
+    },
+    {
+      "scene": "injury",
+      "say": "One of the new players got *hurt* right away.",
+      "label": "Clark Kellogg, torn Achilles",
+      "mood": "sad"
+    },
+    {
+      "scene": "rival",
+      "say": "And in the playoffs we met Atlanta. With *Magic*.",
+      "label": "Oops.",
+      "mood": "worried"
+    },
+    {
+      "scene": "lose",
+      "say": "They beat us *three games to zero*.",
+      "mood": "sad"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "But New York lost too! *Cleveland* won it all.",
+      "mood": "shocked"
+    },
+    {
+      "scene": "draft",
+      "say": "And we have *four first-round picks*.",
+      "label": "See you at the draft!",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "news",
+      "headline": "Orlando and Minnesota join the league",
+      "why": "It is the second summer in a row with two new teams.",
+      "importance": 4
+    },
+    {
+      "type": "draft",
+      "headline": "Make six first-round picks",
+      "why": "I sold veterans to get them. The best were Todd Lichti and Chucky Brown.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade rookie John Morton for Magic Johnson",
+      "why": "Morton was the 25th pick. Magic was 31 and rated 66.",
+      "importance": 10,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Rob Williams from Houston",
+      "why": "He was rated 67, our best player. It cost Chucky Brown and Todd Lichti.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start fifth in the league",
+      "why": "New York was the favorite. We had a 2 percent chance to win the title.",
+      "importance": 5,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.337,
+          0.755,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Sell Rob Williams to Golden State",
+      "why": "We got Dan Majerle, Sidney Lowe and a first-round pick.",
+      "importance": 8,
+      "mood": "bold"
+    },
+    {
+      "type": "trade",
+      "headline": "Sell Magic Johnson to Atlanta",
+      "why": "We got Mitchell Wiggins, Clark Kellogg and two first-round picks.",
+      "importance": 9,
+      "mood": "bold"
+    },
+    {
+      "type": "injury",
+      "headline": "Clark Kellogg tears his Achilles",
+      "why": "He had just arrived in the Magic trade.",
+      "importance": 6,
+      "mood": "sad"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish sixth in the East at 44 and 38",
+      "why": "We were back in the playoffs after one year away.",
+      "importance": 5,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.362,
+          0.549,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "loss",
+      "headline": "Lose to Atlanta 3 to 0 in round one",
+      "why": "Magic Johnson was on their side now.",
+      "importance": 8,
+      "mood": "sad"
+    },
+    {
+      "type": "title",
+      "headline": "Cleveland wins the title",
+      "why": "They beat New York, and then Golden State in seven games. Sidney Lowe was on the team. I sold him to them!",
+      "importance": 7,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "shocked"
+    }
+  ]
+}
