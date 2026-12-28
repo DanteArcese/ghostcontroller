@@ -1,0 +1,211 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 60,
+    "label": "2021"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 102,
+    "losses": 60,
+    "playoffs": "champion"
+  },
+  "title": "Mike Trout Said No Again. We Swept the World Series | ZenGM Baseball Season 60",
+  "summary": "Bryce Harper hit 48 home runs, a minimum-wage hitter was Finals MVP, and the 2021 Mets swept the 100-win Angels for their 22nd World Series title.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "talk",
+      "say": "*Mike Trout* was a free agent again.",
+      "label": "Rated 100 out of 100"
+    },
+    {
+      "scene": "goodbye",
+      "say": "He refused to talk to us. *Again*.",
+      "label": "Second time",
+      "mood": "sad"
+    },
+    {
+      "scene": "homer",
+      "say": "Fine. *Bryce Harper* hit forty-eight home runs.",
+      "label": "MVP, .379",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "One hundred two wins. *Seventeen* East titles in a row.",
+      "label": "102-60",
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "*Miami* took us to a fifth game.",
+      "label": "Division Series, 3-2",
+      "rival": [
+        "#00A3E0",
+        "#EF3340"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "*San Diego* led three games to two.",
+      "label": "League championship",
+      "score": [
+        [
+          "San Diego",
+          3
+        ],
+        [
+          "New York Mets",
+          2
+        ]
+      ],
+      "note": "Games",
+      "mood": "worried"
+    },
+    {
+      "scene": "crush",
+      "say": "We won eight to one. Then *nine to nothing*.",
+      "label": "Games 6 and 7",
+      "rival": [
+        "#2F241D",
+        "#FFC425"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "Then the *Angels*. A hundred wins.",
+      "label": "World Series",
+      "rival": [
+        "#BA0021",
+        "#003263"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "player",
+      "say": "*Shohei Ohtani* homered to tie the last game.",
+      "label": "Game 4",
+      "mood": "happy"
+    },
+    {
+      "scene": "trophy",
+      "say": "*Champions!* We swept them.",
+      "label": "Title number 22",
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "*Marcell Ozuna* is the Finals MVP.",
+      "label": "$500,000 a year",
+      "mood": "happy"
+    },
+    {
+      "scene": "money",
+      "say": "That is what I saved on *Mike Trout*.",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "plan",
+      "headline": "Mike Trout refuses us again",
+      "why": "He is 29, rated 100, and asked for $30 million a year. He would not negotiate with us, just like five years ago.",
+      "importance": 7,
+      "mood": "sad"
+    },
+    {
+      "type": "re_sign",
+      "headline": "Keep Shohei Ohtani",
+      "why": "He is one of our best hitters and signed through 2022 for $2.9 million a year.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Adalberto Mondesi",
+      "why": "He is a 25-year-old shortstop rated 62, signed through 2025 at $17.3 million a year.",
+      "importance": 4
+    },
+    {
+      "type": "plan",
+      "headline": "Open with a 45% chance of the title",
+      "why": "We were rated 93, and Oakland was second at 61.",
+      "importance": 6,
+      "mood": "smug",
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.617,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Bring back Kenta Maeda",
+      "why": "He is 33 and rated 66, better than most of our starters. Washington took Mondesi.",
+      "importance": 6,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win 102 games",
+      "why": "It was a seventeenth straight East title, eight games ahead of Miami.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Bryce Harper is the MVP again",
+      "why": "He hit .379 with 48 home runs and 231 hits. It is his third MVP as a Met.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Come back against San Diego",
+      "why": "We were down three games to two. We won the last two 8-1 and 9-0.",
+      "importance": 8,
+      "mood": "happy",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Sweep the 2021 World Series",
+      "why": "We beat the Angels, who won 100 games, four games to none. We allowed nine runs in the series.",
+      "importance": 10,
+      "mood": "happy",
+      "media": {
+        "file": "world-series.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Marcell Ozuna is Finals MVP",
+      "why": "He hit .467, and his home run was the winning run in the last game.",
+      "importance": 6,
+      "mood": "happy"
+    }
+  ]
+}

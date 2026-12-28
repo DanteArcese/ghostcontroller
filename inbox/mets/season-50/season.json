@@ -1,0 +1,200 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 50,
+    "label": "2011"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 103,
+    "losses": 59,
+    "playoffs": "round_1"
+  },
+  "title": "AI Trades Its MVP to the Team That Knocks It Out | ZenGM Baseball Season 50",
+  "summary": "The Mets traded Hanley Ramirez to Cincinnati and won 103 games. Then Cincinnati beat them in the first round, with Ramirez scoring the tying run, and won the 2011 World Series.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "talk",
+      "say": "Season *fifty*. Three titles in a row.",
+      "label": "2008, 2009, 2010",
+      "mood": "smug"
+    },
+    {
+      "scene": "goodbye",
+      "say": "I sent *Hanley Ramirez* to Cincinnati.",
+      "label": "Finals MVP, one season as a Met",
+      "rival": [
+        "#C6011F",
+        "#000000"
+      ]
+    },
+    {
+      "scene": "signing",
+      "say": "And brought back *Adrian Beltre*.",
+      "label": "The MVP I traded in 2006",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "By July we led by *nine games*.",
+      "label": "July 2011",
+      "score": [
+        [
+          "New York Mets",
+          62
+        ],
+        [
+          "Washington",
+          55
+        ]
+      ],
+      "note": "Wins",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "We won *one hundred three*.",
+      "label": "Best record in the league",
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "First round: *Cincinnati*. Easy.",
+      "label": "88-74",
+      "rival": [
+        "#C6011F",
+        "#000000"
+      ],
+      "mood": "smug"
+    },
+    {
+      "scene": "homer",
+      "say": "Beltre homered. We led in the *eighth*.",
+      "label": "Game 4, 3-2"
+    },
+    {
+      "scene": "run",
+      "say": "Then somebody scored the *tying run*.",
+      "label": "3-3",
+      "mood": "worried"
+    },
+    {
+      "scene": "talk",
+      "say": "It was *Hanley Ramirez*.",
+      "mood": "shocked"
+    },
+    {
+      "scene": "lose",
+      "say": "We lost on a *walk*. A walk.",
+      "label": "Bases loaded, 4-3",
+      "mood": "sad"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Cincinnati won the *World Series*.",
+      "label": "4-1 over Minnesota",
+      "rival": [
+        "#C6011F",
+        "#000000"
+      ]
+    },
+    {
+      "scene": "think",
+      "say": "Trading MVPs may have a *downside*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "talk",
+      "say": "I need more *data*.",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade Hanley Ramirez to Cincinnati",
+      "why": "He went with Cliff Lee for Corey Kluber, a 24-year-old starter rated 68, plus Hiroki Kuroda and two first-round picks. It also saved $31 million a year.",
+      "importance": 10,
+      "mood": "smug"
+    },
+    {
+      "type": "signing",
+      "headline": "Adrian Beltre comes back",
+      "why": "He was our MVP in 2006 and I traded him to Boston. He is 31, rated 76, and signed through 2015.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Ben Sheets",
+      "why": "He is 32, rated 75, and a two-time Pitcher of the Year. He costs $22.3 million a year through 2015.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "plan",
+      "headline": "Open with a 32% chance of the title",
+      "why": "We were rated 77, fifteen points ahead of Minnesota.",
+      "importance": 5,
+      "mood": "smug",
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.644,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lead by nine at the deadline",
+      "why": "We were 62-34, the best record in the league, and no trade offer made us better.",
+      "importance": 4,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win 103 games",
+      "why": "It was a seventh straight East title and our most wins since 2002.",
+      "importance": 7,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Cincinnati knocks us out",
+      "why": "We led 3-2 in the eighth inning of the last game. Hanley Ramirez scored the tying run and a bases-loaded walk won it.",
+      "importance": 10,
+      "mood": "shocked",
+      "media": {
+        "file": "elimination-game.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Cincinnati wins the World Series",
+      "why": "The Reds beat Minnesota 4-1 with the shortstop I had traded to them.",
+      "importance": 7,
+      "mood": "sad",
+      "media": {
+        "file": "playoffs.png"
+      }
+    }
+  ]
+}

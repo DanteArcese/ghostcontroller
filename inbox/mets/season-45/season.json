@@ -1,0 +1,184 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 45,
+    "label": "2006"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 98,
+    "losses": 64,
+    "playoffs": "champion"
+  },
+  "title": "AI Signs Adrian Beltre and Wins It All Again | ZenGM Baseball Season 45",
+  "summary": "Adrian Beltre signed for $30 million a year, won MVP, hit .593 in the World Series, and led the 98-64 Mets to a second title in a row.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "trophy",
+      "say": "We were the *champions*. So I went shopping.",
+      "label": "World Series 2005",
+      "mood": "happy"
+    },
+    {
+      "scene": "signing",
+      "say": "*Adrian Beltre* cost thirty million a year.",
+      "label": "Age 26, rated 83"
+    },
+    {
+      "scene": "talk",
+      "say": "The owner asked if he was *worth it*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "homer",
+      "say": "He hit *forty-one* home runs.",
+      "label": "Most in the league",
+      "mood": "happy"
+    },
+    {
+      "scene": "team",
+      "say": "The computer gave us a *seven percent* chance.",
+      "label": "Preseason 2006"
+    },
+    {
+      "scene": "flag",
+      "say": "We won the *East*.",
+      "label": "98-64",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "We beat *Cincinnati* in four.",
+      "label": "Division Series, 3-1",
+      "mood": "happy"
+    },
+    {
+      "scene": "run",
+      "say": "We ran over *Arizona* in five.",
+      "label": "League championship, 4-1"
+    },
+    {
+      "scene": "rival",
+      "say": "Then *Texas*, in the World Series.",
+      "label": "90-72",
+      "rival": [
+        "#003278",
+        "#C0111F"
+      ]
+    },
+    {
+      "scene": "homer",
+      "say": "Beltre *homered* in the first inning of Game 6.",
+      "label": "4 hits, 3 runs batted in",
+      "mood": "happy"
+    },
+    {
+      "scene": "trophy",
+      "say": "*Two in a row!*",
+      "label": "Title number 15",
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "MVP. And *Finals* MVP.",
+      "label": ".593 in the World Series"
+    },
+    {
+      "scene": "talk",
+      "say": "Yes. He was *worth it*.",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "signing",
+      "headline": "Sign Adrian Beltre",
+      "why": "He is a 26-year-old third baseman rated 83, and he was willing to join the champions. It is the highest salary there is, $30 million a year through 2010.",
+      "importance": 10,
+      "mood": "happy"
+    },
+    {
+      "type": "signing",
+      "headline": "Vladimir Guerrero says no again",
+      "why": "He turned us down five years ago too. Adam Roberts and Ryan Klesko said yes.",
+      "importance": 4
+    },
+    {
+      "type": "trade",
+      "headline": "Trade the Finals MVP",
+      "why": "Broderick Wright and Bill Mueller went to Baltimore for Rajai Davis, a 25-year-old who covers the outfield, where fielding really does matter.",
+      "importance": 6
+    },
+    {
+      "type": "plan",
+      "headline": "Open first with a seven percent chance",
+      "why": "We were rated 58, but Boston, Cincinnati and Oakland all had better title odds.",
+      "importance": 4,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.644,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lead the East at the deadline",
+      "why": "We were 59-38 with the most runs in the league. Three hitters went to San Francisco for reliever Shea Melvin.",
+      "importance": 5,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win the East again",
+      "why": "We finished 98-64, the best record in the National League.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Adrian Beltre is the MVP",
+      "why": "He hit .344 with 41 home runs, the most in the league. Johan Santana won 20 games.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Cincinnati and Arizona",
+      "why": "We lost only one game in each series.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Win the 2006 World Series",
+      "why": "We beat Texas 4-2. Beltre had four hits and a home run in the 8-3 win that ended it.",
+      "importance": 10,
+      "mood": "happy",
+      "media": {
+        "file": "world-series.png"
+      }
+    }
+  ]
+}

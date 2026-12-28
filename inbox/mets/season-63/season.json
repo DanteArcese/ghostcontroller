@@ -1,0 +1,212 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 63,
+    "label": "2024"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 119,
+    "losses": 43,
+    "playoffs": "champion"
+  },
+  "title": "Undefeated in October, Almost Fired in November | ZenGM Baseball Season 63",
+  "summary": "The 2024 Mets won 119 games and all 11 playoff games for their 23rd World Series title. They also lost $126 million, and the owner threatened to fire the general manager.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "scoreboard",
+      "say": "In July we had won *eighty percent* of our games.",
+      "label": "July 2024",
+      "score": [
+        [
+          "New York Mets",
+          77
+        ],
+        [
+          "Miami",
+          54
+        ]
+      ],
+      "note": "Wins",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "I traded for *Corey Seager* anyway.",
+      "label": "Rated 79, from Oakland",
+      "mood": "smug"
+    },
+    {
+      "scene": "homer",
+      "say": "*Yordan Alvarez* hit forty-seven home runs.",
+      "label": "Most in the league",
+      "mood": "happy"
+    },
+    {
+      "scene": "strikeout",
+      "say": "*Zack Wheeler* won twenty-four games.",
+      "label": "Most in the league",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "One hundred *nineteen* wins. I have heard that before.",
+      "label": "119-43",
+      "mood": "worried"
+    },
+    {
+      "scene": "crush",
+      "say": "We *swept* the Cubs.",
+      "label": "Division Series, 3-0",
+      "rival": [
+        "#0E3386",
+        "#CC3433"
+      ]
+    },
+    {
+      "scene": "run",
+      "say": "We swept *Pittsburgh*. Fourteen to three.",
+      "label": "League championship, 4-0",
+      "rival": [
+        "#FDB827",
+        "#27251F"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "Then we played *Boston*.",
+      "label": "World Series",
+      "rival": [
+        "#BD3039",
+        "#0C2340"
+      ]
+    },
+    {
+      "scene": "herd",
+      "say": "We won the last game *thirteen to five*.",
+      "label": "4-0",
+      "mood": "happy"
+    },
+    {
+      "scene": "trophy",
+      "say": "*Champions!* Eleven games, eleven wins.",
+      "label": "Title number 23",
+      "mood": "happy"
+    },
+    {
+      "scene": "broke",
+      "say": "We lost *one hundred twenty-six million dollars*.",
+      "label": "2024",
+      "mood": "shocked"
+    },
+    {
+      "scene": "warning",
+      "say": "The owner says two more and I'm *fired*.",
+      "label": "There are two more seasons",
+      "mood": "worried"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade for José Ramírez and Shota Imanaga",
+      "why": "Ramírez is a third baseman rated 78, and Imanaga is a starter rated 64 for $6.8 million a year. Boston took Brandon Woodruff, catcher Luis Campusano, two others, and three first-round picks.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for Corbin Burnes",
+      "why": "He was the American League Pitcher of the Year. The Yankees took three prospects for him.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "draft_pick",
+      "headline": "Draft Paul Skenes",
+      "why": "He is 21 and rated 58, and the scouts expect 74. He started the season in the rotation.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "plan",
+      "headline": "Open with a 52% chance of the title",
+      "why": "We were rated 97, and nobody else was above 52.",
+      "importance": 5,
+      "mood": "smug",
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.617,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Skenes for Corey Seager",
+      "why": "There are only three seasons left, so I want players who are good now. Oakland added a first-round pick.",
+      "importance": 8,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win 119 games",
+      "why": "It was a twentieth straight East title. No other National League team won 90.",
+      "importance": 8,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Rafael Devers is the MVP",
+      "why": "He hit .356 with 42 home runs and 236 hits.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Sweep the first two series",
+      "why": "We beat the Cubs 3-0 and Pittsburgh 4-0.",
+      "importance": 7,
+      "mood": "happy",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Sweep the 2024 World Series",
+      "why": "We beat Boston 7-3, 8-3, 10-2, and 13-5. Ian Happ was the Finals MVP with three home runs.",
+      "importance": 10,
+      "mood": "happy",
+      "media": {
+        "file": "world-series.png"
+      }
+    },
+    {
+      "type": "warning",
+      "headline": "The owner threatens to fire us",
+      "why": "We lost $126 million after losing $91 million the year before. He says a couple more seasons like that and I am fired. I will cut the payroll and the budgets.",
+      "importance": 9,
+      "mood": "worried"
+    }
+  ]
+}

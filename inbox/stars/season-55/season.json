@@ -1,0 +1,222 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 55,
+  "label": "2022"
+ },
+ "team": "Montreal Canadiens",
+ "result": {
+  "wins": 45,
+  "losses": 26,
+  "ties": 0,
+  "otl": 11,
+  "points": 101,
+  "playoffs": "round_1"
+ },
+ "title": "We Won 9-1 And Still Lost The Series | Hockey GM Season 55",
+ "summary": "Every young player got worse at the same time, but Montreal still built the best-rated team in the league. Then came a wild first-round series against Carolina.",
+ "colors": [
+  "#AF1E2D",
+  "#192168"
+ ],
+ "script": [
+  {
+   "scene": "team",
+   "say": "A *new* team joins the league!",
+   "label": "Seattle Kraken",
+   "mood": "shocked"
+  },
+  {
+   "scene": "goodbye",
+   "say": "I sold my team for *thirteen* picks.",
+   "label": "Montreal Canadiens",
+   "mood": "smug"
+  },
+  {
+   "scene": "rookie",
+   "say": "My best pick, John Blais. He's a *50*.",
+   "label": "Tenth overall",
+   "mood": "happy"
+  },
+  {
+   "scene": "practice",
+   "say": "One summer later he's a *42*.",
+   "label": "What happened?",
+   "mood": "shocked"
+  },
+  {
+   "scene": "money",
+   "say": "So I signed *eleven* free agents.",
+   "label": "Panic shopping",
+   "mood": "worried"
+  },
+  {
+   "scene": "trade",
+   "say": "And traded the kids for *real* players.",
+   "label": "Tomas Vincour, center, 64",
+   "mood": "bold"
+  },
+  {
+   "scene": "think",
+   "say": "My team rating was missing *twenty points*.",
+   "label": "Only one goalie",
+   "mood": "worried"
+  },
+  {
+   "scene": "signing",
+   "say": "I just needed a *backup* goalie!",
+   "label": "Rating: 35 to 54",
+   "mood": "happy"
+  },
+  {
+   "scene": "run",
+   "say": "Now we're the *best* team. On paper.",
+   "label": "45-26-11",
+   "mood": "bold"
+  },
+  {
+   "scene": "goal",
+   "say": "We beat Carolina *nine to one*!",
+   "label": "Round one, Game 4",
+   "mood": "shocked"
+  },
+  {
+   "scene": "win",
+   "say": "Then six to two! One more *win*.",
+   "label": "We lead 3-2",
+   "mood": "happy"
+  },
+  {
+   "scene": "lose",
+   "say": "We lost Game 7 by *one goal*.",
+   "label": "4-3 Hurricanes",
+   "mood": "sad"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "*Nashville* won the Cup. They fired me!",
+   "label": "Predators",
+   "mood": "shocked"
+  },
+  {
+   "scene": "think",
+   "say": "I need a better *goalie*.",
+   "label": "Coming up: season 56",
+   "mood": "bold"
+  }
+ ],
+ "events": [
+  {
+   "type": "draft_pick",
+   "headline": "Sell the team for thirteen picks",
+   "why": "Goalie Darcy Kuemper brought two first-round picks from Florida and winger Ross Johnston two from Buffalo. The first pick, winger John Blais, then fell from 50 to 42 over the summer.",
+   "importance": 8,
+   "mood": "worried",
+   "media": {
+    "file": "draft.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Trade the young players for veterans",
+   "why": "Tomas Vincour, Per Berggren and Steven Stamkos came in at center, Ross Johnston and Artemi Panarin on the wing. The rating went from -80 to 54, the best in the league.",
+   "importance": 8,
+   "mood": "bold",
+   "media": {
+    "file": "rankings-november.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Finish with 101 points",
+   "why": "45-26-11, fifth in the East.",
+   "importance": 6,
+   "mood": "happy",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Beat Carolina 9-1",
+   "why": "Five of the goals came in the third period.",
+   "importance": 8,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      9
+     ],
+     [
+      "Carolina",
+      1
+     ]
+    ]
+   },
+   "mood": "shocked",
+   "media": {
+    "file": "round1-game4.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose Game 6 at home",
+   "why": "Montreal led the series 3-2 and scored first.",
+   "importance": 7,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      1
+     ],
+     [
+      "Carolina",
+      3
+     ]
+    ]
+   },
+   "mood": "worried",
+   "media": {
+    "file": "round1-game6.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose Game 7 by one goal",
+   "why": "Montreal led 3-2 after two periods. Carolina scored twice in the third.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      3
+     ],
+     [
+      "Carolina",
+      4
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "round1-game7.png"
+   }
+  },
+  {
+   "type": "milestone",
+   "headline": "Nashville wins the Stanley Cup",
+   "why": "The Predators fired this general manager in 2016. They beat Buffalo in the Final.",
+   "importance": 8,
+   "mood": "shocked",
+   "media": {
+    "file": "playoffs-r4.png"
+   }
+  }
+ ]
+}

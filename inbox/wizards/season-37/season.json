@@ -1,0 +1,245 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 37,
+    "label": "1998"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 55,
+    "losses": 27,
+    "playoffs": "round_2"
+  },
+  "title": "Finally the Wizards! | Basketball GM Season 37",
+  "summary": "Washington gets a new name, a rookie who grows up in one summer, and a scary series against a team that won 71 games.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "flag",
+      "say": "We have a new name! We are the *Washington Wizards*!",
+      "mood": "happy"
+    },
+    {
+      "scene": "draft",
+      "say": "I drafted *Danny Fortson* with the 17th pick.",
+      "label": "Rated 48",
+      "mood": "smile"
+    },
+    {
+      "scene": "money",
+      "say": "And *Jason Kidd* might sign with us!",
+      "label": "So might Grant Hill",
+      "mood": "shocked"
+    },
+    {
+      "scene": "broke",
+      "say": "They both said no. They think I will *trade* them.",
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "Okay. That is... *fair*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "practice",
+      "say": "But look at Fortson! He is a *sixty-three* now!",
+      "label": "Up 15 points in one summer",
+      "mood": "shocked"
+    },
+    {
+      "scene": "player",
+      "say": "This one I am *keeping*. I promise!",
+      "mood": "bold"
+    },
+    {
+      "scene": "trade",
+      "say": "I trade the *other* rookies instead.",
+      "label": "Hello, Mark Macon and Robert Pack",
+      "mood": "smug"
+    },
+    {
+      "scene": "run",
+      "say": "*Thirty-eight and twelve* at the deadline!",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "We beat *Philadelphia* in five games!",
+      "label": "105 to 96",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          105
+        ],
+        [
+          "Philadelphia",
+          96
+        ]
+      ]
+    },
+    {
+      "scene": "rival",
+      "say": "Next is Boston. They won *seventy-one* games.",
+      "mood": "worried"
+    },
+    {
+      "scene": "shot",
+      "say": "But we win game three! *And game four!*",
+      "label": "113 to 103, then 87 to 80",
+      "mood": "shocked",
+      "score": [
+        [
+          "Washington",
+          113
+        ],
+        [
+          "Boston",
+          103
+        ]
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "Then we scored only *sixty-four*. Oh no.",
+      "mood": "sad",
+      "score": [
+        [
+          "Boston",
+          75
+        ],
+        [
+          "Washington",
+          64
+        ]
+      ]
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Boston won it all. *Again*.",
+      "mood": "angry"
+    },
+    {
+      "scene": "think",
+      "say": "Fifty-five wins, and a real young star. Next year I want *Boston*.",
+      "mood": "bold"
+    }
+  ],
+  "events": [
+    {
+      "type": "draft",
+      "headline": "Draft Danny Fortson 17th",
+      "why": "We traded up from the end of the first round to get him.",
+      "importance": 7,
+      "mood": "smile"
+    },
+    {
+      "type": "news",
+      "headline": "Jason Kidd and Grant Hill say no",
+      "why": "Both worried that I would trade them away.",
+      "importance": 8,
+      "mood": "sad"
+    },
+    {
+      "type": "news",
+      "headline": "Danny Fortson jumps from 48 to 63",
+      "why": "The biggest jump on our team, and he earns less than a million a year.",
+      "importance": 10,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Mark Macon from Chicago",
+      "why": "Rated 63. It cost rookie Anthony Johnson.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Harold Ellis from Phoenix",
+      "why": "Rated 63 and signed until 2000.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start second in the league",
+      "why": "A long way behind Boston.",
+      "importance": 7,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.248,
+          0.755,
+          0.03
+        ]
+      },
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Damon Stoudamire to Boston",
+      "why": "For a first-round pick and Terry Dozier.",
+      "importance": 5,
+      "mood": "worried"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 55 and 27",
+      "why": "Fourth in a very strong East.",
+      "importance": 8,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.303,
+          0.553,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Philadelphia 3 to 2",
+      "why": "We were down two games to one and won the last two.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Tie the series with Boston at two games each",
+      "why": "87 to 80 in game four, against a team that lost only 11 games all season.",
+      "importance": 9,
+      "mood": "shocked"
+    },
+    {
+      "type": "loss",
+      "headline": "Lose to Boston 4 to 2",
+      "why": "We scored only 64 points in game five.",
+      "importance": 9,
+      "mood": "sad"
+    },
+    {
+      "type": "title",
+      "headline": "Boston beats Denver for the title",
+      "why": "Their second title in three years.",
+      "importance": 7,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "angry"
+    }
+  ]
+}

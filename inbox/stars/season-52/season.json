@@ -1,0 +1,232 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 52,
+  "label": "2019"
+ },
+ "team": "Montreal Canadiens",
+ "result": {
+  "wins": 51,
+  "losses": 25,
+  "ties": 0,
+  "otl": 6,
+  "points": 108,
+  "playoffs": "champion"
+ },
+ "title": "Down 0-2 In The Stanley Cup Final | Hockey GM Season 52",
+ "summary": "Montreal traded the first overall pick, rebuilt the whole team in November and had the best record in the league. Then the Final started with two losses at home.",
+ "colors": [
+  "#AF1E2D",
+  "#192168"
+ ],
+ "script": [
+  {
+   "scene": "draft",
+   "say": "I have the *number one* pick!",
+   "label": "June 2018",
+   "mood": "happy"
+  },
+  {
+   "scene": "goodbye",
+   "say": "I sold *everybody* to get twelve picks.",
+   "label": "Montreal Canadiens",
+   "mood": "smug"
+  },
+  {
+   "scene": "rookie",
+   "say": "Jacques Grant. He could be the *best* goalie ever.",
+   "label": "56 now, 77 later",
+   "mood": "happy"
+  },
+  {
+   "scene": "trade",
+   "say": "I traded him after *two weeks*.",
+   "label": "For Cam Fowler, defenseman, 71",
+   "mood": "bold"
+  },
+  {
+   "scene": "trade",
+   "say": "I traded *all* the kids.",
+   "label": "Rating: 40 to 94",
+   "mood": "smug"
+  },
+  {
+   "scene": "run",
+   "say": "Best record in the *league*!",
+   "label": "51-25-6",
+   "mood": "happy"
+  },
+  {
+   "scene": "rivals",
+   "say": "Second best? The *Dallas Stars*.",
+   "label": "50-26-6",
+   "mood": "worried"
+  },
+  {
+   "scene": "win",
+   "say": "We *swept* Buffalo!",
+   "label": "On to the Final",
+   "mood": "happy"
+  },
+  {
+   "scene": "lose",
+   "say": "Then Vegas beat us *twice*. At home.",
+   "label": "Final: 0-2",
+   "mood": "sad"
+  },
+  {
+   "scene": "goal",
+   "say": "We won three in a *row*!",
+   "label": "Final: 3-2",
+   "mood": "shocked"
+  },
+  {
+   "scene": "lose",
+   "say": "We blew a *4-1* lead in Game 6.",
+   "label": "Final: 3-3",
+   "mood": "worried"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "Game 7. *Five* to nothing!",
+   "label": "Matt Fraser scores three",
+   "mood": "shocked"
+  },
+  {
+   "scene": "trophy",
+   "say": "We won the *Stanley Cup*!",
+   "label": "Title number seven",
+   "mood": "happy"
+  },
+  {
+   "scene": "think",
+   "say": "Dallas still hasn't *called* me.",
+   "label": "Coming up: season 53",
+   "mood": "worried"
+  }
+ ],
+ "events": [
+  {
+   "type": "draft_pick",
+   "headline": "Draft goalie Jacques Grant first overall",
+   "why": "Montreal sold almost every regular for this year's picks. This was the first draft class made up by the game.",
+   "importance": 8,
+   "mood": "bold",
+   "media": {
+    "file": "draft.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Trade the first overall pick for Cam Fowler",
+   "why": "Two weeks into the season Grant went to Boston for a defenseman rated 71. The other young players brought centers Brock Nelson and Wade Megan and eight more regulars. The rating went from 40 to 94.",
+   "importance": 9,
+   "mood": "shocked",
+   "media": {
+    "file": "rankings-november.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Trade for Dave Bolland at the deadline",
+   "why": "Wade Megan's contract was ending, so Philadelphia got him for Bolland, a center rated 67 who is signed to 2023.",
+   "importance": 7,
+   "mood": "smug",
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Finish with the best record in the league",
+   "why": "51-25-6 and 108 points. Dallas was second with 106.",
+   "importance": 7,
+   "mood": "happy",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Sweep Buffalo to reach the Final",
+   "why": "Petr Kalus scored three goals.",
+   "importance": 7,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      5
+     ],
+     [
+      "Buffalo",
+      1
+     ]
+    ]
+   },
+   "mood": "happy",
+   "media": {
+    "file": "buffalo-game4.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose Game 6 after leading 4-1",
+   "why": "Vegas scored five goals in a row to force Game 7.",
+   "importance": 9,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      4
+     ],
+     [
+      "Vegas",
+      6
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "final-game6.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Win Game 7 of the Final",
+   "why": "Matt Fraser scored three goals in the first period.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      5
+     ],
+     [
+      "Vegas",
+      0
+     ]
+    ]
+   },
+   "mood": "shocked",
+   "media": {
+    "file": "final-game7.png"
+   }
+  },
+  {
+   "type": "milestone",
+   "headline": "Win the Stanley Cup",
+   "why": "Montreal came back from 0-2 down in the Final. Dave Bolland was playoff MVP with 29 points. It is the seventh title of the series.",
+   "importance": 10,
+   "mood": "happy",
+   "media": {
+    "file": "playoffs-r4.png"
+   }
+  }
+ ]
+}

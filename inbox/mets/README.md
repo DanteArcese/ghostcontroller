@@ -46,6 +46,29 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 40 | 2001 | New York Mets | 89-73 | Missed the playoffs | The champions went 89-73 and missed the 2001 playoffs by one game. The owner was thrilled with an $88 million profit, and the AI discovered that fielding matters. |
 | 41 | 2002 | New York Mets | 106-56 | Lost in round 1 | The Mets rebuilt around fielding, ranked sixth before the season, and had the best record in the league at 106-56. Then Atlanta swept them in the first round. |
 | 42 | 2003 | New York Mets | 93-69 | Lost the pennant series | The Mets won 93 games and the wild card, beat top seed Montreal, and lost the 2003 league championship series to the Chicago Cubs in six games. |
+| 43 | 2004 | New York Mets | 81-81 | Missed the playoffs | My numbers said the 2004 Mets were the best team in the league. They went 81-81, their worst record in 43 seasons, because I had traded the pitching for fielding. |
+| 44 | 2005 | New York Mets | 102-60 | **Champions** | A year after their worst season, the Mets signed Johan Santana, won 102 games, survived Philadelphia, and beat Toronto 4-1 in the 2005 World Series. |
+| 45 | 2006 | New York Mets | 98-64 | **Champions** | Adrian Beltre signed for $30 million a year, won MVP, hit .593 in the World Series, and led the 98-64 Mets to a second title in a row. |
+| 46 | 2007 | New York Mets | 95-67 | Lost the World Series | The Mets traded MVP Adrian Beltre to Boston, won the East for the third year in a row, and met him in the 2007 World Series. Boston won in six. |
+| 47 | 2008 | New York Mets | 95-67 | **Champions** | The 95-67 Mets won a fourth straight East title, swept Washington, beat San Diego, and beat the New York Yankees 4-2 in the 2008 World Series. |
+| 48 | 2009 | New York Mets | 93-69 | **Champions** | The Mets won a fifth straight East title at 93-69 and beat the Yankees again in the 2009 World Series, coming back from 7-1 down to win the last game 9-8 in eleven innings. |
+| 49 | 2010 | New York Mets | 93-69 | **Champions** | The Mets traded Finals MVP David Wright, signed Hanley Ramirez, went 93-69, and lost only two playoff games on the way to a third straight World Series title in 2010. |
+| 50 | 2011 | New York Mets | 103-59 | Lost in round 1 | The Mets traded Hanley Ramirez to Cincinnati and won 103 games. Then Cincinnati beat them in the first round, with Ramirez scoring the tying run, and won the 2011 World Series. |
+| 51 | 2012 | New York Mets | 101-61 | Lost the World Series | The Mets drafted Bryce Harper, brought back David Wright, and won 101 games. Then they scored three runs in four games and Texas swept the 2012 World Series. |
+| 52 | 2013 | New York Mets | 106-56 | Lost the pennant series | The Mets had the best pitcher in the league, the home run leader on minimum wage, and 106 wins. Arizona swept them out of the 2013 playoffs in the league championship series. |
+| 53 | 2014 | New York Mets | 105-57 | Lost the World Series | The Mets won 105 games and met the Yankees in the 2014 World Series. They led 6-3 in the ninth inning of the last game, and a shortstop they once traded beat them in the eleventh. |
+| 54 | 2015 | New York Mets | 102-60 | **Champions** | The Mets won 102 games in 2015 and lost the first three games of the league championship series. They won the next four, then beat Detroit for their 19th World Series title. |
+| 55 | 2016 | New York Mets | 107-55 | **Champions** | Mike Trout refused to talk to the Mets and signed with Detroit. The Mets won 107 games and beat his team in the 2016 World Series for their 20th title. |
+| 56 | 2017 | New York Mets | 110-52 | Lost the World Series | Bryce Harper came back as the best hitter in baseball and the Mets won 110 games in 2017. An 85-win Baltimore team, with Ryan Zimmerman on it, beat them in the World Series. |
+| 57 | 2018 | New York Mets | 104-58 | Lost in round 1 | The Mets traded for Shohei Ohtani, brought back Clayton Kershaw, and won 104 games in 2018. Atlanta knocked them out in the first series, and Ohtani had one hit. |
+| 58 | 2019 | New York Mets | 94-68 | **Champions** | The Mets filled the field with designated hitters, allowed 721 runs, and slipped to third seed in 2019. Then they scored their way past three teams for their 21st World Series title. |
+| 59 | 2020 | New York Mets | 43-17 | Lost the World Series | The 2020 season was only 60 games long. The Mets won 43 of them behind Bryce Harper, then lost the World Series to the White Sox on another Ryan Zimmerman home run. |
+| 60 | 2021 | New York Mets | 102-60 | **Champions** | Bryce Harper hit 48 home runs, a minimum-wage hitter was Finals MVP, and the 2021 Mets swept the 100-win Angels for their 22nd World Series title. |
+| 61 | 2022 | New York Mets | 102-60 | Lost in round 2 | The Mets traded Trea Turner for a younger lineup and won 102 games in 2022. Bryce Harper made an error in the eighth inning, and an 82-win Atlanta team knocked them out. |
+| 62 | 2023 | New York Mets | 121-41 | Lost in round 2 | The 2023 Mets went 121-41 and scored 1,026 runs. Atlanta, who finished 32 games behind them, knocked them out in four games. |
+| 63 | 2024 | New York Mets | 119-43 | **Champions** | The 2024 Mets won 119 games and all 11 playoff games for their 23rd World Series title. They also lost $126 million, and the owner threatened to fire the general manager. |
+| 64 | 2025 | New York Mets | 115-47 | Lost in round 2 | The Mets cut $67 million from the payroll and still won 115 games in 2025. Then Atlanta knocked them out in their first series for the fourth time in eight years. |
+| 65 | 2026 | New York Mets | 115-47 | Lost the World Series | In 2026, the last season of the run, the Mets won 115 games and reached the World Series. They lost it in the seventh game, by two runs, to a Cleveland team that won only 84. |
 
 ## Good to know
 

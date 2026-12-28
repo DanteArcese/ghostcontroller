@@ -1,0 +1,217 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 59,
+    "label": "2020"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 43,
+    "losses": 17,
+    "playoffs": "final"
+  },
+  "title": "Sixty Games, and the Same Man Beats Us Again | ZenGM Baseball Season 59",
+  "summary": "The 2020 season was only 60 games long. The Mets won 43 of them behind Bryce Harper, then lost the World Series to the White Sox on another Ryan Zimmerman home run.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "signing",
+      "say": "I had money, so I signed *Trea Turner*.",
+      "label": "Age 26, $30 million a year",
+      "mood": "happy"
+    },
+    {
+      "scene": "goodbye",
+      "say": "The Finals MVP went to *Boston*. As always.",
+      "label": "Paul Goldschmidt",
+      "mood": "smug"
+    },
+    {
+      "scene": "warning",
+      "say": "Then the season got *very short*.",
+      "label": "2020, 60 games",
+      "mood": "shocked"
+    },
+    {
+      "scene": "homer",
+      "say": "*Bryce Harper* hit twenty-one home runs.",
+      "label": "In 60 games",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "We went *forty-three and seventeen*.",
+      "label": "Best record in the league",
+      "mood": "happy"
+    },
+    {
+      "scene": "team",
+      "say": "*Sixteen* teams made the playoffs.",
+      "label": "Playoffs 2020"
+    },
+    {
+      "scene": "crush",
+      "say": "We beat *Atlanta* fourteen to three.",
+      "label": "League championship, 4-1",
+      "rival": [
+        "#CE1141",
+        "#13274F"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We led the *White Sox* two games to one.",
+      "label": "World Series",
+      "score": [
+        [
+          "New York Mets",
+          2
+        ],
+        [
+          "White Sox",
+          1
+        ]
+      ],
+      "note": "Games",
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "They scored eleven. Then nine. Then *eight*.",
+      "label": "Three losses in a row",
+      "rival": [
+        "#27251F",
+        "#C4CED4"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "injury",
+      "say": "Harper got *hurt* in the last game.",
+      "label": "Game 6",
+      "mood": "worried"
+    },
+    {
+      "scene": "rival",
+      "say": "And somebody hit a *three-run homer*.",
+      "label": "8-3, White Sox",
+      "rival": [
+        "#27251F",
+        "#C4CED4"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "talk",
+      "say": "*Ryan Zimmerman*. Again.",
+      "label": "Traded after 2015",
+      "mood": "shocked"
+    },
+    {
+      "scene": "think",
+      "say": "I would like to buy him *back*.",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "signing",
+      "headline": "Sign Trea Turner",
+      "why": "He is a 26-year-old shortstop rated 86. We made $108 million last year, so he gets $30 million a year through 2024.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Paul Goldschmidt to Boston",
+      "why": "The Finals MVP is 32 and costs $24.9 million. The Red Sox sent back a first-round pick and four players.",
+      "importance": 6,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for Madison Bumgarner",
+      "why": "He is a 30-year-old starter rated 64. The Cubs wanted David Price and two rookies, and added a first-round pick.",
+      "importance": 5
+    },
+    {
+      "type": "plan",
+      "headline": "Open rated 94",
+      "why": "Detroit was second at 64. We had a 35% chance of the title.",
+      "importance": 5,
+      "mood": "smug",
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.617,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Francisco Lindor for Chris Sale",
+      "why": "The season had only 60 games, and we were 27-9 at the deadline. Sale made the rotation deeper, and Arizona added a first-round pick.",
+      "importance": 5,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 43-17",
+      "why": "That is a pace of 116 wins over a full season. It was a sixteenth straight East title.",
+      "importance": 8,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Bryce Harper is the MVP",
+      "why": "He hit .383 with 21 home runs in 60 games.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "award",
+      "headline": "Clayton Kershaw is Pitcher of the Year",
+      "why": "He went 5-1 with a 2.11 ERA.",
+      "importance": 5,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Win three series to reach the final",
+      "why": "We beat San Francisco 2-1, Philadelphia 3-1, and Atlanta 4-1.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the World Series to the White Sox",
+      "why": "We led two games to one and lost the next three. Ryan Zimmerman, whom I traded after 2015, hit a three-run homer in the last game.",
+      "importance": 10,
+      "mood": "sad",
+      "media": {
+        "file": "world-series.png"
+      }
+    }
+  ]
+}

@@ -28,6 +28,20 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 22 | 1983 | Washington Bullets | 68-14 | Lost in round 2 | 68 wins and a game seven loss to Boston in round two. |
 | 23 | 1984 | Washington Bullets | 69-13 | Lost in round 2 | 69 wins without a superstar, then a 4-1 loss to Atlanta in round two. |
 | 24 | 1985 | Washington Bullets | 62-20 | Lost the conference final | No Michael Jordan, 62 wins and a sweep by Atlanta in the conference final. |
+| 25 | 1986 | Washington Bullets | 53-29 | Lost in round 1 | A 34-15 start, 53 wins and a first-round loss to Magic Johnson. |
+| 26 | 1987 | Washington Bullets | 51-31 | Lost in round 1 | A complete rebuild, 51 wins and a five-game loss to New York. |
+| 27 | 1988 | Washington Bullets | 46-36 | Lost the conference final | Jordan and Magic said no, 46 wins, and an upset of three-time champion Atlanta. |
+| 28 | 1989 | Washington Bullets | 40-42 | Missed the playoffs | A first losing season at 40-42, and two first-round picks for the future. |
+| 29 | 1990 | Washington Bullets | 44-38 | Lost in round 1 | Magic Johnson came for a rookie, left for picks, and swept us with Atlanta. |
+| 30 | 1991 | Washington Bullets | 65-17 | Lost the conference final | The best record in the league at 65-17, then Dale Ellis got hurt against Atlanta. |
+| 31 | 1992 | Washington Bullets | 55-27 | Lost in round 2 | Barkley and Isiah joined, and Michael Jordan's Philadelphia beat us in seven games. |
+| 32 | 1993 | Washington Bullets | 52-30 | Lost in round 2 | Ten good players and no star; Tisdale got hurt while we led Chicago 2 to 0. |
+| 33 | 1994 | Washington Bullets | 44-38 | Lost the conference final | Kevin Johnson came for a prospect; a 7th seed reached the conference final. |
+| 34 | 1995 | Washington Bullets | 33-49 | Missed the playoffs | Barkley came cheap, but a team of shooters had the worst defense and missed the playoffs. |
+| 35 | 1996 | Washington Bullets | 24-58 | Missed the playoffs | Two real big men, but no bench at all: 24 and 58 and a bad year for the owner. |
+| 36 | 1997 | Washington Bullets | 50-32 | Lost in round 1 | 50 wins and a two games to none lead, but New Jersey won the next three. |
+| 37 | 1998 | Washington Wizards | 55-27 | Lost in round 2 | 55 wins, a new name, and two wins against a 71-win Boston team. |
+| 38 | 1999 | Washington Wizards | 56-26 | Lost the conference final | 56 wins and the conference final, but Boston swept us. |
 
 ## Good to know
 

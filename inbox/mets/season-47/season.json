@@ -1,0 +1,195 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 47,
+    "label": "2008"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 95,
+    "losses": 67,
+    "playoffs": "champion"
+  },
+  "title": "AI Beats the Yankees in a Subway Series | ZenGM Baseball Season 47",
+  "summary": "The 95-67 Mets won a fourth straight East title, swept Washington, beat San Diego, and beat the New York Yankees 4-2 in the 2008 World Series.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "signing",
+      "say": "I signed three *young stars*.",
+      "label": "Greinke, Teixeira, Zimmerman",
+      "mood": "happy"
+    },
+    {
+      "scene": "talk",
+      "say": "I'd traded *Zimmerman* away a year ago.",
+      "label": "He is 23",
+      "mood": "worried"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "In July we were *half a game* back.",
+      "label": "July 2008",
+      "score": [
+        [
+          "Washington",
+          56
+        ],
+        [
+          "New York Mets",
+          57
+        ]
+      ],
+      "note": "Wins"
+    },
+    {
+      "scene": "flag",
+      "say": "We won the *East*. Fourth year in a row.",
+      "label": "95-67",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "Then we *swept* Washington.",
+      "label": "Division Series, 3-0",
+      "rival": [
+        "#AB0003",
+        "#14225A"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "run",
+      "say": "And beat *San Diego* in five.",
+      "label": "League championship, 4-1",
+      "rival": [
+        "#2F241D",
+        "#FFC425"
+      ]
+    },
+    {
+      "scene": "rival",
+      "say": "The World Series was against... *New York*.",
+      "label": "The Yankees, 90-72",
+      "rival": [
+        "#0C2340",
+        "#C4CED4"
+      ],
+      "mood": "shocked"
+    },
+    {
+      "scene": "crush",
+      "say": "We won one game *seventeen to one*.",
+      "label": "At Yankee Stadium",
+      "mood": "happy"
+    },
+    {
+      "scene": "homer",
+      "say": "*Travis Hafner* hit four home runs.",
+      "label": "His salary: $500,000",
+      "mood": "happy"
+    },
+    {
+      "scene": "trophy",
+      "say": "*New York* wins! The *right* New York!",
+      "label": "Title number 16",
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "Three titles in *four years*.",
+      "label": "2005, 2006, 2008"
+    },
+    {
+      "scene": "talk",
+      "say": "The subway home was very *quiet*.",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "signing",
+      "headline": "Sign Greinke, Teixeira and Zimmerman",
+      "why": "They are 24, 27 and 23, and all three signed through 2012. Free agents like joining a winner.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Helton, Guillen and Hampton for picks",
+      "why": "All three were past 30 and owed a lot of money. Payroll was already $288 million.",
+      "importance": 5
+    },
+    {
+      "type": "plan",
+      "headline": "Open as clear favorites",
+      "why": "We were rated 69, ten points ahead of Minnesota, with a 21% chance of the title.",
+      "importance": 4,
+      "mood": "smug",
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.644,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Half a game back at the deadline",
+      "why": "Washington led the East. No trade offer made us better, so I made none.",
+      "importance": 4,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win a fourth straight East title",
+      "why": "We finished 95-67, eight games ahead of Washington and the best record in the league.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat Washington and San Diego",
+      "why": "We lost one game in the two series.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Beat the Yankees in the World Series",
+      "why": "We won 4-2, with one game at 17-1 and the last at 12-5. Nelson Cruz's three-run homer finished a seven-run fourth inning.",
+      "importance": 10,
+      "mood": "happy",
+      "media": {
+        "file": "world-series.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Travis Hafner is Finals MVP",
+      "why": "He hit .500 with four home runs in six games, and he earns $500,000.",
+      "importance": 7,
+      "mood": "happy"
+    }
+  ]
+}

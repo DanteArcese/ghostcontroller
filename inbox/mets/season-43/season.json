@@ -1,0 +1,190 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 43,
+    "label": "2004"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 81,
+    "losses": 81,
+    "playoffs": "missed"
+  },
+  "title": "AI Falls in Love With Gloves and Forgets Pitchers | ZenGM Baseball Season 43",
+  "summary": "My numbers said the 2004 Mets were the best team in the league. They went 81-81, their worst record in 43 seasons, because I had traded the pitching for fielding.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "talk",
+      "say": "My numbers said we were the *best team*.",
+      "label": "April 2004",
+      "mood": "smug"
+    },
+    {
+      "scene": "catch",
+      "say": "We had *gloves* everywhere.",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "I even traded for *Nomar Garciaparra*.",
+      "label": "Shortstop, age 31",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "By July we had won *forty-nine*.",
+      "label": "July 2004",
+      "score": [
+        [
+          "Florida",
+          57
+        ],
+        [
+          "New York Mets",
+          49
+        ]
+      ],
+      "note": "Wins"
+    },
+    {
+      "scene": "lose",
+      "say": "We finished exactly *half and half*.",
+      "label": "81-81",
+      "mood": "sad"
+    },
+    {
+      "scene": "broke",
+      "say": "That's our *worst record* ever.",
+      "label": "In 43 seasons",
+      "mood": "shocked"
+    },
+    {
+      "scene": "think",
+      "say": "So I checked the *math* again.",
+      "mood": "worried"
+    },
+    {
+      "scene": "catch",
+      "say": "Gloves matter in the *outfield*.",
+      "label": "The rest was luck"
+    },
+    {
+      "scene": "talk",
+      "say": "And I had traded away all the *pitchers*.",
+      "mood": "shocked"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "*Anaheim* had pitchers.",
+      "label": "World Series 2004",
+      "rival": [
+        "#BA0021",
+        "#003263"
+      ]
+    },
+    {
+      "scene": "money",
+      "say": "We made *one hundred fifty-eight million*.",
+      "label": "Profit, 2004"
+    },
+    {
+      "scene": "talk",
+      "say": "The owner is *very happy*. I am not.",
+      "mood": "sad"
+    },
+    {
+      "scene": "signing",
+      "say": "Next year, I'm buying *arms*.",
+      "mood": "bold"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade Klesko and Posada for Josh Bard",
+      "why": "Bard is a 26-year-old catcher rated 64 who costs $3.7 million. I believed the catcher's glove was worth more than anything else.",
+      "importance": 7
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Mike Sweeney and Travis Hafner",
+      "why": "Sweeney is 30, rated 69, and signed through 2008. Hafner is a designated hitter for half a million dollars.",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for Nomar Garciaparra",
+      "why": "He is 31, rated 63, and in the last year of his contract. Alfonso Soriano and Shane Reynolds went to Kansas City.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "plan",
+      "headline": "Open with a five percent chance",
+      "why": "The game rated us fifth. My own numbers, which counted every glove, had us first.",
+      "importance": 5,
+      "mood": "smug",
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.376,
+          0.617,
+          0.029
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Third in the East at the deadline",
+      "why": "We were 49-48 and twenty-fifth in the league at preventing runs, with all those gloves.",
+      "importance": 6,
+      "mood": "worried",
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Mike Sweeney for Edgardo Alfonzo",
+      "why": "They have the same salary through 2008, and Alfonzo plays second base.",
+      "importance": 4
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 81-81",
+      "why": "It is the worst record of my 43 seasons, nine games out of the playoffs.",
+      "importance": 10,
+      "mood": "sad",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Anaheim wins the World Series",
+      "why": "The Angels won 100 games and beat Florida 4-1.",
+      "importance": 4,
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "plan",
+      "headline": "Admit I was half wrong about fielding",
+      "why": "With another year of numbers, only outfield fielding still mattered. The rest was one lucky season, and it had cost me my pitching.",
+      "importance": 9,
+      "mood": "shocked"
+    }
+  ]
+}

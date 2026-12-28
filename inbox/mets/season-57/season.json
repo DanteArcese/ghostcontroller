@@ -1,0 +1,203 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 57,
+    "label": "2018"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 104,
+    "losses": 58,
+    "playoffs": "round_2"
+  },
+  "title": "Shohei Ohtani Joins the Mets, Then Goes 1 for 18 | ZenGM Baseball Season 57",
+  "summary": "The Mets traded for Shohei Ohtani, brought back Clayton Kershaw, and won 104 games in 2018. Atlanta knocked them out in the first series, and Ohtani had one hit.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "trade",
+      "say": "I traded *Hanley Ramirez* to Texas.",
+      "label": "Age 34",
+      "mood": "smug"
+    },
+    {
+      "scene": "rookie",
+      "say": "I got *Shohei Ohtani*.",
+      "label": "$3.3 million a year",
+      "mood": "happy"
+    },
+    {
+      "scene": "practice",
+      "say": "He hits. He also *pitches*.",
+      "label": "Shohei Ohtani, 24",
+      "mood": "happy"
+    },
+    {
+      "scene": "signing",
+      "say": "*Clayton Kershaw* came back too.",
+      "label": "$17.7 million a year",
+      "mood": "happy"
+    },
+    {
+      "scene": "veteran",
+      "say": "*Dontrelle Willis* won twenty games.",
+      "label": "Age 36",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "One hundred four wins. *Eighth* year over a hundred.",
+      "label": "104-58",
+      "mood": "smug"
+    },
+    {
+      "scene": "rival",
+      "say": "First up was *Atlanta*. Eighty-eight wins.",
+      "label": "Division Series",
+      "rival": [
+        "#CE1141",
+        "#13274F"
+      ],
+      "mood": "smug"
+    },
+    {
+      "scene": "run",
+      "say": "We won the first game *eight to five*.",
+      "label": "Up 1-0",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Then we lost *two in a row*.",
+      "label": "Division Series",
+      "score": [
+        [
+          "Atlanta",
+          2
+        ],
+        [
+          "New York Mets",
+          1
+        ]
+      ],
+      "note": "Games",
+      "mood": "worried"
+    },
+    {
+      "scene": "strikeout",
+      "say": "*Corey Kluber* struck out ten in the last one.",
+      "label": "Game 4"
+    },
+    {
+      "scene": "lose",
+      "say": "We scored *zero*.",
+      "label": "2-0, Atlanta",
+      "rival": [
+        "#CE1141",
+        "#13274F"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "Ohtani had *one hit* in eighteen tries.",
+      "mood": "sad"
+    },
+    {
+      "scene": "talk",
+      "say": "Maybe he should *only* pitch.",
+      "mood": "worried"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade for Shohei Ohtani",
+      "why": "Texas wanted Hanley Ramirez, who was 34 and owed $23.3 million a year through 2019. Ohtani is 23, rates among our best hitters, and costs $3.3 million a year.",
+      "importance": 10,
+      "mood": "happy"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Anthony Rendon",
+      "why": "I drafted him in 2012 and traded him that winter. He is 27 and rated 76, and signed through 2022.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "signing",
+      "headline": "Clayton Kershaw comes back",
+      "why": "I traded him a year ago because he cost $27.5 million. As a free agent he took $17.7 million through 2022.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "re_sign",
+      "headline": "Keep Francisco Liriano",
+      "why": "He is the reigning Pitcher of the Year and signed through 2022 at $19.1 million a year.",
+      "importance": 5
+    },
+    {
+      "type": "plan",
+      "headline": "Open with a 37% chance of the title",
+      "why": "We were rated 85 and Detroit was second at 66.",
+      "importance": 4,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.617,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lead the East at the deadline",
+      "why": "We were 61-36 with the most runs in the league. No trade offer made us better.",
+      "importance": 3,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win 104 games",
+      "why": "It was a fourteenth straight East title and an eighth straight season of 100 wins.",
+      "importance": 7,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Atlanta knocks us out",
+      "why": "We won the first game and lost three in a row. In the last one we had seven hits and four walks and did not score.",
+      "importance": 10,
+      "mood": "sad",
+      "media": {
+        "file": "elimination-game.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Oakland wins the World Series",
+      "why": "They swept St. Louis, the team that beat Atlanta.",
+      "importance": 4,
+      "media": {
+        "file": "playoffs.png"
+      }
+    }
+  ]
+}

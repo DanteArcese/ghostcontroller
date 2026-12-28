@@ -1,0 +1,198 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 49,
+  "label": "2016"
+ },
+ "team": "Nashville Predators",
+ "result": {
+  "wins": 36,
+  "losses": 30,
+  "ties": 0,
+  "otl": 16,
+  "points": 88,
+  "playoffs": "missed"
+ },
+ "title": "Fired After 18 Years | Hockey GM Season 49",
+ "summary": "The owner wanted wins and money. Nashville missed the playoffs by one point, made less than a million dollars, and that was the end.",
+ "colors": [
+  "#041E42",
+  "#FFB81C"
+ ],
+ "script": [
+  {
+   "scene": "warning",
+   "say": "One more bad season and I'm *fired*.",
+   "label": "Nashville Predators",
+   "mood": "worried"
+  },
+  {
+   "scene": "draft",
+   "say": "I drafted *twelve* players. Most got worse.",
+   "label": "Summer of 2015",
+   "mood": "sad"
+  },
+  {
+   "scene": "think",
+   "say": "We're rated *38* out of 100.",
+   "label": "Before the trades",
+   "mood": "worried"
+  },
+  {
+   "scene": "trade",
+   "say": "So I traded all the kids for *regulars*.",
+   "label": "Two weeks in",
+   "mood": "bold"
+  },
+  {
+   "scene": "team",
+   "say": "Now we're *sixth* in the league!",
+   "label": "38 to 65",
+   "mood": "happy"
+  },
+  {
+   "scene": "injury",
+   "say": "Then three defensemen get *hurt*.",
+   "label": "Before the deadline",
+   "mood": "sad"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "We're *seven* points out at the deadline.",
+   "label": "18-22-10",
+   "mood": "worried"
+  },
+  {
+   "scene": "run",
+   "say": "And then we just start *winning*!",
+   "label": "18-8-6 the rest of the way",
+   "mood": "happy"
+  },
+  {
+   "scene": "goal",
+   "say": "*Eight* goals in Columbus!",
+   "label": "8-2",
+   "mood": "happy"
+  },
+  {
+   "scene": "lose",
+   "say": "We miss the playoffs by *one* point.",
+   "label": "Minnesota 89, Nashville 88",
+   "mood": "shocked"
+  },
+  {
+   "scene": "think",
+   "say": "We lost *sixteen* games in overtime.",
+   "label": "One win would have done it",
+   "mood": "sad"
+  },
+  {
+   "scene": "fired",
+   "say": "\"You're just not making me enough *profit*.\"",
+   "label": "Fired after 18 seasons",
+   "mood": "shocked"
+  },
+  {
+   "scene": "think",
+   "say": "Five teams want me. *None* of them is Dallas.",
+   "label": "Job offers",
+   "mood": "worried"
+  },
+  {
+   "scene": "rookie",
+   "say": "So I'm going to *Montreal*!",
+   "label": "Coming up: season 50",
+   "mood": "bold"
+  }
+ ],
+ "events": [
+  {
+   "type": "draft_pick",
+   "headline": "Draft twelve players in one summer",
+   "why": "Nashville sold its regulars for picks and used them on goalies Matt O'Connor, Roman Will, Niklas Treutle and Garret Sparks first. Most of the class got worse before the season.",
+   "importance": 6,
+   "mood": "sad",
+   "media": {
+    "file": "draft.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Trade the kids for regulars",
+   "why": "Goalies Mark Dekanich and Dan Blackburn, centers Torrey Mitchell and Pierre-Marc Bouchard, winger Wayne Simmonds and defenseman Jiří Křivánek were among thirteen new players. The rating went from 38 to 65.",
+   "importance": 7,
+   "mood": "bold",
+   "media": {
+    "file": "rankings-november.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Sit seven points out at the deadline",
+   "why": "18-22-10, 13th of 14 teams in the West, with three defensemen injured.",
+   "importance": 7,
+   "mood": "worried",
+   "media": {
+    "file": "deadline-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose to Minnesota at home",
+   "why": "Nashville won 5-2 in Minnesota the next game, but Minnesota still finished one point ahead.",
+   "importance": 8,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      2
+     ],
+     [
+      "Minnesota",
+      5
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "minnesota-loss.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Miss the playoffs by one point",
+   "why": "36-30-16 and 88 points. Minnesota took the last spot with 89. Nashville lost 16 games in overtime or a shootout.",
+   "importance": 9,
+   "mood": "shocked",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "fired",
+   "headline": "Get fired by Nashville",
+   "why": "\"You've won some games, but you're just not making me enough profit.\" It ends 18 seasons in Nashville, with titles in 2002 and 2009.",
+   "importance": 10,
+   "mood": "shocked",
+   "media": {
+    "file": "owner.png"
+   }
+  },
+  {
+   "type": "job_offer",
+   "headline": "Choose Montreal",
+   "why": "Buffalo, Calgary, Columbus, Montreal and Winnipeg offered a job. Dallas didn't. Montreal has Erik Karlsson, rated 86, extra first-round picks and a 32 million dollar profit.",
+   "importance": 9,
+   "mood": "bold",
+   "media": {
+    "file": "job-offers.png"
+   }
+  }
+ ]
+}

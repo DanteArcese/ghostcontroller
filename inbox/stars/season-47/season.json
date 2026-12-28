@@ -1,0 +1,241 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 47,
+  "label": "2014"
+ },
+ "team": "Nashville Predators",
+ "result": {
+  "wins": 43,
+  "losses": 23,
+  "ties": 0,
+  "otl": 16,
+  "points": 102,
+  "playoffs": "semifinal"
+ },
+ "title": "One Win From The Final | Hockey GM Season 47",
+ "summary": "Nashville finally kept a great young goalie, made money, and pushed the best team in the league to a seventh game.",
+ "colors": [
+  "#041E42",
+  "#FFB81C"
+ ],
+ "script": [
+  {
+   "scene": "draft",
+   "say": "I drafted *five* goalies this time.",
+   "label": "Nashville Predators",
+   "mood": "smug"
+  },
+  {
+   "scene": "rookie",
+   "say": "And Niklas *Svedberg* got eleven points better!",
+   "label": "59 to 70",
+   "mood": "shocked"
+  },
+  {
+   "scene": "think",
+   "say": "I always sell those. This time I *keep* him.",
+   "label": "Only 1.3 million a year",
+   "mood": "bold"
+  },
+  {
+   "scene": "trade",
+   "say": "I sold the *other* one to Colorado.",
+   "label": "Reto Berra",
+   "mood": "happy"
+  },
+  {
+   "scene": "goal",
+   "say": "For a real *star* center!",
+   "label": "Darren Tutogi, 69",
+   "mood": "happy"
+  },
+  {
+   "scene": "team",
+   "say": "We're second best, and *cheap*.",
+   "label": "Rated 83",
+   "mood": "happy"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "We get a hundred and *two* points.",
+   "label": "43-23-16",
+   "mood": "happy"
+  },
+  {
+   "scene": "win",
+   "say": "We beat Edmonton in *seven*.",
+   "label": "Round one",
+   "mood": "happy"
+  },
+  {
+   "scene": "run",
+   "say": "We beat Chicago seven to *three*!",
+   "label": "Round two",
+   "mood": "happy"
+  },
+  {
+   "scene": "rival",
+   "say": "Now it's the *Kings*. They won 54 games.",
+   "label": "One step from the final",
+   "mood": "worried"
+  },
+  {
+   "scene": "goal",
+   "say": "Bitz scores late. We force *game seven*!",
+   "label": "3-2 in Game 6",
+   "mood": "shocked"
+  },
+  {
+   "scene": "broke",
+   "say": "And we lose it. Two *nothing*.",
+   "label": "Game 7",
+   "mood": "sad"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "The Kings win it all.",
+   "label": "Los Angeles",
+   "mood": "sad"
+  },
+  {
+   "scene": "money",
+   "say": "But we made *24 million*. The owner smiled!",
+   "label": "Coming up: season 48",
+   "mood": "happy"
+  }
+ ],
+ "events": [
+  {
+   "type": "draft_pick",
+   "headline": "Draft five more goalies",
+   "why": "Niklas Svedberg went 15th, Reto Berra 17th and Eddie Lack 23rd. Svedberg jumped from 59 to 70 and Berra from 62 to 67.",
+   "importance": 7,
+   "mood": "smug",
+   "media": {
+    "file": "draft.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Send Reto Berra to Colorado",
+   "why": "Center Darren Tutogi, rated 69, came back with winger Luca Caputi, and Colorado also took David Booth's contract.",
+   "importance": 9,
+   "mood": "happy"
+  },
+  {
+   "type": "trade",
+   "headline": "Build the rest from young players",
+   "why": "Dennis Wideman, Byron Bitz, Richie Regehr, Jakub Klepis and Rob McVicar came for prospects and free agents. The rating reached 83 with a 64 million dollar payroll.",
+   "importance": 7,
+   "mood": "bold",
+   "media": {
+    "file": "rankings-november.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Beat Edmonton in Game 7",
+   "why": "Nashville led 3-0 and moved on to the second round.",
+   "importance": 8,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      4
+     ],
+     [
+      "Edmonton",
+      2
+     ]
+    ]
+   },
+   "mood": "happy",
+   "media": {
+    "file": "r1-game7.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Beat Chicago in Game 6",
+   "why": "Nashville scored seven and won the series 4-2.",
+   "importance": 8,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      7
+     ],
+     [
+      "Chicago",
+      3
+     ]
+    ]
+   },
+   "mood": "happy",
+   "media": {
+    "file": "r2-game6.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Win Game 6 against Los Angeles",
+   "why": "Byron Bitz scored on the power play late in the third period to tie the series 3-3.",
+   "importance": 9,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      3
+     ],
+     [
+      "Los Angeles",
+      2
+     ]
+    ]
+   },
+   "mood": "shocked",
+   "media": {
+    "file": "r3-game6.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose Game 7 to Los Angeles",
+   "why": "The Kings shut Nashville out and then won the title.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      0
+     ],
+     [
+      "Los Angeles",
+      2
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "r3-game7.png"
+   }
+  },
+  {
+   "type": "contract_talk",
+   "headline": "The owner is happy again",
+   "why": "The season was called pretty good, and the team made about 24 million dollars.",
+   "importance": 6,
+   "mood": "happy",
+   "media": {
+    "file": "owner.png"
+   }
+  }
+ ]
+}

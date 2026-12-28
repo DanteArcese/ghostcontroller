@@ -1,0 +1,213 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 35,
+    "label": "1996"
+  },
+  "team": "Washington Bullets",
+  "result": {
+    "wins": 24,
+    "losses": 58,
+    "playoffs": "missed"
+  },
+  "title": "Six Good Players Are Not Enough | Basketball GM Season 35",
+  "summary": "Washington sells everybody, finds two real big men, and forgets that a team also needs a bench.",
+  "colors": [
+    "#d50032",
+    "#003da5"
+  ],
+  "script": [
+    {
+      "scene": "talk",
+      "say": "This year I want *big men*!",
+      "mood": "bold"
+    },
+    {
+      "scene": "goodbye",
+      "say": "So I sold *everybody* for draft picks.",
+      "label": "Even Charles Barkley",
+      "mood": "smug"
+    },
+    {
+      "scene": "money",
+      "say": "And then the salary cap went *way up*!",
+      "label": "From 16 to 23 million",
+      "mood": "shocked"
+    },
+    {
+      "scene": "trade",
+      "say": "So I took back *Derrick Coleman* from Cleveland.",
+      "mood": "happy"
+    },
+    {
+      "scene": "broke",
+      "say": "And he got worse. From *fifty-nine to fifty-one*!",
+      "mood": "shocked"
+    },
+    {
+      "scene": "player",
+      "say": "But look! *David Robinson* is here!",
+      "label": "From Miami, for a young center",
+      "mood": "happy"
+    },
+    {
+      "scene": "veteran",
+      "say": "And *Barkley* came back. That was a short trip.",
+      "label": "From Philadelphia",
+      "mood": "happy"
+    },
+    {
+      "scene": "lineup",
+      "say": "Now I have *six* good players.",
+      "mood": "smug"
+    },
+    {
+      "scene": "think",
+      "say": "Wait. *Who is on the bench?*",
+      "mood": "worried"
+    },
+    {
+      "scene": "lose",
+      "say": "Nobody. We were *fifteen and thirty-four*.",
+      "mood": "sad"
+    },
+    {
+      "scene": "goodbye",
+      "say": "So *Robinson* went to Milwaukee, for a first-round pick.",
+      "mood": "sad"
+    },
+    {
+      "scene": "celebrate",
+      "say": "Greg Kelser won *Sixth Man of the Year*. He is thirty-nine!",
+      "mood": "happy"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "And Boston won the title, with *our* Terry Dozier.",
+      "mood": "angry"
+    },
+    {
+      "scene": "fired",
+      "say": "*Twenty-four and fifty-eight*. The owner says: bad.",
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "Okay. Big men *and* a bench. I can learn this.",
+      "mood": "worried"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell Barkley, Dozier, Curry and Kelser for picks",
+      "why": "We drafted Mark Davis, Rasheed Wallace, Jerome Allen and Terrence Rencher in the first round.",
+      "importance": 6,
+      "mood": "smug"
+    },
+    {
+      "type": "money",
+      "headline": "The salary cap jumps to 23 million",
+      "why": "We had used less than five of it.",
+      "importance": 7,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Derrick Coleman back for Rasheed Wallace",
+      "why": "A month later Coleman fell from 59 to 51.",
+      "importance": 7,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Get David Robinson from Miami",
+      "why": "He was rated 64. It cost young center Shawn Bradley.",
+      "importance": 10,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Bring Charles Barkley back",
+      "why": "I had sold him to Philadelphia in the summer.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start 15th in the league",
+      "why": "Six good players, and nobody behind them.",
+      "importance": 6,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.633,
+          0.755,
+          0.03
+        ]
+      },
+      "mood": "worried"
+    },
+    {
+      "type": "standings",
+      "headline": "Stand at 15 and 34 at the deadline",
+      "why": "Only Toronto and Detroit were worse in the East.",
+      "importance": 8,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Sell David Robinson to Milwaukee",
+      "why": "For John Morton, two young players, a first-round pick and two seconds.",
+      "importance": 8,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Sell Terry Dozier to Boston",
+      "why": "For their first-round pick.",
+      "importance": 6,
+      "mood": "worried"
+    },
+    {
+      "type": "award",
+      "headline": "Greg Kelser wins Sixth Man of the Year",
+      "why": "He is 39 and scored 15 points a game.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "loss",
+      "headline": "Finish 24 and 58",
+      "why": "No playoffs for the second year in a row. The owner is not happy.",
+      "importance": 9,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.571,
+          0.549,
+          0.03
+        ]
+      },
+      "mood": "sad"
+    },
+    {
+      "type": "title",
+      "headline": "Boston sweeps Houston for the title",
+      "why": "Dozier won a ring four months after I sold him.",
+      "importance": 7,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "angry"
+    }
+  ]
+}

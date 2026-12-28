@@ -1,0 +1,207 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 54,
+    "label": "2015"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 102,
+    "losses": 60,
+    "playoffs": "champion"
+  },
+  "title": "Down Three Games to None, Then Champions | ZenGM Baseball Season 54",
+  "summary": "The Mets won 102 games in 2015 and lost the first three games of the league championship series. They won the next four, then beat Detroit for their 19th World Series title.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "talk",
+      "say": "Four years. A hundred wins each. *No titles*.",
+      "label": "2011 to 2014",
+      "mood": "sad"
+    },
+    {
+      "scene": "trade",
+      "say": "So I traded for *Clayton Kershaw*.",
+      "label": "Age 26, from Arizona",
+      "mood": "smug"
+    },
+    {
+      "scene": "strikeout",
+      "say": "He won *twenty*.",
+      "label": "Clayton Kershaw, 2015",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "One hundred two wins. *Again*.",
+      "label": "102-60"
+    },
+    {
+      "scene": "run",
+      "say": "*Colorado* took us to a fifth game.",
+      "label": "Division Series, 3-2",
+      "rival": [
+        "#33006F",
+        "#C4CED4"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Then *Cincinnati* won the first three.",
+      "label": "League championship",
+      "score": [
+        [
+          "Cincinnati",
+          3
+        ],
+        [
+          "New York Mets",
+          0
+        ]
+      ],
+      "note": "Games",
+      "mood": "worried"
+    },
+    {
+      "scene": "think",
+      "say": "I have seen this *before*.",
+      "mood": "sad"
+    },
+    {
+      "scene": "homer",
+      "say": "Nine to three. Seven to four. *Four to nothing*.",
+      "label": "Three wins in a row",
+      "rival": [
+        "#C6011F",
+        "#000000"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "We won the *seventh game*.",
+      "label": "4-2",
+      "mood": "happy"
+    },
+    {
+      "scene": "crush",
+      "say": "We finished *Detroit* eleven to one.",
+      "label": "World Series, 4-1",
+      "rival": [
+        "#0C2340",
+        "#FA4616"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "trophy",
+      "say": "*Champions!* Finally.",
+      "label": "Title number 19",
+      "mood": "happy"
+    },
+    {
+      "scene": "player",
+      "say": "*J. D. Martinez* is the Finals MVP.",
+      "label": "$500,000 a year",
+      "mood": "happy"
+    },
+    {
+      "scene": "talk",
+      "say": "He is getting a *handshake*.",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade for Clayton Kershaw",
+      "why": "Arizona wanted David Price, Ben Sheets, Carlos Ruiz, and Dexter Fowler. All but Fowler were near the end. Kershaw is 26 and came with two first-round picks.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for Francisco Liriano",
+      "why": "He is a 32-year-old starter rated 73. Boston wanted catcher Austin Barnes and draft picks.",
+      "importance": 6
+    },
+    {
+      "type": "re_sign",
+      "headline": "Keep Hanley Ramirez",
+      "why": "He signed through 2019 at $23.3 million a year, less than his old deal.",
+      "importance": 5
+    },
+    {
+      "type": "plan",
+      "headline": "Open as favorites",
+      "why": "We were rated 79 with a 29% chance of the title. Arizona was second at 60.",
+      "importance": 4,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.644,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Noah Syndergaard for Buster Posey",
+      "why": "Syndergaard was a rookie starter rated 57. Posey was the catcher we were missing after we traded Carlos Ruiz.",
+      "importance": 7,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win 102 games",
+      "why": "It was a fifth straight season of 100 wins and an eleventh straight East title.",
+      "importance": 7,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Win four straight against Cincinnati",
+      "why": "We lost the first three games of the league championship series, two of them by one run. Then we won four in a row.",
+      "importance": 10,
+      "mood": "happy",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Win the 2015 World Series",
+      "why": "We beat Detroit 4-1, and the last game was 11-1. It is title number 19.",
+      "importance": 10,
+      "mood": "happy",
+      "media": {
+        "file": "world-series.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "J. D. Martinez is Finals MVP",
+      "why": "He hit .368 with two home runs in the World Series on the lowest salary in the league.",
+      "importance": 7,
+      "mood": "happy"
+    }
+  ]
+}

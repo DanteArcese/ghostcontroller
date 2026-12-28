@@ -1,0 +1,244 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 38,
+    "label": "1999"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 56,
+    "losses": 26,
+    "playoffs": "semifinal"
+  },
+  "title": "I Forgot to Sign Kevin Garnett | Basketball GM Season 38",
+  "summary": "A superstar wants to be a Wizard, a signing goes missing, and Boston is waiting at the end of the road.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "signing",
+      "say": "*Kevin Garnett* wants to play for us!",
+      "label": "He is only 22",
+      "mood": "shocked"
+    },
+    {
+      "scene": "money",
+      "say": "Ten million a year? *Yes! Deal!*",
+      "mood": "happy"
+    },
+    {
+      "scene": "think",
+      "say": "Hmm. Why is he not on my *roster*?",
+      "label": "One month later",
+      "mood": "worried"
+    },
+    {
+      "scene": "goodbye",
+      "say": "The signing never went through! He is in *Minnesota*!",
+      "mood": "shocked"
+    },
+    {
+      "scene": "broke",
+      "say": "I am *so sorry*, everybody.",
+      "mood": "sad"
+    },
+    {
+      "scene": "practice",
+      "say": "And *Danny Fortson* got worse. From 63 to 58.",
+      "mood": "sad"
+    },
+    {
+      "scene": "trade",
+      "say": "So I broke my promise. He went to *Philadelphia*.",
+      "label": "For three players and two first-round picks",
+      "mood": "worried"
+    },
+    {
+      "scene": "lineup",
+      "say": "But look! *Kevin Johnson* and Jerrod Mustaf!",
+      "label": "Rated 65 and 63",
+      "mood": "happy"
+    },
+    {
+      "scene": "run",
+      "say": "We won *fifty-six* games. That is one more than last year!",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "We swept *Miami* in three!",
+      "label": "93 to 86",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          93
+        ],
+        [
+          "Miami",
+          86
+        ]
+      ]
+    },
+    {
+      "scene": "crush",
+      "say": "And we beat New York by *thirty-two*!",
+      "mood": "shocked",
+      "score": [
+        [
+          "Washington",
+          108
+        ],
+        [
+          "New York",
+          76
+        ]
+      ]
+    },
+    {
+      "scene": "rival",
+      "say": "Now it is *Boston*. Stephon Marbury is the MVP.",
+      "mood": "worried"
+    },
+    {
+      "scene": "shot",
+      "say": "Game three. We lost by *one point*!",
+      "mood": "sad",
+      "score": [
+        [
+          "Boston",
+          88
+        ],
+        [
+          "Washington",
+          87
+        ]
+      ]
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Boston swept us. Then they swept *Dallas* too.",
+      "mood": "angry"
+    },
+    {
+      "scene": "think",
+      "say": "Every year I get one round closer. *Every year*.",
+      "mood": "bold"
+    }
+  ],
+  "events": [
+    {
+      "type": "news",
+      "headline": "Kevin Garnett gets away",
+      "why": "He agreed to come, but the signing did not go through and he joined Minnesota.",
+      "importance": 10,
+      "mood": "shocked"
+    },
+    {
+      "type": "news",
+      "headline": "Danny Fortson slips from 63 to 58",
+      "why": "He had jumped 15 points the summer before.",
+      "importance": 7,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Sell Danny Fortson to Philadelphia",
+      "why": "For Mark Hendrickson, two more players and two first-round picks.",
+      "importance": 8,
+      "mood": "worried"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Kevin Johnson from Orlando",
+      "why": "He is 33 and rated 65. It cost rookie Michael Doleac.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Jerrod Mustaf and Erick Strickland from Phoenix",
+      "why": "Two trades with the same team, for two more young players.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start third in the league",
+      "why": "Boston and Dallas were rated higher.",
+      "importance": 6,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.277,
+          0.755,
+          0.03
+        ]
+      },
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Sean Elliott from Phoenix",
+      "why": "Rated 64, but his big contract runs until 2002.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 56 and 26",
+      "why": "Third in the East.",
+      "importance": 8,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.274,
+          0.543,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Sweep Miami in the first round",
+      "why": "Three wins in a row.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat New York 4 to 1",
+      "why": "New York had won 58 games. We won game three 108 to 76.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "loss",
+      "headline": "Boston sweeps us in the conference final",
+      "why": "We lost game three by one point and game four by 37.",
+      "importance": 9,
+      "mood": "sad"
+    },
+    {
+      "type": "title",
+      "headline": "Boston sweeps Dallas for the title",
+      "why": "Their second title in a row, and MVP Stephon Marbury is only 22.",
+      "importance": 7,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "angry"
+    }
+  ]
+}

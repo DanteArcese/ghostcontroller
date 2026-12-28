@@ -1,0 +1,218 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 64,
+    "label": "2025"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 115,
+    "losses": 47,
+    "playoffs": "round_2"
+  },
+  "title": "The Braves Did It Again | ZenGM Baseball Season 64",
+  "summary": "The Mets cut $67 million from the payroll and still won 115 games in 2025. Then Atlanta knocked them out in their first series for the fourth time in eight years.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "money",
+      "say": "The owner wanted me to *spend less*.",
+      "label": "After losing $126 million",
+      "mood": "worried"
+    },
+    {
+      "scene": "goodbye",
+      "say": "Goodbye, *Ian Happ*. Goodbye, José Ramírez.",
+      "label": "$67 million saved",
+      "mood": "sad"
+    },
+    {
+      "scene": "trade",
+      "say": "I traded *Zack Wheeler*. Then I bought him back.",
+      "label": "The same week",
+      "mood": "smug"
+    },
+    {
+      "scene": "strikeout",
+      "say": "Good thing. He won *twenty-six*.",
+      "label": "Most in the league",
+      "mood": "happy"
+    },
+    {
+      "scene": "homer",
+      "say": "*Yordan Alvarez* hit forty-five home runs.",
+      "label": "MVP",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "One hundred *fifteen* wins, for less money.",
+      "label": "115-47",
+      "mood": "smug"
+    },
+    {
+      "scene": "rival",
+      "say": "First series. Please, not *Atlanta*.",
+      "label": "Division Series",
+      "rival": [
+        "#CE1141",
+        "#13274F"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "rivals",
+      "say": "It was *Atlanta*.",
+      "label": "28 games behind us",
+      "rival": [
+        "#CE1141",
+        "#13274F"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "It went to a *fifth game*.",
+      "label": "Division Series",
+      "score": [
+        [
+          "New York Mets",
+          2
+        ],
+        [
+          "Atlanta",
+          2
+        ]
+      ],
+      "note": "Games",
+      "mood": "worried"
+    },
+    {
+      "scene": "run",
+      "say": "We were down four. We *tied it*.",
+      "label": "4-4, third inning",
+      "mood": "happy"
+    },
+    {
+      "scene": "lose",
+      "say": "Then they hit *four more* home runs.",
+      "label": "10-4, Atlanta",
+      "rival": [
+        "#CE1141",
+        "#13274F"
+      ],
+      "mood": "shocked"
+    },
+    {
+      "scene": "think",
+      "say": "Two were by *Austin Riley*. I drafted him.",
+      "label": "Traded to Atlanta after 2018",
+      "mood": "sad"
+    },
+    {
+      "scene": "talk",
+      "say": "*One* season left.",
+      "mood": "bold"
+    }
+  ],
+  "events": [
+    {
+      "type": "plan",
+      "headline": "Cut $67 million before opening day",
+      "why": "The owner threatened to fire us after two bad years. The payroll went from $315 million to $248 million.",
+      "importance": 8,
+      "mood": "worried"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade three stars for cheap players and picks",
+      "why": "Ian Happ went to Texas, José Ramírez to Arizona, and Luis Severino to the Cubs. Together they earned $78 million a year.",
+      "importance": 8,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Zack Wheeler and buy him back",
+      "why": "Detroit gave us two first-round picks. After the other trades we had room for him again, so we sent rookie Jakob Marsee and two picks and got him back.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for Corbin Carroll and Adley Rutschman",
+      "why": "Carroll is a 25-year-old outfielder rated 65, and Rutschman is a 27-year-old catcher rated 65. Together they cost $23 million a year.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "plan",
+      "headline": "Open rated 98 anyway",
+      "why": "We had a 54% chance of the title. The Angels were second at 53.",
+      "importance": 5,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.274,
+          0.617,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lead the East by 17 at the deadline",
+      "why": "We were 69-30. Corey Seager led the league with 29 home runs.",
+      "importance": 4,
+      "mood": "happy",
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win 115 games",
+      "why": "It was a twenty-first straight East title, 28 games ahead of Atlanta, and we made $21 million.",
+      "importance": 8,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Yordan Alvarez is the MVP",
+      "why": "He hit .353 with 45 home runs and 232 hits.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Atlanta knocks us out a fourth time",
+      "why": "They did it in 2018, 2022, 2023, and now 2025. We tied the last game 4-4 and lost 10-4.",
+      "importance": 10,
+      "mood": "shocked",
+      "media": {
+        "file": "elimination-game.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Baltimore wins the World Series",
+      "why": "They beat Atlanta 4-2.",
+      "importance": 3,
+      "media": {
+        "file": "playoffs.png"
+      }
+    }
+  ]
+}
