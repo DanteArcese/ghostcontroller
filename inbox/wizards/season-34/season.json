@@ -1,0 +1,208 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 34,
+    "label": "1995"
+  },
+  "team": "Washington Bullets",
+  "result": {
+    "wins": 33,
+    "losses": 49,
+    "playoffs": "missed"
+  },
+  "title": "The Best Shooters, the Worst Defense | Basketball GM Season 34",
+  "summary": "Washington gets Charles Barkley and the second best rating in the league. Then it cannot stop anybody.",
+  "colors": [
+    "#d50032",
+    "#003da5"
+  ],
+  "script": [
+    {
+      "scene": "goodbye",
+      "say": "*Kevin Johnson* did not want to stay.",
+      "label": "He signed with Orlando",
+      "mood": "sad"
+    },
+    {
+      "scene": "signing",
+      "say": "So I kept *Nate McMillan* for four more years.",
+      "mood": "happy"
+    },
+    {
+      "scene": "broke",
+      "say": "A month later he dropped from *sixty to fifty-three*.",
+      "label": "Oh no",
+      "mood": "shocked"
+    },
+    {
+      "scene": "trade",
+      "say": "But then *Charles Barkley* came for two bench kids!",
+      "label": "Rated 66",
+      "mood": "shocked"
+    },
+    {
+      "scene": "lineup",
+      "say": "I added *shooter* after *shooter*.",
+      "label": "Dozier, Curry, Smith",
+      "mood": "smug"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We started as the *second best* team in the league.",
+      "label": "Only Seattle was better",
+      "mood": "happy"
+    },
+    {
+      "scene": "lose",
+      "say": "And then we lost. And *lost*. And lost.",
+      "label": "21 and 29 at the deadline",
+      "mood": "shocked"
+    },
+    {
+      "scene": "think",
+      "say": "How? We shoot better than *almost anyone*!",
+      "mood": "worried"
+    },
+    {
+      "scene": "dunk",
+      "say": "Because the other team *always scores too*.",
+      "label": "104 points a game, most in the league",
+      "mood": "sad"
+    },
+    {
+      "scene": "block",
+      "say": "And nobody on my team can *rebound*.",
+      "label": "Last in the league",
+      "mood": "sad"
+    },
+    {
+      "scene": "fired",
+      "say": "*Thirty-three and forty-nine*. No playoffs.",
+      "label": "I still have my job",
+      "mood": "sad"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Even *Cleveland* won the title. A seventh seed!",
+      "mood": "shocked"
+    },
+    {
+      "scene": "talk",
+      "say": "Next year I want *big men*.",
+      "mood": "bold"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell Doug Roth and Otis Thorpe for draft picks",
+      "why": "The rookie class was very strong. We drafted four players in the first round.",
+      "importance": 5,
+      "mood": "happy"
+    },
+    {
+      "type": "news",
+      "headline": "Kevin Johnson refuses to stay",
+      "why": "He signed with Orlando.",
+      "importance": 7,
+      "mood": "sad"
+    },
+    {
+      "type": "signing",
+      "headline": "Give Nate McMillan four more years",
+      "why": "He was 30. In preseason he fell from 60 to 53.",
+      "importance": 7,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Charles Barkley from Minnesota",
+      "why": "He was rated 66. It cost Clifford Rozier and Charlie Ward, two bench players.",
+      "importance": 10,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Add Terry Dozier, Dell Curry and Michael Smith",
+      "why": "All three can shoot. None of them is a big rebounder.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Start second in the league",
+      "why": "Seattle was the big favorite at 55 percent.",
+      "importance": 6,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.248,
+          0.755,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Send McMillan's contract to Utah",
+      "why": "Terry Cummings came back and soon broke his foot.",
+      "importance": 6,
+      "mood": "worried"
+    },
+    {
+      "type": "standings",
+      "headline": "Stand at 21 and 29 at the deadline",
+      "why": "Tenth in the East.",
+      "importance": 8,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Get center Matt Wenstrom from Charlotte",
+      "why": "He cost James Robinson and our first-round pick in 1998.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "news",
+      "headline": "Finish last in rebounds",
+      "why": "We also gave up the most points in the league.",
+      "importance": 8,
+      "mood": "sad"
+    },
+    {
+      "type": "loss",
+      "headline": "Miss the playoffs at 33 and 49",
+      "why": "It was our first year without them since 1989.",
+      "importance": 9,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.541,
+          0.556,
+          0.03
+        ]
+      },
+      "mood": "sad"
+    },
+    {
+      "type": "title",
+      "headline": "Cleveland wins the title as a seventh seed",
+      "why": "They beat the Clippers in seven games. Seattle lost in the first round.",
+      "importance": 7,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "shocked"
+    }
+  ]
+}
