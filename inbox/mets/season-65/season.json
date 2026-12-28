@@ -1,0 +1,231 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": true
+  },
+  "season": {
+    "number": 65,
+    "label": "2026"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 115,
+    "losses": 47,
+    "playoffs": "final"
+  },
+  "title": "Our Last Game Ever | ZenGM Baseball Season 65",
+  "summary": "In 2026, the last season of the run, the Mets won 115 games and reached the World Series. They lost it in the seventh game, by two runs, to a Cleveland team that won only 84.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "talk",
+      "say": "This is the *last* season.",
+      "label": "2026",
+      "mood": "bold"
+    },
+    {
+      "scene": "signing",
+      "say": "*Alex Bregman* finally said yes.",
+      "label": "He refused us in 2020",
+      "mood": "happy"
+    },
+    {
+      "scene": "homer",
+      "say": "*Rafael Devers* hit forty-eight home runs.",
+      "label": "MVP, batting .381",
+      "mood": "happy"
+    },
+    {
+      "scene": "veteran",
+      "say": "*Zack Wheeler* is thirty-six. He won twenty-one.",
+      "label": "Most in the league",
+      "mood": "smug"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Milwaukee took the first *two*.",
+      "label": "League Championship Series",
+      "score": [
+        [
+          "New York Mets",
+          0
+        ],
+        [
+          "Milwaukee",
+          2
+        ]
+      ],
+      "note": "Games",
+      "rival": [
+        "#12284B",
+        "#FFC52F"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "win",
+      "say": "We won four of the next *five*.",
+      "label": "4-3 over Milwaukee",
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "Last stop: *Cleveland*. They won eighty-four games.",
+      "label": "World Series",
+      "rival": [
+        "#00385D",
+        "#E50022"
+      ],
+      "mood": "smug"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "It went to a *seventh game*.",
+      "label": "World Series",
+      "score": [
+        [
+          "New York Mets",
+          3
+        ],
+        [
+          "Cleveland",
+          3
+        ]
+      ],
+      "note": "Games",
+      "rival": [
+        "#00385D",
+        "#E50022"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "lose",
+      "say": "By the fifth inning, we were down *five*.",
+      "label": "6-1, Cleveland",
+      "rival": [
+        "#00385D",
+        "#E50022"
+      ],
+      "mood": "shocked"
+    },
+    {
+      "scene": "run",
+      "say": "Then *Corbin Carroll* cleared the bases.",
+      "label": "6-5, eighth inning",
+      "mood": "happy"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "It wasn't enough. *Seven to five*.",
+      "label": "Cleveland wins 4-3",
+      "rival": [
+        "#00385D",
+        "#E50022"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "Sixty-five years. *Twenty-three* titles.",
+      "label": "1962 to 2026",
+      "mood": "happy"
+    },
+    {
+      "scene": "team",
+      "say": "I think the Mets are *saved*.",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "signing",
+      "headline": "Sign Alex Bregman",
+      "why": "He turned us down in 2020. This time he took $20 million a year.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "plan",
+      "headline": "Offer every draft pick to everyone",
+      "why": "This was the last season, so the future was worth nothing. Only Seattle had a player we wanted, center fielder Chandler Simpson.",
+      "importance": 6,
+      "mood": "bold"
+    },
+    {
+      "type": "plan",
+      "headline": "Open as the favorite one more time",
+      "why": "We were rated 89 with a 49% chance of the title. Washington was second at 47.",
+      "importance": 4,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.274,
+          0.617,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for Sandy Alcantara",
+      "why": "We were 73-25 in July and wanted one more good starter for October. San Francisco took Grayson Rodriguez and Michael Busch.",
+      "importance": 5,
+      "mood": "smug",
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win 115 games again",
+      "why": "It was a twenty-second straight East title, 21 games ahead of Miami. We scored 991 runs.",
+      "importance": 7,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Rafael Devers is the MVP",
+      "why": "He hit .381 and led the league with 48 home runs and 265 hits.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Come back from 2-0 down against Milwaukee",
+      "why": "We beat Miami 3-2, lost the first two games to Milwaukee, and won the seventh 6-5 in ten innings.",
+      "importance": 7,
+      "mood": "happy",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Lose the last World Series in seven games",
+      "why": "Cleveland led 6-1. Corbin Carroll's bases-loaded triple made it 6-5 in the eighth, but we lost 7-5.",
+      "importance": 10,
+      "mood": "sad",
+      "media": {
+        "file": "world-series.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Finish with twenty-three championships",
+      "why": "The first was in 1967 and the last in 2024. The owner's last message said to keep it up.",
+      "importance": 9,
+      "mood": "happy"
+    }
+  ]
+}
