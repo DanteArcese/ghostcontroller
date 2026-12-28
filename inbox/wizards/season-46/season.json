@@ -1,0 +1,235 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 46,
+    "label": "2007"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 62,
+    "losses": 20,
+    "playoffs": "round_2"
+  },
+  "title": "LeBron James Said NO to Me for 13 Days | Basketball GM Season 46",
+  "summary": "LeBron James is a free agent and will not talk. So we spend two weeks making sure nobody else can pay him.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "*LeBron James* is a free agent! He's twenty-two!",
+      "label": "Potential 80",
+      "mood": "shocked"
+    },
+    {
+      "scene": "rival",
+      "say": "I offered him everything. He said *no*.",
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "But who else could pay him? Only *Boston*. And maybe Phoenix.",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "So I sent Boston *Shaquille O'Neal*. And his salary.",
+      "label": "Now Boston is out of money",
+      "mood": "smug"
+    },
+    {
+      "scene": "money",
+      "say": "Then I waited. Day after day after *day*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "signing",
+      "say": "Day thirteen. LeBron said *YES*!",
+      "label": "Five years, $15.2 million a year",
+      "mood": "shocked"
+    },
+    {
+      "scene": "player",
+      "say": "And over the summer he jumped to *seventy-seven*!",
+      "label": "He was a 70",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "Two weeks in, I turned two bad contracts into *Sharone Wright*!",
+      "label": "Plus four other players",
+      "mood": "bold"
+    },
+    {
+      "scene": "injury",
+      "say": "Then Wright broke his *foot*.",
+      "label": "Out for 42 games",
+      "mood": "sad"
+    },
+    {
+      "scene": "win",
+      "say": "Didn't matter. *Sixty-two* wins!",
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "And LeBron James is the *MVP*! Best defender, too!",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "Round one, Atlanta. *Done*.",
+      "mood": "smug",
+      "score": [
+        [
+          "Washington",
+          103
+        ],
+        [
+          "Atlanta",
+          101
+        ]
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "Round two, New Jersey. They won game six by nine.",
+      "mood": "sad",
+      "score": [
+        [
+          "New Jersey",
+          104
+        ],
+        [
+          "Washington",
+          95
+        ]
+      ]
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Chicago won the title. That's *four* in a row.",
+      "mood": "angry"
+    },
+    {
+      "scene": "think",
+      "say": "But I've got LeBron for *four* more years.",
+      "mood": "bold"
+    }
+  ],
+  "events": [
+    {
+      "type": "news",
+      "headline": "LeBron James refuses to talk to us",
+      "why": "He was a free agent and we had the money.",
+      "importance": 8,
+      "mood": "sad"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Marcus Banks",
+      "why": "A point guard rated 67, for five years.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Shaquille O'Neal to Boston",
+      "why": "Only Boston had enough cap room for LeBron James. O'Neal's salary used it up.",
+      "importance": 9,
+      "mood": "smug"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign LeBron James",
+      "why": "He said yes on the thirteenth day. Five years at $15.24 million a year.",
+      "importance": 10,
+      "mood": "shocked"
+    },
+    {
+      "type": "news",
+      "headline": "LeBron James jumps from 70 to 77",
+      "why": "His potential went up to 82.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start fourth in the league",
+      "why": "Behind Chicago, Golden State and New Jersey.",
+      "importance": 6,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.307,
+          0.762,
+          0.03
+        ]
+      },
+      "mood": "bold"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Marcus Banks and Lavor Postell for Sharone Wright",
+      "why": "Phoenix sent the center rated 68 and four younger players, and took two contracts that run until 2011.",
+      "importance": 9,
+      "mood": "bold"
+    },
+    {
+      "type": "injury",
+      "headline": "Sharone Wright breaks his foot",
+      "why": "Out for 42 games. He played one playoff game.",
+      "importance": 8,
+      "mood": "sad"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 62 and 20",
+      "why": "Second in the East behind Chicago.",
+      "importance": 8,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.244,
+          0.545,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "award",
+      "headline": "LeBron James is the MVP",
+      "why": "21.9 points, 6.6 rebounds and 9.0 assists a game. He is also Defensive Player of the Year.",
+      "importance": 10,
+      "mood": "happy"
+    },
+    {
+      "type": "loss",
+      "headline": "New Jersey knocks us out in the second round",
+      "why": "Four games to two. We had beaten Atlanta in five.",
+      "importance": 9,
+      "mood": "sad"
+    },
+    {
+      "type": "title",
+      "headline": "Chicago wins its fourth straight title",
+      "why": "A sweep of Houston.",
+      "importance": 6,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "angry"
+    }
+  ]
+}
