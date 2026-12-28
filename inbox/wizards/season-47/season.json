@@ -1,0 +1,261 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 47,
+    "label": "2008"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 60,
+    "losses": 22,
+    "playoffs": "semifinal"
+  },
+  "title": "I Traded Away the Guy Who Beat Chicago | Basketball GM Season 47",
+  "summary": "Washington signs a star guard, trades him two weeks later, and builds its best team in years. Then the player it gave away wins the title.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "LeBron needs help. I need a *second star*.",
+      "mood": "bold"
+    },
+    {
+      "scene": "signing",
+      "say": "Hello, *Jamal Crawford*!",
+      "label": "Rated 73, five years",
+      "mood": "happy"
+    },
+    {
+      "scene": "money",
+      "say": "He said no for three days. LeBron took *thirteen*.",
+      "mood": "smug"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "But look at *Chicago*. Rated a hundred and nineteen!",
+      "label": "We were at 95",
+      "mood": "shocked"
+    },
+    {
+      "scene": "trade",
+      "say": "So two weeks in, I traded Crawford. For *six* things.",
+      "label": "Smush Parker, three more players, two first-round picks",
+      "mood": "bold"
+    },
+    {
+      "scene": "trade",
+      "say": "Then I traded Parker for *Richard Hamilton* and a kid.",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "And the kid for *Caron Butler*!",
+      "label": "Rated 70",
+      "mood": "happy"
+    },
+    {
+      "scene": "lineup",
+      "say": "Now we were almost as good as *Chicago*.",
+      "label": "99 against 102",
+      "mood": "smug"
+    },
+    {
+      "scene": "win",
+      "say": "Sixty wins. Then we *swept* Boston!",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          91
+        ],
+        [
+          "Boston",
+          88
+        ]
+      ]
+    },
+    {
+      "scene": "win",
+      "say": "And beat New Jersey, the team that beat us last year.",
+      "mood": "smug",
+      "score": [
+        [
+          "Washington",
+          116
+        ],
+        [
+          "New Jersey",
+          100
+        ]
+      ]
+    },
+    {
+      "scene": "rivals",
+      "say": "So it's *Chicago*. They won seventy-three games.",
+      "mood": "worried"
+    },
+    {
+      "scene": "win",
+      "say": "They won two. *We* won two. Tied!",
+      "mood": "bold",
+      "score": [
+        [
+          "Washington",
+          100
+        ],
+        [
+          "Chicago",
+          83
+        ]
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "Then they won the next two. *Again*.",
+      "mood": "sad",
+      "score": [
+        [
+          "Chicago",
+          109
+        ],
+        [
+          "Washington",
+          96
+        ]
+      ]
+    },
+    {
+      "scene": "rival",
+      "say": "And in the final, somebody *beat* Chicago!",
+      "label": "Four games to one",
+      "mood": "shocked"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Golden State. With *Jamal Crawford*.",
+      "label": "I gave them Jamal Crawford",
+      "mood": "shocked"
+    },
+    {
+      "scene": "think",
+      "say": "Oh no.",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "news",
+      "headline": "Dwight Howard stays in Boston",
+      "why": "He was my first choice this summer.",
+      "importance": 6,
+      "mood": "sad"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Jamal Crawford",
+      "why": "Rated 73. Five years at $18.55 million a year.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get David West from Toronto",
+      "why": "A big man rated 64, for our next two first-round picks.",
+      "importance": 6,
+      "mood": "bold"
+    },
+    {
+      "type": "standings",
+      "headline": "Start third in the league",
+      "why": "The game gives Chicago a 70 percent chance at the title.",
+      "importance": 6,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.277,
+          0.762,
+          0.03
+        ]
+      },
+      "mood": "worried"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Jamal Crawford to Golden State",
+      "why": "For Smush Parker, rated 72, three more players and two first-round picks.",
+      "importance": 10,
+      "mood": "bold"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Richard Hamilton from Atlanta",
+      "why": "Rated 68, with young Ndudi Ebi, for Smush Parker.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Caron Butler from Houston",
+      "why": "Rated 70, for Ebi, Kerry Kittles and Nick Fazekas.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 60 and 22",
+      "why": "Second in the East. Chicago won 73 games.",
+      "importance": 7,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.244,
+          0.559,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Sweep Boston and beat New Jersey",
+      "why": "Eight wins and one loss in two rounds.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Tie the conference final at two games each",
+      "why": "92 to 85 and 100 to 83 over Chicago.",
+      "importance": 8,
+      "mood": "bold"
+    },
+    {
+      "type": "loss",
+      "headline": "Lose to Chicago in six games",
+      "why": "105 to 100 and 109 to 96 in the last two.",
+      "importance": 10,
+      "mood": "sad"
+    },
+    {
+      "type": "title",
+      "headline": "Golden State wins the title with Jamal Crawford",
+      "why": "Four games to one over Chicago. It ends a run of four straight Chicago titles.",
+      "importance": 9,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "shocked"
+    }
+  ]
+}

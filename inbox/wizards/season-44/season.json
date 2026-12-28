@@ -1,0 +1,246 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 44,
+    "label": "2005"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 64,
+    "losses": 18,
+    "playoffs": "round_1"
+  },
+  "title": "I Won 64 Games With Shaq and Marbury. Then THIS Happened | Basketball GM Season 44",
+  "summary": "Washington signs Stephon Marbury, trades for Shaquille O'Neal and has its best season in fourteen years, until LeBron James shows up in the first round.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "I need one *great* player. So I cleared the money.",
+      "label": "Grant Hill traded away. Again.",
+      "mood": "bold"
+    },
+    {
+      "scene": "goodbye",
+      "say": "Also, a brand-new team in Charlotte took *Kobe Bryant*.",
+      "label": "Expansion draft",
+      "mood": "shocked"
+    },
+    {
+      "scene": "signing",
+      "say": "But look who said yes! *Stephon Marbury*!",
+      "label": "Five years, $14.6 million a year",
+      "mood": "happy"
+    },
+    {
+      "scene": "lineup",
+      "say": "Then came *Jerry Stackhouse*, *Brad Miller* and *Marcus Camby*.",
+      "mood": "smug"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "From rated fifty-nine to *eighty-five*.",
+      "mood": "smug"
+    },
+    {
+      "scene": "run",
+      "say": "Forty-three and *eight*! The best record in the league!",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "So of course I touched it. Hello, *Shaquille O'Neal*!",
+      "label": "For Marcus Camby",
+      "mood": "bold"
+    },
+    {
+      "scene": "win",
+      "say": "*Sixty-four* wins! Our most in fourteen years!",
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "First round: *Philadelphia*. They lost more than they won.",
+      "label": "40 and 42",
+      "mood": "smug"
+    },
+    {
+      "scene": "rival",
+      "say": "Wait. They have *LeBron James*.",
+      "label": "And Tony Parker, who turned us down",
+      "mood": "worried"
+    },
+    {
+      "scene": "lose",
+      "say": "Game one. We lost by *one point*.",
+      "mood": "shocked",
+      "score": [
+        [
+          "Philadelphia",
+          92
+        ],
+        [
+          "Washington",
+          91
+        ]
+      ]
+    },
+    {
+      "scene": "win",
+      "say": "We won two in Philadelphia. Tied!",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          110
+        ],
+        [
+          "Philadelphia",
+          91
+        ]
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "Then they won the next two. We are *out*.",
+      "mood": "sad",
+      "score": [
+        [
+          "Philadelphia",
+          109
+        ],
+        [
+          "Washington",
+          97
+        ]
+      ]
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Chicago won the title. Again.",
+      "label": "70 wins",
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "Forty-three and eight. Why did I *touch* it?",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "news",
+      "headline": "Charlotte takes Kobe Bryant in the expansion draft",
+      "why": "The new Bobcats could pick one player from us.",
+      "importance": 7,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Grant Hill and Derrick Alston to Denver",
+      "why": "Glenn Robinson and Zydrunas Ilgauskas went to Charlotte. All to make room for a star.",
+      "importance": 6,
+      "mood": "bold"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Stephon Marbury",
+      "why": "Rated 73, the first star free agent in years to say yes. He slipped to 70 before the season.",
+      "importance": 10,
+      "mood": "happy"
+    },
+    {
+      "type": "news",
+      "headline": "Tony Parker signs with Philadelphia",
+      "why": "We asked him every day for six days.",
+      "importance": 8,
+      "mood": "sad"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Marcus Camby",
+      "why": "A big man rated 64, for five years.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Jerry Stackhouse from New Jersey",
+      "why": "Rated 65. Brad Miller, rated 63, came from the Clippers.",
+      "importance": 8,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Start sixth in the league",
+      "why": "The team was rated 59 before the trades and 85 after them.",
+      "importance": 6,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.366,
+          0.762,
+          0.03
+        ]
+      },
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Marcus Camby for Shaquille O'Neal",
+      "why": "We were 43 and 8. Dallas also took the four years left on Camby's contract.",
+      "importance": 10,
+      "mood": "bold"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 64 and 18",
+      "why": "Our most wins since 1991. We were 21 and 10 after the big trade.",
+      "importance": 9,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.244,
+          0.553,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Tie the series at two games each",
+      "why": "110 to 102 and 110 to 91, both in Philadelphia.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "loss",
+      "headline": "Philadelphia knocks us out in six games",
+      "why": "A 40-win team with LeBron James and Tony Parker. Three of the four losses were by seven points or fewer.",
+      "importance": 10,
+      "mood": "sad"
+    },
+    {
+      "type": "title",
+      "headline": "Chicago wins its second straight title",
+      "why": "70 wins, then four games to one over New Orleans.",
+      "importance": 6,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "sad"
+    }
+  ]
+}

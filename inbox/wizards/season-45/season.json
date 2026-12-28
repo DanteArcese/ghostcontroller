@@ -1,0 +1,262 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 45,
+    "label": "2006"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 61,
+    "losses": 21,
+    "playoffs": "semifinal"
+  },
+  "title": "We Were Up 2-0 on the CHAMPIONS | Basketball GM Season 45",
+  "summary": "Tim Duncan says no, a pile of trades builds a ten-man team, and Washington takes a two-game lead on Chicago with the Finals on the line.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "*Tim Duncan* is a free agent! I have the money!",
+      "label": "Rated 75",
+      "mood": "shocked"
+    },
+    {
+      "scene": "rival",
+      "say": "He won't even *talk* to me.",
+      "label": "He signed with Portland",
+      "mood": "sad"
+    },
+    {
+      "scene": "signing",
+      "say": "Fine. Two other stars! *Ron Mercer* and *J.R. Bremer*!",
+      "label": "Rated 70 and 66",
+      "mood": "happy"
+    },
+    {
+      "scene": "drop",
+      "say": "Then summer came, and they both got *worse*.",
+      "label": "Now 66 and 63",
+      "mood": "shocked"
+    },
+    {
+      "scene": "trade",
+      "say": "So I traded all my kids for *Samaki Walker* and *Lavor Postell*.",
+      "label": "Rated 67 each",
+      "mood": "bold"
+    },
+    {
+      "scene": "run",
+      "say": "Thirty-five and fifteen. Only *Chicago* is better.",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "Trade deadline! Hello again, *Shaquille O'Neal*!",
+      "label": "I traded for him last year too",
+      "mood": "smug"
+    },
+    {
+      "scene": "lineup",
+      "say": "Now I have *ten* good players.",
+      "label": "Rated 81 in the summer, 101 now",
+      "mood": "smug"
+    },
+    {
+      "scene": "win",
+      "say": "We went twenty-six and *six* after that!",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "New Jersey? *Four straight*.",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          91
+        ],
+        [
+          "New Jersey",
+          87
+        ]
+      ]
+    },
+    {
+      "scene": "rivals",
+      "say": "And now *Chicago*. The champions. Two years in a row.",
+      "mood": "bold"
+    },
+    {
+      "scene": "win",
+      "say": "We won game one. In *their* building!",
+      "mood": "shocked",
+      "score": [
+        [
+          "Washington",
+          104
+        ],
+        [
+          "Chicago",
+          90
+        ]
+      ]
+    },
+    {
+      "scene": "win",
+      "say": "And game *two*!",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          111
+        ],
+        [
+          "Chicago",
+          101
+        ]
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "Then they won four in a row. *Four*.",
+      "mood": "sad",
+      "score": [
+        [
+          "Chicago",
+          96
+        ],
+        [
+          "Washington",
+          91
+        ]
+      ]
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "And then they won the title. *Again*.",
+      "label": "Three straight",
+      "mood": "angry"
+    },
+    {
+      "scene": "think",
+      "say": "That close. Next year I'm coming for *you*, Chicago.",
+      "mood": "bold"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade Stephon Marbury to Detroit",
+      "why": "For Jason Williams, Kirk Hinrich and a first-round pick. No more four-year contract.",
+      "importance": 7,
+      "mood": "bold"
+    },
+    {
+      "type": "news",
+      "headline": "Tim Duncan refuses to talk to us",
+      "why": "He signed with Portland three days into free agency.",
+      "importance": 9,
+      "mood": "sad"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Ron Mercer and J.R. Bremer",
+      "why": "Rated 70 and 66. Over the summer they fell to 66 and 63.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Samaki Walker and Lavor Postell",
+      "why": "Both rated 67, for Rashad McCants, Reece Gaines and other young players.",
+      "importance": 9,
+      "mood": "bold"
+    },
+    {
+      "type": "standings",
+      "headline": "Start third in the league",
+      "why": "The team was rated 81 before the trades and 91 after them.",
+      "importance": 6,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.277,
+          0.762,
+          0.03
+        ]
+      },
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade J.R. Bremer for Eddie Griffin",
+      "why": "Rated 63 for rated 67, two weeks into the season.",
+      "importance": 6,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Shaquille O'Neal back",
+      "why": "San Antonio also sent Bobby Simmons and Chris Bosh, for Griffin.",
+      "importance": 10,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Kerry Kittles from Golden State",
+      "why": "Rated 66. They took Ron Mercer's long contract.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 61 and 21",
+      "why": "We won 26 of our last 32 games.",
+      "importance": 8,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.244,
+          0.553,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Cleveland and sweep New Jersey",
+      "why": "Eight wins and one loss in two rounds.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "loss",
+      "headline": "Lose to Chicago in the conference final",
+      "why": "We won the first two games in Chicago, then lost four straight.",
+      "importance": 10,
+      "mood": "sad"
+    },
+    {
+      "type": "title",
+      "headline": "Chicago wins its third straight title",
+      "why": "67 wins, then four games to one over Utah.",
+      "importance": 6,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "angry"
+    }
+  ]
+}
