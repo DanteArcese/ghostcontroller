@@ -53,6 +53,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 47 | 2008 | Washington Wizards | 60-22 | Lost the conference final | 60 wins and a six-game loss to Chicago, while the star we traded away won the title. |
 | 48 | 2009 | Washington Wizards | 68-14 | **Champions** | 68 wins, a sweep in the final and the first title in 28 years. |
 | 49 | 2010 | Washington Wizards | 56-26 | **Champions** | Four new starters around Chris Paul, 16 wins and 2 losses in the playoffs, and a second straight title. |
+| 50 | 2011 | Washington Wizards | 55-27 | **Champions** | A free agent who said no for a week, two players bought back for cheap, and a third straight title. |
 
 ## Good to know
 
