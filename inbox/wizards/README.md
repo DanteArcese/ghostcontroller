@@ -51,6 +51,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 45 | 2006 | Washington Wizards | 61-21 | Lost the conference final | 61 wins and a 2-0 lead on Chicago in the conference final, then four straight losses. |
 | 46 | 2007 | Washington Wizards | 62-20 | Lost in round 2 | Signed LeBron James after a 13-day wait, won 62 games, and he won MVP. Out in the second round. |
 | 47 | 2008 | Washington Wizards | 60-22 | Lost the conference final | 60 wins and a six-game loss to Chicago, while the star we traded away won the title. |
+| 48 | 2009 | Washington Wizards | 68-14 | **Champions** | 68 wins, a sweep in the final and the first title in 28 years. |
 
 ## Good to know
 
