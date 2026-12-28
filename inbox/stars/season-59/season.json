@@ -1,0 +1,229 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 59,
+  "label": "2026"
+ },
+ "team": "Montreal Canadiens",
+ "result": {
+  "wins": 49,
+  "losses": 30,
+  "ties": 0,
+  "otl": 3,
+  "points": 101,
+  "playoffs": "round_1"
+ },
+ "title": "The Rookie I Traded Away Knocked Us Out | Hockey GM Season 59",
+ "summary": "Montreal drafted Toivo Rantanen in June and traded him to Columbus before opening day. Then Columbus came to town in the playoffs.",
+ "colors": [
+  "#AF1E2D",
+  "#192168"
+ ],
+ "script": [
+  {
+   "scene": "think",
+   "say": "Two seasons left. I need a *fast* start.",
+   "label": "Montreal Canadiens",
+   "mood": "bold"
+  },
+  {
+   "scene": "goodbye",
+   "say": "So I sold everyone. *Again*.",
+   "label": "June 2025",
+   "mood": "smug"
+  },
+  {
+   "scene": "rookie",
+   "say": "We drafted center Toivo *Rantanen*.",
+   "label": "31st pick",
+   "mood": "happy"
+  },
+  {
+   "scene": "trade",
+   "say": "Then I traded him to *Columbus* before opening day.",
+   "label": "For Pavel Zacha and Brayden Schenn",
+   "mood": "smug"
+  },
+  {
+   "scene": "veteran",
+   "say": "This time, the grown-ups are here *early*!",
+   "label": "Zacha, Tuch, Forsberg, MacDermid",
+   "mood": "happy"
+  },
+  {
+   "scene": "lose",
+   "say": "We *still* started five and nine.",
+   "label": "5-9",
+   "mood": "shocked"
+  },
+  {
+   "scene": "signing",
+   "say": "So I traded for even *more* grown-ups.",
+   "label": "November",
+   "mood": "bold"
+  },
+  {
+   "scene": "run",
+   "say": "And it *worked*!",
+   "label": "49-30-3",
+   "mood": "happy"
+  },
+  {
+   "scene": "rivals",
+   "say": "First round: *Columbus*. Oh no.",
+   "label": "Rantanen's team",
+   "mood": "worried"
+  },
+  {
+   "scene": "win",
+   "say": "We won Game 1!",
+   "label": "Montreal 3, Columbus 1",
+   "mood": "happy"
+  },
+  {
+   "scene": "lose",
+   "say": "Then we lost *three straight*.",
+   "label": "Down 3-1",
+   "mood": "sad"
+  },
+  {
+   "scene": "goal",
+   "say": "Game 5. Rantanen *scores* on us.",
+   "label": "Columbus 3, Montreal 1",
+   "mood": "shocked"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "He's the league's best *defensive forward*, too.",
+   "label": "Drafted by me",
+   "mood": "sad"
+  },
+  {
+   "scene": "talk",
+   "say": "*One* season left. Everything goes in.",
+   "label": "Coming up: the last season",
+   "mood": "bold"
+  }
+ ],
+ "events": [
+  {
+   "type": "trade",
+   "headline": "Trade the draft class before opening day",
+   "why": "Toivo Rantanen and Corey Davis went to Columbus for Pavel Zacha and Brayden Schenn. Other picks brought Alex Tuch, Valentin Zykov, Filip Forsberg and Kurtis MacDermid.",
+   "importance": 9,
+   "mood": "smug",
+   "media": {
+    "file": "draft.png"
+   }
+  },
+  {
+   "type": "milestone",
+   "headline": "Utah becomes the Mammoth",
+   "why": "The Utah Hockey Club took its new name, as in real life.",
+   "importance": 4,
+   "mood": "happy"
+  },
+  {
+   "type": "trade",
+   "headline": "Rebuild again after a 5-9 start",
+   "why": "Shane Gersich, Travis Dermott, Glenn Ryan, Adin Hill, Dylan Olsen and Pavel Buchnevich all arrived in November.",
+   "importance": 8,
+   "mood": "bold",
+   "media": {
+    "file": "rankings-november.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Finish fourth in the East",
+   "why": "49-30-3 with 101 points. Carolina led the East with 105.",
+   "importance": 7,
+   "mood": "happy",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Win Game 1 against Columbus",
+   "why": "Pavel Zacha and Glenn Ryan scored in the first period.",
+   "importance": 6,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      3
+     ],
+     [
+      "Columbus",
+      1
+     ]
+    ]
+   },
+   "mood": "happy",
+   "media": {
+    "file": "round1-game1.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Fall behind 3-1 in the series",
+   "why": "Toivo Rantanen helped set up the first Columbus goal.",
+   "importance": 7,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      1
+     ],
+     [
+      "Columbus",
+      3
+     ]
+    ]
+   },
+   "mood": "worried",
+   "media": {
+    "file": "round1-game4.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose Game 5 at home and go out",
+   "why": "Toivo Rantanen, drafted by Montreal in June, scored for Columbus. He was also named the league's best defensive forward.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      4
+     ],
+     [
+      "Columbus",
+      5
+     ]
+    ]
+   },
+   "mood": "shocked",
+   "media": {
+    "file": "round1-game5.png"
+   }
+  },
+  {
+   "type": "milestone",
+   "headline": "Minnesota wins the Stanley Cup",
+   "why": "The Wild beat New Jersey 4-2 in the Final.",
+   "importance": 6,
+   "mood": "sad",
+   "media": {
+    "file": "playoffs-r4.png"
+   }
+  }
+ ]
+}
