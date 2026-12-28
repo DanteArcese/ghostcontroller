@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 42,
+    "label": "2003"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 52,
+    "losses": 30,
+    "playoffs": "round_1"
+  },
+  "title": "The Best Team Money Could Trade For | Basketball GM Season 42",
+  "summary": "Washington becomes the title favorite with one wild trade after another. Then come the playoffs.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "money",
+      "say": "Finally! *Thirty-four million* to spend!",
+      "mood": "smug"
+    },
+    {
+      "scene": "signing",
+      "say": "Elton Brand? No. Okay, *Grant Hill*! Szczerbiak! Alston!",
+      "mood": "happy"
+    },
+    {
+      "scene": "shot",
+      "say": "And *Lavor Postell* jumped to sixty-nine!",
+      "label": "He was a 63",
+      "mood": "shocked"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We are *first* in the league. Us!",
+      "mood": "happy"
+    },
+    {
+      "scene": "money",
+      "say": "Wait. Elton Brand is *still free*?!",
+      "label": "And now he says yes",
+      "mood": "shocked"
+    },
+    {
+      "scene": "lose",
+      "say": "I had no room. The Clippers took him in *one week*.",
+      "mood": "angry"
+    },
+    {
+      "scene": "trade",
+      "say": "Fine! Grant Hill for a big center: *Zydrunas Ilgauskas*!",
+      "mood": "bold"
+    },
+    {
+      "scene": "trade",
+      "say": "And six bench players for... *Allen Iverson*!",
+      "label": "Yes, the same one I traded away in 2000",
+      "mood": "shocked"
+    },
+    {
+      "scene": "run",
+      "say": "Thirty-three and sixteen! *Go go go*!",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "Then a sixty-four for a *sixty-seven*, plus a first-round pick!",
+      "label": "Szczerbiak for Michael Smith, with Boston",
+      "mood": "smug"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "The game gave us a *fifty-one percent* title chance.",
+      "mood": "smug"
+    },
+    {
+      "scene": "run",
+      "say": "We led Atlanta three games to two...",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          93
+        ],
+        [
+          "Atlanta",
+          91
+        ]
+      ]
+    },
+    {
+      "scene": "injury",
+      "say": "But *Derrick Alston* could barely play.",
+      "label": "Two games out of seven",
+      "mood": "worried"
+    },
+    {
+      "scene": "lose",
+      "say": "Game seven. I don't want to talk about it.",
+      "mood": "sad",
+      "score": [
+        [
+          "Atlanta",
+          100
+        ],
+        [
+          "Washington",
+          68
+        ]
+      ]
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "*Minnesota*. Three in a row.",
+      "mood": "angry"
+    }
+  ],
+  "events": [
+    {
+      "type": "signing",
+      "headline": "Sign Grant Hill, Wally Szczerbiak and Derrick Alston",
+      "why": "Rated 66, 64 and 64. Elton Brand and Jonathan Bender said no.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "news",
+      "headline": "Lavor Postell jumps from 63 to 69",
+      "why": "He is 25 years old and our best player.",
+      "importance": 8,
+      "mood": "shocked"
+    },
+    {
+      "type": "standings",
+      "headline": "Start first in the league",
+      "why": "Rated 76, the same as Toronto.",
+      "importance": 8,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.755,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "news",
+      "headline": "Elton Brand signs with the Clippers",
+      "why": "He wanted to come, but we were short on cap room by a few million.",
+      "importance": 8,
+      "mood": "angry"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Grant Hill for Zydrunas Ilgauskas",
+      "why": "Both rated 64. Denver's center is three years younger.",
+      "importance": 8,
+      "mood": "bold"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Allen Iverson back",
+      "why": "Six bench players went to Sacramento. He was traded away in 2000.",
+      "importance": 9,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Michael Smith from Boston",
+      "why": "Rated 67, plus Nick Van Exel, Terence Morris and a first-round pick, for Szczerbiak, rated 64.",
+      "importance": 10,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Mark Hendrickson from Detroit",
+      "why": "Rated 62. Van Exel, Morris and the Boston pick went the other way.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 52 and 30",
+      "why": "Fifth in the East. Injuries cost us after the deadline.",
+      "importance": 7,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.333,
+          0.553,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "award",
+      "headline": "Bob Sura is the best sixth man",
+      "why": "The second year in a row that a Wizard wins it.",
+      "importance": 5,
+      "mood": "happy"
+    },
+    {
+      "type": "loss",
+      "headline": "Atlanta beats us in seven games",
+      "why": "We led three games to two. Then 103 to 83 and 100 to 68.",
+      "importance": 10,
+      "mood": "sad"
+    },
+    {
+      "type": "title",
+      "headline": "Minnesota wins its third title in a row",
+      "why": "Four games to one over New Orleans, who swept 66-win Chicago.",
+      "importance": 6,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "angry"
+    }
+  ]
+}
