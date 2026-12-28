@@ -48,6 +48,11 @@ def _ding() -> np.ndarray:
     return (np.sin(2 * np.pi * 1320 * t) + 0.5 * np.sin(2 * np.pi * 1980 * t)) * e * 0.12
 
 
+def _tick() -> np.ndarray:
+    t, e = _decay(0.05)
+    return np.sin(2 * np.pi * 1900 * t) * e * 0.25
+
+
 def _womp() -> np.ndarray:
     out = []
     for i, f in enumerate((311, 293, 277, 262)):
@@ -80,6 +85,7 @@ EFFECTS = {
     "thud": _thud,
     "whistle": _whistle,
     "ding": _ding,
+    "tick": _tick,
     "womp": _womp,
     "fanfare": _fanfare,
 }

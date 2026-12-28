@@ -1,6 +1,6 @@
 """Rated chess on Lichess (https://lichess.org), played by the bot in chessbot/."""
 
-from ..report import Season
+from ..report import Event, Season
 from . import Game
 
 
@@ -10,6 +10,7 @@ class Chess(Game):
     key = "chess"
     name = "Chess"
     link = "https://lichess.org"
+    sport = "chess"
     tags = ["ai plays chess", "ai learns chess", "chess", "lichess", "chess bot", "ai plays games"]
     event_tags = {
         "first_game": "GAME 1",
@@ -20,8 +21,14 @@ class Chess(Game):
         "count": "GAMES PLAYED",
         "lesson": "WHAT IT LEARNED",
     }
-    scenes = {"first_game": "rival", "win": "celebrate", "draw": "talk", "upset": "crush", "rating": "talk", "count": "team", "lesson": "talk"}
+    scenes = {"first_game": "rival", "win": "celebrate", "draw": "handshake", "upset": "crush", "rating": "talk", "count": "team", "lesson": "talk"}
     moods = {"win": "happy", "upset": "shocked", "lesson": "smug", "first_game": "bold"}
+
+    win_scenes = {"mate": "checkmate", "outoftime": "clock"}  # how a won game ended -> cartoon scene
+
+    def scene(self, event: Event) -> str:
+        ending = self.win_scenes.get(str(event.data.get("ending"))) if event.type == "win" else None
+        return ending or super().scene(event)
 
     def problems(self, season: Season) -> list[str]:
         text = season.result.get("text")

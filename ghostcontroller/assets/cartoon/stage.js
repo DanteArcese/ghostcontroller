@@ -3,7 +3,7 @@
 // Python calls setup(spec) once, then frame(seconds) for every frame. Everything is worked
 // out from the time alone, so any frame can be drawn on its own, in any order.
 //
-// To add a scene: write it in `scenes` below and describe it in SCENES in cartoon.py.
+// To add a scene: write it in `scenes` below and describe it in SCENES in script.py.
 import * as T from "./three.min.js";
 
 const W = 720, H = 1280, Z = 1.5; // drawn at 1080x1920
@@ -96,7 +96,7 @@ function sign(text, w, h, ink, paper, parent, at) {
 // One stadium; the floor and what stands on it change with the sport (spec.sport).
 const world = new T.Group();
 S.add(world);
-const venues = { football: new T.Group(), basketball: new T.Group(), baseball: new T.Group(), hockey: new T.Group() };
+const venues = { football: new T.Group(), basketball: new T.Group(), baseball: new T.Group(), hockey: new T.Group(), chess: new T.Group() };
 for (const v of Object.values(venues)) world.add(v);
 let sport = "football";
 const turf = canvasTexture(1024, 2048, (g, w, h) => {
@@ -301,6 +301,116 @@ goalModel(venues.hockey).position.z = -NET;
 venues.hockey.children.at(-1).rotation.y = PI;
 const lampMat = new T.MeshStandardMaterial({ color: 0x7a1010, emissive: 0xff2a2a, emissiveIntensity: 0 });
 mesh(ball3(0.28), lampMat, [0, 3.3, NET - 3.6], venues.hockey);
+
+// Chess: a giant board with one square for each ghost. Its far edge is the rivals' home row,
+// where their pieces wait; a few of ours have already moved up. Files run a to h from the left.
+const SQUARE = 2.6;
+const fileX = (f) => (f - 3.5) * SQUARE; // 0 is the a-file
+const rankZ = (r) => 2.5 - r * SQUARE; // 0 is our home row, 7 is theirs
+const chessboard = canvasTexture(2048, 2048, (g, w, h) => {
+  const u = w / 10; // eight squares and a border one square wide
+  g.fillStyle = "#3b2114";
+  g.fillRect(0, 0, w, h);
+  g.strokeStyle = "#d9a441";
+  g.lineWidth = 0.07 * u;
+  g.strokeRect(0.9 * u, 0.9 * u, 8.2 * u, 8.2 * u);
+  g.strokeRect(0.15 * u, 0.15 * u, 9.7 * u, 9.7 * u);
+  for (let r = 0; r < 8; r++)
+    for (let f = 0; f < 8; f++) {
+      g.fillStyle = (r + f) % 2 ? "#efdcb4" : "#6f3f20"; // a1 is dark
+      g.fillRect((1 + f) * u, (8 - r) * u, u + 1, u + 1);
+    }
+  g.fillStyle = "#e8b95a";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.font = `${0.5 * u}px Anton`;
+  for (let i = 0; i < 8; i++) {
+    for (const y of [0.52, 9.52]) g.fillText("ABCDEFGH"[i], (1.5 + i) * u, y * u);
+    for (const x of [0.5, 9.5]) g.fillText(String(i + 1), x * u, (8.52 - i) * u);
+  }
+});
+mesh(new T.PlaneGeometry(10 * SQUARE, 10 * SQUARE), new T.MeshStandardMaterial({ map: chessboard, roughness: 0.4 }), [0, 0.005, (rankZ(0) + rankZ(7)) / 2], venues.chess, false).rotation.x = -PI / 2;
+const lathe = (...points) => new T.LatheGeometry(points.map((p) => new T.Vector2(...p)), 36);
+const horseHead = (() => {
+  const s = new T.Shape();
+  s.moveTo(-0.5, 0);
+  s.lineTo(0.45, 0);
+  s.quadraticCurveTo(0.42, 0.35, 0.18, 0.62);
+  s.quadraticCurveTo(0.4, 0.66, 0.62, 0.5);
+  s.quadraticCurveTo(0.92, 0.5, 0.86, 0.78);
+  s.lineTo(0.42, 1.2);
+  s.lineTo(0.22, 1.3);
+  s.lineTo(0.1, 1.62);
+  s.lineTo(-0.06, 1.34);
+  s.quadraticCurveTo(-0.7, 1.1, -0.5, 0);
+  return new T.ExtrudeGeometry(s, { depth: 0.3, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.06, bevelSegments: 3, curveSegments: 10 }).translate(0, 0, -0.15).rotateY(-PI / 2);
+})();
+// The part that tells a piece apart. It tops the big pieces, and the ghosts wear it as a hat.
+const TOPS = {
+  pawn(g, main, trim) {
+    mesh(new T.CylinderGeometry(0.42, 0.5, 0.12, 32), trim, [0, 0.06, 0], g);
+    mesh(ball3(0.4, 28, 20), main, [0, 0.46, 0], g);
+  },
+  rook(g, main, trim) {
+    mesh(new T.CylinderGeometry(0.52, 0.52, 0.12, 32), trim, [0, 0.06, 0], g);
+    mesh(new T.CylinderGeometry(0.62, 0.5, 0.42, 32), main, [0, 0.33, 0], g);
+    for (let i = 0; i < 6; i++) {
+      const a = (i * PI) / 3;
+      mesh(box(0.34, 0.26, 0.2), main, [0.5 * sin(a), 0.65, 0.5 * cos(a)], g).rotation.y = a;
+    }
+  },
+  knight(g, main, trim) {
+    mesh(new T.CylinderGeometry(0.52, 0.55, 0.12, 32), trim, [0, 0.06, 0], g);
+    mesh(horseHead, main, [0, 0.08, 0], g);
+    for (const x of [-0.24, 0.24]) mesh(ball3(0.07, 12, 8), black, [x, 1.1, 0.3], g, false);
+  },
+  bishop(g, main, trim) {
+    mesh(new T.CylinderGeometry(0.42, 0.5, 0.12, 32), trim, [0, 0.06, 0], g);
+    mesh(lathe([0.3, 0.1], [0.44, 0.3], [0.45, 0.5], [0.34, 0.8], [0.14, 1.06], [0, 1.12]), main, null, g);
+    mesh(ball3(0.12, 16, 12), trim, [0, 1.18, 0], g);
+    mesh(box(0.07, 0.42, 0.3), black, [0.16, 0.74, 0.27], g, false).rotation.z = -0.55;
+  },
+  queen(g, main, trim) {
+    mesh(new T.CylinderGeometry(0.48, 0.52, 0.12, 32), trim, [0, 0.06, 0], g);
+    mesh(lathe([0.42, 0.1], [0.46, 0.35], [0.66, 0.72], [0.5, 0.66], [0, 0.9]), main, null, g);
+    for (let i = 0; i < 8; i++) mesh(ball3(0.11, 12, 10), trim, [0.62 * sin((i * PI) / 4), 0.78, 0.62 * cos((i * PI) / 4)], g);
+    mesh(ball3(0.15, 16, 12), trim, [0, 1, 0], g);
+  },
+  king(g, main, trim) {
+    mesh(new T.CylinderGeometry(0.48, 0.52, 0.12, 32), trim, [0, 0.06, 0], g);
+    mesh(lathe([0.42, 0.1], [0.46, 0.35], [0.62, 0.7], [0.5, 0.82], [0, 0.95]), main, null, g);
+    mesh(box(0.14, 0.62, 0.14), trim, [0, 1.2, 0], g);
+    mesh(box(0.44, 0.14, 0.14), trim, [0, 1.26, 0], g);
+  },
+};
+const STEMS = { pawn: 1.35, rook: 1.6, knight: 1.1, bishop: 1.9, queen: 2.4, king: 2.6 };
+const PIECE = 1.1; // how much bigger than a ghost's hat
+function piece(kind, main, trim, parent) {
+  const g = new T.Group(), body = new T.Group(), top = new T.Group(), h = STEMS[kind];
+  parent.add(g);
+  g.add(body);
+  body.scale.setScalar(PIECE);
+  mesh(lathe([0.86, 0], [0.88, 0.16], [0.74, 0.3], [0.62, 0.46], [0.36, 0.75], [0.3, h - 0.25], [0.46, h]), main, null, body);
+  mesh(new T.CylinderGeometry(0.76, 0.8, 0.1, 36), trim, [0, 0.27, 0], body);
+  top.position.y = h;
+  body.add(top);
+  TOPS[kind](top, main, trim);
+  return g;
+}
+const HOME_ROW = ["rook", "knight", "bishop", "queen", "king", "bishop", "knight", "rook"];
+const army = [];
+HOME_ROW.forEach((kind, f) => {
+  for (const [k, r] of [[kind, 7], ["pawn", 6]]) {
+    const p = piece(k, themMain, themTrim, venues.chess);
+    p.position.set(fileX(f), 0, rankZ(r));
+    army.push(p);
+  }
+});
+for (const [kind, f, r] of [["knight", 6, 4], ["bishop", 1, 3], ["pawn", 0, 1], ["rook", 7, 2], ["pawn", 1, 4], ["pawn", 7, 3]]) {
+  const p = piece(kind, usMain, usTrim, venues.chess);
+  p.position.set(fileX(f), 0, rankZ(r));
+  p.rotation.y = PI;
+}
 const board = new T.Group();
 board.position.set(0, 23, -66);
 world.add(board);
@@ -346,7 +456,9 @@ function showBoard(rows, note = "", noteColor = GOLD) {
 const gear = [];
 // What the players wear on their heads in each sport.
 function wear(name) {
-  for (const { helmet, mask, brim, band } of gear) {
+  for (const { helmet, mask, brim, band, top, digits } of gear) {
+    top.visible = name === "chess";
+    digits.visible = name !== "chess";
     helmet.forEach((m, i) => (m.visible = name === "football" || name === "hockey" || (name === "baseball" && i < 2)));
     mask.forEach((m) => (m.visible = name === "football"));
     brim.visible = name === "baseball";
@@ -367,7 +479,8 @@ const bodyShape = (() => {
 })();
 let mirror = 1; // -1 swaps left and right for the whole scene
 
-function ghost({ skin = usSkin, main, trim, hat, num, coach, old }) {
+function ghost({ skin = usSkin, main, trim, hat, num, coach, old, chess = "pawn" }) {
+  let digits;
   const root = new T.Group(), tilt = new T.Group(), face = new T.Group();
   S.add(root);
   root.add(tilt);
@@ -387,7 +500,7 @@ function ghost({ skin = usSkin, main, trim, hat, num, coach, old }) {
       g.strokeText(num, w / 2, h / 2 + 6);
       g.fillText(num, w / 2, h / 2 + 6);
     });
-    mesh(new T.CylinderGeometry(0.825, 0.845, 0.42, 24, 1, true, -0.55, 1.1), new T.MeshStandardMaterial({ map: t, transparent: true }), [0, 0.66, 0], tilt, false);
+    digits = mesh(new T.CylinderGeometry(0.825, 0.845, 0.42, 24, 1, true, -0.55, 1.1), new T.MeshStandardMaterial({ map: t, transparent: true }), [0, 0.66, 0], tilt, false);
   }
   if (coach) {
     for (const s of [[0.36, 0.12, 0.1], [0.12, 0.36, 0.1]]) mesh(box(...s), black, [-0.26, 0.06, 0.67], face, false).rotation.y = -0.35;
@@ -428,7 +541,12 @@ function ghost({ skin = usSkin, main, trim, hat, num, coach, old }) {
     brim.rotation.x = 0.12;
     const band = mesh(new T.TorusGeometry(0.52, 0.06, 8, 40), trim, [0, 0.45, 0], face);
     band.rotation.x = PI / 2;
-    gear.push({ helmet: [...helmet, stripe], mask, brim, band });
+    const top = new T.Group();
+    top.position.y = 0.52;
+    top.scale.setScalar(0.85);
+    face.add(top);
+    TOPS[chess](top, hat, trim);
+    gear.push({ helmet: [...helmet, stripe], mask, brim, band, top, digits });
   }
   if (old) {
     const hair = mat(0xcfd3da), wood = mat(0x7a4a22);
@@ -468,8 +586,9 @@ function ghost({ skin = usSkin, main, trim, hat, num, coach, old }) {
   return root;
 }
 const coach = ghost({ coach: true });
-const us = [23, 71, 55, 9, 84, 62, 12].map((num) => ghost({ main: usMain, trim: usTrim, hat: usHat, num }));
-const them = [90, 52, 99, 41, 33].map((num) => ghost({ skin: themSkin, main: themMain, trim: themTrim, hat: themHat, num }));
+// The last word is the piece each one plays in chess.
+const us = [[23, "pawn"], [71, "knight"], [55, "rook"], [9, "bishop"], [84, "queen"], [62, "pawn"], [12, "king"]].map(([num, chess]) => ghost({ main: usMain, trim: usTrim, hat: usHat, num, chess }));
+const them = [[90, "king"], [52, "rook"], [99, "knight"], [41, "queen"], [33, "bishop"]].map(([num, chess]) => ghost({ skin: themSkin, main: themMain, trim: themTrim, hat: themHat, num, chess }));
 const veteran = ghost({ main: usMain, trim: usTrim, num: 40, old: true });
 const referee = ghost({ main: mat(0x15171f, two), trim: mat(0xffffff, two), num: "R" });
 const cast = [coach, veteran, referee, ...us, ...them];
@@ -499,6 +618,14 @@ for (const [r, a] of [[0.302, 0], [0.302, PI / 2]]) mesh(new T.TorusGeometry(r, 
 balls.basketball.push(...ball.children.slice(-2));
 mesh(new T.TorusGeometry(0.172, 0.012, 6, 28), mat(0xd63b3b), null, ball).rotation.x = 1.1;
 balls.baseball.push(ball.children.at(-1));
+{
+  // In chess, a pawn is what gets carried around and sent flying.
+  const small = new T.Group(), pawn = piece("pawn", mat(0xf7ecd0), mat(0xe0b04a), small);
+  pawn.position.y = -0.4;
+  pawn.scale.setScalar(0.42);
+  ball.add(small);
+  balls.chess = [small];
+}
 const bat = prop();
 mesh(new T.CylinderGeometry(0.06, 0.028, 1.05, 14), mat(0xc28a4e, { roughness: 0.5 }), [0, 0.52, 0], bat);
 // A hockey stick stands on its blade. Lean it with rz < 0; ry = PI turns it to face the other way.
@@ -518,12 +645,18 @@ const trophy = prop();
   const gold = mat(0xffc83a, { metalness: 0.75, roughness: 0.25 });
   mesh(box(0.5, 0.18, 0.5), mat(0x2b2f3d), [0, 0.09, 0], trophy);
   mesh(new T.CylinderGeometry(0.07, 0.16, 0.5, 20), gold, [0, 0.42, 0], trophy);
-  // A football on top, a round ball, or a big silver cup.
+  // A football on top, a round ball, a big silver cup, or a king's crown.
   const top = (...sports) => (m) => ((m.name = `top ${sports.join(" ")}`), m);
   top("football")(mesh(ball3(0.3, 24), gold, [0, 0.95, 0], trophy)).scale.set(1.0, 1.35, 1.0);
   top("basketball", "baseball")(mesh(ball3(0.36, 24), gold, [0, 0.98, 0], trophy));
   const silver = mat(0xd5dde8, { metalness: 0.1, roughness: 0.3 });
   for (const [r1, r2, h, y] of [[0.3, 0.33, 0.42, 0.39], [0.2, 0.28, 0.22, 0.71], [0.37, 0.2, 0.3, 0.97], [0.4, 0.4, 0.05, 1.13]]) top("hockey")(mesh(new T.CylinderGeometry(r1, r2, h, 28), silver, [0, y, 0], trophy));
+  const king = new T.Group();
+  king.position.y = 0.6;
+  king.scale.setScalar(0.72);
+  trophy.add(king);
+  TOPS.king(king, gold, gold);
+  top("chess")(king);
   for (const y of [0.3, 0.45]) top("hockey")(mesh(new T.CylinderGeometry(0.335, 0.335, 0.03, 28), gold, [0, y, 0], trophy));
 }
 function dressTrophy(root) {
@@ -561,6 +694,55 @@ const bills = [...Array(26)].map(() => {
   b.r = [rnd(), rnd(), rnd()];
   return b;
 });
+// ---- chess: pieces that move, a table to play at and a clock ----
+const men = { us: {}, them: {} };
+for (const kind of ["knight", "queen", "rook", "pawn", "bishop", "king"])
+  for (const [side, main, trim] of [["us", usMain, usTrim], ["them", themMain, themTrim]]) piece(kind, main, trim, (men[side][kind] = prop()));
+const table = prop();
+mesh(box(1.7, 0.12, 1.1), mat(0x5a3420), [0, 0.62, 0], table);
+mesh(new T.CylinderGeometry(0.12, 0.3, 0.6, 20), mat(0x3b2114), [0, 0.3, 0], table);
+mesh(box(0.98, 0.05, 0.98), new T.MeshStandardMaterial({ map: chessboard, roughness: 0.5 }), [0, 0.7, 0], table);
+for (const [kind, x, z] of [["king", -0.34, 0.34], ["rook", 0.1, 0.24], ["pawn", 0.34, 0.1], ["pawn", -0.12, 0.1]])
+  for (const [main, trim, side] of [[usMain, usTrim, 1], [themMain, themTrim, -1]]) {
+    const p = piece(kind, main, trim, table);
+    p.position.set(x * side, 0.72, z * side);
+    p.scale.setScalar(0.105);
+  }
+const clock = prop();
+mesh(box(3.5, 1.75, 0.7), mat(0x6b3f22, { roughness: 0.4 }), [0, 0.9, 0], clock);
+mesh(box(3.7, 0.14, 0.9), mat(0x3b2114), [0, 0.07, 0], clock);
+const dial = canvasTexture(256, 256, (g, w) => {
+  g.fillStyle = "#fffdf2";
+  g.fillRect(0, 0, w, w);
+  g.strokeStyle = INK;
+  g.translate(w / 2, w / 2);
+  for (let i = 0; i < 12; i++) {
+    g.lineWidth = i % 3 ? 5 : 11;
+    g.beginPath();
+    g.moveTo(0, -112);
+    g.lineTo(0, i % 3 ? -98 : -86);
+    g.stroke();
+    g.rotate(PI / 6);
+  }
+  g.setTransform(1, 0, 0, 1, 0, 0);
+});
+// Each side of the clock: its hands, the flag that drops at zero, and the button on top.
+const sides = [-0.85, 0.85].map((x, i) => {
+  const add = (y, z) => {
+    const g = new T.Group();
+    g.position.set(x, y, z);
+    clock.add(g);
+    return g;
+  };
+  mesh(new T.CircleGeometry(0.7, 40), new T.MeshStandardMaterial({ map: dial }), [x, 0.95, 0.36], clock, false);
+  mesh(new T.TorusGeometry(0.7, 0.05, 10, 40), mat(0xd9a441, { metalness: 0.5, roughness: 0.3 }), [x, 0.95, 0.36], clock, false);
+  const minute = add(0.95, 0.4), hour = add(0.95, 0.38), flag = add(1.6, 0.43), button = add(1.77, 0);
+  mesh(box(0.06, 0.58, 0.02), black, [0, 0.27, 0], minute, false);
+  mesh(box(0.09, 0.38, 0.02), black, [0, 0.17, 0], hour, false);
+  mesh(box(0.13, 0.4, 0.03), mat(0xe02b2b, { emissive: 0x7a1010 }), [0, -0.2, 0], flag, false);
+  mesh(new T.CylinderGeometry(0.22, 0.22, 0.3, 24), i ? themMain : usMain, [0, 0.1, 0], button);
+  return { minute, hour, flag, button };
+});
 const M = new T.Matrix4(), Q = new T.Quaternion(), E = new T.Euler(), V = new T.Vector3(), ONE = new T.Vector3(1, 1, 1);
 const bits = new T.InstancedMesh(box(0.16, 0.16, 0.03), new T.MeshBasicMaterial(), 260);
 const drops = new T.InstancedMesh(box(0.02, 0.55, 0.02), new T.MeshBasicMaterial({ color: 0xaac4e8, transparent: true, opacity: 0.55 }), 400);
@@ -571,8 +753,9 @@ for (const m of [bits, drops]) {
   m.frustumCulled = false;
   props.add(m);
 }
-function confetti(t) {
+function confetti(t, z = 0) {
   bits.visible = true;
+  bits.position.z = z;
   bits.r.forEach((r, i) => {
     V.set((r[0] - 0.5) * 9, 7 - ((r[1] * 7 + t * 2.6) % 7.5), (r[2] - 0.6) * 7);
     bits.setMatrixAt(i, M.compose(V, Q.setFromEuler(E.set(t * 5 * r[3], r[0] * 9 + t * 4, r[1] * 6)), ONE));
@@ -627,6 +810,7 @@ const scenes = {
     const picked = (L.options || []).length && k > 0.5;
     coach.pose({ m: picked ? "grin" : "flat", b: picked ? 0.25 : -0.3, fx: picked ? 0 : -0.25, fy: picked ? 0 : 0.3 * sin(t * 2.5), r: picked ? 2.4 : 0.9, rf: picked ? 0 : -1.2 });
     const far = L.options?.length ? 2.6 : 0; // leave room for the options above
+    if (sport === "chess") table.at(0, -0.2, 1.35);
     look(0.5, 1.4, lerp(6.6, 6.2, k) + far, 0, far ? 1.86 : 1.3, 0);
   },
   scoreboard(k, t, v, L) {
@@ -637,13 +821,13 @@ const scenes = {
   lineup(k, t) {
     row(us.slice(0, 5), 1.75, (i) => ({ z: 1.7, ry: PI, fx: 0.25, m: "flat", up: 0.03 * sin(t * 9 + i) }));
     row(them, 1.75, (i) => ({ z: -1.1, fx: 0.2, b: 0.45, m: "flat", up: 0.03 * sin(t * 8 + i * 2) }));
-    ball.at(0, sport === "hockey" ? 0.05 : 0.3, 0.5);
+    ball.at(0, { hockey: 0.05, chess: 0.42 }[sport] ?? 0.3, 0.5);
     look(lerp(8.6, 7.4, k), 1.9, lerp(3.4, 2.6, k), 0, 1, 0.2, 50);
   },
   run(k, t, v) {
     const z = lerp(-7, 2.5, k), x = v % 2 ? 1.2 * sin(k * 9) : 0, up = 0.35 * hop(t, 0, 13);
     us[v % 3].pose({ x, z, up, rx: 0.25, m: "grin", b: 0.3, l: 1, r: 0.9, rz: 0.12 * sin(t * 13) });
-    if (sport === "football") ball.at(x + 0.95, 1.05 + up, z + 0.35);
+    if (sport === "football" || sport === "chess") ball.at(x + 0.95, 1.05 + up, z + 0.35);
     if (sport === "basketball") ball.at(x + 0.95, 0.3 + 0.75 * hop(t, 0, 10), z + 0.45);
     if (sport === "hockey") {
       ball.at(x + 1, 0.05, z + 0.75);
@@ -786,6 +970,83 @@ const scenes = {
     look(-1.2, 2.4, NET + 10.5, 0.2, 1.1, NET + 1, 46);
     shake = caught && t < 0.9 ? 0.06 : 0;
     excite = caught ? 0.9 : 0.4;
+  },
+  // ---- chess: `mood: sad` turns each of these against us ----
+  capture(k, t, v, L) {
+    // A knight with a rider jumps onto a piece and takes its square.
+    const ours = L.mood !== "sad", land = 0.6, f = clamp(t / land), d = clamp((t - land) / 0.55), hit = t > land;
+    const y = 2.6 * sin(f * PI) + (hit ? 0.12 * hop(t - land, 0, 9) * (1 - d) : 0), x = lerp(4.4, 0.4, f), z = lerp(-2.6, rankZ(1), f);
+    men[ours ? "us" : "them"].knight.at(x, y, z, 0, -0.75, 0.25 * sin(f * PI * 2));
+    (ours ? us[(v % 3) * 2] : them[[0, 1, 3, 4][v % 4]]).pose({ x: x + 0.45, y: y + 1.35, z: z - 0.55, s: 0.78, ry: -0.4, m: "grin", b: 0.35, l: hit ? 2.6 : 1.2, r: hit ? 2.6 : 1.9, up: hit ? 0.2 * hop(t, 0, 8) : 0 });
+    men[ours ? "them" : "us"][["bishop", "rook", "pawn"][v % 3]].at(lerp(0, -3.4, d), 2 * sin(d * PI), lerp(rankZ(1), 1.2, d), 0, 0, 1.6 * d + (hit ? 0 : 0.03 * sin(t * 40)));
+    (ours ? them[(v + 2) % 5] : us[(v + 1) % 7]).pose({ x: -1.5, z: -2.9, m: hit ? "o" : "flat", b: -0.35, l: hit ? 1.7 : 0.3, r: hit ? 1.7 : 0.3 });
+    look(-0.4, 1.9, lerp(9.4, 8.8, k), 0, 1.95, 0, 46);
+    shake = hit && t < land + 0.25 ? 0.18 : 0;
+    excite = hit ? (ours ? 0.9 : 0.05) : 0.25;
+  },
+  checkmate(k, t, v, L) {
+    // A king is cornered by a queen and a rook, trembles, and falls over.
+    const ours = L.mood !== "sad", [win, lose] = ours ? [men.us, men.them] : [men.them, men.us];
+    const slide = ease(t / 0.45), f = clamp((t - 0.85) / 0.4), fall = f * f, down = t > 1.25;
+    win.queen.at(lerp(-5, -1.8, slide), 0, -1.6);
+    win.rook.at(lerp(5, 2.1, ease((t - 0.2) / 0.45)), 0, -2.4);
+    // It tips over the edge of its base, not its middle.
+    const lean = fall * 1.5 - (down ? 0.12 * sin(clamp((t - 1.25) / 0.25) * PI) : 0) + (t > 0.45 && t < 0.85 ? 0.05 * sin(t * 50) : 0), foot = 0.77;
+    lose.king.scale.setScalar(0.85);
+    lose.king.at(1.35 - foot + foot * cos(lean), foot * sin(abs(lean)), 0.6, 0, 0, lean);
+    (ours ? us : them).slice(0, 2).forEach((g, i) => g.pose({ x: i ? 1.75 : -1.75, z: -4.4, m: "grin", l: down ? 2.6 : 0.5, r: down ? 2.6 : 0.5, up: down ? 0.6 * hop(t, i, 8) : 0 }));
+    coach.pose({ x: 0, z: -3.4, m: ours ? (down ? "grin" : "flat") : "sad", b: ours ? 0.35 : -0.45, l: ours && down ? 2.5 : 0.4, r: ours && down ? 2.5 : 0.4, up: ours && down ? 0.4 * hop(t, 0, 8) : 0 });
+    if (ours && down) confetti(t);
+    look(-0.4, 2.2, lerp(10, 9.2, k), 0, 1.9, -0.6, 46);
+    shake = down && t < 1.45 ? 0.16 : 0;
+    excite = down ? (ours ? 1 : 0.05) : 0.2;
+  },
+  promote(k, t, v, L) {
+    // On the real last row: a pawn hops in and turns into a queen.
+    const ours = L.mood !== "sad", side = ours ? men.us : men.them, x = fileX(3), z = rankZ(7), up = 0.95, d = ease((t - up) / 0.35);
+    army.forEach((p) => (p.visible = p.position.z < rankZ(6) - 1 && abs(p.position.x) > 5));
+    if (t < up) {
+      const step = min(1.999, t / 0.4), h = clamp((step % 1) * 1.3);
+      side.pawn.at(x, step >= 1.99 ? 0 : 0.8 * sin(h * PI), lerp(rankZ(5), z, (Math.floor(step) + ease(h)) / 2));
+    } else {
+      side.queen.at(x, 0.5 * sin(clamp((t - up) / 0.4) * PI), z, 0, (1 - d) * 5);
+      side.queen.scale.setScalar(0.3 + 0.7 * d);
+      stars.forEach((s, i) => s.at(x + (1.1 + d) * cos(t * 3 + i * 1.26), 3.1 + 0.4 * sin(t * 5 + i * 2), z + 0.6 + (1 + d) * sin(t * 3 + i * 1.26), t * 3, t * 4));
+      if (ours) confetti(t, z + 2);
+    }
+    const wow = t > up;
+    [x - 1.8, x + 1.8].forEach((at, i) => (ours ? us[[2, 5][i]] : them[i + 1]).pose({ x: at, z: z - 1.3, ry: i ? -0.4 : 0.4, m: wow ? "grin" : "smile", l: wow ? 2.5 : 0.4, r: wow ? 2.5 : 0.4, up: wow ? 0.5 * hop(t, i, 8) : 0 }));
+    look(x, 2, z + lerp(10, 9.2, k), x, 1.9, z, 46);
+    excite = wow ? (ours ? 0.9 : 0.05) : 0.3;
+  },
+  clock(k, t, v, L) {
+    // The last seconds run out and the flag drops, on the rivals' side unless the mood is sad.
+    const ours = L.mood !== "sad", late = ours ? 1 : 0, gone = t > 1, left = max(0, 1 - t);
+    clock.at(0, 0, 0.2);
+    // The clock isn't mirrored by itself, so swap its two sides when the picture is.
+    sides.forEach((s, i) => {
+      const loses = (mirror < 0 ? 1 - i : i) === late;
+      s.minute.rotation.z = loses ? Math.ceil(left * 5) * 0.12 : 2.1;
+      s.hour.rotation.z = loses ? 0.03 : 0.7;
+      s.flag.rotation.z = loses ? (gone ? 0.12 * sin(t * 30) * max(0, 1.4 - t) : 1.45) : 1.45;
+      s.button.position.y = loses ? 1.77 : 1.65;
+      s.button.children[0].material = (mirror < 0 ? 1 - i : i) ? themMain : usMain;
+    });
+    const act = (won) => (won ? { m: gone ? "grin" : "smile", l: gone ? 2.6 : 0.4, r: gone ? 2.6 : 0.4, up: gone ? 0.5 * hop(t, 0, 8) : 0 } : { m: gone ? "sad" : "o", b: -0.4, l: gone ? 0.3 : 1.8, r: gone ? 0.3 : 1.8, up: gone ? 0 : 0.15 * hop(t, 0, 16), fx: gone ? 0.25 : 0 });
+    us[(v * 2 + 6) % 7].pose({ x: -1.05, z: -1.5, y: 1.2, ...act(ours) });
+    them[v % 5].pose({ x: 1.05, z: -1.5, y: 1.2, ...act(!ours) });
+    look(0.3, 1.8, lerp(8.8, 8, k), 0, 1.9, 0, 44);
+    shake = gone && t < 1.15 ? 0.08 : 0;
+    excite = gone ? (ours ? 0.8 : 0.05) : 0.1;
+  },
+  handshake(k, t, v) {
+    // Nobody won: the players shake hands behind the board.
+    const near = ease(t / 0.55), grip = t > 0.55 ? 0.12 * sin(t * 13) : 0;
+    table.at(0, -0.3, 1.5);
+    coach.pose({ x: lerp(-1.8, -1.08, near), z: 0, ry: 0.35, m: "flat", b: 0.25, r: 1.65 + grip, rf: -0.3, up: 0.15 * hop(t, 0, 11) * (1 - near) });
+    them[v % 5].pose({ x: lerp(1.8, 1.08, near), z: 0, ry: -0.35, m: "flat", b: 0.25, l: 1.65 + grip, lf: -0.3, up: 0.15 * hop(t, 1, 11) * (1 - near) });
+    look(0, 2.2, lerp(8.8, 8, k), 0, 1.5, 0, 44);
+    excite = 0.25;
   },
   herd(k, t) {
     const z = lerp(-9, 1, k);
@@ -1068,6 +1329,8 @@ function draw(L, t) {
   showBoard([[spec.name]]);
   farHoop.rotation.z = 0;
   lampMat.emissiveIntensity = 0;
+  army.forEach((p) => (p.visible = true));
+  for (const side of [men.us, men.them]) for (const k of ["queen", "king"]) side[k].scale.setScalar(1);
   paintTeam(themMain, themHat, themTrim, L.rival);
   themSkin.color.set(L.rival[0]).lerp(new T.Color(WHITE), 0.72);
   scenes[L.scene](t / L.dur, t, L.version >> 1, L);
@@ -1082,7 +1345,7 @@ function draw(L, t) {
   R.render(S, cam);
   g2.drawImage(R.domElement, 0, 0, width, height);
 }
-const GROUND = { football: 0x1d5c28, basketball: 0x2a2320, baseball: 0x1d5c28, hockey: 0x23262f };
+const GROUND = { football: 0x1d5c28, basketball: 0x2a2320, baseball: 0x1d5c28, hockey: 0x23262f, chess: 0x35161f };
 window.setup = (s) => {
   spec = s;
   if (s.wide) widen(...s.wide);

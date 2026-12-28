@@ -116,7 +116,7 @@ GAME = Checkers()
 
 It's picked up automatically and works with any report whose `game` is `checkers` and whose `result` has a `text`, such as `{"text": "won in 34 moves"}`. Add methods for better titles, result screens and drawn cards; `football_gm.py` shows how, and the other ZenGM games share `_zengm.py`.
 
-A game's `sport` picks where its Shorts take place: a stadium (`football`, the default), a court (`basketball`), a ballpark (`baseball`) or a rink (`hockey`). Scenes made for one sport, such as `dunk` or `goal`, are marked in `ghostcontroller/script.py`. A new venue or scene goes in `ghostcontroller/assets/cartoon/stage.js` and is described in `script.py`.
+A game's `sport` picks where its Shorts take place: a stadium (`football`, the default), a court (`basketball`), a ballpark (`baseball`), a rink (`hockey`) or a giant chessboard (`chess`). Scenes made for one sport, such as `dunk` or `goal`, are marked in `ghostcontroller/script.py`. A new venue or scene goes in `ghostcontroller/assets/cartoon/stage.js` and is described in `script.py`.
 
 ## Development
 
