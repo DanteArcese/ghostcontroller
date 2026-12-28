@@ -1,0 +1,207 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 48,
+  "label": "2015"
+ },
+ "team": "Nashville Predators",
+ "result": {
+  "wins": 41,
+  "losses": 32,
+  "ties": 0,
+  "otl": 9,
+  "points": 91,
+  "playoffs": "round_1"
+ },
+ "title": "One More And I'm Fired | Hockey GM Season 48",
+ "summary": "Nashville spent big, was rated the best team in the league, and lost four games by one goal. Now the owner has had enough.",
+ "colors": [
+  "#041E42",
+  "#FFB81C"
+ ],
+ "script": [
+  {
+   "scene": "money",
+   "say": "We made *24 million* last year. Let's spend it!",
+   "label": "Nashville Predators",
+   "mood": "bold"
+  },
+  {
+   "scene": "draft",
+   "say": "I drafted three goalies. *None* of them got better.",
+   "label": "Summer of 2014",
+   "mood": "sad"
+  },
+  {
+   "scene": "think",
+   "say": "So I signed young *free agents* instead.",
+   "label": "Other teams love them",
+   "mood": "smug"
+  },
+  {
+   "scene": "trade",
+   "say": "Two weeks later I traded them *all*.",
+   "label": "Seven trades",
+   "mood": "bold"
+  },
+  {
+   "scene": "goal",
+   "say": "I got Chipchura, a *star* center.",
+   "label": "Rated 66",
+   "mood": "happy"
+  },
+  {
+   "scene": "tackle",
+   "say": "And *Byfuglien*. He hits everybody!",
+   "label": "Defense, 65",
+   "mood": "happy"
+  },
+  {
+   "scene": "team",
+   "say": "Now we're rated *first* in the league!",
+   "label": "55 to 81",
+   "mood": "happy"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "So why are we in *last* place for the playoffs?",
+   "label": "41-32-9, eighth seed",
+   "mood": "worried"
+  },
+  {
+   "scene": "rival",
+   "say": "We get St. Louis. They won *52* games.",
+   "label": "Round one",
+   "mood": "worried"
+  },
+  {
+   "scene": "lose",
+   "say": "We lose by one. Then by one *again*.",
+   "label": "Overtime, then 3-2",
+   "mood": "sad"
+  },
+  {
+   "scene": "broke",
+   "say": "*All* four losses are by one goal!",
+   "label": "Series: 4-1 Blues",
+   "mood": "shocked"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "And then the Blues win it *all*.",
+   "label": "St. Louis",
+   "mood": "sad"
+  },
+  {
+   "scene": "money",
+   "say": "We lost *14 million* dollars.",
+   "label": "Oops",
+   "mood": "worried"
+  },
+  {
+   "scene": "warning",
+   "say": "One more season like that and I'm *fired*!",
+   "label": "Coming up: season 49",
+   "mood": "shocked"
+  }
+ ],
+ "events": [
+  {
+   "type": "draft_pick",
+   "headline": "Draft six players with traded veterans' picks",
+   "why": "Andrei Vasilevskiy went 2nd, Troy Grosenick 12th and John Klingberg 18th. This time no goalie improved over the summer.",
+   "importance": 6,
+   "mood": "sad",
+   "media": {
+    "file": "draft.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Get two regulars for Andrei Vasilevskiy",
+   "why": "Vancouver sent center Kyle Chipchura, 66, and defenseman Jiří Křivánek, 64, for a 21-year-old goalie rated 46.",
+   "importance": 9,
+   "mood": "shocked"
+  },
+  {
+   "type": "trade",
+   "headline": "Trade the free agent signings",
+   "why": "Joe Pavelski, Rick Nash, Dustin Byfuglien, Andreas Engqvist, T.J. Hensick, Steve Wagner and more came over in November. The rating went from 55 to 81, first in the league.",
+   "importance": 8,
+   "mood": "bold",
+   "media": {
+    "file": "rankings-november.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Take the last playoff spot",
+   "why": "41-32-9 and 91 points, 19 behind St. Louis and Minnesota.",
+   "importance": 6,
+   "mood": "worried",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Beat the Blues 6-2 in Game 2",
+   "why": "Tauno Muhonen scored twice as Nashville tied the series.",
+   "importance": 7,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      6
+     ],
+     [
+      "St. Louis",
+      2
+     ]
+    ]
+   },
+   "mood": "happy",
+   "media": {
+    "file": "r1-game2.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose Game 5 by one goal",
+   "why": "Nashville came back from 3-0 to 3-2 and ran out of time. All four losses in the series were by one goal.",
+   "importance": 9,
+   "score": {
+    "score": [
+     [
+      "Nashville",
+      2
+     ],
+     [
+      "St. Louis",
+      3
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "r1-game5.png"
+   }
+  },
+  {
+   "type": "warning",
+   "headline": "One more season like that",
+   "why": "The team lost about 14.5 million dollars. The owner called the season horrible and said another one means I'm fired.",
+   "importance": 10,
+   "mood": "shocked",
+   "media": {
+    "file": "owner.png"
+   }
+  }
+ ]
+}
