@@ -1,0 +1,229 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 57,
+    "label": "2018"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 63,
+    "losses": 19,
+    "playoffs": "semifinal"
+  },
+  "title": "Game Seven Ends It All | Basketball GM Season 57",
+  "summary": "Four titles in a row, the best team in the league and the MVP. Then both stars get hurt on the last week of the season.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "Four in a row. Nobody can stop us!",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "Kevin Durant is almost thirty. *Bye*!",
+      "label": "To Houston",
+      "mood": "bold"
+    },
+    {
+      "scene": "trade",
+      "say": "Amir Johnson is already thirty. *Bye*!",
+      "label": "To Oklahoma City",
+      "mood": "bold"
+    },
+    {
+      "scene": "injury",
+      "say": "But Mike Conley got *old* too.",
+      "label": "From 76 to 71",
+      "mood": "shocked"
+    },
+    {
+      "scene": "think",
+      "say": "I need a star. Who do I *know*?",
+      "mood": "worried"
+    },
+    {
+      "scene": "trade",
+      "say": "Maciej Lampe! Again! For the *third* time!",
+      "label": "Rated 73",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "Then Boston gave me Greg Monroe.",
+      "label": "For Noah Vonleh",
+      "mood": "smug"
+    },
+    {
+      "scene": "win",
+      "say": "Sixty-three wins! And Conley is the *MVP*!",
+      "mood": "happy"
+    },
+    {
+      "scene": "injury",
+      "say": "Then Lampe hurt his ankle. And Conley his *foot*.",
+      "label": "Right before the playoffs",
+      "mood": "shocked"
+    },
+    {
+      "scene": "run",
+      "say": "Philadelphia, swept. Orlando? *Seven games*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "crush",
+      "say": "Cleveland. Game six. We won by *forty*!",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          131
+        ],
+        [
+          "Cleveland",
+          91
+        ]
+      ]
+    },
+    {
+      "scene": "think",
+      "say": "So game seven is easy. *Right*?",
+      "mood": "smug"
+    },
+    {
+      "scene": "lose",
+      "say": "No. No, it was *not*.",
+      "mood": "sad",
+      "score": [
+        [
+          "Cleveland",
+          118
+        ],
+        [
+          "Washington",
+          111
+        ]
+      ]
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Oklahoma City won it all.",
+      "label": "The team I gave Amir Johnson to",
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "Fine. We'll start a *new* streak.",
+      "mood": "bold"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell Kevin Durant to Houston",
+      "why": "He is 29 and rated 70. Gordon Hayward (64), Kevon Looney (52) and a first-round pick are part of the return.",
+      "importance": 7,
+      "mood": "bold"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Noah Vonleh",
+      "why": "A 22-year-old center rated 64. Five years at $24.17 million a year. Amir Johnson goes to Oklahoma City to make room.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "news",
+      "headline": "Mike Conley drops from 76 to 71",
+      "why": "He turned 31.",
+      "importance": 8,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Maciej Lampe back",
+      "why": "The 73 comes from New Orleans for two young guards. He is 33 and here for the third time.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start as the favorite",
+      "why": "We rate 101. The Lakers are next at 86.",
+      "importance": 6,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.762,
+          0.031
+        ]
+      },
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Vonleh to Boston",
+      "why": "Greg Monroe (70), Nicolas Batum (62), OG Anunoby and three second-round picks come back.",
+      "importance": 8,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 63 and 19",
+      "why": "First in the East, nine wins ahead of Atlanta.",
+      "importance": 8,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.213,
+          0.553,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "award",
+      "headline": "Mike Conley is the MVP",
+      "why": "18.5 points and 11.7 assists a game. Maciej Lampe makes the first team too.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "injury",
+      "headline": "Both stars get hurt",
+      "why": "Maciej Lampe has a sprained ankle and Mike Conley a sore foot as the playoffs start.",
+      "importance": 9,
+      "mood": "shocked"
+    },
+    {
+      "type": "game",
+      "headline": "Escape Orlando in seven games",
+      "why": "118 to 95 in the last one.",
+      "importance": 7,
+      "mood": "worried"
+    },
+    {
+      "type": "loss",
+      "headline": "Lose game seven to Cleveland",
+      "why": "118 to 111, one game after we won by 40. Maurice Harkless, once ours, averages 19.9 points for them. Oklahoma City wins the title.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "sad"
+    }
+  ]
+}
