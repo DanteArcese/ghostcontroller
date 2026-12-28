@@ -1,0 +1,223 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 39,
+    "label": "2000"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 42,
+    "losses": 40,
+    "playoffs": "round_1"
+  },
+  "title": "Two Superstars, Zero Big Men | Basketball GM Season 39",
+  "summary": "Washington finally wins in free agency, then loses a star by accident and learns why rebounds matter.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "money",
+      "say": "I traded almost *everybody* away. Now I have so much money!",
+      "mood": "smug"
+    },
+    {
+      "scene": "signing",
+      "say": "*Antoine Walker* said yes!",
+      "label": "11.35 million a year",
+      "mood": "shocked"
+    },
+    {
+      "scene": "signing",
+      "say": "And *Allen Iverson* said yes too!",
+      "label": "I checked. They are really on the roster",
+      "mood": "happy"
+    },
+    {
+      "scene": "lineup",
+      "say": "Two stars, and they are only *twenty-three and twenty-four*!",
+      "mood": "smug"
+    },
+    {
+      "scene": "practice",
+      "say": "Then summer came. *Everybody* got a little worse.",
+      "mood": "sad"
+    },
+    {
+      "scene": "trade",
+      "say": "So I got *Anfernee Hardaway* from Detroit.",
+      "label": "Rated 65",
+      "mood": "happy"
+    },
+    {
+      "scene": "lose",
+      "say": "But we were *twenty-four and twenty-seven*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "think",
+      "say": "Why? Oh. We have *no big men*.",
+      "mood": "shocked"
+    },
+    {
+      "scene": "warning",
+      "say": "And then... I traded *Antoine Walker*. By *accident*!",
+      "mood": "shocked"
+    },
+    {
+      "scene": "trade",
+      "say": "Quick! Turn it into *LaPhonso Ellis*!",
+      "label": "Nineteen points, ten rebounds",
+      "mood": "bold"
+    },
+    {
+      "scene": "run",
+      "say": "We won eighteen of our last thirty-one. *Playoffs*!",
+      "mood": "happy"
+    },
+    {
+      "scene": "injury",
+      "say": "And Ellis hurt his knee. *Of course*.",
+      "mood": "sad"
+    },
+    {
+      "scene": "lose",
+      "say": "New Jersey swept us. The last game was *very* bad.",
+      "mood": "sad",
+      "score": [
+        [
+          "New Jersey",
+          105
+        ],
+        [
+          "Washington",
+          75
+        ]
+      ]
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Boston won again. That is *three in a row*.",
+      "mood": "angry"
+    },
+    {
+      "scene": "think",
+      "say": "Okay. *Big men first*. Then guards.",
+      "mood": "bold"
+    }
+  ],
+  "events": [
+    {
+      "type": "money",
+      "headline": "Empty the payroll for free agency",
+      "why": "Sean Elliott, Jerrod Mustaf and Harold Ellis all left for draft picks.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Antoine Walker",
+      "why": "69 rated, 23 years old, 11.35 million a year until 2004.",
+      "importance": 10,
+      "mood": "shocked"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Allen Iverson",
+      "why": "65 rated, 24 years old, also until 2004.",
+      "importance": 10,
+      "mood": "happy"
+    },
+    {
+      "type": "news",
+      "headline": "Our stars slip in the summer",
+      "why": "Walker fell from 69 to 66, and Erick Strickland from 62 to 57.",
+      "importance": 6,
+      "mood": "sad"
+    },
+    {
+      "type": "standings",
+      "headline": "Start sixth in the league",
+      "why": "Good guards, thin bench.",
+      "importance": 6,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.366,
+          0.755,
+          0.03
+        ]
+      },
+      "mood": "worried"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Anfernee Hardaway from Detroit",
+      "why": "Rated 65, for Mark Hendrickson.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Antoine Walker to Toronto by accident",
+      "why": "My trade helper said yes before I did. He had been here 42 games.",
+      "importance": 10,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Get LaPhonso Ellis from Utah",
+      "why": "Rated 67. It cost the players we got for Walker.",
+      "importance": 8,
+      "mood": "bold"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 42 and 40",
+      "why": "Sixth in the East, after a 24 and 27 start.",
+      "importance": 7,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.362,
+          0.549,
+          0.03
+        ]
+      },
+      "mood": "worried"
+    },
+    {
+      "type": "injury",
+      "headline": "LaPhonso Ellis is out for the playoffs",
+      "why": "A sore knee. He was our best scorer and rebounder.",
+      "importance": 8,
+      "mood": "sad"
+    },
+    {
+      "type": "loss",
+      "headline": "New Jersey sweeps us in the first round",
+      "why": "125 to 118 in overtime, then 101 to 95, then 105 to 75.",
+      "importance": 9,
+      "mood": "sad"
+    },
+    {
+      "type": "title",
+      "headline": "Boston wins its third title in a row",
+      "why": "They beat Denver four games to one.",
+      "importance": 7,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "angry"
+    }
+  ]
+}
