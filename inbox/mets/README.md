@@ -59,6 +59,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 53 | 2014 | New York Mets | 105-57 | Lost the World Series | The Mets won 105 games and met the Yankees in the 2014 World Series. They led 6-3 in the ninth inning of the last game, and a shortstop they once traded beat them in the eleventh. |
 | 54 | 2015 | New York Mets | 102-60 | **Champions** | The Mets won 102 games in 2015 and lost the first three games of the league championship series. They won the next four, then beat Detroit for their 19th World Series title. |
 | 55 | 2016 | New York Mets | 107-55 | **Champions** | Mike Trout refused to talk to the Mets and signed with Detroit. The Mets won 107 games and beat his team in the 2016 World Series for their 20th title. |
+| 56 | 2017 | New York Mets | 110-52 | Lost the World Series | Bryce Harper came back as the best hitter in baseball and the Mets won 110 games in 2017. An 85-win Baltimore team, with Ryan Zimmerman on it, beat them in the World Series. |
 
 ## Good to know
 
