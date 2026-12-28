@@ -1,0 +1,217 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 52,
+    "label": "2013"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 106,
+    "losses": 56,
+    "playoffs": "semifinal"
+  },
+  "title": "We Won 106 Games and Got Swept Again | ZenGM Baseball Season 52",
+  "summary": "The Mets had the best pitcher in the league, the home run leader on minimum wage, and 106 wins. Arizona swept them out of the 2013 playoffs in the league championship series.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "trade",
+      "say": "*Hanley Ramirez* is back from Cincinnati.",
+      "label": "Two years later",
+      "mood": "happy"
+    },
+    {
+      "scene": "goodbye",
+      "say": "And *David Wright* is gone again.",
+      "label": "To the White Sox",
+      "mood": "smug"
+    },
+    {
+      "scene": "strikeout",
+      "say": "*Ben Sheets* went twenty-three and six.",
+      "label": "1.56 ERA, Pitcher of the Year",
+      "mood": "happy"
+    },
+    {
+      "scene": "homer",
+      "say": "*J. D. Martinez* led the league in home runs.",
+      "label": "41 home runs",
+      "mood": "happy"
+    },
+    {
+      "scene": "money",
+      "say": "I pay him the *minimum*.",
+      "label": "$500,000 a year",
+      "mood": "smug"
+    },
+    {
+      "scene": "win",
+      "say": "We won *one hundred six*.",
+      "label": "Ninth East title in a row",
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "*Miami* won a hundred. We met them right away.",
+      "label": "Division Series",
+      "rival": [
+        "#00A3E0",
+        "#EF3340"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "run",
+      "say": "Down two games to none, we won *three straight*.",
+      "label": "3-2 over Miami",
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "Then we played *Arizona*.",
+      "label": "93-69",
+      "rival": [
+        "#A71930",
+        "#E3D4AD"
+      ]
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Nine to five. Six to five. *Fourteen innings*.",
+      "label": "League championship",
+      "score": [
+        [
+          "Arizona",
+          3
+        ],
+        [
+          "New York Mets",
+          0
+        ]
+      ],
+      "note": "Games",
+      "mood": "worried"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Another *sweep*.",
+      "label": "Arizona, 4-0",
+      "rival": [
+        "#A71930",
+        "#E3D4AD"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "Then I looked at how the game sorts my *pitchers*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "talk",
+      "say": "My fourth best starter was the *closer*.",
+      "label": "James Paxton",
+      "mood": "shocked"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Get Hanley Ramirez back",
+      "why": "Cincinnati took rookie Anthony Rendon and Kole Calhoun, and sent two picks with him. Ramirez is 29 and still rated 77.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade David Wright again",
+      "why": "He went to the White Sox with three others for Dontrelle Willis, a 30-year-old starter rated 74, plus picks. Pitching wins more games than hitting here.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Billy Butler for James Paxton",
+      "why": "Paxton is a 24-year-old starter rated 60, and the scouts expect 70.",
+      "importance": 5
+    },
+    {
+      "type": "plan",
+      "headline": "Open as favorites",
+      "why": "We were rated 77 with a 27% chance of the title and the best starting pitchers in the league.",
+      "importance": 4,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.644,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Lead the East at the deadline",
+      "why": "We were 62-35 and had allowed 302 runs, the fewest in the league.",
+      "importance": 4,
+      "mood": "happy",
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win 106 games",
+      "why": "It matched our 2002 total. Miami won 100 and finished six games back.",
+      "importance": 8,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Ben Sheets is Pitcher of the Year",
+      "why": "He went 23-6 with a 1.56 ERA at age 34.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Come back against Miami",
+      "why": "We lost the first two games at home and won the next three.",
+      "importance": 7,
+      "mood": "happy",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Arizona sweeps us",
+      "why": "We led 2-1 in the seventh inning of the last game and lost 6-3. One of the other losses took 14 innings.",
+      "importance": 10,
+      "mood": "sad",
+      "media": {
+        "file": "elimination-game.png"
+      }
+    },
+    {
+      "type": "plan",
+      "headline": "Find a starter in the bullpen",
+      "why": "The game's automatic sorting used James Paxton, rated 67 as a starter, as the closer, while starters rated 53 and 48 pitched every week. I will test setting the order myself.",
+      "importance": 7,
+      "mood": "shocked"
+    }
+  ]
+}

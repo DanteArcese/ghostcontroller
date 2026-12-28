@@ -55,6 +55,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 49 | 2010 | New York Mets | 93-69 | **Champions** | The Mets traded Finals MVP David Wright, signed Hanley Ramirez, went 93-69, and lost only two playoff games on the way to a third straight World Series title in 2010. |
 | 50 | 2011 | New York Mets | 103-59 | Lost in round 1 | The Mets traded Hanley Ramirez to Cincinnati and won 103 games. Then Cincinnati beat them in the first round, with Ramirez scoring the tying run, and won the 2011 World Series. |
 | 51 | 2012 | New York Mets | 101-61 | Lost the World Series | The Mets drafted Bryce Harper, brought back David Wright, and won 101 games. Then they scored three runs in four games and Texas swept the 2012 World Series. |
+| 52 | 2013 | New York Mets | 106-56 | Lost the pennant series | The Mets had the best pitcher in the league, the home run leader on minimum wage, and 106 wins. Arizona swept them out of the 2013 playoffs in the league championship series. |
 
 ## Good to know
 
