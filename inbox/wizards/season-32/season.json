@@ -1,0 +1,201 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 32,
+    "label": "1993"
+  },
+  "team": "Washington Bullets",
+  "result": {
+    "wins": 52,
+    "losses": 30,
+    "playoffs": "round_2"
+  },
+  "title": "AI Builds a Team With No Star | Basketball GM Season 32",
+  "summary": "Nobody would sell Washington a star, so it built ten good players instead, until one injury changed everything.",
+  "colors": [
+    "#d50032",
+    "#003da5"
+  ],
+  "script": [
+    {
+      "scene": "goodbye",
+      "say": "Barkley *left*. Isiah *left*.",
+      "label": "Both refused to stay",
+      "mood": "sad"
+    },
+    {
+      "scene": "draft",
+      "say": "And a kid named *Shaquille O'Neal* came into the league.",
+      "label": "He went to Dallas. Oh no.",
+      "mood": "shocked"
+    },
+    {
+      "scene": "talk",
+      "say": "So I asked *ten* teams for a star.",
+      "mood": "bold"
+    },
+    {
+      "scene": "think",
+      "say": "And they said no. *Ten times*.",
+      "mood": "sad"
+    },
+    {
+      "scene": "lineup",
+      "say": "Fine! Then we go with *ten good players*.",
+      "label": "Nobody rated higher than 62",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "Our new center, *Doug Roth*, cost one rookie.",
+      "label": "From Charlotte",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "At the deadline we were *thirty-one and sixteen*.",
+      "mood": "happy"
+    },
+    {
+      "scene": "signing",
+      "say": "And I added *Reggie Miller*!",
+      "label": "From Indiana",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "We *swept* Orlando. Then we won two against Chicago.",
+      "label": "Five wins in a row!",
+      "mood": "happy"
+    },
+    {
+      "scene": "injury",
+      "say": "And then our best scorer got *hurt*. *Again*!",
+      "label": "Wayman Tisdale, in game two",
+      "mood": "shocked"
+    },
+    {
+      "scene": "lose",
+      "say": "We lost the next *four* games.",
+      "label": "One of them by a single point",
+      "mood": "sad"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "And Chicago won the *whole thing*.",
+      "label": "A sixth seed",
+      "mood": "shocked"
+    },
+    {
+      "scene": "think",
+      "say": "Two injuries in *three years*. I need more luck.",
+      "mood": "worried"
+    }
+  ],
+  "events": [
+    {
+      "type": "draft",
+      "headline": "Draft Harold Miner and thirteen more rookies",
+      "why": "I sold Tisdale, Wiggins and Dominique Wilkins for the picks.",
+      "importance": 5,
+      "mood": "happy"
+    },
+    {
+      "type": "news",
+      "headline": "Charles Barkley and Isiah Thomas refuse to stay",
+      "why": "They worried that I would trade them away.",
+      "importance": 7,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Get center Doug Roth from Charlotte",
+      "why": "He was rated 62, as good as anyone we had. It cost one rookie, Doug Christie.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Paul Graham from Miami for a rookie",
+      "why": "He was rated 61. Chris Smith went to Miami.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Bring Wayman Tisdale back from Boston",
+      "why": "I had sold him there in the summer. He became our leading scorer.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Start second in the league without a star",
+      "why": "New York was the favorite at 41 percent. We had 13.",
+      "importance": 6,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.248,
+          0.755,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Reggie Miller and Vernon Maxwell",
+      "why": "Rob Williams and Kevin Lynch went to Indiana at the deadline.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 52 and 30, second in the East",
+      "why": "Philadelphia won only one game more.",
+      "importance": 6,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.244,
+          0.546,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "injury",
+      "headline": "Wayman Tisdale gets hurt against Chicago",
+      "why": "It was game two. We won it and led the series 2 to 0.",
+      "importance": 9,
+      "mood": "shocked"
+    },
+    {
+      "type": "loss",
+      "headline": "Lose four games in a row to Chicago",
+      "why": "Game four ended 109 to 108.",
+      "importance": 10,
+      "mood": "sad"
+    },
+    {
+      "type": "title",
+      "headline": "Chicago wins the title as a sixth seed",
+      "why": "They beat the Clippers in seven games. It was the fourth new champion in four years.",
+      "importance": 7,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "shocked"
+    }
+  ]
+}
