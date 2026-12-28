@@ -34,6 +34,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 28 | 1989 | Washington Bullets | 40-42 | Missed the playoffs | A first losing season at 40-42, and two first-round picks for the future. |
 | 29 | 1990 | Washington Bullets | 44-38 | Lost in round 1 | Magic Johnson came for a rookie, left for picks, and swept us with Atlanta. |
 | 30 | 1991 | Washington Bullets | 65-17 | Lost the conference final | The best record in the league at 65-17, then Dale Ellis got hurt against Atlanta. |
+| 31 | 1992 | Washington Bullets | 55-27 | Lost in round 2 | Barkley and Isiah joined, and Michael Jordan's Philadelphia beat us in seven games. |
 
 ## Good to know
 
