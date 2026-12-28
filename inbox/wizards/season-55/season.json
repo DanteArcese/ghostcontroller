@@ -1,0 +1,212 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 55,
+    "label": "2016"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 56,
+    "losses": 26,
+    "playoffs": "champion"
+  },
+  "title": "I Broke My Biggest Rival | Basketball GM Season 55",
+  "summary": "Washington says goodbye to Chris Paul, then makes one trade in November that fixes its own team and wrecks the next best one.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "Two titles in a row. Why not *three*?",
+      "mood": "smug"
+    },
+    {
+      "scene": "money",
+      "say": "So I sold almost my *whole team*.",
+      "mood": "bold"
+    },
+    {
+      "scene": "signing",
+      "say": "And bought Mike Conley!",
+      "label": "Rated 73, then 76",
+      "mood": "happy"
+    },
+    {
+      "scene": "goodbye",
+      "say": "Chris Paul is thirty-one. He's getting *slower*.",
+      "label": "From 77 to 72",
+      "mood": "sad"
+    },
+    {
+      "scene": "trade",
+      "say": "One old Chris Paul became *six players*!",
+      "label": "From Minnesota",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "And five of my guys became *Carmelo Anthony*.",
+      "label": "Rated 70",
+      "mood": "smug"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We're the best team. But Cleveland is *close*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "think",
+      "say": "What if Cleveland was... *not* good?",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "I gave them one young player.",
+      "label": "Maurice Harkless, rated 65",
+      "mood": "smug"
+    },
+    {
+      "scene": "crush",
+      "say": "They gave me *Derrick Rose* and Ryan Kelly!",
+      "label": "Rated 71 and 66",
+      "mood": "shocked"
+    },
+    {
+      "scene": "rival",
+      "say": "Cleveland missed the *playoffs*.",
+      "label": "33 wins and 49 losses",
+      "mood": "smug"
+    },
+    {
+      "scene": "win",
+      "say": "Fifty-six wins. First in the East!",
+      "mood": "happy"
+    },
+    {
+      "scene": "crush",
+      "say": "Indiana, swept. Milwaukee and Charlotte, *done*.",
+      "mood": "bold"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "The final. The Lakers. They lost by *thirty-five*.",
+      "mood": "shocked",
+      "score": [
+        [
+          "Washington",
+          131
+        ],
+        [
+          "Los Angeles",
+          96
+        ]
+      ]
+    },
+    {
+      "scene": "trophy",
+      "say": "Swept! *Three* in a row! Title number fourteen!",
+      "mood": "happy"
+    }
+  ],
+  "events": [
+    {
+      "type": "money",
+      "headline": "Sell almost everyone in July",
+      "why": "Ty Lawson, Rodney Carney, Andray Blatche and Jonathan Bender all leave to clear cap room.",
+      "importance": 7,
+      "mood": "bold"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Mike Conley and Maurice Harkless",
+      "why": "Conley (73) gets five years at $15.27 million. Harkless (66) is 22 and gets $16.85 million.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "news",
+      "headline": "Conley up, Paul down",
+      "why": "Mike Conley climbs from 73 to 76. Chris Paul drops from 77 to 72.",
+      "importance": 7,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Chris Paul to Minnesota",
+      "why": "Six players, a first-round pick and three second-round picks come back.",
+      "importance": 9,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Carmelo Anthony from Denver",
+      "why": "Rated 70 and 32 years old. Five of our players go the other way.",
+      "importance": 8,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Start as the favorite again",
+      "why": "We rate 95. Cleveland is at 85 when healthy.",
+      "importance": 6,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.276,
+          0.762,
+          0.031
+        ]
+      },
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Take Derrick Rose and Ryan Kelly from Cleveland",
+      "why": "For Maurice Harkless. San Antonio's first-round pick and three second-round picks come too.",
+      "importance": 10,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 56 and 26",
+      "why": "First in the East by one win. Cleveland finishes 33 and 49.",
+      "importance": 8,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.213,
+          0.542,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Win three East series",
+      "why": "Indiana goes down in four games, Milwaukee and Charlotte in five.",
+      "importance": 8,
+      "mood": "bold"
+    },
+    {
+      "type": "title",
+      "headline": "Sweep the Lakers again",
+      "why": "Mike Conley averages 21.8 points and 11.9 assists in the playoffs. Three titles in a row.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "happy"
+    }
+  ]
+}
