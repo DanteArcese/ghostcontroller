@@ -1,0 +1,265 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 49,
+    "label": "2010"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 56,
+    "losses": 26,
+    "playoffs": "champion"
+  },
+  "title": "I Rebuilt the Whole Team and Won Again | Basketball GM Season 49",
+  "summary": "The champions walk out the door in the summer, so Washington keeps Chris Paul, finds four new starters, and loses only two playoff games.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "We're the champions! Now let's keep everybody.",
+      "mood": "happy"
+    },
+    {
+      "scene": "goodbye",
+      "say": "Shawn Marion. Gone. Jason Richardson. *Gone*.",
+      "label": "They think I trade people too much",
+      "mood": "shocked"
+    },
+    {
+      "scene": "think",
+      "say": "They're not wrong.",
+      "mood": "smug"
+    },
+    {
+      "scene": "signing",
+      "say": "But we had thirty million dollars. Hello, *six* new players!",
+      "label": "Best one: Andrea Bargnani",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "First in the league again.",
+      "label": "90 against New Jersey's 83",
+      "mood": "smug"
+    },
+    {
+      "scene": "think",
+      "say": "Good. But Chris Paul needs a *star*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "trade",
+      "say": "So two weeks in, I called the Lakers.",
+      "label": "Bargnani and two more for Jay Williams, rated 71, and two big men",
+      "mood": "bold"
+    },
+    {
+      "scene": "trade",
+      "say": "Then I called Phoenix.",
+      "label": "Three players for Marcus Banks, rated 67",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "Then I took a starter from our *biggest rival*!",
+      "label": "Rodney White, rated 66, from New Jersey",
+      "mood": "smug"
+    },
+    {
+      "scene": "rivals",
+      "say": "We only finished *third*. Fifty-six wins.",
+      "label": "Chicago won 61",
+      "mood": "worried"
+    },
+    {
+      "scene": "win",
+      "say": "Then the playoffs started. Boston? *Gone*.",
+      "label": "Four games to one",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          125
+        ],
+        [
+          "Boston",
+          96
+        ]
+      ]
+    },
+    {
+      "scene": "win",
+      "say": "New York? *Gone*.",
+      "label": "Four games to one",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          118
+        ],
+        [
+          "New York",
+          92
+        ]
+      ]
+    },
+    {
+      "scene": "rival",
+      "say": "And Chicago lost to the *eighth seed*!",
+      "label": "Orlando won 41 games",
+      "mood": "shocked"
+    },
+    {
+      "scene": "crush",
+      "say": "So we *swept* Orlando.",
+      "mood": "smug",
+      "score": [
+        [
+          "Washington",
+          113
+        ],
+        [
+          "Orlando",
+          94
+        ]
+      ]
+    },
+    {
+      "scene": "crush",
+      "say": "Then we swept Golden State. *Again*.",
+      "label": "Second year in a row",
+      "mood": "bold",
+      "score": [
+        [
+          "Washington",
+          125
+        ],
+        [
+          "Golden State",
+          114
+        ]
+      ]
+    },
+    {
+      "scene": "trophy",
+      "say": "Two in a row! That's *ten* titles!",
+      "mood": "happy"
+    }
+  ],
+  "events": [
+    {
+      "type": "news",
+      "headline": "Marion, Richardson and Okur leave",
+      "why": "None of them would sign again. Players here worry they'll be traded.",
+      "importance": 7,
+      "mood": "sad"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Andrea Bargnani",
+      "why": "Rated 64 and 24 years old. Five years at $10.05 million a year.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign five more free agents",
+      "why": "Tony Parker, Ndudi Ebi, Nic Thompson, Tamar Slay and Mo Williams.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start first in the league",
+      "why": "The game gives us a 51 percent chance to repeat.",
+      "importance": 6,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.762,
+          0.031
+        ]
+      },
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Jay Williams from the Lakers",
+      "why": "Rated 71. He comes with David Lee and Randolph Morris for Bargnani, Ebi and Jon Brockman.",
+      "importance": 10,
+      "mood": "bold"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Marcus Banks from Phoenix",
+      "why": "Rated 67. He comes with Brad Miller for Parker, Slay and Eddy Curry.",
+      "importance": 8,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Rodney White from New Jersey",
+      "why": "Rated 66, for Mo Williams, Morris and four bench players.",
+      "importance": 8,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 56 and 26",
+      "why": "Third in the East. Chicago won 61 games.",
+      "importance": 6,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.274,
+          0.542,
+          0.03
+        ]
+      },
+      "mood": "worried"
+    },
+    {
+      "type": "award",
+      "headline": "Chris Paul wins MVP again",
+      "why": "26.8 points and 11.0 assists a game. He's the best defender again too.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Boston and New York",
+      "why": "Four games to one, both times.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Sweep Orlando",
+      "why": "The eighth seed had knocked out Chicago in the first round.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "title",
+      "headline": "Sweep Golden State for a second straight title",
+      "why": "113 to 106, 111 to 104, 125 to 114 and 106 to 92. The tenth title.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "happy"
+    }
+  ]
+}
