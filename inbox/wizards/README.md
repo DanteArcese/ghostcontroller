@@ -58,6 +58,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 52 | 2013 | Washington Wizards | 59-23 | Lost in round 1 | 59 wins, a hurt knee, and a first-round sweep by the team we had just helped. |
 | 53 | 2014 | Washington Wizards | 67-15 | **Champions** | 67 wins and a 16-1 playoff run. The twelfth championship. |
 | 54 | 2015 | Washington Wizards | 52-30 | **Champions** | 52 wins, a seven-game escape from Detroit and a sweep in the final. The thirteenth championship. |
+| 55 | 2016 | Washington Wizards | 56-26 | **Champions** | 56 wins and a 16-2 playoff run. The fourteenth championship and the third in a row. |
 
 ## Good to know
 
