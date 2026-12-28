@@ -1,0 +1,248 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 40,
+    "label": "2001"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 43,
+    "losses": 39,
+    "playoffs": "round_2"
+  },
+  "title": "He Said No, So We Beat Him | Basketball GM Season 40",
+  "summary": "Tim Duncan turns Washington down, then meets the Wizards in the first round of the playoffs.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "signing",
+      "say": "I wanted *Tim Duncan*. He said no.",
+      "label": "He chose Charlotte",
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "I trade too many players. He was *worried*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "goodbye",
+      "say": "So *Allen Iverson* had to go too.",
+      "label": "For Sam Mack, Othella Harrington and Larry Hughes",
+      "mood": "sad"
+    },
+    {
+      "scene": "trade",
+      "say": "But I got *Dwayne Morton* for *Chucky Atkins*!",
+      "label": "Rated 69, for a 58",
+      "mood": "smug"
+    },
+    {
+      "scene": "lineup",
+      "say": "And real *big men* this time!",
+      "label": "Harrington and Clifford Rozier",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We started *fifth* in the league.",
+      "mood": "happy"
+    },
+    {
+      "scene": "lose",
+      "say": "Then we were *twenty-two and twenty-eight*. What?",
+      "mood": "shocked"
+    },
+    {
+      "scene": "trade",
+      "say": "Help! *Sam Cassell*, come here!",
+      "label": "From New York",
+      "mood": "bold"
+    },
+    {
+      "scene": "run",
+      "say": "We went *twenty-one and eleven*. Playoffs!",
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "And who is waiting? *Tim Duncan*.",
+      "label": "The league's most valuable player",
+      "mood": "shocked"
+    },
+    {
+      "scene": "lose",
+      "say": "Charlotte won the first two games.",
+      "mood": "worried",
+      "score": [
+        [
+          "Charlotte",
+          102
+        ],
+        [
+          "Washington",
+          94
+        ]
+      ]
+    },
+    {
+      "scene": "crush",
+      "say": "Then we won by *thirty-eight*!",
+      "mood": "shocked",
+      "score": [
+        [
+          "Washington",
+          118
+        ],
+        [
+          "Charlotte",
+          80
+        ]
+      ]
+    },
+    {
+      "scene": "celebrate",
+      "say": "And we won game five! *Bye, Tim*!",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          104
+        ],
+        [
+          "Charlotte",
+          96
+        ]
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "Milwaukee beat us next. One game by *one point*.",
+      "mood": "sad",
+      "score": [
+        [
+          "Milwaukee",
+          114
+        ],
+        [
+          "Washington",
+          113
+        ]
+      ]
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "And Boston lost the Finals! *Minnesota* swept them!",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "news",
+      "headline": "Tim Duncan says no",
+      "why": "Rated 68 at 24. He signed with Charlotte instead.",
+      "importance": 9,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Allen Iverson to Sacramento",
+      "why": "For Sam Mack, Othella Harrington and Larry Hughes. Iverson's deal ran until 2004.",
+      "importance": 9,
+      "mood": "worried"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Dwayne Morton from New Jersey",
+      "why": "Rated 69, for Chucky Atkins, rated 58.",
+      "importance": 9,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Allan Houston and Clifford Rozier",
+      "why": "A guard from Golden State and a center from Dallas.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start fifth in the league",
+      "why": "The deepest team in years, with real big men.",
+      "importance": 7,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.337,
+          0.755,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Sam Cassell at the deadline",
+      "why": "He and David Wesley came from New York for Matt Harpring. We were 22 and 28.",
+      "importance": 9,
+      "mood": "bold"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 43 and 39",
+      "why": "Seventh in the East, after winning 21 of the last 32.",
+      "importance": 7,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.392,
+          0.549,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "award",
+      "headline": "Tim Duncan is the most valuable player",
+      "why": "27 points and 12.5 rebounds a game, for Charlotte.",
+      "importance": 6,
+      "mood": "worried"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Charlotte after losing the first two games",
+      "why": "118 to 80 was the biggest win. Game five was 104 to 96 on their floor.",
+      "importance": 10,
+      "mood": "happy"
+    },
+    {
+      "type": "loss",
+      "headline": "Milwaukee beats us in the second round",
+      "why": "Four games to one. We lost game four by one point.",
+      "importance": 8,
+      "mood": "sad"
+    },
+    {
+      "type": "title",
+      "headline": "Minnesota sweeps Boston in the Finals",
+      "why": "The Celtics won 69 games and had won three titles in a row.",
+      "importance": 7,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "shocked"
+    }
+  ]
+}
