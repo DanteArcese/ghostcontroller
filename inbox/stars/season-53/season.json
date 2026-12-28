@@ -1,0 +1,210 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 53,
+  "label": "2020"
+ },
+ "team": "Montreal Canadiens",
+ "result": {
+  "wins": 34,
+  "losses": 29,
+  "ties": 0,
+  "otl": 7,
+  "points": 75,
+  "playoffs": "round_1"
+ },
+ "title": "I Traded My Best Goalie While We Were Winning | Hockey GM Season 53",
+ "summary": "The champions started 3-8-3, traded for goalie Tuukka Rask and won twenty of the next 27. Then he was traded away, and the season fell apart.",
+ "colors": [
+  "#AF1E2D",
+  "#192168"
+ ],
+ "script": [
+  {
+   "scene": "team",
+   "say": "We're the *champions* again!",
+   "label": "Montreal Canadiens",
+   "mood": "happy"
+  },
+  {
+   "scene": "goodbye",
+   "say": "So I sold the team. *Again*.",
+   "label": "Fifteen draft picks",
+   "mood": "smug"
+  },
+  {
+   "scene": "lose",
+   "say": "The kids are *terrible*.",
+   "label": "Record: 3-8-3",
+   "mood": "sad"
+  },
+  {
+   "scene": "trade",
+   "say": "I traded one kid for *Tuukka Rask*!",
+   "label": "Goalie, 78",
+   "mood": "shocked"
+  },
+  {
+   "scene": "save",
+   "say": "Nobody can *score* on us!",
+   "label": "Rating: -9 to 88",
+   "mood": "happy"
+  },
+  {
+   "scene": "run",
+   "say": "Twenty wins in *27* games!",
+   "label": "Record: 23-13-5",
+   "mood": "bold"
+  },
+  {
+   "scene": "think",
+   "say": "But his contract is *ending*.",
+   "label": "Trade deadline",
+   "mood": "worried"
+  },
+  {
+   "scene": "trade",
+   "say": "So I traded him to *Vancouver*.",
+   "label": "For Aaron Dell, 71, and a first-round pick",
+   "mood": "smug"
+  },
+  {
+   "scene": "lose",
+   "say": "Then we lost. And lost. And *lost*.",
+   "label": "11-16-2 after the trade",
+   "mood": "sad"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "Vegas beat us *8 to 2*!",
+   "label": "At home",
+   "mood": "shocked"
+  },
+  {
+   "scene": "team",
+   "say": "Only 70 games. But *24* playoff teams!",
+   "label": "Just like the real 2020",
+   "mood": "shocked"
+  },
+  {
+   "scene": "lose",
+   "say": "We got in last. And got *swept*.",
+   "label": "Washington 3-0",
+   "mood": "sad"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "The Detroit Red Wings win the *Cup*.",
+   "label": "Champions",
+   "mood": "sad"
+  },
+  {
+   "scene": "think",
+   "say": "Never trade your goalie when you're *winning*.",
+   "label": "Coming up: season 54",
+   "mood": "worried"
+  }
+ ],
+ "events": [
+  {
+   "type": "draft_pick",
+   "headline": "Sell the champions for picks",
+   "why": "Cam Fowler, Brock Nelson, Mike Condon and most of the title team became fifteen picks. Defenseman Chris Hicks went third overall.",
+   "importance": 7,
+   "mood": "bold",
+   "media": {
+    "file": "draft.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Trade for goalie Tuukka Rask",
+   "why": "Lauri Ojala, the sixth pick in June, was the main piece sent to the Islanders for Rask, rated 78, and center Brock Nelson. More trades took the rating from -9 to 88.",
+   "importance": 9,
+   "mood": "shocked",
+   "media": {
+    "file": "rankings-november.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Trade Rask away at the deadline",
+   "why": "His contract was ending, so Vancouver got him for goalie Aaron Dell, 71, a first-round pick and a winger. Montreal was 23-13-5 before the trade and 11-16-2 after it.",
+   "importance": 10,
+   "mood": "worried",
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Sneak in as the last playoff team",
+   "why": "34-29-7 and 75 points in a season cut to 70 games. Twenty-four teams made the playoffs.",
+   "importance": 7,
+   "mood": "worried",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose Game 1 to Washington",
+   "why": "Montreal scored first, then gave up six goals in a row.",
+   "importance": 7,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      1
+     ],
+     [
+      "Washington",
+      6
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "round1-game1.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Get swept by Washington",
+   "why": "Montreal could not score once in Game 3.",
+   "importance": 9,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      0
+     ],
+     [
+      "Washington",
+      3
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "round1-game3.png"
+   }
+  },
+  {
+   "type": "milestone",
+   "headline": "Detroit wins the Stanley Cup",
+   "why": "The Red Wings were the seventh seed in the East and beat Chicago 4-2 in the Final.",
+   "importance": 6,
+   "mood": "shocked",
+   "media": {
+    "file": "playoffs-final.png"
+   }
+  }
+ ]
+}
