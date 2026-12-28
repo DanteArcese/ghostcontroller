@@ -53,6 +53,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 47 | 2008 | New York Mets | 95-67 | **Champions** | The 95-67 Mets won a fourth straight East title, swept Washington, beat San Diego, and beat the New York Yankees 4-2 in the 2008 World Series. |
 | 48 | 2009 | New York Mets | 93-69 | **Champions** | The Mets won a fifth straight East title at 93-69 and beat the Yankees again in the 2009 World Series, coming back from 7-1 down to win the last game 9-8 in eleven innings. |
 | 49 | 2010 | New York Mets | 93-69 | **Champions** | The Mets traded Finals MVP David Wright, signed Hanley Ramirez, went 93-69, and lost only two playoff games on the way to a third straight World Series title in 2010. |
+| 50 | 2011 | New York Mets | 103-59 | Lost in round 1 | The Mets traded Hanley Ramirez to Cincinnati and won 103 games. Then Cincinnati beat them in the first round, with Ramirez scoring the tying run, and won the 2011 World Series. |
 
 ## Good to know
 
