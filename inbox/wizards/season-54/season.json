@@ -1,0 +1,229 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 54,
+    "label": "2015"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 52,
+    "losses": 30,
+    "playoffs": "champion"
+  },
+  "title": "The Oldest Team in the League | Basketball GM Season 54",
+  "summary": "Every summer plan fails, so Washington fills its team with players nobody wants because they are over thirty. Then one of them has the spring of his life.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "Champions! Now I just sign one more star.",
+      "mood": "smug"
+    },
+    {
+      "scene": "money",
+      "say": "I saved *twenty million* dollars for him.",
+      "mood": "happy"
+    },
+    {
+      "scene": "goodbye",
+      "say": "He stayed home. They *all* stayed home.",
+      "mood": "shocked"
+    },
+    {
+      "scene": "broke",
+      "say": "So I tried to keep Jordan Farmar. The game said *no*.",
+      "mood": "shocked"
+    },
+    {
+      "scene": "think",
+      "say": "Twenty million dollars. *Zero* players.",
+      "mood": "worried"
+    },
+    {
+      "scene": "talk",
+      "say": "Wait. Nobody wants players over *thirty*.",
+      "mood": "smug"
+    },
+    {
+      "scene": "veteran",
+      "say": "Rodney Carney! Thirty-one! *Come here*!",
+      "label": "Rated 66",
+      "mood": "happy"
+    },
+    {
+      "scene": "veteran",
+      "say": "Sean May! Also thirty-one!",
+      "label": "Rated 64",
+      "mood": "happy"
+    },
+    {
+      "scene": "lineup",
+      "say": "Jonathan Bender is thirty-four. He's *great*.",
+      "label": "Rated 66",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We're the best team in the league. *And* the oldest!",
+      "mood": "smug"
+    },
+    {
+      "scene": "win",
+      "say": "Fifty-two wins!",
+      "mood": "happy"
+    },
+    {
+      "scene": "crush",
+      "say": "New York, swept.",
+      "mood": "bold"
+    },
+    {
+      "scene": "lose",
+      "say": "Then Detroit. Three wins each. *Uh oh*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "run",
+      "say": "Game six. One forty-one to one *thirty-five*!",
+      "mood": "shocked",
+      "score": [
+        [
+          "Washington",
+          141
+        ],
+        [
+          "Detroit",
+          135
+        ]
+      ]
+    },
+    {
+      "scene": "crush",
+      "say": "Game seven? Not even *close*.",
+      "mood": "bold",
+      "score": [
+        [
+          "Washington",
+          99
+        ],
+        [
+          "Detroit",
+          79
+        ]
+      ]
+    },
+    {
+      "scene": "crush",
+      "say": "Orlando, swept. The Lakers, *swept*!",
+      "mood": "happy"
+    },
+    {
+      "scene": "trophy",
+      "say": "Champions *again*! Title number thirteen!",
+      "label": "Sean May: 21.6 points a game",
+      "mood": "happy"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade Dwight Howard to Oklahoma City",
+      "why": "The 74 is about to turn 30. Ty Lawson (70), Nick Calathes (60), Austin Daye and a first-round pick come back.",
+      "importance": 9,
+      "mood": "smug"
+    },
+    {
+      "type": "money",
+      "headline": "Every star stays home",
+      "why": "Isaiah Thomas, Rudy Gay and the others sign again with their old teams. We have about $20 million and nobody to give it to.",
+      "importance": 9,
+      "mood": "shocked"
+    },
+    {
+      "type": "news",
+      "headline": "Jordan Farmar leaves for Detroit",
+      "why": "The game refuses our contract. He then drops from 70 to 65.",
+      "importance": 6,
+      "mood": "worried"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Rodney Carney from Atlanta",
+      "why": "Rated 66 and 31 years old, for Kelly Olynyk and two first-round picks.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get two big men",
+      "why": "Sean May (64) comes from Cleveland and Andray Blatche (62) from Miami.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start as the favorite",
+      "why": "We rate 101. The Lakers are at 91 and Minnesota is at 90.",
+      "importance": 7,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.762,
+          0.031
+        ]
+      },
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 52 and 30",
+      "why": "Second in the East. Minnesota wins 67 games in the West.",
+      "importance": 7,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.244,
+          0.562,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Survive Detroit in seven games",
+      "why": "Down three games to two, we win 141 to 135 and then 99 to 79.",
+      "importance": 10,
+      "mood": "shocked"
+    },
+    {
+      "type": "game",
+      "headline": "Sweep Orlando",
+      "why": "Four games to none in the East final.",
+      "importance": 7,
+      "mood": "bold"
+    },
+    {
+      "type": "title",
+      "headline": "Sweep the Lakers for the title",
+      "why": "Sean May averages 21.6 points and 9.7 rebounds in the playoffs.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "happy"
+    }
+  ]
+}
