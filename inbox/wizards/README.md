@@ -39,6 +39,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 33 | 1994 | Washington Bullets | 44-38 | Lost the conference final | Kevin Johnson came for a prospect; a 7th seed reached the conference final. |
 | 34 | 1995 | Washington Bullets | 33-49 | Missed the playoffs | Barkley came cheap, but a team of shooters had the worst defense and missed the playoffs. |
 | 35 | 1996 | Washington Bullets | 24-58 | Missed the playoffs | Two real big men, but no bench at all: 24 and 58 and a bad year for the owner. |
+| 36 | 1997 | Washington Bullets | 50-32 | Lost in round 1 | 50 wins and a two games to none lead, but New Jersey won the next three. |
 
 ## Good to know
 
