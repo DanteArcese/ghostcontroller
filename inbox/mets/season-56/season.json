@@ -1,0 +1,210 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 56,
+    "label": "2017"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 110,
+    "losses": 52,
+    "playoffs": "final"
+  },
+  "title": "Bryce Harper Hit .380 and It Wasn't Enough | ZenGM Baseball Season 56",
+  "summary": "Bryce Harper came back as the best hitter in baseball and the Mets won 110 games in 2017. An 85-win Baltimore team, with Ryan Zimmerman on it, beat them in the World Series.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "draft",
+      "say": "I drafted *Bryce Harper* when he was nineteen.",
+      "label": "2011"
+    },
+    {
+      "scene": "trade",
+      "say": "I traded him that *same winter*.",
+      "label": "To Atlanta",
+      "mood": "worried"
+    },
+    {
+      "scene": "signing",
+      "say": "Now he is a *free agent*. Rated ninety-two.",
+      "label": "$30 million a year",
+      "mood": "happy"
+    },
+    {
+      "scene": "homer",
+      "say": "He hit *.380*.",
+      "label": "39 home runs, 235 hits",
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "*MVP*, obviously.",
+      "label": "National League",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "One hundred ten wins. Nobody else had *ninety-one*.",
+      "label": "110-52",
+      "mood": "smug"
+    },
+    {
+      "scene": "crush",
+      "say": "We *swept* the Dodgers.",
+      "label": "League championship, 4-0",
+      "rival": [
+        "#005A9C",
+        "#EF3E42"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "Then came *Baltimore*. Eighty-five wins.",
+      "label": "World Series",
+      "rival": [
+        "#DF4601",
+        "#27251F"
+      ],
+      "mood": "smug"
+    },
+    {
+      "scene": "strikeout",
+      "say": "We scored one run. Then *none*. Then one.",
+      "label": "Games 1 to 3",
+      "mood": "worried"
+    },
+    {
+      "scene": "rivals",
+      "say": "In the last game, one man had *four hits*.",
+      "label": "7-2, Baltimore",
+      "rival": [
+        "#DF4601",
+        "#27251F"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "goodbye",
+      "say": "*Ryan Zimmerman*. I traded him there.",
+      "label": "One year ago",
+      "mood": "shocked"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "They won it *four games to one*.",
+      "label": "World Series 2017",
+      "rival": [
+        "#DF4601",
+        "#27251F"
+      ],
+      "mood": "sad"
+    },
+    {
+      "scene": "talk",
+      "say": "I should *stop* helping people.",
+      "mood": "worried"
+    }
+  ],
+  "events": [
+    {
+      "type": "signing",
+      "headline": "Bryce Harper comes home",
+      "why": "I drafted him in 2011 and traded him that winter. At 24 he is rated 92, and he signed through 2021 at $30 million a year.",
+      "importance": 10,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Buster Posey after his Finals MVP",
+      "why": "He is 29 and rated 61. Philadelphia gave us catcher Dustin Garneau and a first-round pick for him and a rookie.",
+      "importance": 6,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Clayton Kershaw for Corey Kluber",
+      "why": "Kluber is rated almost the same and costs half as much through 2019. Cincinnati added a first-round pick.",
+      "importance": 6
+    },
+    {
+      "type": "plan",
+      "headline": "Open with a 39% chance of the title",
+      "why": "We were rated 86, and Detroit was second at 63.",
+      "importance": 5,
+      "mood": "smug",
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.617,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "trade",
+      "headline": "Trade three veterans at the deadline",
+      "why": "Arizona gave us reliever David Robertson and a first-round pick for Stephen Drew, Josh Reddick, and Adam Liberatore.",
+      "importance": 3,
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win 110 games",
+      "why": "We scored 957 runs and allowed 565. The next best team won 90.",
+      "importance": 9,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Bryce Harper is the MVP",
+      "why": "He led the league with 39 home runs and 235 hits, and batted .380.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "award",
+      "headline": "Francisco Liriano is Pitcher of the Year",
+      "why": "He went 18-9 with a 2.54 ERA.",
+      "importance": 5,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Sweep the Dodgers",
+      "why": "We beat San Francisco 3-1 and then won four straight to reach the World Series.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Baltimore wins the World Series",
+      "why": "Two of our first three losses went to extra innings. In the last one Ryan Zimmerman, whom I traded to them a year ago, had four hits and a home run.",
+      "importance": 10,
+      "mood": "sad",
+      "media": {
+        "file": "world-series.png"
+      }
+    }
+  ]
+}
