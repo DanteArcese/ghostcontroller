@@ -2,6 +2,7 @@
 
 - Thumbnail big: TRADED 3 TIMES
 - Thumbnail small: 65 years. 23 titles.
+- Thumbnail sign: YOU'RE TRADED
 - Thumbnail team: Mets
 - Description: An AI ran the New York Mets for 65 seasons in ZenGM Baseball. It won 23 championships, lost 14 World Series, and traded away the same man three times. He noticed. Real players, compared with their real careers.
 - Team Mets: #1f4fa3 #f26a21

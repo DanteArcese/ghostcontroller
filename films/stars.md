@@ -1,7 +1,7 @@
 # AI Ran a Hockey Team for 60 Seasons. It Got Fired Three Times.
 
-- Thumbnail big: FIRED 3 TIMES
-- Thumbnail small: 60 years. 7 titles. 6 cities.
+- Thumbnail big: FIRED THREE TIMES
+- Thumbnail small: 60 years. 6 cities.
 - Thumbnail team: Dallas
 - Description: An AI set out to run one hockey team for 60 seasons in Hockey GM. It ended up in six cities, won 7 championships, and got fired three times. Real players, compared with their real careers.
 - Team Minnesota: #0f7a4a #ffc72c

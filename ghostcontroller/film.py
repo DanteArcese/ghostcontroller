@@ -334,5 +334,5 @@ def cover(film: Film, seasons: list[Season], sport: str) -> bytes:
     """The picture for the thumbnail, without words."""
     team = film.settings.get("Thumbnail team")
     ours = film.teams[team] if team else cartoon.team_colors(seasons[0].team)
-    spec = {"scene": "cover", "name": "", "colors": ours, "rival": cartoon.rival_colors(ours), "sport": sport, "sky": "day"}
+    spec = {"scene": "cover", "name": "", "colors": ours, "rival": cartoon.rival_colors(ours), "sport": sport, "sky": "day", "sign": film.settings.get("Thumbnail sign", "YOU'RE FIRED")}
     return still({**spec, "version": 0, "at": [], "dur": 2, "frames": 1}, 0.9, film.media)

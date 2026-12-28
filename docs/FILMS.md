@@ -9,6 +9,7 @@ A full video is one Markdown file in `films/`, named after the series: `films/ch
 
 - Thumbnail big: FIRED TWICE
 - Thumbnail small: 61 years. 15 titles.
+- Thumbnail sign: YOU'RE FIRED
 - Thumbnail team: San Diego
 - Description: The first lines of the YouTube description.
 - Team San Diego: #2a8fd8 #f7c548

@@ -304,9 +304,9 @@ scenes.gameshow = (k, t, v, L) => {
   feel(0);
 };
 const pinkSlip = prop();
-sign("YOU'RE FIRED", 1.5, 0.95, "#ffffff", "#d63b3b", pinkSlip, [0, 0, 0]);
 // For the thumbnail: a title in one hand, the sack in the other.
-scenes.cover = () => {
+scenes.cover = (k, t, v, L) => {
+  if (!pinkSlip.children.length) sign(L.sign, 1.5, 0.95, "#ffffff", "#d63b3b", pinkSlip, [0, 0, 0]);
   coach.pose({ x: 1.25, m: "o", b: -0.35, l: 2.3, r: 2.3, fz: 0.08 });
   X.trophy.at(0.25, 1.62, 0.35, 0, 0.5, 0.15);
   pinkSlip.at(2.15, 2.5, 0.1, 0, -0.1, -0.08);
