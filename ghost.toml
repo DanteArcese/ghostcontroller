@@ -13,7 +13,7 @@ folders = ["inbox"]
 [schedule]
 timezone = "America/New_York"
 # Next free slot is used for each video, in the order they were made.
-short_times = ["12:00"]          # every day
+short_times = ["12:00", "18:00"] # every day
 long_times = ["Sat 11:00"]       # "HH:MM" for daily, or "Sat 11:00" for one weekday. Always after the series' last Short
 
 [series]

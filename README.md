@@ -75,7 +75,7 @@ ghost status                     # see what's ready
 ghost upload --private --limit 1 # upload one video, private, not scheduled
 ```
 
-Check it in [YouTube Studio](https://studio.youtube.com/). You publish or schedule that one yourself in Studio. After that, upload the rest on the schedule in `ghost.toml`:
+Check it in [YouTube Studio](https://studio.youtube.com/). You publish or schedule that one yourself in Studio. Try setting it to Public: YouTube can lock videos to private when they come from a Google project it hasn't reviewed. If yours is locked, fill in YouTube's API review form before uploading the rest. After that, upload the rest on the schedule in `ghost.toml`:
 
 ```sh
 ghost upload --dry-run           # show each video and its publish time
