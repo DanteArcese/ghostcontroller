@@ -1,0 +1,183 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 45,
+  "label": "2012"
+ },
+ "team": "Nashville Predators",
+ "result": {
+  "wins": 38,
+  "losses": 33,
+  "ties": 0,
+  "otl": 11,
+  "points": 87,
+  "playoffs": "missed"
+ },
+ "title": "I Traded Away The Best Goalie | Hockey GM Season 45",
+ "summary": "A young goalie got great overnight, so I traded him for four players. Then the goals dried up, and Nashville chased the last playoff spot to the end.",
+ "colors": [
+  "#041E42",
+  "#FFB81C"
+ ],
+ "script": [
+  {
+   "scene": "money",
+   "say": "The owner wants to stop *losing* money.",
+   "label": "Nashville Predators",
+   "mood": "worried"
+  },
+  {
+   "scene": "practice",
+   "say": "So I cut the *coaching* budget.",
+   "label": "From level 75 to 40",
+   "mood": "bold"
+  },
+  {
+   "scene": "draft",
+   "say": "I drafted Brian *Foster*. He's a goalie.",
+   "label": "10th pick",
+   "mood": "happy"
+  },
+  {
+   "scene": "rookie",
+   "say": "Over the summer he got *eleven* points better!",
+   "label": "56 to 67",
+   "mood": "shocked"
+  },
+  {
+   "scene": "trade",
+   "say": "Detroit gave me *four* players for him.",
+   "label": "Yeats, Wagner, Asselin, Kesler",
+   "mood": "smug"
+  },
+  {
+   "scene": "lineup",
+   "say": "Now we're rated *third* in the league.",
+   "label": "And cheap, too",
+   "mood": "happy"
+  },
+  {
+   "scene": "save",
+   "say": "But the puck won't go *in*.",
+   "label": "124 goals in 49 games",
+   "mood": "sad"
+  },
+  {
+   "scene": "rival",
+   "say": "We're *last* in the West.",
+   "label": "19-22-8",
+   "mood": "worried"
+  },
+  {
+   "scene": "trade",
+   "say": "So I bought *scorers*.",
+   "label": "Moulson, Giroux, Murray",
+   "mood": "bold"
+  },
+  {
+   "scene": "run",
+   "say": "And we got *hot*!",
+   "label": "19-11-3 after the deadline",
+   "mood": "happy"
+  },
+  {
+   "scene": "broke",
+   "say": "We missed the playoffs by *two* points.",
+   "label": "10th in the West",
+   "mood": "sad"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "And guess who won Goalie of the *Year*?",
+   "label": "Brian Foster, Detroit",
+   "mood": "shocked"
+  },
+  {
+   "scene": "warning",
+   "say": "The owner says *horrible*. Twice.",
+   "label": "A couple more and I'm fired",
+   "mood": "worried"
+  },
+  {
+   "scene": "think",
+   "say": "Next year I need goals from *day one*.",
+   "label": "Coming up: season 46",
+   "mood": "bold"
+  }
+ ],
+ "events": [
+  {
+   "type": "draft_pick",
+   "headline": "Draft goalie Brian Foster 10th",
+   "why": "He was rated 56 in June and 67 by the start of the season.",
+   "importance": 7,
+   "mood": "happy",
+   "media": {
+    "file": "draft.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Trade Brian Foster to Detroit",
+   "why": "The Red Wings sent goalie Matthew Yeats, defenseman Steve Wagner, winger Jonathan Asselin and center Ryan Kesler. Foster then won Goalie of the Year in Detroit.",
+   "importance": 9,
+   "mood": "smug"
+  },
+  {
+   "type": "trade",
+   "headline": "Finish the November rebuild",
+   "why": "David Backes, Justin Williams, Darryl Boyce, Adam Burish and Mike McKenna came for other young players. The rating went from 52 to 83 with a payroll of about 78 million dollars.",
+   "importance": 7,
+   "mood": "happy",
+   "media": {
+    "file": "rankings-november.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Sit last in the West at the deadline",
+   "why": "19-22-8. Only Washington had scored fewer goals.",
+   "importance": 7,
+   "mood": "worried",
+   "media": {
+    "file": "deadline-standings.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Buy scoring at the deadline",
+   "why": "Matt Moulson came from Washington, Alexandre Giroux and goalie Antti Niemi from Colorado, and Charles Murray from the Rangers.",
+   "importance": 8,
+   "mood": "bold",
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Miss the playoffs by two points",
+   "why": "A 19-11-3 finish made it 38-33-11 and 87 points. Chicago took the last spot with 89.",
+   "importance": 9,
+   "mood": "sad",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "warning",
+   "headline": "The owner calls it horrible",
+   "why": "This season and the overall job were both called horrible, and a couple more like that mean I get fired.",
+   "importance": 9,
+   "mood": "worried",
+   "media": {
+    "file": "owner.png"
+   }
+  }
+ ]
+}
