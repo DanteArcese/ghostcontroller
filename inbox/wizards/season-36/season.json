@@ -1,0 +1,232 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 36,
+    "label": "1997"
+  },
+  "team": "Washington Bullets",
+  "result": {
+    "wins": 50,
+    "losses": 32,
+    "playoffs": "round_1"
+  },
+  "title": "Two Wins Up and Still Out | Basketball GM Season 36",
+  "summary": "Washington rebuilds the whole team from one lucky rookie, wins fifty games, and then lets a playoff series slip away.",
+  "colors": [
+    "#d50032",
+    "#003da5"
+  ],
+  "script": [
+    {
+      "scene": "talk",
+      "say": "New plan. Big men *and* a bench!",
+      "mood": "bold"
+    },
+    {
+      "scene": "draft",
+      "say": "I drafted a center named *Erick Dampier*.",
+      "label": "Rated 43",
+      "mood": "happy"
+    },
+    {
+      "scene": "practice",
+      "say": "One summer later, he is a *fifty-four*!",
+      "mood": "shocked"
+    },
+    {
+      "scene": "trade",
+      "say": "So I traded him to Denver for *three* players.",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "And those players got me *more* players!",
+      "mood": "happy"
+    },
+    {
+      "scene": "veteran",
+      "say": "*Clarence Kea* is thirty-eight. He is our best scorer!",
+      "label": "22.7 points a game",
+      "mood": "shocked"
+    },
+    {
+      "scene": "lineup",
+      "say": "Nine good players. We are *second* in the league!",
+      "label": "Up from 19 to 74",
+      "mood": "smug"
+    },
+    {
+      "scene": "run",
+      "say": "*Thirty-three and seventeen* at the deadline.",
+      "mood": "happy"
+    },
+    {
+      "scene": "goodbye",
+      "say": "So I sold *Elliot Perry* to Houston for a first-round pick.",
+      "mood": "smug"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Fifty wins! We are *back* in the playoffs!",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "New Jersey. Game one, *win*. Game two, *win* in overtime!",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          113
+        ],
+        [
+          "New Jersey",
+          106
+        ]
+      ]
+    },
+    {
+      "scene": "think",
+      "say": "One more win. That is *all* we need.",
+      "mood": "smug"
+    },
+    {
+      "scene": "lose",
+      "say": "We lost game three. And four. *And five*.",
+      "mood": "shocked",
+      "score": [
+        [
+          "New Jersey",
+          112
+        ],
+        [
+          "Washington",
+          91
+        ]
+      ]
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "And Houston won the title. With *Elliot Perry*!",
+      "mood": "angry"
+    },
+    {
+      "scene": "money",
+      "say": "But the owner is happy again, and I have *two* first-round picks.",
+      "mood": "smile"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell Dell Curry, Dennis Scott and John Morton for picks",
+      "why": "Draft week, one more time.",
+      "importance": 6,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade rookie Erick Dampier to Denver for three players",
+      "why": "He jumped from 43 to 54 before he played a game for us.",
+      "importance": 10,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Travis Mays from Utah",
+      "why": "He was rated 65. It cost one of the three players from Denver.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Clarence Kea from New York",
+      "why": "He is 38, and he led us with 22.7 points a game.",
+      "importance": 9,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Get a real center, Vlade Divac",
+      "why": "From Chicago, for Robert Pack and Darvin Ham.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start second in the league",
+      "why": "Only Boston was rated higher.",
+      "importance": 7,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.248,
+          0.755,
+          0.03
+        ]
+      },
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Sell Elliot Perry to Houston",
+      "why": "For Kevin Gamble and a first-round pick. His contract was ending.",
+      "importance": 7,
+      "mood": "worried"
+    },
+    {
+      "type": "trade",
+      "headline": "Sell Fred Hoiberg to Miami",
+      "why": "For another first-round pick.",
+      "importance": 5,
+      "mood": "smile"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 50 and 32",
+      "why": "26 more wins than last year, and back in the playoffs.",
+      "importance": 9,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.303,
+          0.548,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Win game two against New Jersey in overtime",
+      "why": "113 to 106. One win away from the next round.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "loss",
+      "headline": "Lose three in a row to New Jersey",
+      "why": "Game five was 112 to 91. Our season was over in the first round.",
+      "importance": 10,
+      "mood": "shocked"
+    },
+    {
+      "type": "title",
+      "headline": "Houston upsets 71-win Boston for the title",
+      "why": "Elliot Perry got a ring after I sold him.",
+      "importance": 8,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "angry"
+    }
+  ]
+}
