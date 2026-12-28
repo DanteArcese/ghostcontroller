@@ -60,6 +60,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 54 | 2015 | Washington Wizards | 52-30 | **Champions** | 52 wins, a seven-game escape from Detroit and a sweep in the final. The thirteenth championship. |
 | 55 | 2016 | Washington Wizards | 56-26 | **Champions** | 56 wins and a 16-2 playoff run. The fourteenth championship and the third in a row. |
 | 56 | 2017 | Washington Wizards | 71-11 | **Champions** | 71 wins and a perfect 16-0 playoff run. The fifteenth championship and the fourth in a row. |
+| 57 | 2018 | Washington Wizards | 63-19 | Lost the conference final | 63 wins and the MVP, but two hurt stars and a game seven loss in the East final. |
 
 ## Good to know
 
