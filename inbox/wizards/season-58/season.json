@@ -1,0 +1,208 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 58,
+    "label": "2019"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 57,
+    "losses": 25,
+    "playoffs": "final"
+  },
+  "title": "The One Player I Could Not Get | Basketball GM Season 58",
+  "summary": "I offered Utah almost everything I had for one shooting guard. They said no. Guess who was waiting in the Finals.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "I want Tyus Jones. He *hates* me.",
+      "mood": "worried"
+    },
+    {
+      "scene": "money",
+      "say": "So I made sure nobody else could *pay* him.",
+      "label": "I sent rival teams big contracts",
+      "mood": "smug"
+    },
+    {
+      "scene": "signing",
+      "say": "Thirty days later he said *yes*!",
+      "label": "Rated 73, potential 78",
+      "mood": "happy"
+    },
+    {
+      "scene": "think",
+      "say": "But Utah has Bradley Beal. He is a *79*.",
+      "mood": "shocked"
+    },
+    {
+      "scene": "trade",
+      "say": "I offered eight things for him. Utah said *no*.",
+      "label": "Five players and three first-round picks",
+      "mood": "sad"
+    },
+    {
+      "scene": "trade",
+      "say": "Fine! Orlando, give me *three* starters!",
+      "label": "Isaiah Thomas 73, Mike Conley 71, Yaroslav Korolev 69",
+      "mood": "bold"
+    },
+    {
+      "scene": "trade",
+      "say": "Lakers, give me DeMarcus Cousins!",
+      "label": "And Josh McRoberts",
+      "mood": "smug"
+    },
+    {
+      "scene": "lineup",
+      "say": "Even Stephen Curry is here!",
+      "label": "On the bench",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "Detroit, Chicago and Cleveland. *Gone*!",
+      "label": "Into the Finals",
+      "mood": "happy"
+    },
+    {
+      "scene": "rivals",
+      "say": "And there he is. Bradley *Beal*.",
+      "label": "Utah went 69 and 13",
+      "mood": "worried"
+    },
+    {
+      "scene": "drop",
+      "say": "We lost the first three games.",
+      "mood": "shocked"
+    },
+    {
+      "scene": "run",
+      "say": "Then we won *two*!",
+      "mood": "bold"
+    },
+    {
+      "scene": "lose",
+      "say": "And then we were *out*.",
+      "mood": "sad",
+      "score": [
+        [
+          "Utah",
+          118
+        ],
+        [
+          "Washington",
+          110
+        ]
+      ]
+    },
+    {
+      "scene": "think",
+      "say": "He is still in Utah. I'm *still* mad.",
+      "mood": "angry"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade Mike Conley to Orlando",
+      "why": "The MVP is about to turn 32. Henry Ellenson, 21, comes back rated 60 with potential 74.",
+      "importance": 7,
+      "mood": "bold"
+    },
+    {
+      "type": "signing",
+      "headline": "Wait a month for Tyus Jones",
+      "why": "The 23-year-old point guard refuses for 30 days, so I load rival teams with contracts. He signs the day preseason begins, by then rated 73.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Buy Iman Shumpert with a surprise",
+      "why": "Second-round pick Chimezie Metu jumps from 40 to 62. Toronto takes him for Shumpert, a 67.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Start behind Utah",
+      "why": "We rate 96, one point behind Utah. They have a 60 percent title chance.",
+      "importance": 6,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.248,
+          0.762,
+          0.03
+        ]
+      },
+      "mood": "worried"
+    },
+    {
+      "type": "news",
+      "headline": "Utah will not sell Bradley Beal",
+      "why": "Not for Tyus Jones, four young big men and three first-round picks.",
+      "importance": 8,
+      "mood": "angry"
+    },
+    {
+      "type": "trade",
+      "headline": "Get three starters from Orlando",
+      "why": "Isaiah Thomas (73), Mike Conley (71) and Yaroslav Korolev (69) for Tyus Jones and Josh Selby. A first-round pick comes too.",
+      "importance": 9,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Get DeMarcus Cousins from the Lakers",
+      "why": "Josh McRoberts, Pat Connaughton and a first-round pick come with him, for five players.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 57 and 25",
+      "why": "Second in the East, one win behind Cleveland. Utah wins 69.",
+      "importance": 7,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.244,
+          0.555,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Cleveland in six",
+      "why": "The team that knocked us out last year. 134 to 116 in the last game.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "loss",
+      "headline": "Lose the Finals to Utah",
+      "why": "Four games to two. MVP Bradley Beal and rookie Luka Doncic win 118 to 110 in Washington.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "sad"
+    }
+  ]
+}
