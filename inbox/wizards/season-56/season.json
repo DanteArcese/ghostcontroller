@@ -1,0 +1,219 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 56,
+    "label": "2017"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 71,
+    "losses": 11,
+    "playoffs": "champion"
+  },
+  "title": "We Did Not Lose One Playoff Game | Basketball GM Season 56",
+  "summary": "Washington has sixty million dollars and spends it in the strangest way possible. Then the whole playoffs go by without a single loss.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "Three titles in a row. Can we make it *four*?",
+      "mood": "smug"
+    },
+    {
+      "scene": "money",
+      "say": "The league gave every team *more* money!",
+      "label": "The salary cap is now $94 million",
+      "mood": "shocked"
+    },
+    {
+      "scene": "goodbye",
+      "say": "So Derrick Rose and Carmelo Anthony *left*.",
+      "mood": "sad"
+    },
+    {
+      "scene": "signing",
+      "say": "I paid Ryan Kelly *twenty-eight million* a year.",
+      "mood": "worried"
+    },
+    {
+      "scene": "think",
+      "say": "Yes, that's *way* too much. I have a plan.",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "First, one kid became *Amir Johnson*!",
+      "label": "Rated 71",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "Two more kids became Andrea Bargnani!",
+      "label": "Rated 63",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "And Ryan Kelly? He became *Kevin Durant*.",
+      "label": "Plus two more players",
+      "mood": "smug"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Forty-six wins. *Three* losses.",
+      "mood": "shocked"
+    },
+    {
+      "scene": "win",
+      "say": "Seventy-one wins!",
+      "mood": "happy"
+    },
+    {
+      "scene": "crush",
+      "say": "Miami, swept. Cleveland, swept.",
+      "mood": "bold",
+      "score": [
+        [
+          "Washington",
+          124
+        ],
+        [
+          "Cleveland",
+          80
+        ]
+      ]
+    },
+    {
+      "scene": "crush",
+      "say": "Indiana, *swept*.",
+      "mood": "bold"
+    },
+    {
+      "scene": "think",
+      "say": "Wait. Have we lost *any*?",
+      "mood": "shocked"
+    },
+    {
+      "scene": "crush",
+      "say": "Oklahoma City. Kevin Durant's old team. *Swept*!",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          119
+        ],
+        [
+          "Oklahoma City",
+          103
+        ]
+      ]
+    },
+    {
+      "scene": "trophy",
+      "say": "Sixteen games. Sixteen *wins*! Title number fifteen!",
+      "mood": "happy"
+    }
+  ],
+  "events": [
+    {
+      "type": "money",
+      "headline": "The salary cap jumps to $94 million",
+      "why": "It was $70 million. Derrick Rose and Carmelo Anthony sign with other teams.",
+      "importance": 6,
+      "mood": "shocked"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Ryan Kelly again",
+      "why": "Rated 66, 25 years old. Five years at $28.05 million a year.",
+      "importance": 7,
+      "mood": "worried"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade the third pick to Portland",
+      "why": "Marquese Chriss (46, potential 70) for Kawhi Leonard (61), Elfrid Payton (57) and Chris McCullough.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Amir Johnson from Boston",
+      "why": "A big man rated 71. Elfrid Payton had just jumped from 57 to 64.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Fill up the lineup",
+      "why": "Andrea Bargnani (63), Rodney Carney (63) and Isaiah Canaan (61) come in three small trades.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start as the big favorite",
+      "why": "We rate 101. Cleveland is next at 80.",
+      "importance": 7,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.762,
+          0.031
+        ]
+      },
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Turn Ryan Kelly into Kevin Durant",
+      "why": "Oklahoma City also gives Lou Williams (63) and Buddy Hield (61).",
+      "importance": 10,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 71 and 11",
+      "why": "The best record in the league, 15 wins ahead of Atlanta.",
+      "importance": 9,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.213,
+          0.545,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Sweep the East",
+      "why": "Miami, Cleveland and Indiana do not win a game.",
+      "importance": 9,
+      "mood": "bold"
+    },
+    {
+      "type": "title",
+      "headline": "Win the title without a loss",
+      "why": "Four straight over Oklahoma City. Mike Conley averages 21.9 points and 13.7 assists in the playoffs.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "happy"
+    }
+  ]
+}
