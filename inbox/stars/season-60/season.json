@@ -1,0 +1,220 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 60,
+  "label": "2027"
+ },
+ "team": "Montreal Canadiens",
+ "result": {
+  "wins": 40,
+  "losses": 37,
+  "ties": 0,
+  "otl": 5,
+  "points": 85,
+  "playoffs": "missed"
+ },
+ "title": "One Last Game To Save The Last Season | Hockey GM Season 60",
+ "summary": "After 60 seasons, everything came down to one night in Montreal. Win and we're in. Lose and it's over.",
+ "colors": [
+  "#AF1E2D",
+  "#192168"
+ ],
+ "script": [
+  {
+   "scene": "think",
+   "say": "This is it. The *last* season.",
+   "label": "Montreal Canadiens",
+   "mood": "bold"
+  },
+  {
+   "scene": "draft",
+   "say": "Seven first-round picks! Including center Sam *Stone*.",
+   "label": "2026 draft",
+   "mood": "happy"
+  },
+  {
+   "scene": "trade",
+   "say": "I traded Stone to *Florida* for a defenseman.",
+   "label": "For Andreas Borgman, 60",
+   "mood": "smug"
+  },
+  {
+   "scene": "money",
+   "say": "The future? What *future*? Spend every pick!",
+   "label": "Even 2030",
+   "mood": "smug"
+  },
+  {
+   "scene": "signing",
+   "say": "Nineteen million dollars for *one* winger.",
+   "label": "Nikolaj Ehlers, 61",
+   "mood": "shocked"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "And we're... *tenth*?",
+   "label": "23-23-4 at the deadline",
+   "mood": "worried"
+  },
+  {
+   "scene": "run",
+   "say": "But we never fell out of the *race*.",
+   "label": "Late in the season",
+   "mood": "bold"
+  },
+  {
+   "scene": "win",
+   "say": "We beat Seattle. *One* game left!",
+   "label": "Montreal 4, Seattle 3",
+   "mood": "happy"
+  },
+  {
+   "scene": "rivals",
+   "say": "Florida. Winner makes the *playoffs*.",
+   "label": "The last game of the season",
+   "mood": "worried"
+  },
+  {
+   "scene": "goal",
+   "say": "It's 3-0. Who scored? Sam *Stone*.",
+   "label": "I drafted him",
+   "mood": "shocked"
+  },
+  {
+   "scene": "lose",
+   "say": "We missed by *two points*.",
+   "label": "40-37-5",
+   "mood": "sad"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "*Tampa Bay* won the Cup.",
+   "label": "Lightning",
+   "mood": "sad"
+  },
+  {
+   "scene": "trophy",
+   "say": "Sixty seasons. *Seven* championships.",
+   "label": "1968 to 2027",
+   "mood": "happy"
+  },
+  {
+   "scene": "talk",
+   "say": "Dallas never called again. But what a *ride*.",
+   "label": "The end",
+   "mood": "bold"
+  }
+ ],
+ "events": [
+  {
+   "type": "draft_pick",
+   "headline": "Pick seven times in the first round",
+   "why": "Center André Paquette went fifth, goalie Justin Hilinski 14th and center Sam Stone 16th. All three jumped in the ratings over the summer.",
+   "importance": 7,
+   "mood": "happy",
+   "media": {
+    "file": "draft.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Trade the future for one last team",
+   "why": "The young players and the 2030 picks brought Janis Helmanis, Clayton Keller, Frank Bernard, Andreas Borgman, Charlie McAvoy and Jared McCann before opening day.",
+   "importance": 9,
+   "mood": "bold",
+   "media": {
+    "file": "opening-roster.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Take on Nikolaj Ehlers and his 19 million dollar salary",
+   "why": "Four young free agents we had just signed went to Toronto in November. Montreal had the cap room.",
+   "importance": 7,
+   "mood": "shocked",
+   "media": {
+    "file": "rankings-november.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Sit tenth in the East at the deadline",
+   "why": "23-23-4, three points behind Philadelphia.",
+   "importance": 6,
+   "mood": "worried",
+   "media": {
+    "file": "deadline-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Beat Seattle to keep the season alive",
+   "why": "Chibale Fakhoury's goal in the third period made it 4-1, and Montreal held on.",
+   "importance": 7,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      4
+     ],
+     [
+      "Seattle",
+      3
+     ]
+    ]
+   },
+   "mood": "happy",
+   "media": {
+    "file": "seattle-win.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose the last game with the playoffs on the line",
+   "why": "A win would have moved Montreal past Florida. Sam Stone, drafted by Montreal in June, scored Florida's third goal.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      2
+     ],
+     [
+      "Florida",
+      4
+     ]
+    ]
+   },
+   "mood": "shocked",
+   "media": {
+    "file": "florida-loss.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Miss the playoffs by two points",
+   "why": "Florida took the last spot in the Atlantic Division with 87 points. Montreal had 85.",
+   "importance": 9,
+   "mood": "sad",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "milestone",
+   "headline": "Tampa Bay wins the last Stanley Cup",
+   "why": "The Lightning beat Vancouver 4-2 in the Final.",
+   "importance": 6,
+   "mood": "sad",
+   "media": {
+    "file": "playoffs-r4.png"
+   }
+  }
+ ]
+}
