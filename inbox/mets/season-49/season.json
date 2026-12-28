@@ -1,0 +1,209 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 49,
+    "label": "2010"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 93,
+    "losses": 69,
+    "playoffs": "champion"
+  },
+  "title": "AI Trades Another MVP and Wins Three in a Row | ZenGM Baseball Season 49",
+  "summary": "The Mets traded Finals MVP David Wright, signed Hanley Ramirez, went 93-69, and lost only two playoff games on the way to a third straight World Series title in 2010.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "celebrate",
+      "say": "*David Wright* was the Finals MVP.",
+      "label": "World Series 2009",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "You know what happens to *those*.",
+      "label": "Traded to Seattle",
+      "mood": "smug"
+    },
+    {
+      "scene": "signing",
+      "say": "I gave his money to *Hanley Ramirez*.",
+      "label": "Age 26, $30 million a year",
+      "mood": "happy"
+    },
+    {
+      "scene": "veteran",
+      "say": "*Travis Hafner* still works for minimum wage.",
+      "label": "$500,000 a year"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "In July, three teams were *tied up*.",
+      "label": "July 2010",
+      "score": [
+        [
+          "Atlanta",
+          58
+        ],
+        [
+          "New York Mets",
+          56
+        ]
+      ],
+      "note": "Wins",
+      "mood": "worried"
+    },
+    {
+      "scene": "flag",
+      "say": "We won the East. *Six* in a row.",
+      "label": "93-69",
+      "mood": "happy"
+    },
+    {
+      "scene": "crush",
+      "say": "We beat *Washington* thirteen to one.",
+      "label": "Division Series, 3-1",
+      "rival": [
+        "#AB0003",
+        "#14225A"
+      ],
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "We *swept* San Francisco.",
+      "label": "League championship, 4-0",
+      "rival": [
+        "#FD5A1E",
+        "#27251F"
+      ]
+    },
+    {
+      "scene": "rival",
+      "say": "Then *Toronto* led by three in the seventh.",
+      "label": "World Series, Game 5",
+      "rival": [
+        "#134A8E",
+        "#E8291C"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "run",
+      "say": "We scored *three*. Then three more.",
+      "label": "7-4",
+      "mood": "happy"
+    },
+    {
+      "scene": "trophy",
+      "say": "*Three in a row!*",
+      "label": "Title number 18",
+      "mood": "happy"
+    },
+    {
+      "scene": "celebrate",
+      "say": "Hanley Ramirez is the *Finals MVP*.",
+      "label": ".476, 3 home runs",
+      "mood": "happy"
+    },
+    {
+      "scene": "talk",
+      "say": "Hanley. Don't *unpack*.",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade David Wright to Seattle",
+      "why": "He was owed $30 million a year through 2013. We got catcher Carlos Ruiz, who is rated 71, second baseman Ian Kinsler, and two first-round picks.",
+      "importance": 9,
+      "mood": "smug"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Hanley Ramirez",
+      "why": "He is a 26-year-old shortstop rated 80, better than Wright at the same price.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Teixeira and Greinke to the Yankees",
+      "why": "We got center fielder B. J. Upton and pitcher Ismael Valdez. Outfield fielding is the kind that matters.",
+      "importance": 6
+    },
+    {
+      "type": "plan",
+      "headline": "Open as favorites again",
+      "why": "We were rated 68, with a 24% chance of the title. Minnesota was second at 62.",
+      "importance": 4,
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.644,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Three teams within two games",
+      "why": "At the deadline Atlanta led Washington and us by a game and a half. No trade offer made us better.",
+      "importance": 5,
+      "mood": "worried",
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win a sixth straight East title",
+      "why": "We finished 93-69, two games ahead of Washington.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Win seven of eight against Washington and San Francisco",
+      "why": "One win over Washington was 13-1, and San Francisco did not win a game.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Win the 2010 World Series",
+      "why": "We beat Toronto 4-1. In the last game we were down 4-1 in the seventh inning and won 7-4.",
+      "importance": 10,
+      "mood": "happy",
+      "media": {
+        "file": "world-series.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Hanley Ramirez is Finals MVP",
+      "why": "He hit .476 with three home runs in five games, in his first season as a Met.",
+      "importance": 7,
+      "mood": "happy"
+    }
+  ]
+}
