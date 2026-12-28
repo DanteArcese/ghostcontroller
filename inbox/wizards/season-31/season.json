@@ -1,0 +1,200 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 31,
+    "label": "1992"
+  },
+  "team": "Washington Bullets",
+  "result": {
+    "wins": 55,
+    "losses": 27,
+    "playoffs": "round_2"
+  },
+  "title": "AI Signs Up Charles Barkley and Isiah Thomas | Basketball GM Season 31",
+  "summary": "Two stars walked away from Washington, two new ones came in, and Michael Jordan stood in the way.",
+  "colors": [
+    "#d50032",
+    "#003da5"
+  ],
+  "script": [
+    {
+      "scene": "goodbye",
+      "say": "Dale Ellis *left* us. And so did Hakeem.",
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "They were scared I would *trade them*.",
+      "label": "Fair enough...",
+      "mood": "worried"
+    },
+    {
+      "scene": "money",
+      "say": "But that left us with *five million dollars*!",
+      "label": "Room under the salary cap",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "So I went shopping. *Isiah Thomas*!",
+      "label": "From Miami, for a rookie and four bench players",
+      "mood": "happy"
+    },
+    {
+      "scene": "shot",
+      "say": "And *Charles Barkley*!",
+      "label": "From New Jersey, for four young players",
+      "mood": "shocked"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We started *second* in the league.",
+      "label": "New York was first. Again.",
+      "mood": "smug"
+    },
+    {
+      "scene": "run",
+      "say": "We won *fifty-five* games.",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "And we *swept* Boston in round one.",
+      "label": "Three games to zero",
+      "mood": "bold"
+    },
+    {
+      "scene": "rival",
+      "say": "Then came *Michael Jordan*.",
+      "label": "And Philadelphia",
+      "mood": "worried"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We led the series *three to two*.",
+      "label": "One more win!",
+      "mood": "happy"
+    },
+    {
+      "scene": "lose",
+      "say": "And then we lost *twice*.",
+      "label": "By three points, and by seven",
+      "mood": "sad"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "New York fell too. *Phoenix* won the title.",
+      "mood": "shocked"
+    },
+    {
+      "scene": "think",
+      "say": "Three years. Three *new champions*.",
+      "label": "Cleveland, Seattle, Phoenix",
+      "mood": "worried"
+    },
+    {
+      "scene": "talk",
+      "say": "So why not *us* next year?",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Trade Darrell Griffith for the 6th pick",
+      "why": "Then I moved down from 6th to 14th in seven small trades, and got something each time.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "news",
+      "headline": "Dale Ellis and Hakeem Olajuwon refuse to stay",
+      "why": "They did not like how many trades I make.",
+      "importance": 7,
+      "mood": "sad"
+    },
+    {
+      "type": "signing",
+      "headline": "Keep Wayman Tisdale and Mitchell Wiggins",
+      "why": "Both signed for a good price.",
+      "importance": 5,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Isiah Thomas from Miami",
+      "why": "He was rated 65. It cost Isaac Austin, LeRon Ellis and three bench players.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Charles Barkley from New Jersey",
+      "why": "He was rated 67, our best player. It cost four young players.",
+      "importance": 10,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start second in the league",
+      "why": "We had a 24 percent chance at the title. New York had 50.",
+      "importance": 6,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.248,
+          0.755,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish second in the East at 55 and 27",
+      "why": "New York won 65 games.",
+      "importance": 6,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.244,
+          0.545,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Sweep Boston in round one",
+      "why": "We won the last game by two points, 107 to 105.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "loss",
+      "headline": "Lose to Philadelphia in seven games",
+      "why": "We led 3 to 2. Then Michael Jordan's team won 102 to 99 and 107 to 100.",
+      "importance": 10,
+      "mood": "sad"
+    },
+    {
+      "type": "title",
+      "headline": "Phoenix wins the title",
+      "why": "They beat New York 4 to 2 in the final.",
+      "importance": 6,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "shocked"
+    }
+  ]
+}
