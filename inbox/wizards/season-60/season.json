@@ -1,0 +1,233 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 60,
+    "label": "2021"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 40,
+    "losses": 42,
+    "playoffs": "semifinal"
+  },
+  "title": "We Had No Stars and Almost Did It Anyway | Basketball GM Season 60",
+  "summary": "No star would come, nobody would trade me one, and our best young player tore his Achilles. Then the playoffs started.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "goodbye",
+      "say": "Blake Griffin and Eric Gordon, *bye*!",
+      "label": "70 and 69, but over 30",
+      "mood": "bold"
+    },
+    {
+      "scene": "money",
+      "say": "Now I have room for Bam Adebayo!",
+      "label": "Rated 71, potential 80",
+      "mood": "happy"
+    },
+    {
+      "scene": "think",
+      "say": "He said *no*. Then he went to *Boston*.",
+      "mood": "sad"
+    },
+    {
+      "scene": "trade",
+      "say": "Griffin got old. Gordon got old. *Smart* me.",
+      "label": "Both down to 64 and 65",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "So I took Gordon back for almost *nothing*!",
+      "mood": "happy"
+    },
+    {
+      "scene": "veteran",
+      "say": "Our best player is Maciej Lampe. He is *thirty six*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "injury",
+      "say": "And Donta Hall tore his *Achilles*.",
+      "mood": "shocked"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "40 and 42. A *losing* season.",
+      "label": "Eighth in the East",
+      "mood": "sad"
+    },
+    {
+      "scene": "run",
+      "say": "But we won the play-in game!",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          113
+        ],
+        [
+          "Atlanta",
+          109
+        ]
+      ]
+    },
+    {
+      "scene": "celebrate",
+      "say": "Then we beat the *second* seed!",
+      "label": "Chicago, in six",
+      "mood": "shocked"
+    },
+    {
+      "scene": "win",
+      "say": "And the *third*! In game seven!",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          127
+        ],
+        [
+          "Philadelphia",
+          120
+        ]
+      ]
+    },
+    {
+      "scene": "think",
+      "say": "One win from the Finals. Against *Boston*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "lose",
+      "say": "Game seven. They crushed us.",
+      "mood": "sad",
+      "score": [
+        [
+          "Boston",
+          131
+        ],
+        [
+          "Washington",
+          100
+        ]
+      ]
+    },
+    {
+      "scene": "rival",
+      "say": "Bam Adebayo waved at me.",
+      "label": "He plays for Boston",
+      "mood": "angry"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell Blake Griffin and Eric Gordon",
+      "why": "One is 31 and the other 32. Donta Hall, Juwan Morgan and a lot of cap room come back.",
+      "importance": 7,
+      "mood": "bold"
+    },
+    {
+      "type": "news",
+      "headline": "Bam Adebayo chooses Boston",
+      "why": "I ask him every day for 12 days. The 71-rated center signs with the Celtics.",
+      "importance": 8,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Turn rookies into players",
+      "why": "Second-round rookies Onyeka Okongwu and Devon Dotson become Cameron Payne (63) and De'Andre Hunter (58). Eric Gordon (65) comes back too.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Start seventh in the rankings",
+      "why": "Utah has a 96 percent title chance.",
+      "importance": 6,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.396,
+          0.762,
+          0.03
+        ]
+      },
+      "mood": "worried"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade prospects for depth",
+      "why": "Dion Waiters (63), Pat Connaughton (63) and Harrison Barnes (61) arrive in November. Every star is too expensive.",
+      "importance": 6,
+      "mood": "bold"
+    },
+    {
+      "type": "injury",
+      "headline": "Donta Hall tears his Achilles tendon",
+      "why": "Our best young player misses 185 games.",
+      "importance": 8,
+      "mood": "shocked"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 40 and 42",
+      "why": "Eighth in the East and into the play-in tournament.",
+      "importance": 6,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.423,
+          0.555,
+          0.03
+        ]
+      },
+      "mood": "worried"
+    },
+    {
+      "type": "game",
+      "headline": "Win the play-in game in Atlanta",
+      "why": "113 to 109.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Knock out Chicago and Philadelphia",
+      "why": "The second seed in six games, the third seed in seven after losing the first two.",
+      "importance": 10,
+      "mood": "shocked"
+    },
+    {
+      "type": "award",
+      "headline": "Kyrie Irving is Sixth Man of the Year",
+      "why": "15.8 points and 6.5 assists a game off the bench.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "loss",
+      "headline": "Lose game seven of the East final",
+      "why": "Boston wins 131 to 100. Utah then wins its third title in a row.",
+      "importance": 9,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "sad"
+    }
+  ]
+}
