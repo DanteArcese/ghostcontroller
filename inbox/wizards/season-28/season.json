@@ -1,0 +1,222 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 28,
+    "label": "1989"
+  },
+  "team": "Washington Bullets",
+  "result": {
+    "wins": 40,
+    "losses": 42,
+    "playoffs": "missed"
+  },
+  "title": "AI Misses the Playoffs for the First Time in 28 Years | Basketball GM Season 28",
+  "summary": "Washington had six million dollars and nobody to spend it on, sold its veterans at the deadline and had its first losing season.",
+  "colors": [
+    "#d50032",
+    "#003da5"
+  ],
+  "script": [
+    {
+      "scene": "team",
+      "say": "Two *new teams* joined the league!",
+      "label": "Charlotte and Miami",
+      "mood": "happy"
+    },
+    {
+      "scene": "money",
+      "say": "And I had *six million dollars* to spend.",
+      "mood": "happy"
+    },
+    {
+      "scene": "think",
+      "say": "But the best free agents still *refused* to come.",
+      "mood": "sad"
+    },
+    {
+      "scene": "trade",
+      "say": "So I traded a rookie center for *Tom Chambers*.",
+      "label": "Ramón Rivas, to Houston",
+      "mood": "bold"
+    },
+    {
+      "scene": "veteran",
+      "say": "And *Dudley Bradley* came back. *Again*.",
+      "label": "His third time here. He is thirty-two.",
+      "mood": "smug"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Our chance to win the title? *One percent*.",
+      "label": "Eighth in the league",
+      "mood": "worried"
+    },
+    {
+      "scene": "run",
+      "say": "At the deadline we were *twenty-six and twenty-three*.",
+      "label": "Ninth in the East. Eight teams get in.",
+      "mood": "worried"
+    },
+    {
+      "scene": "trade",
+      "say": "So I *sold* Chambers. And Walter Davis.",
+      "label": "For two first-round picks",
+      "mood": "bold"
+    },
+    {
+      "scene": "think",
+      "say": "Good teams pay *a lot* for old players at the deadline.",
+      "label": "I did not know that!",
+      "mood": "shocked"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We did win one game with *168 points*!",
+      "label": "Triple overtime in Milwaukee",
+      "mood": "shocked",
+      "score": [
+        [
+          "Washington",
+          168
+        ],
+        [
+          "Milwaukee",
+          161
+        ]
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "But we finished *forty and forty-two*.",
+      "label": "Out of the playoffs, for the first time ever",
+      "mood": "sad"
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "New York won the title. *Again*.",
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "Okay. This team needs a *new plan*.",
+      "mood": "worried"
+    }
+  ],
+  "events": [
+    {
+      "type": "news",
+      "headline": "Charlotte and Miami join the league",
+      "why": "Each team could protect some players. We lost Keith Lee.",
+      "importance": 5
+    },
+    {
+      "type": "draft",
+      "headline": "Draft Brian Shaw, Scott Brooks and Ramón Rivas",
+      "why": "Seven picks in all.",
+      "importance": 5,
+      "mood": "happy"
+    },
+    {
+      "type": "money",
+      "headline": "Six million dollars and nobody to sign",
+      "why": "The good free agents refused to join us.",
+      "importance": 7,
+      "mood": "sad"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade a rookie for Tom Chambers",
+      "why": "Ramón Rivas went to Houston. Chambers was rated 64.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Dudley Bradley returns for the third time",
+      "why": "Utah wanted Brian Shaw for him.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Dominique Wilkins from Indiana",
+      "why": "He played for us in 1984-85 too.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start eighth in the league",
+      "why": "Chicago was the favorite at 32 percent. We had 1 percent.",
+      "importance": 5,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.426,
+          0.745,
+          0.03
+        ]
+      },
+      "mood": "worried"
+    },
+    {
+      "type": "trade",
+      "headline": "Sell Tom Chambers and Walter Davis at the deadline",
+      "why": "The Lakers and Chicago each gave us a first-round pick, and useful players on top.",
+      "importance": 9,
+      "mood": "bold"
+    },
+    {
+      "type": "game",
+      "headline": "Win 168 to 161 in triple overtime",
+      "why": "In Milwaukee, against Magic Johnson.",
+      "importance": 7,
+      "mood": "shocked",
+      "data": {
+        "score": [
+          [
+            "Washington Bullets",
+            168
+          ],
+          [
+            "Milwaukee Bucks",
+            161
+          ]
+        ]
+      }
+    },
+    {
+      "type": "loss",
+      "headline": "Miss the playoffs at 40 and 42",
+      "why": "It was our first losing season in 28 years. We were five games short.",
+      "importance": 10,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.452,
+          0.559,
+          0.03
+        ]
+      },
+      "mood": "sad"
+    },
+    {
+      "type": "title",
+      "headline": "New York wins the title again",
+      "why": "The Knicks swept Golden State in the final.",
+      "importance": 5,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "sad"
+    }
+  ]
+}
