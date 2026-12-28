@@ -1,0 +1,229 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 52,
+    "label": "2013"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 59,
+    "losses": 23,
+    "playoffs": "round_1"
+  },
+  "title": "One Knee Ruined Everything | Basketball GM Season 52",
+  "summary": "Washington builds the best team in the league again. Then Chris Paul gets hurt right before the playoffs, and the first opponent has a familiar face.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "Last year we lost in round one. *Never again*.",
+      "mood": "bold"
+    },
+    {
+      "scene": "goodbye",
+      "say": "To make room, I sent Jay Williams away. *Again*.",
+      "mood": "smug"
+    },
+    {
+      "scene": "signing",
+      "say": "Hello, *DeJuan Blair*! Big, strong, twenty-three!",
+      "label": "Rated 68, five years",
+      "mood": "happy"
+    },
+    {
+      "scene": "broke",
+      "say": "Then he got *worse*. Before he played a game.",
+      "label": "From 68 to 65",
+      "mood": "shocked"
+    },
+    {
+      "scene": "trade",
+      "say": "So I gave him to *Charlotte*. Our biggest rival.",
+      "label": "For Tyrus Thomas, rated 67",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "Then I took a starter from Orlando too.",
+      "label": "Luc Mbah a Moute, rated 64",
+      "mood": "smug"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Now we're *way* better than everybody!",
+      "label": "129 against 104",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "Fifty-nine wins!",
+      "mood": "happy"
+    },
+    {
+      "scene": "injury",
+      "say": "And then Chris Paul hurt his *knee*.",
+      "label": "Out for fifteen games",
+      "mood": "shocked"
+    },
+    {
+      "scene": "money",
+      "say": "Our chance to win? From best in the league to *sixteen* percent.",
+      "mood": "worried"
+    },
+    {
+      "scene": "rivals",
+      "say": "And who do we play first? *Charlotte*.",
+      "label": "With DeJuan Blair",
+      "mood": "worried"
+    },
+    {
+      "scene": "lose",
+      "say": "Game one. Lost by *five*.",
+      "mood": "worried",
+      "score": [
+        [
+          "Charlotte",
+          90
+        ],
+        [
+          "Washington",
+          85
+        ]
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "Game two. Game three. Game four. *Swept*.",
+      "mood": "sad",
+      "score": [
+        [
+          "Charlotte",
+          99
+        ],
+        [
+          "Washington",
+          89
+        ]
+      ]
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Then Charlotte won the *whole thing*.",
+      "label": "Four games to none in the final",
+      "mood": "shocked"
+    },
+    {
+      "scene": "think",
+      "say": "With *my* guy. Again!",
+      "label": "Blair: 16.7 points and 11.8 rebounds",
+      "mood": "sad"
+    },
+    {
+      "scene": "think",
+      "say": "Maybe I should stop helping people.",
+      "mood": "worried"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Send Jay Williams to Utah",
+      "why": "Rated 68 and 31 years old. It clears room for a younger star.",
+      "importance": 6,
+      "mood": "bold"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign DeJuan Blair",
+      "why": "A big man rated 68, 23 years old. Five years at $14.57 million a year.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "news",
+      "headline": "DeJuan Blair drops from 68 to 65",
+      "why": "Monta Ellis goes up from 64 to 67.",
+      "importance": 7,
+      "mood": "shocked"
+    },
+    {
+      "type": "standings",
+      "headline": "Start level with Charlotte",
+      "why": "Both rate 94. The game gives us a 51 percent chance at the title.",
+      "importance": 6,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.762,
+          0.031
+        ]
+      },
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Blair to Charlotte",
+      "why": "For Tyrus Thomas, rated 67, and Hedo Türkoğlu.",
+      "importance": 9,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Get Luc Mbah a Moute from Orlando",
+      "why": "Rated 64, with Marco Belinelli, for Channing Frye, two backups and a first-round pick.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 59 and 23",
+      "why": "Third in the East. Atlanta and Miami won 61 games each.",
+      "importance": 7,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.274,
+          0.551,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "injury",
+      "headline": "Chris Paul sprains his knee",
+      "why": "Out for 15 games. Our title chance drops to 16 percent.",
+      "importance": 10,
+      "mood": "shocked"
+    },
+    {
+      "type": "loss",
+      "headline": "Charlotte sweeps us in the first round",
+      "why": "90 to 85, 112 to 93, 120 to 112 and 99 to 89.",
+      "importance": 10,
+      "mood": "sad"
+    },
+    {
+      "type": "title",
+      "headline": "Charlotte wins the title",
+      "why": "A sweep of Oklahoma City in the final. DeJuan Blair averages 16.7 points and 11.8 rebounds in the playoffs.",
+      "importance": 9,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "shocked"
+    }
+  ]
+}
