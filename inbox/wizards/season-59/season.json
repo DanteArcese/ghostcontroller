@@ -1,0 +1,210 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 59,
+    "label": "2020"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 46,
+    "losses": 36,
+    "playoffs": "final"
+  },
+  "title": "The Sixth Seed Nobody Wanted to Play | Basketball GM Season 59",
+  "summary": "The summer plan failed. Every young player got worse. So the oldest team in the league went on the wildest playoff run yet.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "Two young stars were *leaving* their teams!",
+      "label": "Brandon Ingram and Ben Simmons",
+      "mood": "happy"
+    },
+    {
+      "scene": "goodbye",
+      "say": "So I sold everybody to make room. *Everybody*!",
+      "mood": "bold"
+    },
+    {
+      "scene": "think",
+      "say": "Then both of them stayed home.",
+      "mood": "shocked"
+    },
+    {
+      "scene": "drop",
+      "say": "And my six young players? All *worse*.",
+      "mood": "sad"
+    },
+    {
+      "scene": "trade",
+      "say": "Maciej Lampe! Come back! *Again*!",
+      "label": "He is 35 and here for the fourth time",
+      "mood": "worried"
+    },
+    {
+      "scene": "trade",
+      "say": "Blake Griffin, Eric Gordon, Kyrie Irving. *Hello*!",
+      "label": "All in November",
+      "mood": "bold"
+    },
+    {
+      "scene": "veteran",
+      "say": "We even had LeBron James. He is *thirty six*.",
+      "label": "Later traded for C.J. Miles",
+      "mood": "smug"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "We finished *sixth* in the East.",
+      "label": "46 and 36",
+      "mood": "worried"
+    },
+    {
+      "scene": "win",
+      "say": "But we beat Cleveland. And Philadelphia!",
+      "label": "The third and second seeds",
+      "mood": "happy"
+    },
+    {
+      "scene": "warning",
+      "say": "Then Chicago went up three games to *one*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "celebrate",
+      "say": "We won game seven by *one* point!",
+      "mood": "shocked",
+      "score": [
+        [
+          "Washington",
+          121
+        ],
+        [
+          "Chicago",
+          120
+        ]
+      ]
+    },
+    {
+      "scene": "rivals",
+      "say": "The Finals! Against Utah. *Oh no*.",
+      "label": "68 and 14",
+      "mood": "worried"
+    },
+    {
+      "scene": "crush",
+      "say": "They beat us by *forty four*.",
+      "mood": "sad",
+      "score": [
+        [
+          "Utah",
+          129
+        ],
+        [
+          "Washington",
+          85
+        ]
+      ]
+    },
+    {
+      "scene": "think",
+      "say": "Bradley Beal, I will *get* you.",
+      "mood": "angry"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Sell the old stars for young players",
+      "why": "Mike Conley, DeMarcus Cousins, Josh McRoberts and Yaroslav Korolev leave. Brandon Ingram and Ben Simmons stay with their teams after all.",
+      "importance": 8,
+      "mood": "worried"
+    },
+    {
+      "type": "news",
+      "headline": "The young players get worse",
+      "why": "John Collins drops from 60 to 57, PJ Dozier from 59 to 57. Isaiah Thomas falls from 73 to 70.",
+      "importance": 8,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Buy three old stars back",
+      "why": "McRoberts (68), Cousins (65) and 35-year-old Maciej Lampe (67) return in preseason.",
+      "importance": 7,
+      "mood": "worried"
+    },
+    {
+      "type": "standings",
+      "headline": "Start third, far behind Utah",
+      "why": "We rate 83. Utah rates 112 and has a 96 percent title chance.",
+      "importance": 6,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.277,
+          0.762,
+          0.03
+        ]
+      },
+      "mood": "worried"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for three more veterans",
+      "why": "Eric Gordon (69) from Charlotte, then Blake Griffin (70) and Kyrie Irving (65) from Minnesota for Isaiah Thomas and Cousins.",
+      "importance": 9,
+      "mood": "bold"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 46 and 36",
+      "why": "Sixth in the East. Griffin and McRoberts both miss time with injuries.",
+      "importance": 6,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.362,
+          0.555,
+          0.03
+        ]
+      },
+      "mood": "worried"
+    },
+    {
+      "type": "game",
+      "headline": "Knock out Cleveland and Philadelphia",
+      "why": "The third and second seeds, in six games and five.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Come back from 3 to 1 down",
+      "why": "Chicago leads the East final three games to one. We win game five by three, and game seven 121 to 120 in Chicago.",
+      "importance": 10,
+      "mood": "shocked"
+    },
+    {
+      "type": "loss",
+      "headline": "Utah sweeps the Finals",
+      "why": "The Jazz win all four games by at least 27 points and go 16 and 0 in the playoffs.",
+      "importance": 9,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "sad"
+    }
+  ]
+}
