@@ -41,10 +41,10 @@ class Story:
     thumb: Line
     colors: tuple[str, str] | None = None
     number: int = 1
-    sport: str = "football"  # the venue: a stadium, court, ballpark or rink
+    sport: str = "football"  # the venue: a stadium, court, ballpark, rink or chessboard
 
 
-INDOORS = {"basketball", "hockey"}
+INDOORS = {"basketball", "hockey", "chess"}
 
 
 def team_colors(name: str) -> tuple[str, str]:

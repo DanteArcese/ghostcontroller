@@ -103,8 +103,8 @@ What makes a good one:
 - **Keep lines short**, 3 to 12 words, one idea each. 12 to 20 lines in total, and under 55 seconds spoken.
 - **Tell a story:** a problem, what the AI did about it, what went wrong or right, then a last line that is a punchline or a tease for next season.
 - **Facts must be true.** Scores, names, ages, prices, decisions and reasons come from the season. Jokes come from how the coach feels about them.
-- **Match the picture to the words.** Check who wins, who gets hurt and who holds the trophy: `crush` or `tackle`, `injury` or `rival_injury`, `trophy` or `rival_trophy`, `warning` or `fired`. In baseball and hockey, check who scores: `strikeout` and `goal` show us winning the moment unless the line has `mood: sad`.
-- **Use your sport's scenes.** Every Short takes place in the sport's own venue: a stadium for football, a court for basketball, a ballpark for baseball and a rink for hockey. Scenes in the second table below only work in the sports listed; any other scene works everywhere.
+- **Match the picture to the words.** Check who wins, who gets hurt and who holds the trophy: `crush` or `tackle`, `injury` or `rival_injury`, `trophy` or `rival_trophy`, `warning` or `fired`. In baseball, hockey and chess, check who comes out ahead: `strikeout`, `goal`, `capture`, `checkmate`, `promote` and `clock` show us winning the moment unless the line has `mood: sad`.
+- **Use your sport's scenes.** Every Short takes place in the sport's own venue: a stadium for football, a court for basketball, a ballpark for baseball, a rink for hockey and a giant board for chess. Scenes in the second table below only work in the sports listed; any other scene works everywhere.
 - **Change the scene almost every line**, and don't use the same one twice in a row.
 
 | Field | Needed | Meaning |
@@ -165,6 +165,11 @@ Scenes for some sports only:
 | `strikeout` | baseball | Our pitcher strikes out a rival, who spins and falls. `mood: sad` makes our batter strike out. |
 | `goal` | hockey | Our player scores past the rival goalie. `mood: sad` makes a rival score on us. |
 | `save` | hockey | Our goalie snatches a rival shot out of the air. |
+| `capture` | chess | Our knight jumps onto a rival piece and knocks it off the board. `mood: sad` makes them take ours. |
+| `checkmate` | chess | The rival king is trapped and falls over. `mood: sad` makes it our king. |
+| `promote` | chess | Our pawn reaches the last row and turns into a queen. `mood: sad` makes it a rival pawn. |
+| `clock` | chess | The rival runs out of time on a giant chess clock. `mood: sad` makes it us. |
+| `handshake` | chess | Both players shake hands over the board. For a draw. |
 
 A report that uses a scene from another sport is not made into a video; `ghost make` says which line to change.
 
@@ -332,4 +337,4 @@ Event types: `first_game`, `win`, `draw`, `upset`, `rating`, `count` (a round nu
 
 The bot leaves out `script`. Add one before the video is uploaded to get a funnier Short. Name other bots, but call people who play it "a human player".
 
-Chess has no venue of its own yet, so its Shorts take place in the football stadium. Use the scenes that work everywhere.
+Chess Shorts take place on a giant board, where the ghosts wear the tops of chess pieces as hats. Only use `checkmate` and `clock` when a game really ended that way; `data.ending` says how it did.

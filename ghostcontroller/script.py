@@ -15,8 +15,8 @@ class Set:
     sports: tuple[str, ...] = ()  # the only sports it fits; empty means every sport
 
 
-SPORTS = ("football", "basketball", "baseball", "hockey")
-FOOTBALL, BASKETBALL, BASEBALL, HOCKEY = ((s,) for s in SPORTS)
+SPORTS = ("football", "basketball", "baseball", "hockey", "chess")
+FOOTBALL, BASKETBALL, BASEBALL, HOCKEY, CHESS = ((s,) for s in SPORTS)
 
 
 SCENES = {
@@ -37,6 +37,11 @@ SCENES = {
     "strikeout": Set("Our pitcher strikes out a rival, who spins and falls. `mood: sad` makes our batter strike out.", 0.1, 1.6, ((0.55, "swish"),), sports=BASEBALL),
     "goal": Set("Our player scores past the rival goalie. `mood: sad` makes a rival score on us.", 0.2, 1.6, ((0.5, "swish"), (0.85, "fanfare")), 0.2, HOCKEY),
     "save": Set("Our goalie snatches a rival shot out of the air.", 0.12, 1.4, ((0.6, "thud"),), sports=HOCKEY),
+    "capture": Set("Our knight jumps onto a rival piece and knocks it off the board. `mood: sad` makes them take ours.", 0.15, 1.4, ((0.05, "swish"), (0.6, "thud")), sports=CHESS),
+    "checkmate": Set("The rival king is trapped and falls over. `mood: sad` makes it our king.", 0.18, 1.9, ((0.45, "ding"), (1.25, "thud")), 0.25, CHESS),
+    "promote": Set("Our pawn reaches the last row and turns into a queen. `mood: sad` makes it a rival pawn.", 0.14, 1.8, ((0.95, "fanfare"),), sports=CHESS),
+    "clock": Set("The rival runs out of time on a giant chess clock. `mood: sad` makes it us.", 0.08, 1.7, ((0.2, "tick"), (0.4, "tick"), (0.6, "tick"), (0.8, "tick"), (1.0, "ding")), sports=CHESS),
+    "handshake": Set("Both players shake hands over the board. For a draw.", 0.08, 1.4, sports=CHESS),
     "herd": Set("The whole team charges at the camera.", 0.12),
     "celebrate": Set("A big play worked.", 0.2, 1.1, ((0.05, "thud"),), 0.25),
     "team": Set("The squad lines up and one falls over.", 0.05, 1.5, ((1.1, "thud"),)),

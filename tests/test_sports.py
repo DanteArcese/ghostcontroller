@@ -42,7 +42,7 @@ def write(tmp_path):
 
 def test_every_game_is_found_with_its_sport():
     found = {g.key: g.sport for g in games.all_games()}
-    assert found == {"football_gm": "football", "chess": "football", **NEW}
+    assert found == {"football_gm": "football", "chess": "chess", **NEW}
 
 
 @pytest.mark.parametrize("key", NEW)
@@ -95,7 +95,7 @@ def test_scenes_from_another_sport_are_refused(write, write_season):
 def test_sport_scenes_are_marked_and_defaults_fit():
     for name, s in SCENES.items():
         assert set(s.sports) <= set(SPORTS), name
-    assert {n for n, s in SCENES.items() if s.sports} == {"catch", "drop", "kick", "dunk", "shot", "block", "homer", "strikeout", "goal", "save"}
+    assert {n for n, s in SCENES.items() if s.sports} == {"catch", "drop", "kick", "dunk", "shot", "block", "homer", "strikeout", "goal", "save", "capture", "checkmate", "promote", "clock", "handshake"}
     for key, sport in NEW.items():
         g = games.get(key)
         for scene in [*g.scenes.values(), g.win_scene, g.loss_scene]:
@@ -116,10 +116,23 @@ def test_games_without_a_script_get_their_own_sport(key, write, cfg):
     assert any(x.scene == "scoreboard" and x.score == [("Chicago", 5), ("Boston", 3)] for x in story.lines)
 
 
+def test_chess_acts_out_how_the_game_was_won(write, cfg):
+    def win(ending):
+        return {"type": "win", "headline": "Win a rated game", "data": {"ending": ending}}
+
+    draw = {"type": "draw", "headline": "Avoid losing"}
+    s = write("chess", result={"text": "first win"}, events=[win("mate"), win("outoftime"), win("resign"), {"type": "win", "headline": "Win"}, draw])
+    chess = games.get("chess")
+    assert [chess.scene(e) for e in s.events] == ["checkmate", "clock", "celebrate", "celebrate", "handshake"]
+    story, _ = pipeline.short_story(Narrator(cfg), chess, s, 55)
+    assert story.sport == "chess" and all(fits(x.scene, "chess") for x in story.lines)
+    assert all(fits(x, "chess") for x in chess.scenes.values())
+
+
 def test_the_cartoon_is_told_the_sport_and_indoor_light(cfg):
     lines = [Line("talk", "Hi"), Line("dunk", "Slam")]
     speech = [Narrator(cfg).say(x.spoken) for x in lines]
-    for sport, sky in (("basketball", "arena"), ("hockey", "arena"), ("baseball", "day"), ("football", "day")):
+    for sport, sky in (("basketball", "arena"), ("hockey", "arena"), ("chess", "arena"), ("baseball", "day"), ("football", "day")):
         spec, _ = cartoon.plan(cartoon.Story("A", lines, thumb=lines[-1], sport=sport), speech)
         assert (spec["sport"], spec["sky"]) == (sport, sky)
 
