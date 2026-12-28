@@ -43,6 +43,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 37 | 1998 | Washington Wizards | 55-27 | Lost in round 2 | 55 wins, a new name, and two wins against a 71-win Boston team. |
 | 38 | 1999 | Washington Wizards | 56-26 | Lost the conference final | 56 wins and the conference final, but Boston swept us. |
 | 39 | 2000 | Washington Wizards | 42-40 | Lost in round 1 | Two stars signed, one traded by accident, and no big men: 42 wins and a first-round sweep. |
+| 40 | 2001 | Washington Wizards | 43-39 | Lost in round 2 | Tim Duncan said no, so we knocked him out: 43 wins and a second-round loss to Milwaukee. |
 
 ## Good to know
 
