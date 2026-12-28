@@ -40,6 +40,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 34 | 1995 | Washington Bullets | 33-49 | Missed the playoffs | Barkley came cheap, but a team of shooters had the worst defense and missed the playoffs. |
 | 35 | 1996 | Washington Bullets | 24-58 | Missed the playoffs | Two real big men, but no bench at all: 24 and 58 and a bad year for the owner. |
 | 36 | 1997 | Washington Bullets | 50-32 | Lost in round 1 | 50 wins and a two games to none lead, but New Jersey won the next three. |
+| 37 | 1998 | Washington Wizards | 55-27 | Lost in round 2 | 55 wins, a new name, and two wins against a 71-win Boston team. |
 
 ## Good to know
 
