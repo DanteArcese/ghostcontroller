@@ -1,0 +1,232 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 54,
+  "label": "2021"
+ },
+ "team": "Montreal Canadiens",
+ "result": {
+  "wins": 30,
+  "losses": 16,
+  "ties": 0,
+  "otl": 10,
+  "points": 70,
+  "playoffs": "round_1"
+ },
+ "title": "I Traded Up For A Future Star. He Got Worse | Hockey GM Season 54",
+ "summary": "Montreal traded up for the best prospect in the draft and watched him get worse before he played a game. Then the Dallas Stars had the best record in the league.",
+ "colors": [
+  "#AF1E2D",
+  "#192168"
+ ],
+ "script": [
+  {
+   "scene": "draft",
+   "say": "Walter Senat. The *best* kid in the draft!",
+   "label": "58 now, 80 later",
+   "mood": "happy"
+  },
+  {
+   "scene": "trade",
+   "say": "I traded up to *number two* to get him.",
+   "label": "Draft night 2020",
+   "mood": "bold"
+  },
+  {
+   "scene": "rookie",
+   "say": "Then he got *worse*. By five points.",
+   "label": "Before his first game",
+   "mood": "shocked"
+  },
+  {
+   "scene": "trade",
+   "say": "So I traded him to *Vegas*.",
+   "label": "For Thomas McCollum, goalie, 72",
+   "mood": "smug"
+  },
+  {
+   "scene": "think",
+   "say": "McCollum won us the Cup in *2017*.",
+   "label": "Welcome back",
+   "mood": "happy"
+  },
+  {
+   "scene": "run",
+   "say": "Opening day, we have a *whole* new team.",
+   "label": "Rating: -87 to 63",
+   "mood": "bold"
+  },
+  {
+   "scene": "team",
+   "say": "Only 56 games. And *no* conferences!",
+   "label": "Just like the real season",
+   "mood": "shocked"
+  },
+  {
+   "scene": "trade",
+   "say": "Then I traded McCollum. *Back to Vegas*.",
+   "label": "For Darcy Kuemper, goalie, 69",
+   "mood": "smug"
+  },
+  {
+   "scene": "run",
+   "say": "Fifth best team in the *league*.",
+   "label": "30-16-10",
+   "mood": "happy"
+  },
+  {
+   "scene": "win",
+   "say": "We win Game 1!",
+   "label": "6-3 over New Jersey",
+   "mood": "happy"
+  },
+  {
+   "scene": "lose",
+   "say": "Then we lose *nine to three*.",
+   "label": "Game 2",
+   "mood": "shocked"
+  },
+  {
+   "scene": "lose",
+   "say": "And we lose the *next three*.",
+   "label": "Series: 4-1 Devils",
+   "mood": "sad"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "New Jersey beats *Dallas* in the Final!",
+   "label": "Devils win the Cup",
+   "mood": "shocked"
+  },
+  {
+   "scene": "think",
+   "say": "The boss wants more *money*.",
+   "label": "Coming up: season 55",
+   "mood": "worried"
+  }
+ ],
+ "events": [
+  {
+   "type": "draft_pick",
+   "headline": "Trade up for Walter Senat",
+   "why": "Montreal turned its veterans into a pile of first-round picks and sent some of them to Arizona for the second overall pick. Senat, a winger, was rated 58 and could reach 80.",
+   "importance": 9,
+   "mood": "happy",
+   "media": {
+    "file": "draft.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Trade Senat to Vegas on opening day",
+   "why": "He had dropped to 53 over the summer. Vegas gave up goalie Thomas McCollum, 72. More trades brought defenseman Luca Sbisa, 71, and took the rating from -87 to 63.",
+   "importance": 9,
+   "mood": "shocked",
+   "media": {
+    "file": "rankings-start.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Trade McCollum back to Vegas",
+   "why": "Darcy Kuemper, 69, costs 12 million less a year. Luca Sbisa went to Carolina for winger Artemi Panarin, 64, and center Hunter Shinkaruk, 59.",
+   "importance": 7,
+   "mood": "smug",
+   "media": {
+    "file": "deadline-rankings.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Finish fifth in the league",
+   "why": "30-16-10 and 70 points in a 56-game season. The Dallas Stars had the best record with 76.",
+   "importance": 6,
+   "mood": "happy",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Beat New Jersey in Game 1",
+   "why": "The only win of the series.",
+   "importance": 6,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      6
+     ],
+     [
+      "New Jersey",
+      3
+     ]
+    ]
+   },
+   "mood": "happy",
+   "media": {
+    "file": "round1-game1.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose Game 2 by six goals",
+   "why": "New Jersey scored nine.",
+   "importance": 8,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      3
+     ],
+     [
+      "New Jersey",
+      9
+     ]
+    ]
+   },
+   "mood": "shocked",
+   "media": {
+    "file": "round1-game2.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Get knocked out in Game 5",
+   "why": "Four losses in a row against the twelfth seed.",
+   "importance": 9,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      3
+     ],
+     [
+      "New Jersey",
+      5
+     ]
+    ]
+   },
+   "mood": "sad",
+   "media": {
+    "file": "round1-game5.png"
+   }
+  },
+  {
+   "type": "milestone",
+   "headline": "New Jersey beats Dallas in the Final",
+   "why": "The Devils won the Stanley Cup 4-2 over the Stars.",
+   "importance": 8,
+   "mood": "shocked",
+   "media": {
+    "file": "playoffs-r4.png"
+   }
+  }
+ ]
+}
