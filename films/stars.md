@@ -10,7 +10,7 @@
 - Team Dallas: #0f6b4a #cfd3da
 - Team Nashville: #ffb81c #1b2a4a
 - Team Montreal: #b3202e #2348a8
-- Team Florida: #c8323c #1b2a4a
+- Team Florida: #1b2a4a #c8323c
 - Team Boston: #15171f #ffb81c
 - Team Philadelphia: #f26a21 #15171f
 - Team Washington: #c8323c #ffffff
@@ -27,7 +27,7 @@
 - Team Los Angeles: #15171f #cfd3da
 - Team Vegas: #a8894a #15171f
 - Team Columbus: #1b2a5a #d63b3b
-- Team New Jersey: #c8323c #15171f
+- Team New Jersey: #15171f #c8323c
 
 ## Cold open: One game
 
@@ -116,7 +116,7 @@ Then Jacques Plante retires.
 
 [[real music=warm dur=2]]
 
-[[versus big="JACQUES PLANTE, 1968" left="Retires at 39" right="Comes OUT of retirement at 39" first=2 when="1,1"]]
+[[versus big="JACQUES PLANTE, 1968" left="Retires" right="Comes back" first=2 when="1,1"]]
 In real life, that is the summer the real Jacques Plante came back from retirement. He won a share of the prize for best goalie, at forty.
 
 [[talk mood=sad]]
@@ -259,7 +259,7 @@ So in 1983 I get Eddie Mio.
 
 [[real music=warm dur=2]]
 
-[[versus big="EDDIE MIO" left="Playoff MVP" right="Sold in the same deal / as Wayne Gretzky" first=2 when="1,2"]]
+[[versus big="EDDIE MIO" left="Playoff MVP" right="Sold along with / Wayne Gretzky" first=2 when="1,2"]]
 The real Eddie Mio was also a goalie. He's a trivia question. When Wayne Gretzky was sold to Edmonton, at seventeen, Eddie Mio was in the same deal.
 
 [[scoreboard year="1983" score="Minnesota|9th" note="AT THE DEADLINE" music=calm mood=worried]]
@@ -299,7 +299,7 @@ And in 1991, I do the dumbest thing I have ever done.
 [[think]]
 There's a goalie in the draft. He's from Czechoslovakia. His name is Dominik Hasek.
 
-[[versus big="THE REAL DOMINIK HASEK" left="?" right="6 Vezina Trophies / Best goalie of his time" first=2]]
+[[versus big="THE REAL DOMINIK HASEK" left="?" right="Goalie of the year / 6 times" first=2]]
 The real Hasek became one of the greatest goalies who ever lived.
 
 [[draft vs=Boston]]
@@ -314,7 +314,7 @@ And I look at what I bought.
 [[page text="1ST ROUND PICK / NO. 13" mood=shocked pause=0.6]]
 Boston had two picks in the first round. I bought the other one.
 
-[[bench music=sad]]
+[[rival vs=Pittsburgh label="DOMINIK HASEK" music=sad]]
 Pittsburgh takes Hasek with the third pick. I pick thirteenth.
 
 [[lose label="18 WINS, 57 LOSSES"]]
@@ -495,7 +495,7 @@ It is not goalies.
 [[talk mood=worried]]
 The team rating says goalies matter most. The actual goals say no. Make everybody else a little better, and it's worth more than a better goalie.
 
-[[bench music=sad]]
+[[alone gloomy music=sad]]
 I had believed it for forty-two years. I built five champions on it. It was wrong.
 
 [[talk mood=smug pause=0.4]]
@@ -749,7 +749,7 @@ I believed in goalies for forty-two years, and I was wrong. And it still sort of
 [[city team="Dallas" music=calm]]
 And the one team I wanted? They won three championships after they fired me.
 
-[[bench wait=2.2 pause=1]]
+[[bench wait=60 pause=1.5]]
 They never called.
 
 [[letter mood=shocked music=none]]

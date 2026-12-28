@@ -93,6 +93,7 @@ From then on, `ghost run` does both steps: it makes anything new, then uploads a
 - **Funnier Shorts** come from the `script` in each season report. Without one, a Short just tells the biggest events.
 - **Full videos** are made from a script in [films/](films/), named after the series, such as `films/chargers-insane.md`. [docs/FILMS.md](docs/FILMS.md) explains how to write or change one. A finished series gets no full video until its script is there.
 - **Voice:** change `voice` in `ghost.toml`. Videos not yet uploaded are remade with the new voice.
+- **Names:** if the voice says a name wrong, add how it sounds to `names.toml`. The videos that use it are remade, unless they are on YouTube already.
 - **Music:** set `music` in `ghost.toml` to a track you have the rights to, and it plays quietly under the voice.
 - **Limits:** Google allows 100 uploads per day per project. The channel itself may have a lower limit.
 

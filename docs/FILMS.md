@@ -28,6 +28,7 @@ The next shot starts here.
 Sources and reminders. Nothing below this heading is in the video.
 ```
 
+- A name the voice gets wrong goes in [names.toml](../names.toml).
 - `- Team` lines give every team its two colours.
 - Each `##` heading is a chapter on YouTube. YouTube needs at least three, each 10 seconds or longer.
 - Every `[[shot]]` needs words, or `dur=2` for that many silent seconds. Aim for under 7 seconds of talking per shot.

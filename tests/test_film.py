@@ -70,6 +70,7 @@ def test_reading_a_script(script, cfg):
         ("titles=0", "music=polka", '"polka" is not a kind of music'),
         ("titles=0", "file=no.png", "no picture no.png"),
         ("Two seasons.", "", "no words"),
+        ("[[seasons upto=2]]", '[[calendar pages="1992,1993"]]', "three parts"),
     ],
 )
 def test_mistakes_are_explained(script, cfg, old, new, problem):
@@ -86,6 +87,12 @@ def test_shots_fill_the_sound_exactly(script, cfg, seasons):
     trade = next(s for s in specs if s.get("scene") == "trade")
     assert trade["rival"] == ("#ee7722", "#112244") and trade["label"] == "BYE, JOE" and trade["year"] == "2026"
     assert specs[-1]["results"] == ["", "title"]
+
+
+def test_scores_can_be_words(script, cfg, seasons):
+    script.write_text(SCRIPT.replace("titles=0", 'score="Us|1st / Them|-3"'))
+    specs, _, _ = film.plan(film.load(script, cfg.root), seasons, "football", Narrator(cfg), {})
+    assert specs[0]["score"] == [["Us", "1st"], ["Them", -3]]
 
 
 def test_music_is_quiet_and_the_right_length():
@@ -108,6 +115,13 @@ def test_python_and_the_page_know_the_same_scenes(stage):
     assert set(stage.page.evaluate("filmScenes")) == set(SCENES) | set(film.FILM_SCENES)
     assert set(stage.page.evaluate("filmCards")) == set(film.CARDS)
     assert set(stage.page.evaluate("moodNames")) == set(MOODS)
+
+
+def test_the_shelf_holds_many_titles(stage):
+    for count in (1, 15, 16, 24, 30):
+        look = {"scene": "shelf", "count": count, "colors": ["#222222", "#ffffff"], "rival": ["#ffffff", "#222222"], "name": "", "sport": "baseball"}
+        stage.page.evaluate("s => shot(s)", {**look, "sky": "day", "version": 0, "at": [0], "dur": 2, "frames": 2})
+        assert stage.page.evaluate("shotFrame(1)")
 
 
 def test_a_real_full_video(script, cfg, seasons):

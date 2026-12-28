@@ -112,18 +112,21 @@ mesh(new T.CylinderGeometry(0.05, 0.05, 2.6), steel, [0, 1.3, 0], stop);
 sign("BUS", 0.95, 0.6, WHITE, "#2754c5", stop, [0, 2.45, 0.06]);
 mesh(box(2.6, 0.12, 0.6), wood, [-1.9, 0.5, -0.4], stop);
 for (const x of [-3, -0.8]) mesh(box(0.12, 0.5, 0.5), steel, [x, 0.25, -0.4], stop);
-const cups = [...Array(15)].map(() => {
+const cups = [...Array(24)].map(() => {
   const p = prop();
   p.add(X.trophy.clone());
   p.children[0].visible = true;
   return p;
 });
-scenes.bus = (k, t) => {
+scenes.bus = (k, t, v, L) => {
   light("gloom");
   stop.at(1.4, 0, -0.6);
   coach.pose({ x: -0.55, z: -0.1, m: "sad", b: -0.4, fy: 0.5 * sin(t * 0.9), fx: 0.1 });
   X.suitcase.at(0.45, 0.28, 0.5);
-  [-1.6, -2.15, -2.7].forEach((x, i) => cups[i].at(x, 0, 0.35));
+  [-1.6, -2.15, -2.7].slice(0, L.titles ?? 3).forEach((x, i) => {
+    X.dressTrophy(cups[i]);
+    cups[i].at(x, 0, 0.35);
+  });
   look(0, 1.6, lerp(7.6, 7, k), -0.3, 1.35, 0);
   feel(0);
 };
@@ -136,11 +139,12 @@ mesh(box(6.4, 4.9, 0.08), mat(0x2b3042), [0, 2.45, -0.4], shelves);
 scenes.shelf = (k, t, v, L) => {
   light("arena");
   shelves.at(0.9, 0, -1.2);
-  const n = L.count || 1;
+  const n = min(L.count || 1, cups.length), wide = n > 15 ? 8 : 5, size = n > 15 ? 0.72 : 0.88;
   for (let i = 0; i < n; i++) {
     const last = i === n - 1 && !L.still, f = last ? clamp((t - 0.25) / 0.35) : 1;
-    cups[i].at(0.9 + ((i % 5) - 2) * 1.18, 3.86 - floor(i / 5) * 1.45 + (1 - f * f) * 4, -1.15, 0, last ? t * 2 : 0);
-    cups[i].scale.setScalar(0.88);
+    X.dressTrophy(cups[i]);
+    cups[i].at(0.9 + ((i % wide) - (wide - 1) / 2) * (5.9 / wide), 3.86 - floor(i / wide) * 1.45 + (1 - f * f) * 4, -1.15, 0, last ? t * 2 : 0);
+    cups[i].scale.setScalar(size);
   }
   coach.pose({ x: -3.1, z: 0.2, ry: 0.5, ...X.mood(L.mood || "happy", t) });
   if (!L.still && t > 0.6) X.confetti(t);
@@ -229,6 +233,14 @@ scenes.lineup = (k, ...rest) => {
   look(lerp(9.5, 8, k), 3.4, lerp(8.5, 7.5, k), 0, 0.9, 0.2, 46);
 };
 
+// The same as in Shorts, and then around the shooter to see who made the save.
+const closeSave = scenes.save;
+scenes.save = (k, t, ...rest) => {
+  closeSave(k, t, ...rest);
+  const f = ease((t - 0.8) / 0.7);
+  look(lerp(-1.2, 2.6, f), lerp(2.4, 1.9, f), X.NET + lerp(10.5, 6.2 - 0.6 * k, f), lerp(0.2, 0.3, f), lerp(1.1, 1.35, f), X.NET + 0.7, 46);
+};
+
 // The coach alone in an empty stadium.
 scenes.alone = (k, t, v, L) => {
   light(L.gloomy ? "gloom" : "sunset");
@@ -314,13 +326,14 @@ function text(words, x, y, size, color = WHITE, { align = "left", face = "Anton"
   g2.fillText(words, x, y);
   return min(wide, room);
 }
-function wrapped(words, x, y, size, color, room, align = "left", face = "Anton") {
+function wrapped(words, x, y, size, color, room, align = "left", face = "Anton", tall = Infinity) {
   font(size, face);
   const lines = [];
   for (const w of words.split(" ")) {
     if (lines.length && g2.measureText(`${lines.at(-1)} ${w}`).width <= room) lines[lines.length - 1] += ` ${w}`;
     else lines.push(w);
   }
+  if (lines.length * size * 1.2 > tall && size > 40) return wrapped(words, x, y, size - 6, color, room, align, face, tall);
   const step = size * 1.2;
   lines.forEach((l, i) => text(l, x, y + (i - (lines.length - 1) / 2) * step, size, color, { align, face, room }));
 }
@@ -435,19 +448,20 @@ const cards = {
     text(s.big, 150, 130, 84, WHITE, { room: 1300 });
     if (s.small) text(s.small, 150, 212, 38, MUTED, { face: 600 });
     const v = s.values, hi = max(0, ...v), lo = min(0, ...v), top = 310, h = 540, zero = top + (h * hi) / (hi - lo || 1);
-    const step = 1240 / v.length, w = min(150, step * 0.7);
+    const many = v.length > 20, step = (many ? 1620 : 1240) / v.length, w = min(150, step * 0.7), gap = min(0.16, 1.6 / v.length);
     v.forEach((n, i) => {
-      const f = ease((t - 0.35 - i * 0.16) / 0.4), len = ((h * n) / (hi - lo || 1)) * f, x = 150 + i * step + (step - w) / 2;
+      const f = ease((t - 0.35 - i * gap) / 0.4), len = ((h * n) / (hi - lo || 1)) * f, x = 150 + i * step + (step - w) / 2;
       g2.beginPath();
       if (len >= 0) g2.roundRect(x, zero - len, w, len, [10, 10, 0, 0]);
       else g2.roundRect(x, zero, w, -len, [0, 0, 10, 10]);
       g2.fillStyle = n < 0 ? RED : MINT;
       g2.fill();
-      if (f > 0.5) text(s.texts[i], x + w / 2, len >= 0 ? zero - len - 34 : zero - len + 36, 42, WHITE, { align: "center" });
-      text(s.names[i], x + w / 2, 960, 36, MUTED, { align: "center", face: 600 });
+      // Too many bars for a number each: only the best gets one, and every tenth year.
+      if (f > 0.5 && (!many || i === v.indexOf(hi))) text(s.texts[i], x + w / 2, len >= 0 ? zero - len - 34 : zero - len + 36, 42, WHITE, { align: "center" });
+      if (!many || Number(s.names[i]) % 10 === 0) text(s.names[i], x + w / 2, 960, 36, MUTED, { align: "center", face: 600 });
     });
     g2.fillStyle = MUTED;
-    g2.fillRect(150, zero - 2, 1240, 4);
+    g2.fillRect(150, zero - 2, many ? 1620 : 1240, 4);
     if (s.mood) peek(s.mood, t, 1640, 560);
   },
   // A line that draws itself, two points a year.
@@ -496,7 +510,7 @@ const cards = {
         if (a < i * 0.25) return;
         const pop = ease((a - i * 0.25) / 0.25), size = rows.length === 1 ? 130 : rows.length === 2 ? 104 : 80;
         g2.globalAlpha = pop;
-        wrapped(row, x + 400, y + 380 + (i - (rows.length - 1) / 2) * (430 / rows.length) - 10, size * lerp(0.7, 1, pop), WHITE, 720, "center");
+        wrapped(row, x + 400, y + 380 + (i - (rows.length - 1) / 2) * (430 / rows.length) - 10, size * lerp(0.7, 1, pop), WHITE, 720, "center", "Anton", 460 / rows.length);
         g2.globalAlpha = 1;
       });
     });
@@ -509,7 +523,7 @@ const cards = {
     s.pages.forEach(([year, who, what], i) => {
       const a = wide ? t - 0.12 - i * 0.12 : t, f = ease(a / 0.35);
       if (a < 0) return;
-      const w = wide ? 500 : 860, h = wide ? 390 : 780, x = wide ? 150 + (i % 3) * 560 : (s.mood ? 330 : 530), y = wide ? 120 + floor(i / 3) * 440 : 150;
+      const w = wide ? 500 : 860, h = wide ? 390 : 780, x = wide ? 150 + (i % 3) * 560 : (s.mood ? 330 : 530), y = wide ? (n > 3 ? 120 : 345) + floor(i / 3) * 440 : 150;
       g2.save();
       g2.translate(x + w / 2, y);
       g2.scale(1, lerp(0.05, 1, f));

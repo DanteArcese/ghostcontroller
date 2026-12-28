@@ -131,6 +131,8 @@ def load(path: Path, media: Path) -> Film:
             for k in ("team", "vs"):
                 if k in keys and keys[k] not in teams:
                     problems.append(f'line {n}: the team "{keys[k]}" has no colours at the top of the file')
+            if kind == "calendar" and any(page.count("|") != 2 for page in keys.get("pages", "").split(" / ")):
+                problems.append(f'line {n}: every page of a calendar needs three parts, like pages="1992|Dallas|Lost again"')
             if "file" in keys and not (media / keys["file"]).is_file():
                 problems.append(f"line {n}: there is no picture {keys['file']}")
             shots.append(Shot(kind, keys, line=n))
@@ -177,7 +179,8 @@ def _facts(shot: Shot, seasons: list[Season], series: dict) -> dict:
         if k["what"] == "profit":
             values = [r["profit_m"] for r in rows]
             return {"values": values, "texts": [_dollars(v) for v in values], "names": [r["label"] for r in rows]}
-        values = [r[k["what"]] for r in rows]
+        # Wins may only be in the season reports.
+        values = [r[k["what"]] if k["what"] in r else seasons[r["number"] - 1].result[k["what"]] for r in rows]
         return {"values": values, "texts": [str(v) for v in values], "names": [r["label"] for r in rows]}
     return {}
 
@@ -191,7 +194,7 @@ def _value(key: str, text: str):
         return [[float(p) for p in box.split(",")] for box in text.split(";")]
     if key in ("pages", "score"):
         rows = [[p.strip() for p in row.split("|")] for row in text.split(" / ")]
-        return [[name, int(points)] for name, points in rows] if key == "score" else rows
+        return [[name, int(points) if re.fullmatch(r"-?\d+", points) else points] for name, points in rows] if key == "score" else rows
     if key == "marks":
         return [[int(row.split("|")[0]), row.split("|")[1]] for row in text.split(" / ")]
     if text == "yes":

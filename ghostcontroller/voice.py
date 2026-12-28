@@ -3,7 +3,9 @@
 import hashlib
 import os
 import re
+import tomllib
 import wave
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -33,10 +35,11 @@ class Narrator:
         self.voice = cfg.voice
         self.model_folder = cfg.root / "voice"
         self.cache = cfg.library / "voice"
+        self.names = load_names(cfg.root / "names.toml")
         self._model = None
 
     def say(self, text: str, words: dict[str, str] | None = None, speed: float = SPEED) -> Speech:
-        text = speakable(text, words)
+        text = mark_names(speakable(text, words), self.names)
         name = hashlib.sha256(f"{self.voice}|{speed}|{text}".encode()).hexdigest()[:24]
         path = self.cache / f"{name}.wav"
         if not path.is_file():
@@ -58,7 +61,9 @@ class Narrator:
         voices = [v for v in self._model.get_voices() if v[0] in "ab"]  # a: American, b: British
         if self.voice not in voices:
             raise GhostError(f'No voice called "{self.voice}". Choose one of: {", ".join(voices)}.')
-        sound, _ = self._model.create(text, voice=self.voice, speed=speed, lang="en-gb" if self.voice[0] == "b" else "en-us")
+        lang = "en-gb" if self.voice[0] == "b" else "en-us"
+        sounds = phonemes(text, lambda words: self._model.tokenizer.phonemize(words, lang))
+        sound, _ = self._model.create(sounds, voice=self.voice, speed=speed, is_phonemes=True)
         return sound
 
 
@@ -104,6 +109,18 @@ RECORD_BEFORE = r"\b(?:went|go|goes|going|is|are|was|were|at|finish|finished|sta
 RECORD_AFTER = r"\s+(?:record|season|start|finish|year|team)\b"
 
 
+YEAR = re.compile(r"(?<![\d.,-])(19|20)(\d\d)\b(?![,.-]?\d| dollars?\b)")
+MARKED = re.compile(r"\[([^=\]]+)=([^\]]+)\]")
+
+
+def _year(m: re.Match) -> str:
+    """1962 is "19 62", not nineteen hundred sixty-two. The voice says 2000 to 2009 well already."""
+    century, rest = m.groups()
+    if century == "20" and rest[0] == "0":
+        return m[0]
+    return f"{century} {'hundred' if rest == '00' else 'oh ' + rest[1] if rest[0] == '0' else rest}"
+
+
 def speakable(text: str, words: dict[str, str] | None = None) -> str:
     """Spell out what a voice would stumble on: $790k, 12-5, 31-26, QB."""
 
@@ -119,7 +136,90 @@ def speakable(text: str, words: dict[str, str] | None = None) -> str:
     text = re.sub(f"{pair}(?={RECORD_AFTER})", r"\1 and \2", text, flags=re.I)
     text = re.sub(pair, r"\1 to \2", text)
     text = re.sub(r"#(?=\d)", "number ", text)
+    text = YEAR.sub(_year, text)
     text = re.sub(r"\bvs\b\.?", "versus", text)
     for short, full in (words or {}).items():
         text = re.sub(rf"\b{re.escape(short)}\b", full, text)
     return " ".join(text.split())
+
+
+def load_names(path: Path) -> dict[str, str]:
+    """names.toml: the names the voice gets wrong, and how they sound."""
+    if not path.is_file():
+        return {}
+    try:
+        names = tomllib.loads(path.read_text("utf-8")).get("names", {})
+    except tomllib.TOMLDecodeError as e:
+        raise GhostError(f"{path.name} has a typo: {e}") from None
+    for name, sound in names.items():
+        try:
+            respell(sound)
+        except ValueError as e:
+            raise GhostError(f"{path.name}: {name}: {e}") from None
+    return names
+
+
+def _find_names(names: dict[str, str]) -> re.Pattern | None:
+    if not names:
+        return None
+    longest = sorted(names, key=len, reverse=True)
+    return re.compile(rf"(?<!\w)(?:{'|'.join(map(re.escape, longest))})(?!\w)")
+
+
+def mark_names(text: str, names: dict[str, str]) -> str:
+    """Brett Favre -> Brett [Favre=FARV]"""
+    found = _find_names(names)
+    return found.sub(lambda m: f"[{m[0]}={names[m[0]]}]", text) if found else text
+
+
+def said_differently(text: str, names: dict[str, str]) -> str:
+    """The names and years in a video whose sound we chose, so it is remade when that changes. Empty if there are none."""
+    found = _find_names(names)
+    listed = {f"{n}={names[n]}" for n in found.findall(text)} if found else set()
+    years = {m[0] for m in YEAR.finditer(text) if _year(m) != m[0]}
+    return "|".join(sorted(listed) + (["years"] if years else []))
+
+
+VOWELS = {
+    "igh": "aɪ", "air": "ɛɹ", "ah": "ɑː", "ay": "eɪ", "aw": "ɔː", "ee": "iː", "eh": "ɛ", "ih": "ɪ", "oh": "oʊ", "oo": "uː",
+    "uh": "ə", "ow": "aʊ", "er": "ɚ", "or": "ɔːɹ", "ar": "ɑːɹ", "a": "æ", "e": "ɛ", "i": "ɪ", "o": "ɑː", "u": "ʌ",
+}  # fmt: skip
+CONSONANTS = {"ch": "tʃ", "sh": "ʃ", "zh": "ʒ", "th": "θ", "ng": "ŋ", "ck": "k", "ll": "l", "ss": "s", "tt": "t", "nn": "n", "j": "dʒ", "g": "ɡ", "r": "ɹ", "y": "j"}
+CONSONANTS |= {c: c for c in "bdfhklmnpstvwz"}
+
+
+def respell(sound: str) -> str:
+    """SKAT-uh-boo -> skˈætəbuː. The syllable in capitals is the strong one."""
+    out = []
+    for syllable in re.split(r"([- ])", sound):
+        if syllable in "- ":
+            out.append(syllable.strip("-"))
+            continue
+        left, vowel = syllable.lower(), False
+        while left:
+            for table in (VOWELS, CONSONANTS):
+                part = next((p for p in sorted(table, key=len, reverse=True) if left.startswith(p)), None)
+                if part:
+                    break
+            else:
+                raise ValueError(f'"{syllable}" cannot be read. Write it in syllables like SKAT-uh-boo.')
+            strong = table is VOWELS and not vowel and syllable.isupper()
+            vowel = vowel or table is VOWELS
+            out.append(("ˈ" if strong else "") + ("ɜː" if strong and part == "er" else table[part]))
+            left = left[len(part) :]
+        if not vowel:
+            raise ValueError(f'"{syllable}" has no vowel. Write it in syllables like SKAT-uh-boo.')
+    return "".join(out)
+
+
+def phonemes(text: str, phonemize: Callable[[str], str]) -> str:
+    """The sounds of a text, with the marked names said our way."""
+    out, at = phonemize(MARKED.sub(r"\1", text)), 0
+    for name, sound in MARKED.findall(text):
+        # The same name can get different stress inside a sentence, so stress is ignored when looking for it.
+        usual = [re.escape(c) for c in re.sub("[ˈˌ]", "", phonemize(name))]
+        if found := re.compile(r"(?<!\w)[ˈˌ]?" + "[ˈˌ]?".join(usual)).search(out, at):
+            ours = respell(sound)
+            out = out[: found.start()] + ours + out[found.end() :]
+            at = found.start() + len(ours)
+    return out

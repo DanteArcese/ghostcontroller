@@ -518,7 +518,16 @@ const trophy = prop();
   const gold = mat(0xffc83a, { metalness: 0.75, roughness: 0.25 });
   mesh(box(0.5, 0.18, 0.5), mat(0x2b2f3d), [0, 0.09, 0], trophy);
   mesh(new T.CylinderGeometry(0.07, 0.16, 0.5, 20), gold, [0, 0.42, 0], trophy);
-  mesh(ball3(0.3, 24), gold, [0, 0.95, 0], trophy).scale.set(1.0, 1.35, 1.0);
+  // A football on top, a round ball, or a big silver cup.
+  const top = (...sports) => (m) => ((m.name = `top ${sports.join(" ")}`), m);
+  top("football")(mesh(ball3(0.3, 24), gold, [0, 0.95, 0], trophy)).scale.set(1.0, 1.35, 1.0);
+  top("basketball", "baseball")(mesh(ball3(0.36, 24), gold, [0, 0.98, 0], trophy));
+  const silver = mat(0xd5dde8, { metalness: 0.1, roughness: 0.3 });
+  for (const [r1, r2, h, y] of [[0.3, 0.33, 0.42, 0.39], [0.2, 0.28, 0.22, 0.71], [0.37, 0.2, 0.3, 0.97], [0.4, 0.4, 0.05, 1.13]]) top("hockey")(mesh(new T.CylinderGeometry(r1, r2, h, 28), silver, [0, y, 0], trophy));
+  for (const y of [0.3, 0.45]) top("hockey")(mesh(new T.CylinderGeometry(0.335, 0.335, 0.03, 28), gold, [0, y, 0], trophy));
+}
+function dressTrophy(root) {
+  root.traverse((m) => m.name.startsWith("top ") && (m.visible = m.name.split(" ").includes(sport)));
 }
 const pink = prop();
 sign("YOU'RE FIRED", 2.3, 0.85, "#ffffff", "#d63b3b", pink, [0, 0, 0]);
@@ -1082,6 +1091,7 @@ window.setup = (s) => {
   for (const k in balls) balls[k].forEach((m) => (m.visible = k === sport));
   groundMat.color.set(GROUND[sport]);
   wear(sport);
+  dressTrophy(trophy);
   paintTeam(usMain, usHat, usTrim, s.colors);
   wall.color.set(s.colors[0]).multiplyScalar(0.45);
   const shirts = [s.colors[0], s.colors[1], WHITE, s.colors[0], s.colors[1], "#d9d5ca"].map((c) => new T.Color(c));
@@ -1143,4 +1153,4 @@ window.staged = true;
 // What film.js, which draws full videos, builds on.
 export const feel = (crowdHeight, wobble = 0) => ([excite, shake] = [crowdHeight, wobble]);
 export { T, S, R, cam, g2, out, world, crowd, scenes, draw, widen, ghost, cast, coach, us, them, veteran, prop, mesh, box, ball3, mat, sign };
-export { ball, trophy, suitcase, light, look, confetti, rain, mood, mirror, lerp, clamp, ease, hop, canvasTexture, usMain, usTrim };
+export { ball, trophy, dressTrophy, NET, suitcase, light, look, confetti, rain, mood, mirror, lerp, clamp, ease, hop, canvasTexture, usMain, usTrim };

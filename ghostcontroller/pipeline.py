@@ -1,5 +1,6 @@
 """Turns season reports into finished videos."""
 
+import hashlib
 from pathlib import Path
 
 from . import cartoon, film, games, render, thumbs
@@ -10,7 +11,7 @@ from .render import WIDE, Scene
 from .report import Event, Media, Season
 from .script import Line
 from .store import Store, Video
-from .voice import Narrator, Speech
+from .voice import Narrator, Speech, load_names, said_differently
 
 VERSION = "3"  # raise this when a look or wording change should remake videos not yet uploaded
 
@@ -224,11 +225,18 @@ def find_film(cfg: Config, series_id: str, seasons: list[Season]) -> film.Film |
 
 
 def _film_print(cfg: Config, script: film.Film, seasons: list[Season]) -> str:
-    return "-".join([VERSION, cfg.voice, script.fingerprint, *(s.fingerprint for s in seasons)])
+    text = " ".join(t for shot in script.shots for t in shot.text)
+    return "-".join([VERSION, cfg.voice, script.fingerprint, *(s.fingerprint for s in seasons)]) + _sounds(cfg, text)
 
 
 def _print(cfg: Config, seasons: list[Season]) -> str:
-    return "-".join([VERSION, cfg.voice, *(s.fingerprint for s in seasons)])
+    text = " ".join(line.spoken for s in seasons for line in s.script)
+    return "-".join([VERSION, cfg.voice, *(s.fingerprint for s in seasons)]) + _sounds(cfg, text)
+
+
+def _sounds(cfg: Config, text: str) -> str:
+    chosen = said_differently(text, load_names(cfg.root / "names.toml"))
+    return "+" + hashlib.sha256(chosen.encode()).hexdigest()[:8] if chosen else ""
 
 
 def _needed(store: Store, key: str, fingerprint: str, force: bool, problems: list[str]) -> bool:
@@ -237,7 +245,8 @@ def _needed(store: Store, key: str, fingerprint: str, force: bool, problems: lis
         return True
     changed = old.fingerprint != fingerprint
     if old.status != "ready":
-        if changed or force:
+        # How a name sounds is not worth a warning about a video people can already see.
+        if force or old.fingerprint.split("+")[0] != fingerprint.split("+")[0]:
             problems.append(f"{key} is already on YouTube (or partway there), so it was not remade.")
         return False
     return force or changed or not (store.library / old.file).exists() or not (store.library / old.thumbnail).exists()

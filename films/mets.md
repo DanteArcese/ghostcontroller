@@ -10,11 +10,11 @@
 - Team Yankees: #1b2a4a #ffffff
 - Team White Sox: #15171f #cfd3da
 - Team Angels: #c8323c #ffffff
-- Team Dodgers: #1c5fb8 #ffffff
+- Team Dodgers: #cfd3da #1c5fb8
 - Team Houston: #f28a21 #1b2a4a
 - Team Washington: #b3262e #ffffff
-- Team Texas: #20407f #d63b3b
-- Team Toronto: #2a78c8 #ffffff
+- Team Texas: #d63b3b #20407f
+- Team Toronto: #cfd3da #2a78c8
 - Team Seattle: #0f6b6b #cfd3da
 - Team Milwaukee: #ffc72c #1b2a4a
 - Team Detroit: #1b2a4a #f26a21
@@ -23,9 +23,9 @@
 - Team Atlanta: #b3202e #1b2a4a
 - Team Baltimore: #f26a21 #15171f
 - Team Cincinnati: #d32f3f #ffffff
-- Team Chicago: #2356b8 #d63b3b
+- Team Chicago: #d63b3b #2356b8
 - Team San Diego: #6b4a2f #ffc72c
-- Team Kansas City: #2a6fc0 #ffffff
+- Team Kansas City: #cfd3da #2a6fc0
 
 ## Cold open: Down five
 
@@ -106,7 +106,7 @@ And we miss the World Series by one game.
 [[versus big="THE 1962 METS" left="92 wins / 70 losses" right="40 wins / 120 losses" first=1 when="1,2" music=calm]]
 Ninety-two wins. Fifty-two better than the real ones. And I have never been so annoyed.
 
-[[calendar pages="1963,1964" big="1964"]]
+[[calendar pages="1962|Missed|by 1 game / 1963|Fourth|11 games back / 1964|...|you will see"]]
 Two years later, it happens again.
 
 [[scoreboard year="1964" vs=Dodgers score="Dodgers|1st / Mets|2nd" note="ONE GAME BACK" mood=sad]]
@@ -198,7 +198,7 @@ And here's what hurts. 1969 is the year the real Mets won it all. The Miracle Me
 [[talk mood=sad]]
 I had a better team than a miracle. And I lost.
 
-[[calendar pages="1970,1971,1972" big="1972" music=calm]]
+[[calendar pages="1970|106 wins|lost the World Series / 1971|117 wins|lost to the Dodgers / 1972|96 wins|lost to the Dodgers" music=calm]]
 That's when I start to notice something about baseball.
 
 [[bars year="1972" what=wins from=6 to=17 big="Wins, every season"]]
