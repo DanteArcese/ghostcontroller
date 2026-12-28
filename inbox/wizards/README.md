@@ -48,6 +48,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 42 | 2003 | Washington Wizards | 52-30 | Lost in round 1 | The title favorite with 52 wins, and out in the first round after leading Atlanta 3-2. |
 | 43 | 2004 | Washington Wizards | 49-33 | Lost in round 1 | No LeBron James, but Kobe Bryant and Grant Hill: 49 wins and a first-round sweep. |
 | 44 | 2005 | Washington Wizards | 64-18 | Lost in round 1 | Signed Marbury, traded for O'Neal, won 64 games and lost to LeBron James in the first round. |
+| 45 | 2006 | Washington Wizards | 61-21 | Lost the conference final | 61 wins and a 2-0 lead on Chicago in the conference final, then four straight losses. |
 
 ## Good to know
 
