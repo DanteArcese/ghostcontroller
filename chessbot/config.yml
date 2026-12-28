@@ -1,0 +1,56 @@
+# lichess-bot settings for GhostController. Anything not listed uses lichess-bot's default.
+# The token is NOT kept here: start.sh reads it from the Mac's keychain.
+token: "set by start.sh"
+url: "https://lichess.org/"
+
+engine:
+  dir: "."
+  name: "GhostController" # the class in chessbot/player.py
+  protocol: "homemade"
+  ponder: false
+  # The bot has to find its own moves: no books, no endgame tables, no online analysis.
+  polyglot: { enabled: false }
+  online_moves:
+    chessdb_book: { enabled: false }
+    lichess_cloud_analysis: { enabled: false }
+    lichess_opening_explorer: { enabled: false }
+    online_egtb: { enabled: false }
+  lichess_bot_tbs:
+    syzygy: { enabled: false }
+    gaviota: { enabled: false }
+    chesstb: { enabled: false }
+  # Play every game to the end. It learns more, and it always tries to win.
+  draw_or_resign:
+    resign_enabled: false
+    offer_draw_enabled: false
+
+move_overhead: 1000
+quit_after_all_games_finish: true # Ctrl-C lets the current game finish first
+
+challenge:
+  concurrency: 1 # one game at a time, so every game uses what the last one taught
+  accept_bot: true
+  min_base: 180
+  max_base: 300
+  min_increment: 1
+  max_increment: 5
+  variants: [standard]
+  time_controls: [blitz] # one kind of game means one rating to follow
+  modes: [rated]
+  max_simultaneous_games_per_user: 1
+
+matchmaking:
+  allow_matchmaking: true # Lichess doesn't let bots join the normal pools, so it has to challenge other bots
+  challenge_variant: "standard"
+  challenge_timeout: 5 # minutes between games. Lichess allows 100 games a day against bots
+  challenge_initial_time: [180]
+  challenge_increment: [2]
+  opponent_rating_difference: 400
+  challenge_mode: "rated"
+  challenge_filter: "fine"
+
+greeting:
+  hello: "Hi {opponent}! I'm an AI that started out knowing only the rules of chess. I learn from every game. Good luck!"
+  goodbye: "Good game! I'll learn from this one."
+  hello_spectators: "I'm an AI that started out knowing only the rules of chess, and I learn from every game."
+  goodbye_spectators: "Thanks for watching!"
