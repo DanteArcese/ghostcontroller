@@ -1,0 +1,253 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 50,
+  "label": "2017"
+ },
+ "team": "Montreal Canadiens",
+ "result": {
+  "wins": 48,
+  "losses": 22,
+  "ties": 0,
+  "otl": 12,
+  "points": 108,
+  "playoffs": "champion"
+ },
+ "title": "Fired, Then I Won The Cup | Hockey GM Season 50",
+ "summary": "One year after Nashville fired me, Montreal traded its best player for a goalie, doubled its rating in one night and won the Stanley Cup in three Game 7s.",
+ "colors": [
+  "#AF1E2D",
+  "#192168"
+ ],
+ "script": [
+  {
+   "scene": "team",
+   "say": "New team! Hello, *Montreal*.",
+   "label": "Montreal Canadiens",
+   "mood": "happy"
+  },
+  {
+   "scene": "player",
+   "say": "This is Erik Karlsson. He's *amazing*.",
+   "label": "Rated 86",
+   "mood": "happy"
+  },
+  {
+   "scene": "trade",
+   "say": "So I traded him.",
+   "label": "Wait, what?",
+   "mood": "smug"
+  },
+  {
+   "scene": "save",
+   "say": "For Thomas McCollum, an *80* goalie!",
+   "label": "Plus two first-round picks",
+   "mood": "bold"
+  },
+  {
+   "scene": "rookie",
+   "say": "Then I traded every kid I had.",
+   "label": "Two weeks in",
+   "mood": "bold"
+  },
+  {
+   "scene": "team",
+   "say": "We went from 50 to *106*!",
+   "label": "First in the league",
+   "mood": "shocked"
+  },
+  {
+   "scene": "run",
+   "say": "We win *48* games!",
+   "label": "48-22-12",
+   "mood": "happy"
+  },
+  {
+   "scene": "rivals",
+   "say": "New Jersey has us down three games to *two*.",
+   "label": "Round one",
+   "mood": "worried"
+  },
+  {
+   "scene": "goal",
+   "say": "One-nothing in *overtime*. Then two-one in *overtime*!",
+   "label": "Games 6 and 7",
+   "mood": "shocked"
+  },
+  {
+   "scene": "win",
+   "say": "Another Game 7. We hold on, *4-3*!",
+   "label": "Islanders",
+   "mood": "happy"
+  },
+  {
+   "scene": "lose",
+   "say": "The final. We're down two games to *none*.",
+   "label": "Los Angeles 5, Montreal 0",
+   "mood": "sad"
+  },
+  {
+   "scene": "save",
+   "say": "Then McCollum gets a *shutout* in Game 7!",
+   "label": "4-0",
+   "mood": "shocked"
+  },
+  {
+   "scene": "trophy",
+   "say": "We won the *Stanley Cup*!",
+   "label": "Title number six",
+   "mood": "happy"
+  },
+  {
+   "scene": "think",
+   "say": "Hey, Nashville. How was *your* season?",
+   "label": "35-42-5. Coming up: season 51",
+   "mood": "smug"
+  }
+ ],
+ "events": [
+  {
+   "type": "trade",
+   "headline": "Trade Erik Karlsson for Thomas McCollum",
+   "why": "Pittsburgh sent an 80-rated goalie, two first-round picks and center Ryan Carpenter for a defenseman rated 86.",
+   "importance": 10,
+   "mood": "shocked"
+  },
+  {
+   "type": "draft_pick",
+   "headline": "Turn four big contracts into picks",
+   "why": "Marc Methot, Erik Christensen, Sidney Crosby and Michal Jordan became picks, and the payroll dropped from 103 to 64 million dollars.",
+   "importance": 6,
+   "mood": "bold",
+   "media": {
+    "file": "draft.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Double the team rating in November",
+   "why": "Cam Talbot, Mark Visentin, Sean Monahan, Ryan Johansen and Kevin Hayes were the biggest names out. Derick Brassard, Petr Kalus, Marco Scandella, Marcus Kruger and more came in. The rating went from 50 to 106, first in the league.",
+   "importance": 9,
+   "mood": "shocked",
+   "media": {
+    "file": "rankings-november.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Survive Game 6 in overtime",
+   "why": "Lauri Korpikoski scored the only goal to keep the season alive in New Jersey.",
+   "importance": 9,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      1
+     ],
+     [
+      "New Jersey",
+      0
+     ]
+    ]
+   },
+   "mood": "shocked",
+   "media": {
+    "file": "r1-game6.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Win Game 7 in overtime",
+   "why": "Teemu Pulkkinen scored on a power play to beat the Devils.",
+   "importance": 9,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      2
+     ],
+     [
+      "New Jersey",
+      1
+     ]
+    ]
+   },
+   "mood": "happy",
+   "media": {
+    "file": "r1-game7.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Hold on in another Game 7",
+   "why": "Montreal led the Islanders 4-0 and nearly lost it all in the third period.",
+   "importance": 8,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      4
+     ],
+     [
+      "NY Islanders",
+      3
+     ]
+    ]
+   },
+   "mood": "worried",
+   "media": {
+    "file": "r2-game7.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Win Game 6 of the final in overtime",
+   "why": "Derick Brassard scored 32 seconds into overtime in Los Angeles to force a Game 7.",
+   "importance": 9,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      3
+     ],
+     [
+      "Los Angeles",
+      2
+     ]
+    ]
+   },
+   "mood": "shocked",
+   "media": {
+    "file": "final-game6.png"
+   }
+  },
+  {
+   "type": "title",
+   "headline": "Win the Stanley Cup",
+   "why": "Montreal lost the first two games of the final and still won in seven. Thomas McCollum had a shutout in the last game and was the playoff MVP.",
+   "importance": 10,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      4
+     ],
+     [
+      "Los Angeles",
+      0
+     ]
+    ]
+   },
+   "mood": "happy",
+   "media": {
+    "file": "final-game7.png"
+   }
+  }
+ ]
+}

@@ -53,6 +53,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The franchise i
 | 47 | 2014 | Nashville Predators | 43-23-0-16 | Lost the conference final to Los Angeles in seven games | Nashville kept breakout goalie Niklas Svedberg, traded Reto Berra for star center Darren Tutogi and finished with 102 points. It beat Edmonton and Chicago, forced a seventh game against the 54-win Kings and lost it 2-0. The team made 24 million dollars. |
 | 48 | 2015 | Nashville Predators | 41-32-0-9 | Lost in the first round to St. Louis, 4-1 | Nashville used last year's profit on young free agents, traded them for regulars and was rated first in the league. It still finished with 91 points and lost to St. Louis in five games, with every loss by one goal. The team lost 14.5 million dollars and the owner is one bad season from firing me. |
 | 49 | 2016 | Nashville Predators | 36-30-0-16 | **Fired**, missed the playoffs by one point | Nashville was 18-22-10 at the deadline, went 18-8-6 after it and finished one point behind Minnesota with 16 overtime losses. The team made only 0.7 million dollars, and the owner fired me after 18 seasons. Dallas had no opening, so next season is with the Montreal Canadiens. |
+| 50 | 2017 | Montreal Canadiens | 48-22-0-12 | **Won the Stanley Cup**, beat Los Angeles 4-3 | The first season in Montreal ended with the sixth title of the series. A trade of Erik Karlsson brought goalie Thomas McCollum, November trades took the rating from 50 to 106, and the team won three Game 7s. The season made 6.9 million dollars. |
 
 ## Good to know
 
