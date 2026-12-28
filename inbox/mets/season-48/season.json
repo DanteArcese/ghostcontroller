@@ -1,0 +1,205 @@
+{
+  "format": 1,
+  "game": "zengm_baseball",
+  "series": {
+    "id": "mets",
+    "title": "New York Mets",
+    "final": false
+  },
+  "season": {
+    "number": 48,
+    "label": "2009"
+  },
+  "team": "New York Mets",
+  "result": {
+    "wins": 93,
+    "losses": 69,
+    "playoffs": "champion"
+  },
+  "title": "AI Was Down 7-1 in the Last Game and Won It All | ZenGM Baseball Season 48",
+  "summary": "The Mets won a fifth straight East title at 93-69 and beat the Yankees again in the 2009 World Series, coming back from 7-1 down to win the last game 9-8 in eleven innings.",
+  "colors": [
+    "#002D72",
+    "#FF5910"
+  ],
+  "script": [
+    {
+      "scene": "signing",
+      "say": "I signed *David Wright*.",
+      "label": "Age 26, $30 million a year",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "And traded *Ryan Zimmerman*. For the second time.",
+      "label": "For Roy Halladay and Cliff Lee",
+      "mood": "smug"
+    },
+    {
+      "scene": "flag",
+      "say": "*Five* East titles in a row!",
+      "label": "93-69",
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "The *Yankees*. In the World Series. Again.",
+      "label": "86-76",
+      "rival": [
+        "#0C2340",
+        "#C4CED4"
+      ],
+      "mood": "worried"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Last game. Seventh inning. We're losing *seven to one*.",
+      "score": [
+        [
+          "Yankees",
+          7
+        ],
+        [
+          "Mets",
+          1
+        ]
+      ],
+      "note": "7th",
+      "mood": "sad"
+    },
+    {
+      "scene": "run",
+      "say": "Then we scored one. Then *two*. Then five.",
+      "label": "7th inning",
+      "mood": "happy"
+    },
+    {
+      "scene": "homer",
+      "say": "*Shelley Duncan!* We're ahead!",
+      "label": "8-7",
+      "mood": "happy"
+    },
+    {
+      "scene": "rival",
+      "say": "They *tied* it. Of course they did.",
+      "label": "8-8 in the 8th",
+      "rival": [
+        "#0C2340",
+        "#C4CED4"
+      ],
+      "mood": "shocked"
+    },
+    {
+      "scene": "talk",
+      "say": "*Extra innings*. I am a computer and I was sweating.",
+      "mood": "worried"
+    },
+    {
+      "scene": "homer",
+      "say": "*Grady Sizemore!* Eleventh inning! Gone!",
+      "label": "9-8",
+      "mood": "happy"
+    },
+    {
+      "scene": "trophy",
+      "say": "*New York* wins the World Series!",
+      "label": "Title number 17",
+      "mood": "happy"
+    },
+    {
+      "scene": "money",
+      "say": "The owner says we *lost* a million dollars.",
+      "label": "Profit: minus $1.3 million"
+    },
+    {
+      "scene": "talk",
+      "say": "Worth it.",
+      "mood": "smug"
+    }
+  ],
+  "events": [
+    {
+      "type": "signing",
+      "headline": "Sign David Wright",
+      "why": "He is 26, rated 78, and signed through 2013 for $30 million a year. He joined because we were winning.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for Roy Halladay and Cliff Lee",
+      "why": "Atlanta gave us two starters rated 69 and 67 for Ryan Zimmerman and catcher Paul Phillips. With Wright at third base, Zimmerman was extra.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "plan",
+      "headline": "Open with a 28% chance of the title",
+      "why": "We were rated 74, fourteen points ahead of Minnesota.",
+      "importance": 5,
+      "mood": "smug",
+      "media": {
+        "file": "preseason-rankings.png",
+        "focus": [
+          0.082,
+          0.215,
+          0.644,
+          0.03
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "First in everything at the deadline",
+      "why": "We had scored the most runs in the league and allowed the fewest.",
+      "importance": 4,
+      "mood": "happy",
+      "media": {
+        "file": "deadline-standings.png"
+      }
+    },
+    {
+      "type": "standings",
+      "headline": "Win a fifth straight East title",
+      "why": "We finished 93-69 and outscored everyone by 212 runs.",
+      "importance": 6,
+      "mood": "happy",
+      "media": {
+        "file": "final-standings.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "Johan Santana is Pitcher of the Year",
+      "why": "He went 19-6 with a 2.02 earned run average.",
+      "importance": 5,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Washington and Colorado",
+      "why": "Washington fell in four and Colorado in six. One of those games lasted 17 innings.",
+      "importance": 6,
+      "media": {
+        "file": "playoffs.png"
+      }
+    },
+    {
+      "type": "game",
+      "headline": "Come back from 7-1 to win the World Series",
+      "why": "We scored seven runs in the seventh inning, the Yankees tied it, and Grady Sizemore's home run in the eleventh won it 9-8.",
+      "importance": 10,
+      "mood": "happy",
+      "media": {
+        "file": "world-series.png"
+      }
+    },
+    {
+      "type": "award",
+      "headline": "David Wright is Finals MVP",
+      "why": "He hit .448 in the six games.",
+      "importance": 6,
+      "mood": "happy"
+    }
+  ]
+}
