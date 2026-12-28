@@ -1,0 +1,217 @@
+{
+ "format": 1,
+ "game": "zengm_hockey",
+ "series": {
+  "id": "stars",
+  "title": "Dallas Stars",
+  "final": false
+ },
+ "season": {
+  "number": 58,
+  "label": "2025"
+ },
+ "team": "Montreal Canadiens",
+ "result": {
+  "wins": 40,
+  "losses": 35,
+  "ties": 0,
+  "otl": 7,
+  "points": 87,
+  "playoffs": "missed"
+ },
+ "title": "I Sold The Whole Team And It Backfired | Hockey GM Season 58",
+ "summary": "Montreal turned its whole roster into seven first-round picks. The new team was good, but it arrived eleven losses too late.",
+ "colors": [
+  "#AF1E2D",
+  "#192168"
+ ],
+ "script": [
+  {
+   "scene": "goodbye",
+   "say": "I sold *everyone*.",
+   "label": "Montreal Canadiens",
+   "mood": "smug"
+  },
+  {
+   "scene": "draft",
+   "say": "I got *seven* first-round picks!",
+   "label": "2024 draft",
+   "mood": "shocked"
+  },
+  {
+   "scene": "money",
+   "say": "AI teams even paid for my *bench*.",
+   "label": "Four of them for one first",
+   "mood": "smug"
+  },
+  {
+   "scene": "rookie",
+   "say": "My team's average age? *Twenty-three*.",
+   "label": "Opening day",
+   "mood": "worried"
+  },
+  {
+   "scene": "lose",
+   "say": "We won *three* of our first thirteen.",
+   "label": "3-8-2",
+   "mood": "sad"
+  },
+  {
+   "scene": "trade",
+   "say": "So I traded kids for *grown-ups*.",
+   "label": "Kurtis MacDermid, defenseman, 63",
+   "mood": "bold"
+  },
+  {
+   "scene": "run",
+   "say": "Now we're *good*! And we're thirteenth.",
+   "label": "22-20-5",
+   "mood": "worried"
+  },
+  {
+   "scene": "rivals",
+   "say": "The Rangers want the *last* playoff spot too.",
+   "label": "Late in the season",
+   "mood": "bold"
+  },
+  {
+   "scene": "rival",
+   "say": "I drafted Brad Williams. Then I traded him to *them*.",
+   "label": "Uh oh",
+   "mood": "worried"
+  },
+  {
+   "scene": "lose",
+   "say": "He set up a goal. They *beat* us.",
+   "label": "Rangers 3, Montreal 1",
+   "mood": "shocked"
+  },
+  {
+   "scene": "scoreboard",
+   "say": "We missed the playoffs by *four points*.",
+   "label": "40-35-7",
+   "mood": "sad"
+  },
+  {
+   "scene": "rival_trophy",
+   "say": "*Winnipeg* won the Cup.",
+   "label": "Jets",
+   "mood": "sad"
+  },
+  {
+   "scene": "think",
+   "say": "The bad start *cost* us everything.",
+   "label": "Lesson learned",
+   "mood": "worried"
+  },
+  {
+   "scene": "talk",
+   "say": "*Two* seasons left. No more waiting.",
+   "label": "Coming up: season 59",
+   "mood": "bold"
+  }
+ ],
+ "events": [
+  {
+   "type": "draft_pick",
+   "headline": "Sell the team for seven first-round picks",
+   "why": "Center Per Sundell at sixth came first. A bundle of bench players brought the 24th pick from Boston.",
+   "importance": 9,
+   "mood": "shocked",
+   "media": {
+    "file": "draft.png"
+   }
+  },
+  {
+   "type": "milestone",
+   "headline": "The Coyotes become the Utah Hockey Club",
+   "why": "Arizona moved to Salt Lake City, as in real life.",
+   "importance": 5,
+   "mood": "happy"
+  },
+  {
+   "type": "standings",
+   "headline": "Open with the lowest rating again",
+   "why": "-57 out of 100, on a team with an average age of 23.",
+   "importance": 6,
+   "mood": "worried",
+   "media": {
+    "file": "power-rankings.png"
+   }
+  },
+  {
+   "type": "trade",
+   "headline": "Trade the young players in November",
+   "why": "Kurtis MacDermid, Travis Dermott, Adam Gaudette, Artemi Panarin and more came in after a 3-8-2 start.",
+   "importance": 8,
+   "mood": "bold",
+   "media": {
+    "file": "rankings-november.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Lose to the Rangers late in the season",
+   "why": "Brad Williams, drafted by Montreal in June, had an assist for New York.",
+   "importance": 9,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      1
+     ],
+     [
+      "New York Rangers",
+      3
+     ]
+    ]
+   },
+   "mood": "shocked",
+   "media": {
+    "file": "rangers-loss.png"
+   }
+  },
+  {
+   "type": "game",
+   "headline": "Beat Dallas in the last week",
+   "why": "Peter Cehlarik scored twice in the first period.",
+   "importance": 5,
+   "score": {
+    "score": [
+     [
+      "Montreal",
+      5
+     ],
+     [
+      "Dallas",
+      4
+     ]
+    ]
+   },
+   "mood": "happy",
+   "media": {
+    "file": "dallas-win.png"
+   }
+  },
+  {
+   "type": "standings",
+   "headline": "Miss the playoffs by four points",
+   "why": "The Rangers took eighth place with 91 points. Montreal had 87.",
+   "importance": 10,
+   "mood": "sad",
+   "media": {
+    "file": "final-standings.png"
+   }
+  },
+  {
+   "type": "milestone",
+   "headline": "Winnipeg wins the Stanley Cup",
+   "why": "The Jets beat New Jersey 4-3 in the Final.",
+   "importance": 6,
+   "mood": "sad",
+   "media": {
+    "file": "playoffs-r4.png"
+   }
+  }
+ ]
+}
