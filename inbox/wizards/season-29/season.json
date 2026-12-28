@@ -25,8 +25,8 @@
   "script": [
     {
       "scene": "team",
-      "say": "We started the summer with the *worst team* in the league.",
-      "label": "Dead last in the rankings",
+      "say": "We started preseason with one of the *worst teams* in the league.",
+      "label": "I had sold almost everybody",
       "mood": "worried"
     },
     {
@@ -54,7 +54,7 @@
     },
     {
       "scene": "scoreboard",
-      "say": "From last place to *fifth*. In a few weeks!",
+      "say": "From the bottom to *fifth*. In a few weeks!",
       "label": "Before game one",
       "mood": "happy"
     },
@@ -99,7 +99,7 @@
     },
     {
       "scene": "draft",
-      "say": "And we have *four extra first-round picks*.",
+      "say": "And we have *four first-round picks*.",
       "label": "See you at the draft!",
       "mood": "smug"
     }
