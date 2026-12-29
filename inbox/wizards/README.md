@@ -64,12 +64,12 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 58 | 2019 | Washington Wizards | 57-25 | Lost the final | Bradley Beal and Utah win the Finals 4-2 over a rebuilt 57-win team. |
 | 59 | 2020 | Washington Wizards | 46-36 | Lost the final | Sixth seed, back from 3-1 down, all the way to a Finals sweep by Utah. |
 | 60 | 2021 | Washington Wizards | 40-42 | Lost the conference final | A 40-42 team goes from the play-in to game seven of the East final. |
-| 61 | 2021 | Washington Wizards | 52-30 | Lost the conference final | The Wizards win 52 games without a star and lose game seven of the East final by five. |
-| 62 | 2022 | Washington Wizards | 69-13 | Lost the final | The Wizards win 69 games and lose game seven of the Finals to Utah at home. |
-| 63 | 2023 | Washington Wizards | 68-14 | Lost the final | The Wizards win 68 games and lose game seven of the Finals to Utah for the second year in a row. |
-| 64 | 2024 | Washington Wizards | 62-20 | **Champions** | The Wizards trade a fallen star to Utah, go 62-20 and sweep Utah in the Finals for their sixteenth title. |
-| 65 | 2025 | Washington Wizards | 60-22 | Lost in round 2 | The Wizards rebuild around D'Angelo Russell, win 60 games and lose to Miami in the second round as 77 percent favourites. |
-| 66 | 2026 | Washington Wizards | 50-32 | Lost in round 2 | The last season: Wembanyama becomes Ivica Zubac, the Wizards go 50-32 and lose to Toronto by two points in game six. |
+| 61 | 2022 | Washington Wizards | 52-30 | Lost the conference final | The Wizards win 52 games without a star and lose game seven of the East final by five. |
+| 62 | 2023 | Washington Wizards | 69-13 | Lost the final | The Wizards win 69 games and lose game seven of the Finals to Utah at home. |
+| 63 | 2024 | Washington Wizards | 68-14 | Lost the final | The Wizards win 68 games and lose game seven of the Finals to Utah for the second year in a row. |
+| 64 | 2025 | Washington Wizards | 62-20 | **Champions** | The Wizards trade a fallen star to Utah, go 62-20 and sweep Utah in the Finals for their sixteenth title. |
+| 65 | 2026 | Washington Wizards | 60-22 | Lost in round 2 | The Wizards rebuild around D'Angelo Russell, win 60 games and lose to Miami in the second round as 77 percent favourites. |
+| 66 | 2027 | Washington Wizards | 50-32 | Lost in round 2 | The last season: Wembanyama becomes Ivica Zubac, the Wizards go 50-32 and lose to Toronto by two points in game six. |
 
 ## Good to know
 
