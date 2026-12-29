@@ -308,7 +308,7 @@ mesh(ball3(0.28), lampMat, [0, 3.3, NET - 3.6], venues.hockey);
 const SQUARE = 2.6;
 const fileX = (f) => (f - 3.5) * SQUARE; // 0 is the a-file
 const rankZ = (r) => 2.5 - r * SQUARE; // 0 is our home row, 7 is theirs
-const chessboard = canvasTexture(2048, 2048, (g, w, h) => {
+const paintBoard = (black) => (g, w, h) => {
   const u = w / 10; // eight squares and a border one square wide
   g.fillStyle = "#3b2114";
   g.fillRect(0, 0, w, h);
@@ -326,11 +326,17 @@ const chessboard = canvasTexture(2048, 2048, (g, w, h) => {
   g.textBaseline = "middle";
   g.font = `${0.5 * u}px Anton`;
   for (let i = 0; i < 8; i++) {
-    for (const y of [0.52, 9.52]) g.fillText("ABCDEFGH"[i], (1.5 + i) * u, y * u);
-    for (const x of [0.5, 9.5]) g.fillText(String(i + 1), x * u, (8.52 - i) * u);
+    const n = black ? 7 - i : i;
+    for (const y of [0.52, 9.52]) g.fillText("ABCDEFGH"[n], (1.5 + i) * u, y * u);
+    for (const x of [0.5, 9.5]) g.fillText(String(n + 1), x * u, (8.52 - i) * u);
   }
-});
-mesh(new T.PlaneGeometry(10 * SQUARE, 10 * SQUARE), new T.MeshStandardMaterial({ map: chessboard, roughness: 0.4 }), [0, 0.005, (rankZ(0) + rankZ(7)) / 2], venues.chess, false).rotation.x = -PI / 2;
+};
+const chessboard = canvasTexture(2048, 2048, paintBoard(false));
+const floor = [chessboard, canvasTexture(2048, 2048, paintBoard(true))].map((map) => {
+  const m = mesh(new T.PlaneGeometry(10 * SQUARE, 10 * SQUARE), new T.MeshStandardMaterial({ map, roughness: 0.4 }), [0, 0.005, (rankZ(0) + rankZ(7)) / 2], venues.chess, false);
+  m.rotation.x = -PI / 2;
+  return m;
+}); // seen from white's side, and from black's
 const lathe = (...points) => new T.LatheGeometry(points.map((p) => new T.Vector2(...p)), 36);
 const horseHead = (() => {
   const s = new T.Shape();
@@ -407,10 +413,12 @@ HOME_ROW.forEach((kind, f) => {
     army.push(p);
   }
 });
+const forward = [];
 for (const [kind, f, r] of [["knight", 6, 4], ["bishop", 1, 3], ["pawn", 0, 1], ["rook", 7, 2], ["pawn", 1, 4], ["pawn", 7, 3]]) {
   const p = piece(kind, usMain, usTrim, venues.chess);
   p.position.set(fileX(f), 0, rankZ(r));
   p.rotation.y = PI;
+  forward.push(p);
 }
 // Minecraft: open country made of blocks, with no stands. All of it is drawn here; none of it comes from the game.
 const SOIL = mat(0x8a5f3c), GRASS = mat(0x62b047), STONE = mat(0x8b8f98), LOG = mat(0x6e4a2a), LEAF = mat(0x3f8a35);
@@ -726,6 +734,32 @@ const bills = [...Array(26)].map(() => {
 const men = { us: {}, them: {} };
 for (const kind of ["knight", "queen", "rook", "pawn", "bishop", "king"])
   for (const [side, main, trim] of [["us", usMain, usTrim], ["them", themMain, themTrim]]) piece(kind, main, trim, (men[side][kind] = prop()));
+// A full set for showing real positions, made as it is needed. Squares are 0 (a1) to 63 (h8).
+const set = { us: {}, them: {} };
+function chessman(side, kind, n) {
+  const some = (set[side][kind] ??= []);
+  while (some.length <= n) piece(kind, side === "us" ? usMain : themMain, side === "us" ? usTrim : themTrim, some[some.push(prop()) - 1]);
+  return some[n];
+}
+const KINDS = { p: "pawn", n: "knight", b: "bishop", r: "rook", q: "queen", k: "king" };
+const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+function readFen(fen) {
+  const pieces = [];
+  fen.split(" ")[0].split("/").forEach((line, i) => {
+    let file = 0;
+    for (const c of line) {
+      if (/\d/.test(c)) file += Number(c);
+      else pieces.push({ kind: KINDS[c.toLowerCase()], white: c !== c.toLowerCase(), at: (7 - i) * 8 + file++, id: pieces.length });
+    }
+  });
+  return pieces;
+}
+const squareOf = (name) => name.charCodeAt(0) - 97 + (Number(name[1]) - 1) * 8;
+const glow = [0xffd23d, 0xffd23d, 0xff3b3b].map((color) => {
+  const g = prop();
+  mesh(new T.PlaneGeometry(SQUARE, SQUARE), new T.MeshBasicMaterial({ color, transparent: true, opacity: 0.6 }), [0, 0.02, 0], g, false).rotation.x = -PI / 2;
+  return g;
+});
 const table = prop();
 mesh(box(1.7, 0.12, 1.1), mat(0x5a3420), [0, 0.62, 0], table);
 mesh(new T.CylinderGeometry(0.12, 0.3, 0.6, 20), mat(0x3b2114), [0, 0.3, 0], table);
@@ -1090,6 +1124,72 @@ const scenes = {
     look(-0.4, 2.2, lerp(10, 9.2, k), 0, 1.9, -0.6, 46);
     shake = down && t < 1.45 ? 0.16 : 0;
     excite = down ? (ours ? 1 : 0.05) : 0.2;
+  },
+  moves(k, t, v, L) {
+    // Real moves from a real game, on the real squares, seen from our side.
+    const g = L.moves || { fen: START, play: [], at: [] }, black = Boolean(g.black), TAKES = 0.45;
+    mirror = 1; // a mirrored board would be a different position
+    [...army, ...forward].forEach((p) => (p.visible = false));
+    floor.forEach((m, i) => (m.visible = i === Number(black)));
+    const spot = (s) => (black ? [fileX(7 - (s % 8)), rankZ(7 - (s >> 3))] : [fileX(s % 8), rankZ(s >> 3)]);
+    const men = readFen(g.fen);
+    let last = null, eye = 0;
+    g.play.forEach((uci, i) => {
+      const f = clamp((t - g.at[i]) / TAKES);
+      if (f <= 0) return;
+      const from = squareOf(uci), to = squareOf(uci.slice(2)), p = men.find((m) => m.at === from && !m.out);
+      if (!p) return;
+      let took = men.find((m) => m.at === to && !m.out);
+      if (!took && p.kind === "pawn" && (from - to) % 8) took = men.find((m) => m.at === (from >> 3) * 8 + (to % 8) && !m.out);
+      if (took) Object.assign(took, { out: true, gone: f });
+      if (p.kind === "king" && abs(from - to) === 2) {
+        const r = men.find((m) => m.at === (to > from ? to + 1 : to - 2) && !m.out);
+        if (r) Object.assign(r, { was: r.at, at: (from + to) / 2, f });
+      }
+      Object.assign(p, { was: from, at: to, f });
+      if (uci[4] && f === 1) p.kind = KINDS[uci[4]];
+      last = { from, to };
+      eye = i === g.play.length - 1 ? ease((t - g.at[i]) / 1.2) : 0;
+    });
+    const over = g.mate && g.play.length ? t - g.at[g.play.length - 1] - TAKES : -1; // since the king had nowhere to go
+    const mated = g.play.length % 2 ? !g.fen.includes(" w ") : g.fen.includes(" w ");
+    const used = {};
+    for (const m of men) {
+      const side = m.white !== black ? "us" : "them", key = side + m.kind;
+      const man = chessman(side, m.kind, (used[key] = (used[key] ?? -1) + 1));
+      let [x, z] = spot(m.at), y = 0, rz = 0;
+      if (m.f < 1) {
+        const [a, b] = spot(m.was), e = m.f * m.f * (3 - 2 * m.f);
+        x = lerp(a, x, e);
+        z = lerp(b, z, e);
+        y = (m.kind === "knight" ? 3.2 : 0.7) * sin(m.f * PI);
+      }
+      if (m.out) {
+        const d = clamp((m.gone - 0.6) / 0.4);
+        if (d === 1) continue;
+        [x, y, rz] = [x + 3 * d, 4 * d, 2 * d];
+      }
+      if (m.kind === "king" && m.white === mated && over > 0.15) {
+        rz = 1.5 * clamp((over - 0.15) / 0.35) ** 2;
+        x -= 0.85 * (1 - cos(rz));
+        y = 0.85 * sin(rz);
+      }
+      man.at(x, y, z, 0, side === "us" ? PI : 0, rz);
+      man.scale.setScalar(m.out ? 1 - 0.6 * clamp((m.gone - 0.6) / 0.4) : 1);
+    }
+    if (last) [last.from, last.to].forEach((s, i) => glow[i].at(spot(s)[0], 0, spot(s)[1]));
+    if (over > 0) {
+      const [x, z] = spot(men.find((m) => m.kind === "king" && m.white === mated).at);
+      glow[2].at(x, 0.01, z);
+    }
+    const won = over > 0 && mated === black, lost = over > 0 && !won, far = rankZ(7) - 4.6;
+    coach.pose({ x: -5.6, z: far, s: 2, m: won ? "grin" : lost ? "sad" : L.mood ? mood(L.mood, t).m : "flat", b: lost ? -0.4 : 0.3, l: won ? 2.6 : 0.4, r: won ? 2.6 : 0.4, up: won ? 0.4 * hop(t, 0, 8) : 0 });
+    them[v % 5].pose({ x: 5.6, z: far, s: 2, m: won ? "o" : lost ? "grin" : "flat", b: won ? -0.4 : 0.35, l: lost ? 2.6 : 0.4, r: lost ? 2.6 : 0.4, up: lost ? 0.4 * hop(t, 0, 8) : 0 });
+    const [ex, ez] = last ? spot(last.to) : [0, -6.6], near = 0.35 * eye; // the whole board first, then closer to where it happens
+    const ax = lerp(0, ex, near), az = lerp(-5.4, ez, near), away = lerp(1.24, 0.92, eye);
+    look(ax, 33 * away, az + 21 * away, ax, 0, az, 50);
+    excite = won ? 1 : 0.15;
+    shake = over > 0.45 && over < 0.65 ? 0.25 : 0;
   },
   promote(k, t, v, L) {
     // On the real last row: a pawn hops in and turns into a queen.
@@ -1488,7 +1588,8 @@ function draw(L, t) {
   board.visible = sport !== "minecraft" || L.scene === "scoreboard";
   farHoop.rotation.z = 0;
   lampMat.emissiveIntensity = 0;
-  army.forEach((p) => (p.visible = true));
+  [...army, ...forward].forEach((p) => (p.visible = true));
+  floor.forEach((m, i) => (m.visible = !i));
   for (const side of [men.us, men.them]) for (const k of ["queen", "king"]) side[k].scale.setScalar(1);
   paintTeam(themMain, themHat, themTrim, L.rival);
   themSkin.color.set(L.rival[0]).lerp(new T.Color(WHITE), 0.72);

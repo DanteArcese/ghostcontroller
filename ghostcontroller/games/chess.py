@@ -12,6 +12,7 @@ class Chess(Game):
     name = "Chess"
     link = "https://lichess.org"
     sport = "chess"
+    needs_script = True  # the bot writes these reports, and it can't write a story
     tags = ["ai plays chess", "ai learns chess", "chess", "lichess", "chess bot", "ai plays games"]
     event_tags = {
         "first_game": "GAME 1",

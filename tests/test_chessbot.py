@@ -1,5 +1,6 @@
 """The chess bot: it plays legal chess, starts knowing nothing, learns, and reports what happened."""
 
+import io
 import json
 import random
 import shutil
@@ -9,9 +10,9 @@ from dataclasses import asdict, replace
 import numpy as np
 import pytest
 
-chess = pytest.importorskip("chess")
+chess = pytest.importorskip("chess.pgn") and pytest.importorskip("chess")
 
-from chessbot import closings, milestones, thinker
+from chessbot import board, closings, milestones, thinker
 from chessbot.brain import SIZE, Brain, learn
 from chessbot.diary import Diary, Record
 from chessbot.search import WON, Searcher
@@ -177,6 +178,17 @@ def test_shorts_end_on_something_true_and_different_each_time(tmp_path):
     endings = [module.ending(s) for s in seasons]
     assert len({e.say for e in endings}) == len(wins) and all(e.label == "WIN" for e in endings)
     assert module.problems(replace(seasons[0], result={"text": "win", "ending": {"scene": "goal", "say": "Hi"}}))
+
+
+def test_moves_are_cut_out_of_a_game_for_the_board():
+    pgn = chess.pgn.read_game(io.StringIO(milestones._pgn(game(result=1.0), "GhostController")))
+    end = board.cut(pgn, "2w", "2b")
+    assert end["play"] == ["g2g4", "d8h4"] and end["black"] and end["mate"]
+    assert end["fen"].split()[:2] == ["rnbqkbnr/pppp1ppp/8/4p3/8/5P2/PPPPP1PP/RNBQKBNR", "w"]
+    first = board.cut(pgn, "1w", "1b")
+    assert first["fen"] == chess.STARTING_FEN and "mate" not in first
+    with pytest.raises(ValueError):
+        board.cut(pgn, "3w", "3w")
 
 
 def test_every_kind_of_ending_has_a_scene_that_fits_chess():
