@@ -226,10 +226,16 @@ def _hold(store: Store, seasons: list[Season]) -> None:
 
     Without this, they would still be uploaded.
     """
-    scripted = {f"{s.key}/short" for s in seasons if s.script}
-    series = {s.key.rsplit("/", 1)[0] for s in seasons if s.game in {g.key for g in games.all_games() if g.needs_script}}
+    waiting = {g.key for g in games.all_games() if g.needs_script}
+    seasons = [s for s in seasons if s.game in waiting]
+    plain = {f"{s.key}/short" for s in seasons if not s.script}
+    # Only some of a series may have been read, so a report counts as gone only when its file is.
+    series = {s.key.rsplit("/", 1)[0]: s.path.parent.parent for s in seasons if s.path.parent.name == s.key.rsplit("/", 1)[1]}
     for v in list(store.videos.values()):
-        if v.kind == "short" and v.status == "ready" and v.key.rsplit("/", 2)[0] in series and v.key not in scripted:
+        if v.kind != "short" or v.status != "ready":
+            continue
+        name, season, _ = v.key.rsplit("/", 2)
+        if v.key in plain or (name in series and not (series[name] / season / "season.json").is_file()):
             store.drop(v.key)
 
 
