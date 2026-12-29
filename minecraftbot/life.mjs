@@ -121,6 +121,8 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
         if (!r.worked) {
           if (!r.interrupted) for (const k of new Set([step.key, step.goal])) if (k) failed[k] = (failed[k] || 0) + 1;
         } else if (step.goal && step.goal !== step.key) failed[step.goal] = Math.max(0, (failed[step.goal] || 0) - 0.1);
+        // Went looking and still can't see it: a little less keen each time, or it would look forever.
+        if (step.look && bot.isAlive && !(step.look in body.near()) && !body.creatures().some((e) => e.name === step.look)) failed[step.goal] = (failed[step.goal] || 0) + 0.25;
         for (const i of items) brain.held[i] ??= life.number;
         life.score += Object.keys(r.gains).filter((i) => !life.items.includes(i)).length + 3 * achieved.length;
         life.items = [...new Set([...life.items, ...Object.keys(r.gains)])];
