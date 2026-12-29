@@ -66,6 +66,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 60 | 2021 | Washington Wizards | 40-42 | Lost the conference final | A 40-42 team goes from the play-in to game seven of the East final. |
 | 61 | 2021 | Washington Wizards | 52-30 | Lost the conference final | The Wizards win 52 games without a star and lose game seven of the East final by five. |
 | 62 | 2022 | Washington Wizards | 69-13 | Lost the final | The Wizards win 69 games and lose game seven of the Finals to Utah at home. |
+| 63 | 2023 | Washington Wizards | 68-14 | Lost the final | The Wizards win 68 games and lose game seven of the Finals to Utah for the second year in a row. |
 
 ## Good to know
 
