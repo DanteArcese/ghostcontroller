@@ -1,0 +1,228 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 61,
+    "label": "2021"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 52,
+    "losses": 30,
+    "playoffs": "semifinal"
+  },
+  "title": "He Said No for Two Weeks. Then I Traded Him. | Basketball GM Season 61",
+  "summary": "I waited two weeks for the best free agent. Then I swapped him for a whole team.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "money",
+      "say": "Rodions Kurucs is *free*! He is the best one!",
+      "label": "Rated 73, potential 78",
+      "mood": "happy"
+    },
+    {
+      "scene": "think",
+      "say": "He said *no*.",
+      "mood": "sad"
+    },
+    {
+      "scene": "trade",
+      "say": "So I filled up everybody *else's* money!",
+      "label": "Now nobody can pay him",
+      "mood": "smug"
+    },
+    {
+      "scene": "signing",
+      "say": "Two weeks later he said *yes*!",
+      "label": "Five years, 37 million a year",
+      "mood": "happy"
+    },
+    {
+      "scene": "veteran",
+      "say": "And Kevin Durant came too!",
+      "label": "34 years old and still good",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "Then I traded Kurucs. *Sorry*!",
+      "label": "One star became five players",
+      "mood": "smug"
+    },
+    {
+      "scene": "lineup",
+      "say": "Now we have *no* stars. And *no* bad players.",
+      "mood": "bold"
+    },
+    {
+      "scene": "trade",
+      "say": "I took two good players from Orlando.",
+      "label": "They were ahead of us. *Oops*.",
+      "mood": "smug"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "52 and 30! Second in the East!",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "Goodbye Orlando! In game *seven*!",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          137
+        ],
+        [
+          "Orlando",
+          119
+        ]
+      ]
+    },
+    {
+      "scene": "crush",
+      "say": "Then we smashed Philadelphia in game six!",
+      "mood": "shocked",
+      "score": [
+        [
+          "Washington",
+          118
+        ],
+        [
+          "Philadelphia",
+          91
+        ]
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "Game seven. We lost by *five*.",
+      "mood": "sad",
+      "score": [
+        [
+          "Philadelphia",
+          107
+        ],
+        [
+          "Washington",
+          102
+        ]
+      ]
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "And Utah won. *Again*. That is four in a row!",
+      "mood": "angry"
+    }
+  ],
+  "events": [
+    {
+      "type": "money",
+      "headline": "Block every other team from Rodions Kurucs",
+      "why": "The best free agent refuses us, so we trade contracts onto the teams with room to pay him.",
+      "importance": 8,
+      "mood": "smug"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Rodions Kurucs",
+      "why": "He says yes on the fifteenth day. Five years at 37.45 million dollars a year.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Turn prospects into starters",
+      "why": "Kevin Durant (65), Aaron Harrison (65), Maciej Lampe (63), Malcolm Brogdon (62) and Zhou Qi (62) arrive for young players and a pick.",
+      "importance": 7,
+      "mood": "bold"
+    },
+    {
+      "type": "standings",
+      "headline": "Start third in the rankings",
+      "why": "Behind Utah and Philadelphia, with a 4 percent title chance.",
+      "importance": 6,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.277,
+          0.762,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Kurucs after two weeks",
+      "why": "Phoenix gives John Collins (69), Jaxson Hayes, Drew Eubanks, OG Anunoby and two more. Hayes becomes Furkan Korkmaz (66) the same day.",
+      "importance": 9,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Add Maurice Harkless and Steven Adams",
+      "why": "Rated 67 and 63, from Cleveland and New York.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Raid Orlando at the deadline",
+      "why": "Josh Selby (67), Perry Jones (65), Jalen Smith and two first-round picks for Korkmaz, Zhou Qi and Brogdon.",
+      "importance": 8,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 52 and 30",
+      "why": "Second in the East, twelve wins more than last season.",
+      "importance": 7,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.244,
+          0.551,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Atlanta and Orlando",
+      "why": "Atlanta in five games, Orlando in seven.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "loss",
+      "headline": "Lose game seven to Philadelphia",
+      "why": "107 to 102 in the East final. We won game six by 27.",
+      "importance": 10,
+      "mood": "sad"
+    },
+    {
+      "type": "news",
+      "headline": "Utah wins a fourth title in a row",
+      "why": "4 to 3 over Philadelphia.",
+      "importance": 7,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "angry"
+    }
+  ]
+}
