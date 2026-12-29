@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { Brain, notes } from "./brain.mjs";
 import { live } from "./life.mjs";
 import { spot, write } from "./milestones.mjs";
-import { NAME, Server, VERSION, tidy } from "./server.mjs";
+import { NAME, Server, VERSION, rename, tidy } from "./server.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const data = process.env.GHOST_DATA || path.join(here, "data"), inbox = process.env.GHOST_INBOX || path.join(here, "../inbox");
@@ -42,7 +42,7 @@ const tell = (news) => {
 
 for (let played = 0; played < most && !quitting && !won; ) {
   if (!life) {
-    life = { number: past.length + 1, started: new Date().toISOString(), seconds: 0, nights: 0, earned: [], items: [], score: 0, text: "", cause: "" };
+    life = { number: past.length + 1, name: NAME, started: new Date().toISOString(), seconds: 0, nights: 0, earned: [], items: [], score: 0, text: "", cause: "" };
     brain.lives = life.number;
     save();
   }
@@ -51,8 +51,20 @@ for (let played = 0; played < most && !quitting && !won; ) {
   const server = new Server(serverFolder, { port, java: process.env.GHOST_JAVA || "java" });
   let died = false;
   try {
+    await server.clear();
+    const name = life.name || "GhostController"; // what it was called before it had its own name
+    if (name !== NAME) log(`renamed ${name} to ${NAME}: ${rename(serverFolder, life.number, name, NAME)} files`);
+    life.name = NAME;
+    save();
     await server.start(life.number);
-        died = await live({ brain, life, tell, save, log, quit: () => quitting || won, options: { host: "127.0.0.1", port, username: NAME, version: VERSION, auth: "offline" } });
+        const play = () => live({ brain, life, tell, save, log, quit: () => quitting || won, options: { host: "127.0.0.1", port, username: NAME, version: VERSION, auth: "offline" } });
+    died = await play();
+    // Dropped but not dead: join again, without closing the world on anyone watching.
+    for (let i = 0; i < 5 && !died && !quitting && !won && server.running; i++) {
+      log("dropped, joining again");
+      await new Promise((r) => setTimeout(r, 3000));
+      died = await play();
+    }
     trouble = 0;
   } catch (e) {
     log(`trouble: ${e.message}`);

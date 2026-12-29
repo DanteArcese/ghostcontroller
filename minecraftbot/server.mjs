@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 export const VERSION = "26.1"; // the newest version Mineflayer 4.39 is tested with
-export const NAME = "GhostController";
+export const NAME = "GhostBot"; // must not be the name of anyone who joins to watch: the server allows one player per name
 const MANIFEST = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json";
 const KEEP = 3; // old worlds kept on disk, besides the one being played
 
@@ -32,6 +32,21 @@ export async function download(folder) {
 }
 
 export const worldName = (life) => `world-${String(life).padStart(4, "0")}`;
+/** The id a server without account checks gives a player, which is worked out from the name. */
+export function playerId(name) {
+  const h = createHash("md5").update(`OfflinePlayer:${name}`).digest();
+  h[6] = (h[6] & 0x0f) | 0x30;
+  h[8] = (h[8] & 0x3f) | 0x80;
+  return h.toString("hex").replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, "$1-$2-$3-$4-$5");
+}
+/** Hands a character, with its place and belongings, to a new name. Only while the server is off. */
+export function rename(folder, life, from, to) {
+  const world = path.join(folder, worldName(life)), [old, now] = [playerId(from), playerId(to)];
+  if (from === to || !fs.existsSync(world)) return 0;
+  const files = fs.readdirSync(world, { recursive: true }).filter((f) => path.basename(f).startsWith(old));
+  for (const f of files) fs.renameSync(path.join(world, f), path.join(world, path.dirname(f), path.basename(f).replace(old, now)));
+  return files.length;
+}
 export function properties(life, port) {
   return Object.entries({
     "level-name": worldName(life),
@@ -111,6 +126,9 @@ export class Server extends EventEmitter {
       this.say(`gamemode spectator ${joined}`);
       setTimeout(() => this.say(`spectate ${NAME} ${joined}`), 3000);
     }
+  }
+  get running() {
+    return Boolean(this.child) && this.child.exitCode === null && this.child.signalCode === null;
   }
   say(command) {
     if (this.child?.stdin.writable) this.child.stdin.write(`${command}\n`);

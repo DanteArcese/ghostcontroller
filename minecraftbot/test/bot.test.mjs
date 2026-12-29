@@ -8,7 +8,7 @@ import { Brain, notes, parse } from "../brain.mjs";
 import { recipeBook } from "../body.mjs";
 import { achievementIn, causeOf } from "../life.mjs";
 import { SERIES, spot, write } from "../milestones.mjs";
-import { VERSION, properties, tidy, worldName } from "../server.mjs";
+import { NAME, VERSION, playerId, properties, rename, tidy, worldName } from "../server.mjs";
 
 const book = recipeBook(registry(VERSION));
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "ghost-"));
@@ -111,8 +111,18 @@ test("the server is hardcore, private and new each life", () => {
   assert.deepEqual(fs.readdirSync(dir).sort(), [2, 5, 6, 7, 8].map(worldName));
 });
 
+test("a renamed bot keeps its character, and the owner's name is free", () => {
+  assert.notEqual(NAME.toLowerCase(), "ghostcontroller");
+  assert.equal(playerId("Notch"), "b50ad385-829d-3141-a216-7e7d7539ba7f");
+  const dir = tmp(), data = path.join(dir, worldName(2), "playerdata");
+  fs.mkdirSync(data, { recursive: true });
+  fs.writeFileSync(path.join(data, `${playerId("GhostController")}.dat`), "things");
+  assert.equal(rename(dir, 2, "GhostController", NAME), 1);
+  assert.deepEqual(fs.readdirSync(data), [`${playerId(NAME)}.dat`]);
+});
+
 test("milestones are reported once, in order", () => {
-  const life = (n, o = {}) => ({ number: n, seconds: 300, nights: 0, score: 0, text: "GhostController drowned", cause: "drowning", ...o }), brain = new Brain(), dir = tmp();
+  const life = (n, o = {}) => ({ number: n, seconds: 300, nights: 0, score: 0, text: `${NAME} drowned`, cause: "drowning", ...o }), brain = new Brain(), dir = tmp();
   const death = spot([], life(1), { died: true });
   assert.equal(death[0].type, "death");
   assert.match(death[0].why, /^It drowned\. It had lasted 5 minutes\./);

@@ -81,7 +81,7 @@ export function write(folder, moments, life, brain) {
     game: "minecraft",
     series: { id: SERIES, title: "AI Learns Minecraft", final: moments.some((m) => m.type === "dragon") },
     season: { number, label: `Life ${life.number}` },
-    team: NAME,
+    team: "GhostController",
     result: { text: main.text, big: main.big },
     events: [...moments.map(({ type, headline, why, importance, mood }) => ({ type, headline, why, importance, mood, data })), ...(learned ? [learned] : [])],
   };

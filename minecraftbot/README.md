@@ -53,7 +53,7 @@ It keeps the Mac awake while it runs. Press Ctrl-C to stop; it saves the world, 
 
 ## Watching
 
-In the Minecraft Launcher, play version **26.1**, choose **Multiplayer**, then **Direct Connection**, and enter `localhost`. You join as a spectator, looking through the bot's eyes. Sneak to fly around freely. Each new life is a new server start, so join again after a death.
+In the Minecraft Launcher, play version **26.1**, choose **Multiplayer**, then **Direct Connection**, and enter `localhost`. You join as a spectator, looking through the bot's eyes. Sneak to fly around freely. Each new life is a new server start, which takes about 20 seconds, so join again after a death. The bot plays as **GhostBot**. Nobody watching may use that name, because the server allows one player per name.
 
 ## Good to know
 
