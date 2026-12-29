@@ -69,7 +69,7 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
       bot.food > 14 ? "full" : bot.food > 6 ? "hungry" : "starving",
       body.dark() ? "night" : "day",
       feared ? (feared.position.distanceTo(bot.entity.position) < 5 ? "danger close" : "danger near") : "alone",
-      body.under() ? "underwater" : body.sheltered() ? "walled in" : "in the open",
+      body.buried() ? "buried" : body.under() ? "underwater" : body.sheltered() ? "walled in" : "in the open",
     ].join(", ");
   };
   const sense = () => {
@@ -96,12 +96,12 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
       const start = Date.now(), before = bot.health, food = brain.facts;
       const snack = body.items().map((i) => i.name).filter((i) => food[`eat:${i}`]?.fed > 0).sort((a, b) => food[`eat:${b}`].fed - food[`eat:${a}`].fed)[0];
       const threat = body.creatures(16)[0];
-      const choices = FEELINGS.filter((f) => f === "work" || f === "hide" || (f === "swim" && body.under()) || (f === "eat" && snack && bot.food < 20) || ((f === "fight" || f === "run") && threat));
+      const choices = FEELINGS.filter((f) => f === "work" || f === "hide" || (f === "swim" && body.under()) || (f === "free" && body.buried()) || (f === "eat" && snack && bot.food < 20) || ((f === "fight" || f === "run") && threat));
       const choice = brain.react(s, choices), mobsNear = sense();
       let found = news;
       news = 0;
       const now = {
-        inv: body.inv(), near: body.near(), mobs: mobsNear, food: bot.food, earned: new Set(life.earned), failed, tools: body.tools(), blocks: body.blockNames,
+        inv: body.inv(), near: body.near(), mobs: mobsNear, food: bot.food, earned: new Set(life.earned), failed, tools: body.tools(), kit: Object.keys(brain.held).filter((i) => bot.registry.itemsByName[i]?.maxDurability), blocks: body.blockNames,
         open: new Set([...body.spots.keys()].filter((b) => bot.registry.blocksByName[b]?.boundingBox === "empty")),
         liquid: new Set(["water", "lava"]), // the crosshair goes straight through these
       };

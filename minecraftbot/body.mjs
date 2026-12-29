@@ -8,6 +8,7 @@ import { LOOK, parse } from "./brain.mjs";
 const { pathfinder, Movements, goals } = pathfinding;
 const SIGHT = 28; // blocks
 const AIR = new Set(["air", "cave_air", "void_air"]);
+const FALLS = /sand$|gravel$|concrete_powder$|anvil$/; // no good as a roof
 const WET = /water|kelp|seagrass/;
 const BUSY = { go: 40, make: 20, cook: 45 }; // seconds before it gives up; 30 for the rest
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -147,6 +148,7 @@ export class Body {
 
   // ---------- moving ----------
   stop() {
+    if (this.freeing && this.bot.isAlive) return; // being hurt is no reason to stop digging itself out
     this.stopped = true;
     try {
       this.bot.pathfinder.setGoal(null);
@@ -408,6 +410,27 @@ export class Body {
     for (let i = 0; i < 8 && !this.stopped && this.bot.isAlive; i++) await sleep(500);
     this.bot.clearControlStates();
   }
+  /** Is its head inside a solid block? */
+  buried() {
+    const b = this.bot.blockAt(this.bot.entity.position.offset(0, 1.62, 0), false);
+    return b?.boundingBox === "block" && !b.transparent;
+  }
+  /** Dig away whatever its head is in. */
+  async free() {
+    this.stopped = false;
+    this.freeing = true;
+    try {
+      for (let i = 0; i < 4 && this.buried() && this.bot.isAlive; i++) {
+        const block = this.bot.blockAt(this.bot.entity.position.offset(0, 1.62, 0));
+        await this.hold(this.brain.toolFor(block.name, this.tools()));
+        await Promise.race([this.bot.dig(block, true), sleep(6000)]);
+        await sleep(700); // more may fall in
+      }
+    } catch {
+    } finally {
+      this.freeing = false;
+    }
+  }
   /** Dig in, pull the ground shut overhead, and wait a while. */
   async hide() {
     this.stopped = false;
@@ -421,7 +444,7 @@ export class Body {
           await bot.dig(under, true);
           await sleep(350);
         }
-        const p = bot.entity.position.floored(), lid = this.items().find((i) => this.bot.registry.blocksByName[i.name]?.boundingBox === "block");
+        const p = bot.entity.position.floored(), lid = this.items().find((i) => this.bot.registry.blocksByName[i.name]?.boundingBox === "block" && !FALLS.test(i.name));
         if (lid) {
           await this.hold(lid.name);
           for (const [x, z] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {

@@ -8,7 +8,7 @@ import fs from "node:fs";
 
 export const LOOK = "go:look"; // walk until a certain thing comes into view
 export const GO = ["go:around", "go:down", "go:up"];
-export const FEELINGS = ["work", "eat", "fight", "run", "hide", "swim"]; // what it can do about a situation
+export const FEELINGS = ["work", "eat", "fight", "run", "hide", "swim", "free"]; // what it can do about a situation
 const NEW = 3; // what finding something new is worth
 const AGAIN = 4; // what repeating a known achievement in a new life is worth
 const PATIENCE = 8; // seconds added to every plan, so tiny jobs don't always win
@@ -129,7 +129,7 @@ export class Brain {
 
   /**
    * Picks a goal and the first step towards it.
-   * now: { inv, near: {block: secs}, mobs: {mob: secs}, y, food, earned: Set, failed: {action: n}, tools: [items], blocks: Set, open: Set, liquid: Set }
+   * now: { inv, near: {block: secs}, mobs: {mob: secs}, y, food, earned: Set, failed: {action: n}, tools: [items], kit: [tools it has ever held], blocks: Set, open: Set, liquid: Set }
    */
   decide(now, book, random = Math.random) {
     const world = new Plan(this, now, this.recipes(book));
@@ -159,6 +159,13 @@ export class Brain {
         fresh(actionKey("touch", b));
       }
       if (now.open.has(b)) fresh(actionKey("enter", b));
+    }
+    // What gave nothing by hand might with a tool, so a tool it knows how to make is worth making again.
+    // The longer it took by hand, the more likely that seems.
+    for (const [key, f] of Object.entries(this.facts)) {
+      const { verb, target, tool } = parse(key);
+      if (verb !== "break" || tool || !f.worked || Object.keys(f.gains).length) continue;
+      for (const t of now.kit || []) if (!now.tools.includes(t)) fresh(actionKey("break", target, t), 1, Math.min(3, f.secs / 3));
     }
     for (const r of new Set(world.recipes.map((r) => r.item))) fresh(actionKey("make", r));
     for (const i of held) {

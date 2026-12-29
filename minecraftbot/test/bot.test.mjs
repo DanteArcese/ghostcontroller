@@ -18,12 +18,12 @@ const blocks = new Set(["oak_log", "oak_planks", "crafting_table", "dirt", "ston
 const state = (o = {}) => ({ inv: {}, near: {}, mobs: {}, y: 64, food: 20, earned: new Set(), failed: {}, tools: [], blocks, open: new Set(), ...o });
 
 /** A tiny pretend Minecraft: trees, dirt, and stone that only gives anything with a pickaxe. */
-function pretend(brain, steps, { earned = new Set() } = {}) {
+function pretend(brain, steps, { earned = new Set(), kit = [] } = {}) {
   const inv = {}, near = { oak_log: 3, dirt: 1, stone: 4 }, failed = {};
   for (let i = 0; i < steps; i++) {
     for (const b of Object.keys(near)) brain.saw(b, 60);
     const tools = Object.keys(inv).filter((t) => /_(pickaxe|axe|shovel|sword|hoe)$/.test(t));
-    const step = brain.decide(state({ inv: { ...inv }, near: { ...near }, earned, failed, tools }), book, random), { verb, target, tool } = parse(step.key), gains = {}, achieved = [];
+    const step = brain.decide(state({ inv: { ...inv }, near: { ...near }, earned, failed, tools, kit }), book, random), { verb, target, tool } = parse(step.key), gains = {}, achieved = [];
     let worked = true;
     const give = (i, n) => ((inv[i] = (inv[i] || 0) + n), (gains[i] = n));
     const take = (i, n = 1) => ((inv[i] -= n), inv[i] > 0 || delete inv[i]);
@@ -65,6 +65,16 @@ test("it works out pickaxes by itself, and is much quicker the next life", () =>
   const second = pretend(brain, 3000);
   assert.ok(second < first / 2 && second < 40, `${first} steps, then ${second}`);
   assert.match(notes(brain), /stone with a \w+ pickaxe: gives cobblestone/);
+});
+
+test("it makes a tool again to try it on what gave nothing by hand", () => {
+  const known = (gains, secs = 2) => ({ tries: 2, worked: 2, secs, gains, fed: 0, hurt: 0, deaths: 0, kills: 0, achieved: [] });
+  const brain = new Brain({
+    held: { oak_log: 1, oak_planks: 1, stick: 1, crafting_table: 1, wooden_pickaxe: 3 },
+    facts: { "break:oak_log": known({ oak_log: 2 }), "break:stone": known({}, 8), "make:oak_planks": known({ oak_planks: 8 }), "make:stick": known({ stick: 8 }), "make:crafting_table": known({ crafting_table: 2 }), "make:wooden_pickaxe": known({ wooden_pickaxe: 2 }), "put:crafting_table": known({}) },
+  });
+  const n = pretend(brain, 400, { kit: ["wooden_pickaxe"] });
+  assert.ok(n < 100, `took ${n} steps`);
 });
 
 test("it learns to avoid what kills it", () => {
