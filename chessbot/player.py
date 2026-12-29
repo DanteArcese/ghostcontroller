@@ -15,6 +15,7 @@ from . import milestones
 from .brain import Brain, learn
 from .diary import Diary, Record
 from .search import Searcher
+from .thinker import thinker
 
 logger = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,7 +30,7 @@ def thinking_time(limit: Limit, white: bool) -> float:
         return min(float(limit.time) / 2, 5.0)
     clock = (limit.white_clock if white else limit.black_clock) or 0.0
     bonus = (limit.white_inc if white else limit.black_inc) or 0.0
-    return max(0.02, min(clock / 30 + 0.7 * bonus, clock / 5))
+    return max(0.02, min(clock / 20 + 0.8 * bonus, clock / 5))
 
 
 class GhostController(MinimalEngine):
@@ -37,25 +38,32 @@ class GhostController(MinimalEngine):
         super().__init__(commands, options, stderr, draw_or_resign, game, debug, **popen_args)
         self.game = game
         self.brain = Brain.load(DATA / "brain.json")
-        self.searcher = Searcher(self.brain)
+        self.searcher = thinker(self.brain)
         logger.info(f"The bot has learned from {self.brain.games} games.")
 
     def search(self, board: chess.Board, time_limit: Limit, ponder: bool, draw_offered: bool, root_moves) -> PlayResult:
         moves = root_moves if isinstance(root_moves, list) else None
-        move = self.searcher.choose(board, seconds=thinking_time(time_limit, board.turn), moves=moves)
+        seconds = thinking_time(time_limit, board.turn)
+        try:
+            move = self.searcher.choose(board, seconds=seconds, moves=moves)
+        except RuntimeError:
+            # A slower move is better than losing the game on time.
+            logger.exception("Version 2 found no move, so version 1 is finishing this game")
+            self.searcher = Searcher(self.brain)
+            move = self.searcher.choose(board, seconds=seconds, moves=moves)
         logger.info(f"{board.san(move)}: looked {self.searcher.depth} half-moves ahead, {self.searcher.nodes} positions")
         return PlayResult(move, None)
 
     def send_game_result(self, game, board: chess.Board) -> None:
         super().send_game_result(game, board)
         try:
-            remember(game, board, self.brain)
+            remember(game, board, self.brain, self.searcher.version)
         except Exception:
             # The game is already over. A problem here must not stop the next one.
             logger.exception("Could not learn from this game")
 
 
-def remember(game, board: chess.Board, brain: Brain) -> None:
+def remember(game, board: chess.Board, brain: Brain, version: int) -> None:
     """Save the finished game, learn from it, then report any milestone."""
     result = {"1-0": 1.0, "0-1": 0.0, "1/2-1/2": 0.5}.get(game.result())
     if result is None or len(board.move_stack) < 2 or game.variant_name != "Standard":
@@ -81,6 +89,7 @@ def remember(game, board: chess.Board, brain: Brain) -> None:
         opponent_provisional=bool(game.opponent.provisional),
         moves=[m.uci() for m in board.move_stack],
         learned_from=brain.games,
+        version=version,
     )
     diary.add(record)
 

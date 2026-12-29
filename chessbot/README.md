@@ -7,18 +7,28 @@ An AI that starts out knowing only the rules of chess, plays rated blitz on Lich
 | File | What it does |
 |---|---|
 | `brain.py` | What the bot believes: a number for each piece, and for each piece on each square. **They all start at zero.** |
-| `search.py` | How it thinks: tries moves and replies ahead, and keeps the line it believes ends best. |
+| `think.c` | How it thinks: tries moves and replies ahead, and keeps the line it believes ends best. `thinker.py` compiles it and passes positions over. |
+| `search.py` | Version 1 of the same, in Python. Used if `think.c` can't be compiled. |
 | `diary.py` | Every game it has played, in `data/games.jsonl`. |
 | `player.py` | Connects it to [lichess-bot](https://github.com/lichess-bot-devs/lichess-bot), which talks to Lichess. |
 | `milestones.py` | Spots first wins, rating marks, upsets and the like, and writes them to `inbox/ghost-chess/` for the video pipeline. |
 
 After each game the bot looks back over its last 1,000 games and works out which pieces, on which squares, belonged to the side that won. Losses teach it too, because it sees what the winner had. It knows no openings, no piece values and no strategy, and it uses no other chess engine. The [`chess`](https://python-chess.readthedocs.io) Python package supplies the rules, such as which moves are legal, and lichess-bot needs it anyway.
 
-**Leave these for later versions**, so the improvement is real and on camera: following captures to the end before judging a position, a brain that sees how pieces work together, and a faster language. Each one should come from something the bot's own games showed was going wrong.
+### Versions
+
+Each upgrade comes from something the bot's own games showed was going wrong. What it has learned carries over.
+
+| Version | Games | What changed |
+|---|---|---|
+| 1 | 1 to 40 | The first one. It settled around 1500, with 10 wins, 3 draws and 27 losses. |
+| 2 | 41 on | Follows captures to the end before judging a position, spends less time on unlikely moves, and is written in C, so it sees about 50 times as many positions. It won all 71 test games against version 1, with the same brain. |
+
+**Left for later versions:** a brain that sees how pieces work together. The 390 numbers it has now can't describe things like a king in danger, and more games no longer teach them much.
 
 ## Setup on the Mac
 
-1. **Install it**, from the `ghostcontroller` folder. This needs Python 3.11 or newer and git.
+1. **Install it**, from the `ghostcontroller` folder. This needs Python 3.11 or newer, git and a C compiler. On a Mac, `xcode-select --install` adds the last two.
 
    ```sh
    ./chessbot/setup.sh
@@ -38,7 +48,7 @@ After each game the bot looks back over its last 1,000 games and works out which
    ./chessbot/start.sh -u
    ```
 
-After that, start it with:
+After that, and after every `git pull`, start it with:
 
 ```sh
 ./chessbot/start.sh

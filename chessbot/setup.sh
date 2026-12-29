@@ -27,4 +27,5 @@ PY
 
 [ -d .venv ] || "$PYTHON" -m venv .venv
 .venv/bin/pip install --quiet --disable-pip-version-check -r lichess-bot/requirements.txt "numpy>=2"
+.venv/bin/python compile.py
 echo "Ready. Next, save the Lichess token (see chessbot/README.md)."

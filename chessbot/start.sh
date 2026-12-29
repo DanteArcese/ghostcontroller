@@ -9,6 +9,7 @@ if [ -z "${LICHESS_BOT_TOKEN:-}" ] && command -v security >/dev/null; then
 fi
 [ -n "${LICHESS_BOT_TOKEN:-}" ] || { echo "No Lichess token found. See step 2 in chessbot/README.md." >&2; exit 1; }
 export LICHESS_BOT_TOKEN
+.venv/bin/python compile.py # only does anything when think.c has changed
 
 cd lichess-bot
 # caffeinate keeps the Mac awake while the bot runs

@@ -36,7 +36,7 @@ challenge:
   max_increment: 5
   variants: [standard]
   time_controls: [blitz] # one kind of game means one rating to follow
-  modes: [rated]
+  modes: [rated, casual] # casual games are for friends. They don't change the rating or count as milestones
   max_simultaneous_games_per_user: 1
 
 matchmaking:

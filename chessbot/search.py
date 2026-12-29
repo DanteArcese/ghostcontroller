@@ -1,10 +1,13 @@
-"""How the bot thinks: try moves, try the replies, and keep the line that ends best.
+"""Version 1 of how the bot thinks, used for its first 40 games. Version 2 is think.c; this one is
+kept to check it against, and to play with if think.c can't be compiled.
+
+Try moves, try the replies, and keep the line that ends best.
 
 Nothing here knows chess strategy. Winning is checkmate, a draw is a draw, and any other
 position is worth whatever the brain says. With a blank brain every position is worth zero,
 so the bot plays at random unless it can see a forced mate.
 
-Left out on purpose, for the bot's later versions: following captures to the end before
+Left out of this version on purpose: following captures to the end before
 judging a position, an opening book, endgame tables, and any hand-written chess advice.
 """
 
@@ -25,6 +28,8 @@ class OutOfTime(Exception):
 
 
 class Searcher:
+    version = 1  # kept with each game, to see what an upgrade changed
+
     def __init__(self, brain: Brain, rng: random.Random | None = None):
         self.table = brain.table()
         self.worth = [0.0] + [abs(float(w)) for w in brain.weights[:6]]
