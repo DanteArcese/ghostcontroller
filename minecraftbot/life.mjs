@@ -23,6 +23,7 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
   const body = new Body(options), { bot } = body;
   body.brain = brain;
   const failed = {};
+  life.told ??= []; // firsts already reported
   let over = "", began = Date.now() - life.seconds * 1000, health = 20, achieved = [], wasDark = false, news = 0;
   await new Promise((ok, no) => {
     bot.once("spawn", ok);
@@ -98,7 +99,6 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
       const choice = brain.react(s, choices), mobsNear = sense();
       let found = news;
       news = 0;
-      achieved = [];
       const now = {
         inv: body.inv(), near: body.near(), mobs: mobsNear, food: bot.food, earned: new Set(life.earned), failed, tools: body.tools(), blocks: body.blockNames,
         open: new Set([...body.spots.keys()].filter((b) => bot.registry.blocksByName[b]?.boundingBox === "empty")),
@@ -114,17 +114,17 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
         const r = await body.act(step), again = step.goal && step.goal !== step.key ? ` (for ${step.goal})` : "";
         const items = Object.keys(r.gains).filter((i) => !(i in brain.held));
         if (bot.isAlive && !over) sense(); // going somewhere is judged by what came into view
-        const counts = r.reached && (!r.interrupted || over === "died"), looking = parse(step.key).verb === "go";
+        // Being interrupted halfway says nothing about the action, unless something came of it.
+        const counts = r.reached && (!r.interrupted || over === "died" || Object.keys(r.gains).length || achieved.length), looking = parse(step.key).verb === "go";
         if (counts) found += brain.record(step.key, { ...r, achieved, died: over === "died", news: looking ? news : 0 });
         if (!r.worked) {
           if (!r.interrupted) for (const k of new Set([step.key, step.goal])) if (k) failed[k] = (failed[k] || 0) + 1;
         } else if (step.goal && step.goal !== step.key) failed[step.goal] = Math.max(0, (failed[step.goal] || 0) - 0.1);
-        const firsts = achieved.filter((a) => brain.achieved[a] === life.number && !life.told?.includes(a));
-        life.told = [...(life.told || []), ...firsts];
+        for (const i of items) brain.held[i] ??= life.number;
         life.score += Object.keys(r.gains).filter((i) => !life.items.includes(i)).length + 3 * achieved.length;
         life.items = [...new Set([...life.items, ...Object.keys(r.gains)])];
         life.seconds = (Date.now() - began) / 1000;
-        if (firsts.length || items.length) tell({ achieved: firsts, items });
+        if (items.length) tell({ items });
         log(`${step.key}${step.look ? ` ${step.look}` : ""}${again}: ${r.worked ? "ok" : r.problem || "nothing"}${Object.keys(r.gains).length ? `, got ${Object.entries(r.gains).map(([i, n]) => `${n} ${i}`).join(", ")}` : ""}`);
       } else {
         log(`${choice} (${s})`);
@@ -132,6 +132,11 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
       }
       found += news;
       news = 0;
+      const got = achieved, first = got.filter((a) => !life.told.includes(a) && (brain.achieved[a] ?? life.number) === life.number);
+      achieved = [];
+      for (const a of first) brain.achieved[a] ??= life.number;
+      life.told.push(...first);
+      if (first.length) tell({ achieved: first });
       life.seconds = (Date.now() - began) / 1000;
       const dark = bot.isAlive ? body.dark() : wasDark;
       if (wasDark && !dark && !over) {
@@ -143,7 +148,7 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
       }
       wasDark = dark;
       const next = over === "died" ? null : over ? s : situation();
-      brain.feel(s, choice, found + 2 * achieved.length - 0.3 * Math.max(0, before - bot.health) - 0.01 * ((Date.now() - start) / 1000) - (over === "died" ? 10 : 0), next);
+      brain.feel(s, choice, found + 2 * got.length - 0.3 * Math.max(0, before - bot.health) - 0.01 * ((Date.now() - start) / 1000) - (over === "died" ? 10 : 0), next);
       s = next || s;
       save();
       await sleep(50);
