@@ -22,6 +22,7 @@ __pycache__/
 chessbot/.venv/
 chessbot/lichess-bot/
 chessbot/data/
+chessbot/build/
 
 # The Minecraft bot's packages, its worlds and what it has learned
 minecraftbot/node_modules/
