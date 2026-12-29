@@ -9,12 +9,13 @@ Each series is one AI run of one team, played in its own project. That project w
 | New York Mets | ZenGM Baseball | `zengm_baseball` | `mets` | 1962 | [mets.md](mets.md) |
 | Dallas Stars | ZenGM Hockey | `zengm_hockey` | `stars` | 1968 (1967-68) | [stars.md](stars.md) |
 | AI Learns Chess | Chess on Lichess | `chess` | `ghost-chess` | The first rated game | [chessbot/](../../chessbot/README.md) |
+| AI Learns Minecraft | Minecraft Java Edition | `minecraft` | `ghost-minecraft` | The first life | [minecraftbot/](../../minecraftbot/README.md) |
 
-Videos are posted in this order: everything waiting from the Chargers first, then the Wizards, then the Mets, then the Stars, then chess. The order is `[series] order` in `ghost.toml`.
+Videos are posted in this order: everything waiting from the Chargers first, then the Wizards, then the Mets, then the Stars, then chess, then Minecraft. The order is `[series] order` in `ghost.toml`.
 
 ## Rules for every ZenGM series
 
-Chess has its own page, [chessbot/README.md](../../chessbot/README.md). Rules 2 and 4 apply to it too.
+Chess and Minecraft have their own pages, [chessbot/README.md](../../chessbot/README.md) and [minecraftbot/README.md](../../minecraftbot/README.md). Rules 2 and 4 apply to them too.
 
 1. **Only real teams and real league history.** Use the league described on the series page, never a made-up team or league. If the game shows a team name that is wrong for that year, fix it in the game (Tools > Manage Teams) before playing on, and note it in the report's folder README.
 2. **Start with no knowledge of the game, and learn as you go.** Keep your own notes in the project on what worked and what didn't, and use them in later seasons. Don't look up guides or strategies for the game.

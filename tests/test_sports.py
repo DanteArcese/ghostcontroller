@@ -42,7 +42,7 @@ def write(tmp_path):
 
 def test_every_game_is_found_with_its_sport():
     found = {g.key: g.sport for g in games.all_games()}
-    assert found == {"football_gm": "football", "chess": "chess", **NEW}
+    assert found == {"football_gm": "football", "chess": "chess", "minecraft": "minecraft", **NEW}
 
 
 @pytest.mark.parametrize("key", NEW)
@@ -95,7 +95,7 @@ def test_scenes_from_another_sport_are_refused(write, write_season):
 def test_sport_scenes_are_marked_and_defaults_fit():
     for name, s in SCENES.items():
         assert set(s.sports) <= set(SPORTS), name
-    assert {n for n, s in SCENES.items() if s.sports} == {"catch", "drop", "kick", "dunk", "shot", "block", "homer", "strikeout", "goal", "save", "capture", "checkmate", "promote", "clock", "handshake"}
+    assert {n for n, s in SCENES.items() if s.sports} == {"catch", "drop", "kick", "dunk", "shot", "block", "homer", "strikeout", "goal", "save", "capture", "checkmate", "promote", "clock", "handshake", "mine", "craft", "hideout", "portal", "dragon", "respawn"}
     for key, sport in NEW.items():
         g = games.get(key)
         for scene in [*g.scenes.values(), g.win_scene, g.loss_scene]:
@@ -129,10 +129,22 @@ def test_chess_acts_out_how_the_game_was_won(write, cfg):
     assert all(fits(x, "chess") for x in chess.scenes.values())
 
 
+def test_minecraft_acts_out_its_milestones(write, cfg):
+    moments = ["death", "night", "stone", "iron", "diamonds", "nether", "ender_eye", "stronghold", "the_end", "dragon", "record", "count", "lesson"]
+    s = write("minecraft", result={"text": "found diamonds", "big": "DIAMONDS!"}, events=[{"type": t, "headline": f"The {t}"} for t in moments])
+    minecraft = games.get("minecraft")
+    assert minecraft.problems(s) == [] and minecraft.problems(write("minecraft", result={"wins": 1}))
+    assert all(t in minecraft.scenes and fits(minecraft.scenes[t], "minecraft") for t in moments)
+    assert minecraft.short_title(s) == "AI Learns Minecraft, Part 1: Found diamonds"
+    assert minecraft.big_text(s) == "DIAMONDS!"
+    story, _ = pipeline.short_story(Narrator(cfg), minecraft, s, 55)
+    assert story.sport == "minecraft" and all(fits(x.scene, "minecraft") for x in story.lines)
+
+
 def test_the_cartoon_is_told_the_sport_and_indoor_light(cfg):
     lines = [Line("talk", "Hi"), Line("dunk", "Slam")]
     speech = [Narrator(cfg).say(x.spoken) for x in lines]
-    for sport, sky in (("basketball", "arena"), ("hockey", "arena"), ("chess", "arena"), ("baseball", "day"), ("football", "day")):
+    for sport, sky in (("basketball", "arena"), ("hockey", "arena"), ("chess", "arena"), ("baseball", "day"), ("football", "day"), ("minecraft", "day")):
         spec, _ = cartoon.plan(cartoon.Story("A", lines, thumb=lines[-1], sport=sport), speech)
         assert (spec["sport"], spec["sky"]) == (sport, sky)
 
@@ -198,6 +210,7 @@ def test_the_repo_settings_post_the_chargers_first():
         "zengm_baseball/mets",
         "zengm_hockey/stars",
         "chess/ghost-chess",
+        "minecraft/ghost-minecraft",
     ]
 
 

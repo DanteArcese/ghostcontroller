@@ -1,0 +1,307 @@
+// What the bot believes about Minecraft, and how it decides what to do.
+//
+// It starts empty. Everything in it was put there by record(), saw(), hurtBy() or feel(), which
+// are only told about things that happened to the bot. It carries over from one life to the next.
+//
+// An action is written "verb:target" or "verb:target|with", such as "break:stone|wooden_pickaxe".
+import fs from "node:fs";
+
+export const LOOK = "go:look"; // walk until a certain thing comes into view
+export const GO = ["go:around", "go:down", "go:up"];
+export const FEELINGS = ["work", "eat", "fight", "run", "hide", "swim"]; // what it can do about a situation
+const NEW = 3; // what finding something new is worth
+const AGAIN = 4; // what repeating a known achievement in a new life is worth
+const PATIENCE = 8; // seconds added to every plan, so tiny jobs don't always win
+const LEARN = 0.2, AHEAD = 0.9;
+
+export const parse = (key) => {
+  const [verb, rest] = [key.slice(0, key.indexOf(":")), key.slice(key.indexOf(":") + 1)];
+  const [target, tool = ""] = rest.split("|");
+  return { verb, target, tool };
+};
+export const actionKey = (verb, target, tool = "") => `${verb}:${target}${tool ? `|${tool}` : ""}`;
+// Names are all it has to go on: a stone_pickaxe is probably a bit like a wooden_pickaxe.
+const family = (name) => name.split("_").at(-1);
+const plain = (name) => name.replaceAll("_", " ");
+
+export class Brain {
+  constructor(data = {}) {
+    this.facts = {}; // action -> what came of it
+    this.guesses = {}; // verb, or verb and family -> how often it led to something new
+    this.held = {}; // every item it has ever held -> life it first did
+    this.seen = {}; // every block and mob it has ever seen -> { n, y }
+    this.fear = {}; // cause -> { hurt, deaths }
+    this.feelings = {}; // situation -> { option: { n, v } }
+    this.achieved = {}; // advancement -> life it first got it
+    this.lives = 0;
+    Object.assign(this, data);
+  }
+  static load(path) {
+    return new Brain(fs.existsSync(path) ? JSON.parse(fs.readFileSync(path, "utf8")) : {});
+  }
+  save(path) {
+    fs.writeFileSync(`${path}.tmp`, JSON.stringify(this));
+    fs.renameSync(`${path}.tmp`, path); // never leaves a half-written brain
+  }
+
+  // ---------- learning ----------
+  /** One finished try of an action. Returns how much was new. */
+  record(key, { secs = 1, gains = {}, fed = 0, hurt = 0, died = false, killed = false, achieved = [], news = 0, worked = true } = {}) {
+    const f = (this.facts[key] ??= { tries: 0, worked: 0, secs: 0, gains: {}, fed: 0, hurt: 0, deaths: 0, kills: 0, achieved: [] });
+    f.tries++;
+    if (fed > 0 && !f.fed) news++;
+    f.worked += worked ? 1 : 0;
+    f.secs += (secs - f.secs) / f.tries;
+    f.fed += (fed - f.fed) / f.tries;
+    f.hurt += hurt;
+    f.deaths += died ? 1 : 0;
+    f.kills += killed ? 1 : 0;
+    for (const [item, n] of Object.entries(gains)) {
+      f.gains[item] = (f.gains[item] || 0) + n;
+      if (!(item in this.held)) {
+        news += Object.keys(this.held).some((i) => family(i) === family(item)) ? 0.2 : 1; // birch planks are barely news after oak ones
+        this.held[item] = this.lives;
+      }
+    }
+    for (const a of achieved) {
+      if (!f.achieved.includes(a)) f.achieved.push(a);
+      if (!(a in this.achieved)) {
+        this.achieved[a] = this.lives;
+        news++;
+      }
+    }
+    const { verb, target, tool } = parse(key);
+    const names = [verb, `${verb}:${family(target)}`];
+    if (news >= 1 && tool) names.push(`make:${family(tool)}`); // the tool deserves some of the credit
+    for (const name of names) {
+      const g = (this.guesses[name] ??= { n: 0, s: 0 });
+      if (!name.startsWith("make:") || verb === "make") g.n++;
+      g.s += Math.min(1, news);
+    }
+    return news;
+  }
+  /** Something came into view at height y. Returns true the first time ever. */
+  saw(name, y) {
+    const first = !(name in this.seen), s = (this.seen[name] ??= { n: 0, y: 0 });
+    s.n++;
+    s.y += (y - s.y) / Math.min(s.n, 200);
+    return first;
+  }
+  hurtBy(cause, amount, died = false) {
+    const f = (this.fear[cause] ??= { hurt: 0, times: 0, deaths: 0 });
+    f.hurt += amount;
+    f.times += amount ? 1 : 0;
+    f.deaths += died ? 1 : 0;
+  }
+  afraidOf(mob) {
+    return (this.fear[mob]?.times || 0) + (this.fear[mob]?.deaths || 0) > 0;
+  }
+
+  // ---------- staying alive ----------
+  /** What to do about a situation: whatever has felt best in ones like it, or now and then something else. */
+  react(situation, options, random = Math.random) {
+    const known = this.feelings[situation] || {}, calm = situation.includes("alone");
+    if (random() < (calm ? 0.01 : 0.12)) return options[Math.floor(random() * options.length)];
+    return options.reduce((best, o) => ((known[o]?.v || 0) > (known[best]?.v || 0) ? o : best));
+  }
+  /** How it went: a reward, and the situation it led to (null when that was death). */
+  feel(situation, option, reward, next) {
+    const e = ((this.feelings[situation] ??= {})[option] ??= { n: 0, v: 0 });
+    const after = next ? Math.max(0, ...Object.values(this.feelings[next] || {}).map((o) => o.v)) : 0;
+    e.n++;
+    e.v += Math.max(LEARN, 1 / e.n) * (reward + AHEAD * after - e.v);
+  }
+
+  // ---------- deciding ----------
+  /** The chance that trying this leads to something new, judged by how similar tries went. */
+  hunch(key) {
+    const { verb, target } = parse(key), a = this.guesses[verb] || { n: 0, s: 0 }, b = this.guesses[`${verb}:${family(target)}`] || { n: 0, s: 0 };
+    return Math.min(1, (b.s + (2 * (a.s + 1)) / (a.n + 2)) / (b.n + 2));
+  }
+  risk(key) {
+    const f = this.facts[key];
+    return f ? f.deaths / (f.tries + 2) : 0;
+  }
+  /** The recipes the game would show it: those whose ingredients it has held. */
+  recipes(book) {
+    return book.filter((r) => Object.keys(r.needs).every((i) => i in this.held) && (!r.table || "crafting_table" in this.held));
+  }
+
+  /**
+   * Picks a goal and the first step towards it.
+   * now: { inv, near: {block: secs}, mobs: {mob: secs}, y, food, earned: Set, failed: {action: n}, tools: [items], blocks: Set, open: Set, liquid: Set }
+   */
+  decide(now, book, random = Math.random) {
+    const world = new Plan(this, now, this.recipes(book));
+    let best = null;
+    const consider = (key, value, why) => {
+      const step = world.first(key);
+      if (!step) return;
+      const tired = 0.5 ** ((now.failed[key] || 0) + (step.key === key ? 0 : now.failed[step.key] || 0));
+      const score = (value * tired * (1 - this.risk(key)) ** 3 * (0.85 + 0.3 * random())) / (world.secs(key) + PATIENCE);
+      if (score > (best?.score || 0)) best = { goal: key, score, why, ...step };
+    };
+    const fresh = (key, times = 1, keen = 1) => {
+      const tries = this.facts[key]?.tries || 0;
+      if (tries < times) consider(key, keen * NEW * this.hunch(key) * 0.4 ** tries, "new");
+    };
+    // Things that earned an achievement in an earlier life
+    for (const [key, f] of Object.entries(this.facts)) {
+      const left = f.achieved.filter((a) => !now.earned.has(a)).length;
+      if (left) consider(key, (AGAIN * left * f.worked) / f.tries, "again");
+      if (now.food < 14 && parse(key).verb === "eat" && f.fed > 0) consider(key, (NEW * (20 - now.food)) / 10, "hungry");
+    }
+    const held = Object.keys(now.inv);
+    for (const b of Object.keys(now.near)) {
+      if (!now.liquid?.has(b)) {
+        fresh(actionKey("break", b), 2);
+        for (const t of now.tools) fresh(actionKey("break", b, t));
+        fresh(actionKey("touch", b));
+      }
+      if (now.open.has(b)) fresh(actionKey("enter", b));
+    }
+    for (const r of new Set(world.recipes.map((r) => r.item))) fresh(actionKey("make", r));
+    for (const i of held) {
+      if (now.blocks.has(i)) fresh(actionKey("put", i));
+      else {
+        if (now.food < 20) fresh(actionKey("eat", i), 1, (20 - now.food) / 2); // the hungrier, the more it will try
+        fresh(actionKey("click", i));
+        for (const b of Object.keys(now.near)) if (random() < 0.3) fresh(actionKey("use", b, i));
+      }
+      if ("furnace" in this.held) for (const fuel of world.fuels(i)) fresh(actionKey("cook", i, fuel));
+    }
+    for (const m of Object.keys(now.mobs)) fresh(actionKey("hit", m, this.weapon(now)), 3);
+    for (const key of GO) consider(key, NEW * this.hunch(key) * 0.5 + 0.05, "explore");
+    return best || { goal: "go:around", key: "go:around", why: "explore", score: 0 };
+  }
+  /** The held tool that has done best against anything alive; otherwise any tool, to find out. */
+  weapon(now) {
+    let top = "", rate = -1;
+    for (const t of now.tools) {
+      let n = 0, sum = 0;
+      for (const [key, f] of Object.entries(this.facts)) if (key.startsWith("hit:") && parse(key).tool === t) (n += f.tries), (sum += f.kills);
+      const r = (sum + 1) / (n + 2);
+      if (r > rate) [top, rate] = [t, r];
+    }
+    return top;
+  }
+  /** The held tool that has worked best on a block, or "" for bare hands. */
+  toolFor(block, tools) {
+    let top = "", rate = 0;
+    for (const t of ["", ...tools]) {
+      const f = this.facts[actionKey("break", block, t)];
+      if (!f) continue;
+      const r = (Object.values(f.gains).reduce((a, b) => a + b, 0) / f.tries + 0.01) / f.secs;
+      if (r > rate) [top, rate] = [t, r];
+    }
+    return top;
+  }
+}
+
+/** Works out what things cost to get, in seconds, from what the brain knows and what is around. */
+class Plan {
+  constructor(brain, now, recipes) {
+    Object.assign(this, { brain, now, recipes });
+    this.sources = {}; // item -> [{ key, per }]
+    const add = (item, key, per) => (this.sources[item] ??= []).push({ key, per });
+    for (const [key, f] of Object.entries(brain.facts)) {
+      const { verb } = parse(key);
+      if (["break", "hit", "cook"].includes(verb)) for (const [item, n] of Object.entries(f.gains)) if (n / f.tries >= 0.1) add(item, key, n / f.tries);
+    }
+    this.byItem = {};
+    for (const r of recipes) (this.byItem[r.item] ??= []).push(r);
+    for (const item in this.byItem) add(item, actionKey("make", item), Math.max(...this.byItem[item].map((r) => r.count)));
+    // Costs depend on each other, so start from "impossible" and improve until nothing changes.
+    this.cost = {};
+    for (let round = 0, changed = true; changed && round < 14; round++) {
+      changed = false;
+      for (const item in this.sources)
+        for (const s of this.sources[item]) {
+          const c = this.total(s.key) / s.per;
+          if (c < (this.cost[item] ?? Infinity) - 0.01) [this.cost[item], changed] = [c, true];
+        }
+    }
+  }
+  price(item, n = 1) {
+    const missing = n - (this.now.inv[item] || 0);
+    return missing <= 0 ? 0 : missing * (this.cost[item] ?? Infinity);
+  }
+  place(name) {
+    const known = this.now.near[name] ?? this.now.mobs[name];
+    if (known !== undefined) return known;
+    const s = this.brain.seen[name];
+    return s ? 60 + 240 / (1 + s.n / 20) : Infinity;
+  }
+  station(name) {
+    return this.now.near[name] ?? (this.now.inv[name] ? 2 : this.price(name) + 2);
+  }
+  recipe(item) {
+    let top = null, least = Infinity;
+    for (const r of this.byItem[item] || []) {
+      let c = r.table ? this.station("crafting_table") : 0;
+      for (const [i, n] of Object.entries(r.needs)) c += this.price(i, n);
+      if (c < least) [top, least] = [r, c];
+    }
+    return top && { ...top, secs: least };
+  }
+  fuels(item) {
+    const burns = (f) => Object.entries(this.brain.facts).some(([k, v]) => k.startsWith("cook:") && parse(k).tool === f && v.worked);
+    const held = Object.keys(this.now.inv).filter((i) => i !== item), good = held.filter(burns);
+    return good.length ? good.slice(0, 1) : held.slice(0, 8);
+  }
+  /** Seconds to do an action once, with everything it needs first. */
+  total(key) {
+    const { verb, target, tool } = parse(key), own = this.brain.facts[key]?.secs || 4;
+    if (verb === "make") return own + (this.recipe(target)?.secs ?? Infinity);
+    if (verb === "cook") return own + this.price(target) + this.price(tool) + this.station("furnace");
+    if (["put", "eat", "click"].includes(verb)) return own + this.price(target);
+    if (verb === "go") return own;
+    return own + this.place(target) + (tool ? this.price(tool) : 0);
+  }
+  secs(key) {
+    return this.total(key);
+  }
+  /** The first thing to do on the way to an action: { key, look }. */
+  first(key, depth = 0) {
+    if (depth > 14 || !Number.isFinite(this.total(key))) return null;
+    const { verb, target, tool } = parse(key);
+    const get = (item) => {
+      const from = (this.sources[item] || []).reduce((a, s) => (!a || this.total(s.key) / s.per < this.total(a.key) / a.per ? s : a), null);
+      return from && this.first(from.key, depth + 1);
+    };
+    const have = (item, n = 1) => (this.now.inv[item] || 0) >= n;
+    const reach = (name) => (name in this.now.near || name in this.now.mobs ? null : { key: LOOK, look: name });
+    const station = (name) => (name in this.now.near ? null : have(name) ? { key: actionKey("put", name) } : get(name));
+    if (verb === "make") {
+      const r = this.recipe(target);
+      for (const [i, n] of Object.entries(r.needs)) if (!have(i, n)) return get(i);
+      return (r.table && station("crafting_table")) || { key, recipe: r };
+    }
+    if (verb === "cook") {
+      for (const i of [target, tool]) if (!have(i)) return get(i);
+      return station("furnace") || { key };
+    }
+    if (["put", "eat", "click"].includes(verb)) return have(target) ? { key } : get(target);
+    if (verb === "go") return { key };
+    if (tool && !have(tool)) return get(tool);
+    return reach(target) || { key };
+  }
+}
+
+// ---------- notes a person can read ----------
+export function notes(brain) {
+  const out = [`# What the bot has learned`, "", `After ${brain.lives} ${brain.lives === 1 ? "life" : "lives"}. Everything here comes from its own experience.`, ""];
+  const list = (title, lines) => lines.length && out.push(`## ${title}`, "", ...lines.map((l) => `- ${l}`), "");
+  const facts = Object.entries(brain.facts).map(([k, f]) => ({ ...parse(k), ...f }));
+  const by = (tool) => (tool ? `with a ${plain(tool)}` : "by hand");
+  const top = (g) => Object.entries(g).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([i]) => plain(i)).join(", ");
+  list("Dangers", Object.entries(brain.fear).sort((a, b) => b[1].deaths - a[1].deaths || b[1].hurt - a[1].hurt).map(([c, f]) => `${plain(c)}: hurt it ${f.times} times${f.deaths ? ` and killed it ${f.deaths} times` : ""}.`));
+  list("Breaking things", facts.filter((f) => f.verb === "break").sort((a, b) => b.tries - a.tries).slice(0, 60).map((f) => `${plain(f.target)} ${by(f.tool)}: ${Object.keys(f.gains).length ? `gives ${top(f.gains)}` : "gives nothing"} (${f.tries} tries, ${f.secs.toFixed(1)} seconds each).`));
+  list("Things it can make", facts.filter((f) => f.verb === "make" && f.worked).map((f) => plain(f.target)));
+  list("Food", facts.filter((f) => f.verb === "eat" && f.fed > 0).map((f) => `${plain(f.target)} fills ${f.fed.toFixed(1)} hunger${f.hurt ? " but it can hurt" : ""}.`));
+  list("Cooking", facts.filter((f) => f.verb === "cook" && Object.keys(f.gains).length).map((f) => `${plain(f.target)} with ${plain(f.tool)} gives ${top(f.gains)}.`));
+  list("Fighting", facts.filter((f) => f.verb === "hit").map((f) => `${plain(f.target)} ${by(f.tool)}: beat it in ${f.kills} of ${f.tries} tries${Object.keys(f.gains).length ? `, and got ${top(f.gains)}` : ""}.`));
+  list("What it does when", Object.entries(brain.feelings).filter(([, o]) => Object.values(o).reduce((a, x) => a + x.n, 0) >= 5).map(([s, o]) => `${s}: ${Object.entries(o).sort((a, b) => b[1].v - a[1].v)[0][0]}.`));
+  list("Achievements", Object.entries(brain.achieved).map(([a, life]) => `${a.split("/").at(-1).replaceAll("_", " ")}, first in life ${life}.`));
+  return out.join("\n");
+}

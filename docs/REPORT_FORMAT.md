@@ -2,7 +2,7 @@
 
 Give this file to any project that plays a game for the channel. It writes one folder per season; Ghost Controller turns those folders into videos.
 
-Games so far: [Football GM](#football-gm), [Basketball GM](#basketball-gm), [ZenGM Baseball](#zengm-baseball), [ZenGM Hockey](#zengm-hockey) and [Chess](#chess). Each series also has a setup page in [docs/series/](series/) that says which team, league and seasons to play.
+Games so far: [Football GM](#football-gm), [Basketball GM](#basketball-gm), [ZenGM Baseball](#zengm-baseball), [ZenGM Hockey](#zengm-hockey), [Chess](#chess) and [Minecraft](#minecraft). Each series also has a setup page in [docs/series/](series/) that says which team, league and seasons to play.
 
 You can paste this into the gameplay project:
 
@@ -53,7 +53,7 @@ Write `season.json` last, so a half-finished season is never picked up. Media mu
 | Field | Needed | Meaning |
 |---|---|---|
 | `format` | yes | Always `1`. |
-| `game` | yes | The game module's key: `football_gm`, `basketball_gm`, `zengm_baseball`, `zengm_hockey` or `chess`. |
+| `game` | yes | The game module's key: `football_gm`, `basketball_gm`, `zengm_baseball`, `zengm_hockey`, `chess` or `minecraft`. |
 | `series.id` | yes | Same for every season of one run. Letters, numbers, `-` and `_`. |
 | `series.final` | no | `true` on the last season. This triggers the full-series video. |
 | `season.number` | yes | 1, 2, 3 and so on, with no gaps. |
@@ -103,8 +103,8 @@ What makes a good one:
 - **Keep lines short**, 3 to 12 words, one idea each. 12 to 20 lines in total, and under 55 seconds spoken.
 - **Tell a story:** a problem, what the AI did about it, what went wrong or right, then a last line that is a punchline or a tease for next season.
 - **Facts must be true.** Scores, names, ages, prices, decisions and reasons come from the season. Jokes come from how the coach feels about them.
-- **Match the picture to the words.** Check who wins, who gets hurt and who holds the trophy: `crush` or `tackle`, `injury` or `rival_injury`, `trophy` or `rival_trophy`, `warning` or `fired`. In baseball, hockey and chess, check who comes out ahead: `strikeout`, `goal`, `capture`, `checkmate`, `promote` and `clock` show us winning the moment unless the line has `mood: sad`.
-- **Use your sport's scenes.** Every Short takes place in the sport's own venue: a stadium for football, a court for basketball, a ballpark for baseball, a rink for hockey and a giant board for chess. Scenes in the second table below only work in the sports listed; any other scene works everywhere.
+- **Match the picture to the words.** Check who wins, who gets hurt and who holds the trophy: `crush` or `tackle`, `injury` or `rival_injury`, `trophy` or `rival_trophy`, `warning` or `fired`. In baseball, hockey, chess and Minecraft, check who comes out ahead: `strikeout`, `goal`, `capture`, `checkmate`, `promote`, `clock`, `mine` and `dragon` show us winning the moment unless the line has `mood: sad`.
+- **Use your sport's scenes.** Every Short takes place in the sport's own venue: a stadium for football, a court for basketball, a ballpark for baseball, a rink for hockey, a giant board for chess and open country made of blocks for Minecraft. Scenes in the second table below only work in the sports listed; any other scene works everywhere.
 - **Change the scene almost every line**, and don't use the same one twice in a row.
 
 | Field | Needed | Meaning |
@@ -170,6 +170,12 @@ Scenes for some sports only:
 | `promote` | chess | Our pawn reaches the last row and turns into a queen. `mood: sad` makes it a rival pawn. |
 | `clock` | chess | The rival runs out of time on a giant chess clock. `mood: sad` makes it us. |
 | `handshake` | chess | Both players shake hands over the board. For a draw. |
+| `mine` | minecraft | Our ghost smashes a block and a gem pops out. `mood: sad` breaks the pickaxe instead. |
+| `craft` | minecraft | Our ghost builds a tool at a workbench. |
+| `hideout` | minecraft | A nervous night in a dirt hut, with eyes in the dark outside. |
+| `portal` | minecraft | The coach walks into a glowing doorway to another place. |
+| `dragon` | minecraft | The dragon swoops in and we bring it down. `mood: sad` makes it flatten us. |
+| `respawn` | minecraft | The coach drops into a brand new world. For starting again after a death. |
 
 A report that uses a scene from another sport is not made into a video; `ghost make` says which line to change.
 
@@ -338,3 +344,16 @@ Event types: `first_game`, `win`, `draw`, `upset`, `rating`, `count` (a round nu
 The bot leaves out `script`. Add one before the video is uploaded to get a funnier Short. Name other bots, but call people who play it "a human player".
 
 Chess Shorts take place on a giant board, where the ghosts wear the tops of chess pieces as hats. Only use `checkmate` and `clock` when a game really ended that way; `data.ending` says how it did.
+
+## Minecraft
+
+`game` is `minecraft`. The bot in [minecraftbot/](../minecraftbot/) writes these reports by itself, into `inbox/ghost-minecraft/`. Each report is one milestone, such as the first night survived, and `season.number` counts them. `season.label` is the life it happened in.
+
+| Field | Needed | Meaning |
+|---|---|---|
+| `result.text` | yes | The milestone in a few words, such as `found diamonds`. Used in the title. |
+| `result.big` | no | One or two words for the thumbnail, such as `DIAMONDS!`. |
+
+Event types: `death`, `night`, `stone`, `iron`, `diamonds`, `nether`, `ender_eye`, `stronghold`, `the_end`, `dragon`, `record` (the longest life so far), `count` (a round number of deaths) and `lesson` (what it has worked out so far). `data` holds the life, how long it had lasted and, after a death, the cause. `notes.md`, next to the report, holds everything the bot had learned by then.
+
+The bot leaves out `script`. Add one before the video is uploaded to get a funnier Short, using only what the report and its notes say. Only use `dragon` without `mood: sad` if the dragon was really beaten.
