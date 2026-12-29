@@ -1,0 +1,221 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 62,
+    "label": "2022"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 69,
+    "losses": 13,
+    "playoffs": "final"
+  },
+  "title": "69 Wins. One Game Seven. | Basketball GM Season 62",
+  "summary": "The best team in the league, a new superstar, and one last game at home.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "trade",
+      "say": "I gave away five good players on *purpose*!",
+      "label": "So nobody else could pay the free agents",
+      "mood": "smug"
+    },
+    {
+      "scene": "signing",
+      "say": "Coby White said yes!",
+      "label": "64, potential 72",
+      "mood": "happy"
+    },
+    {
+      "scene": "think",
+      "say": "But Luka Šamanić said no. All *summer*.",
+      "mood": "sad"
+    },
+    {
+      "scene": "crush",
+      "say": "Then he jumped to *seventy five*! And said *yes*!",
+      "label": "Potential 81",
+      "mood": "shocked"
+    },
+    {
+      "scene": "trade",
+      "say": "Goodbye Coby White. Hello *five* players!",
+      "mood": "smug"
+    },
+    {
+      "scene": "lineup",
+      "say": "We are the best team in the *league*!",
+      "mood": "happy"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "42 and 8. Then 69 and *13*!",
+      "mood": "happy"
+    },
+    {
+      "scene": "crush",
+      "say": "We beat Philadelphia by *sixty*!",
+      "mood": "shocked",
+      "score": [
+        [
+          "Washington",
+          126
+        ],
+        [
+          "Philadelphia",
+          66
+        ]
+      ]
+    },
+    {
+      "scene": "rivals",
+      "say": "The Finals. *Utah*. They won four in a row.",
+      "mood": "worried"
+    },
+    {
+      "scene": "win",
+      "say": "We lead three to two! One more win!",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          119
+        ],
+        [
+          "Utah",
+          108
+        ]
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "We lost game six. And game *seven*.",
+      "label": "At home",
+      "mood": "sad",
+      "score": [
+        [
+          "Utah",
+          123
+        ],
+        [
+          "Washington",
+          117
+        ]
+      ]
+    },
+    {
+      "scene": "think",
+      "say": "69 wins. No trophy. I need a nap.",
+      "mood": "sad"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Give away five starters in July",
+      "why": "Maurice Harkless, Josh Selby, Kevin Durant, Aaron Harrison and Steven Adams go to teams with cap room, so those teams cannot sign the free agents we want.",
+      "importance": 8,
+      "mood": "smug"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Coby White",
+      "why": "He refuses for ten days, then takes 31.92 million dollars a year for five years.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Luka Šamanić on the first day of preseason",
+      "why": "He refuses all summer, jumps from 67 to 75 and says yes to 30.38 million dollars a year for two years.",
+      "importance": 10,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Bring Selby and Perry Jones back",
+      "why": "Two young players buy a 69 and a 67.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start first in the rankings",
+      "why": "A 49 percent title chance, ahead of Utah at 36.",
+      "importance": 7,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.762,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Turn Coby White into a whole rotation",
+      "why": "San Antonio gives Desmond Bane (66), Keita Bates-Diop and three prospects. They become Drew Eubanks (66) and Malcolm Brogdon (64).",
+      "importance": 9,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 69 and 13",
+      "why": "Seven wins more than anyone else.",
+      "importance": 8,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.213,
+          0.555,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "award",
+      "headline": "Maciej Lampe is Sixth Man of the Year",
+      "why": "He is 38 years old.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Miami, Philadelphia and Boston",
+      "why": "Miami 4-0, Philadelphia 4-1 with a 126 to 66 win, Boston 4-3.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "loss",
+      "headline": "Lose the Finals to Utah in seven games",
+      "why": "We lead 3-2, lose game six 111 to 117 and game seven at home 117 to 123.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "sad"
+    },
+    {
+      "type": "news",
+      "headline": "Utah wins a fifth title in a row",
+      "why": "Luka Dončić and Bradley Beal again.",
+      "importance": 7,
+      "mood": "angry"
+    }
+  ]
+}
