@@ -23,6 +23,11 @@ enum { WHITE, BLACK };
 enum { EXACT = 1, AT_LEAST, AT_MOST };
 
 #define UNIT 1000 // the brain's 1.0
+#define CELLS 128 // in the brain's hidden layer, for each side
+#define INPUTS 768 // mine or theirs, 6 kinds of piece, 64 squares
+#define FULL 255 // a cell that is fully on
+#define FINE 64 // steps in the outgoing weights
+#define STRETCH 4 // what the outgoing weights are multiplied by, so that they can stay small
 #define MATE 1000000
 #define WON (MATE - 1000) // scores past this are a forced mate
 #define INF (MATE * 2)
@@ -42,8 +47,19 @@ typedef struct {
   U64 piece[2][6], side[2], key;
   uint8_t at[64]; // piece type on each square
   int turn, castle, ep, clock; // ep is -1 when there is none
-  int value; // the brain's score for white, kept up to date move by move
+  int value; // the piece-and-square score for white, kept up to date move by move
+  int16_t cells[2][CELLS]; // the hidden layer as each side sees the board. Only used with a net
 } Board;
+
+// The net: which cells each piece on each square switches on, and what each cell is worth to the side to move.
+typedef struct {
+  int16_t in[INPUTS][CELLS], bias[CELLS], out[2 * CELLS];
+  int32_t base;
+} Net;
+
+typedef struct {
+  int n, sign[4], input[4][2];
+} Changes;
 
 typedef struct {
   U64 key;
@@ -64,8 +80,9 @@ typedef struct {
   Move killers[MAX_PLY][2];
   int history[2][64][64];
   double end;
-  long long nodes;
+  long long nodes, limit; // positions looked at, and how many are allowed (0 for any)
   int stop;
+  Net *net; // NULL for version 2's brain
 } Engine;
 
 // ---- The rules: how pieces move -------------------------------------------------------------
@@ -177,11 +194,57 @@ static int list_moves(const Board *b, Move *start, int captures_only) {
   return (int)(m - start);
 }
 
-static inline void toggle(const Engine *e, Board *b, int color, int kind, int s, int sign) {
+static inline int input_for(int viewer, int color, int kind, int s) { return (color != viewer) * 384 + kind * 64 + (viewer == WHITE ? s : s ^ 56); }
+
+static inline void toggle(const Engine *e, Board *b, Changes *ch, int color, int kind, int s, int sign) {
+  if (ch) {
+    ch->sign[ch->n] = sign;
+    ch->input[ch->n][0] = input_for(WHITE, color, kind, s);
+    ch->input[ch->n++][1] = input_for(BLACK, color, kind, s);
+  }
   b->piece[color][kind] ^= BIT(s);
   b->side[color] ^= BIT(s);
   b->key ^= KEY_PIECE[color][kind][s];
   b->value += sign * e->table[color][kind][s];
+}
+
+static void update_cells(const Net *net, Board *b, const Changes *ch) {
+  for (int v = 0; v < 2; v++)
+    for (int i = 0; i < ch->n; i++) {
+      int16_t *cells = b->cells[v];
+      const int16_t *in = net->in[ch->input[i][v]];
+      if (ch->sign[i] > 0) for (int c = 0; c < CELLS; c++) cells[c] += in[c];
+      else for (int c = 0; c < CELLS; c++) cells[c] -= in[c];
+    }
+}
+
+static void fill_cells(const Net *net, Board *b) {
+  for (int v = 0; v < 2; v++) {
+    memcpy(b->cells[v], net->bias, sizeof net->bias);
+    for (int color = 0; color < 2; color++)
+      for (int k = 0; k < 6; k++)
+        for (U64 p = b->piece[color][k]; p; p &= p - 1) {
+          const int16_t *in = net->in[input_for(v, color, k, FIRST(p))];
+          for (int c = 0; c < CELLS; c++) b->cells[v][c] += in[c];
+        }
+  }
+}
+
+// What the brain makes of a position for the side to move, without looking ahead.
+static int judge(const Engine *e, const Board *b) {
+  int value = b->turn == WHITE ? b->value : -b->value;
+  if (!e->net) return value;
+  int32_t sum = 0;
+  for (int v = 0; v < 2; v++) {
+    const int16_t *cells = b->cells[v ? !b->turn : b->turn], *out = e->net->out + v * CELLS;
+    int32_t part = 0;
+    for (int c = 0; c < CELLS; c++) {
+      int16_t on = cells[c] < 0 ? 0 : cells[c] > FULL ? FULL : cells[c];
+      part += (int16_t)(on * out[c]) * on; // on * out fits: 255 * 127 < 32768
+    }
+    sum += part;
+  }
+  return value + (int)((int64_t)(sum / FULL + e->net->base) * (UNIT * STRETCH) / (FULL * FINE));
 }
 
 static inline int is_en_passant(const Board *b, Move m) { return b->at[FROM(m)] == PAWN && TO(m) == b->ep; }
@@ -190,24 +253,25 @@ static inline int is_quiet(const Board *b, Move m) { return b->at[TO(m)] == NONE
 // Plays a move on a copy of the board. Returns 0 if it would leave the king in check.
 static int play(const Engine *e, const Board *b, Board *n, Move m) {
   int us = b->turn, from = FROM(m), to = TO(m), kind = b->at[from], taken = b->at[to];
+  Changes changes = {0}, *ch = &changes;
   *n = *b;
   n->clock++;
   if (b->ep >= 0) n->key ^= KEY_EP[b->ep];
   n->ep = -1;
   if (taken != NONE) {
-    toggle(e, n, !us, taken, to, -1);
+    toggle(e, n, ch, !us, taken, to, -1);
     n->clock = 0;
   }
-  toggle(e, n, us, kind, from, -1);
+  toggle(e, n, ch, us, kind, from, -1);
   n->at[from] = NONE;
   int becomes = PROMO(m) ? PROMO(m) : kind;
-  toggle(e, n, us, becomes, to, 1);
+  toggle(e, n, ch, us, becomes, to, 1);
   n->at[to] = becomes;
   if (kind == PAWN) {
     n->clock = 0;
     if (to == b->ep) {
       int s = us == WHITE ? to - 8 : to + 8;
-      toggle(e, n, !us, PAWN, s, -1);
+      toggle(e, n, ch, !us, PAWN, s, -1);
       n->at[s] = NONE;
     } else if (abs(from - to) == 16) {
       int s = (from + to) / 2;
@@ -215,14 +279,16 @@ static int play(const Engine *e, const Board *b, Board *n, Move m) {
     }
   } else if (kind == KING && abs(from - to) == 2) {
     int rook_from = to > from ? to + 1 : to - 2, rook_to = to > from ? to - 1 : to + 1;
-    toggle(e, n, us, ROOK, rook_from, -1);
-    toggle(e, n, us, ROOK, rook_to, 1);
+    toggle(e, n, ch, us, ROOK, rook_from, -1);
+    toggle(e, n, ch, us, ROOK, rook_to, 1);
     n->at[rook_from] = NONE, n->at[rook_to] = ROOK;
   }
   n->castle &= KEEPS[from] & KEEPS[to];
   n->key ^= KEY_CASTLE[b->castle] ^ KEY_CASTLE[n->castle] ^ KEY_TURN;
   n->turn = !us;
-  return !attacked(n, FIRST(n->piece[us][KING]), !us);
+  if (attacked(n, FIRST(n->piece[us][KING]), !us)) return 0;
+  if (e->net) update_cells(e->net, n, ch);
+  return 1;
 }
 
 // ---- Reading positions and moves ------------------------------------------------------------
@@ -240,7 +306,7 @@ static int read_fen(const Engine *e, Board *b, const char *fen) {
       const char *names = "pnbrqkPNBRQK", *hit = strchr(names, *fen);
       if (!hit || x > 7 || y < 0) return 0;
       int i = (int)(hit - names), s = y * 8 + x++;
-      toggle(e, b, i < 6 ? BLACK : WHITE, i % 6, s, 1);
+      toggle(e, b, NULL, i < 6 ? BLACK : WHITE, i % 6, s, 1);
       b->at[s] = i % 6;
     }
   }
@@ -255,6 +321,7 @@ static int read_fen(const Engine *e, Board *b, const char *fen) {
     if (s >= 0 && s < 64 && PAWN_HITS[!b->turn][s] & b->piece[b->turn][PAWN]) b->ep = s, b->key ^= KEY_EP[s];
   }
   b->key ^= KEY_CASTLE[b->castle] ^ (b->turn ? KEY_TURN : 0);
+  if (e->net) fill_cells(e->net, b);
   return 1;
 }
 
@@ -314,6 +381,7 @@ static double seconds_now(void) {
 
 static int out_of_time(Engine *e) {
   if ((++e->nodes & 1023) == 0 && seconds_now() > e->end) e->stop = 1;
+  if (e->limit && e->nodes >= e->limit) e->stop = 1;
   return e->stop;
 }
 
@@ -394,7 +462,7 @@ static int promise(const Engine *e, const Board *b, Move m, Move first, int ply)
 static int settle(Engine *e, const Board *b, int alpha, int beta, int ply) {
   if (out_of_time(e)) return 0;
   if (is_draw(e, b)) return 0;
-  int check = in_check(b), stand = b->turn == WHITE ? b->value : -b->value, best = -INF;
+  int check = in_check(b), stand = judge(e, b), best = -INF;
   if (ply >= MAX_PLY - 1) return stand;
   Move moves[MAX_MOVES];
   if (!check) {
@@ -432,13 +500,13 @@ static int search(Engine *e, const Board *b, int depth, int alpha, int beta, int
   if (is_draw(e, b)) return 0;
   Move moves[MAX_MOVES];
   if (b->clock >= 100) return check && !legal_moves(e, b, moves) ? ply - MATE : 0;
-  if (ply >= MAX_PLY - 1) return b->turn == WHITE ? b->value : -b->value;
+  if (ply >= MAX_PLY - 1) return judge(e, b);
   // A quicker mate was already found elsewhere.
   if (alpha < ply - MATE) alpha = ply - MATE;
   if (beta > MATE - ply - 1) beta = MATE - ply - 1;
   if (alpha >= beta) return alpha;
 
-  int wide = beta - alpha > 1, stand = b->turn == WHITE ? b->value : -b->value;
+  int wide = beta - alpha > 1, stand = judge(e, b);
   Memory *known = &e->memory[b->key & e->mask];
   Move first = 0;
   if (known->key == b->key) {
@@ -555,7 +623,7 @@ Engine *engine_new(int megabytes) {
 }
 
 void engine_free(Engine *e) {
-  if (e) free(e->memory);
+  if (e) free(e->memory), free(e->net);
   free(e);
 }
 
@@ -579,6 +647,54 @@ void engine_learn(Engine *e, const float *w) {
   memset(e->history, 0, sizeof e->history);
 }
 
+// Fills in the net from thinker.py's numbers, in the order of the struct.
+int engine_net(Engine *e, const int16_t *numbers, int base) {
+  if (!e->net && !(e->net = malloc(sizeof(Net)))) return 0;
+  memcpy(e->net->in, numbers, sizeof e->net->in);
+  memcpy(e->net->bias, numbers + INPUTS * CELLS, sizeof e->net->bias);
+  memcpy(e->net->out, numbers + (INPUTS + 1) * CELLS, sizeof e->net->out);
+  e->net->base = base;
+  memset(e->memory, 0, (e->mask + 1) * sizeof(Memory));
+  return 1;
+}
+
+// With a net, the piece-and-square values only correct it, by what the bot's real games showed it gets wrong.
+void engine_correct(Engine *e, const float *w) {
+  for (int k = 0; k < 6; k++)
+    for (int s = 0; s < 64; s++) {
+      e->table[WHITE][k][s] = (int)lround((w[k] + w[6 + k * 64 + s]) * UNIT);
+      e->table[BLACK][k][s ^ 56] = -e->table[WHITE][k][s];
+    }
+}
+
+// Looks deeper and deeper until time runs out. `choices` must be legal moves, at least one.
+static Move think(Engine *e, const Board *b, Move *choices, int n, double seconds, int max_depth, int *score, int *depth) {
+  double start = seconds_now();
+  Move best = choices[0];
+  *score = *depth = 0;
+  e->nodes = e->stop = 0;
+  e->end = start + seconds;
+  memset(e->killers, 0, sizeof e->killers);
+  for (int c = 0; c < 2; c++)
+    for (int i = 0; i < 4096; i++) e->history[c][i / 64][i % 64] /= 8;
+  if (max_depth > 100) max_depth = 100;
+  for (int d = 1; d <= max_depth; d++) {
+    int width = d >= 5 ? e->margin / 2 : INF, low = d >= 5 ? *score - width : -INF, high = d >= 5 ? *score + width : INF, result;
+    for (;;) { // expect about the same score as last time, and look again if it's a surprise
+      result = look(e, b, choices, n, d, low, high, &best);
+      if (e->stop || (result > low && result < high)) break;
+      width *= 3;
+      if (result <= low) low = width > 20 * UNIT ? -INF : result - width;
+      if (result >= high) high = width > 20 * UNIT ? INF : result + width;
+    }
+    if (e->stop) break;
+    *score = result, *depth = d;
+    if (abs(result) > WON && MATE - abs(result) <= d) break; // nothing left to find
+    if (seconds_now() - start > seconds * 0.6) break; // no time to finish another look
+  }
+  return best;
+}
+
 // Finds a move. `only` limits the choice (empty for any). Writes the move, and returns 0 if it can't read the game.
 int engine_choose(Engine *e, const char *fen, const char *moves, const char *only, double seconds, int max_depth, unsigned seed, char *move, int *score, int *depth, long long *nodes) {
   Board b;
@@ -599,26 +715,8 @@ int engine_choose(Engine *e, const char *fen, const char *moves, const char *onl
   }
   best = choices[0];
   *score = *depth = 0;
-  e->nodes = e->stop = 0;
-  e->end = start + seconds;
-  memset(e->killers, 0, sizeof e->killers);
-  for (int c = 0; c < 2; c++)
-    for (int i = 0; i < 4096; i++) e->history[c][i / 64][i % 64] /= 8;
-  if (max_depth > 100) max_depth = 100;
-  for (int d = 1; d <= max_depth && n > 1; d++) {
-    int width = d >= 5 ? e->margin / 2 : INF, low = d >= 5 ? *score - width : -INF, high = d >= 5 ? *score + width : INF, result;
-    for (;;) { // expect about the same score as last time, and look again if it's a surprise
-      result = look(e, &b, choices, n, d, low, high, &best);
-      if (e->stop || (result > low && result < high)) break;
-      width *= 3;
-      if (result <= low) low = width > 20 * UNIT ? -INF : result - width;
-      if (result >= high) high = width > 20 * UNIT ? INF : result + width;
-    }
-    if (e->stop) break;
-    *score = result, *depth = d;
-    if (abs(result) > WON && MATE - abs(result) <= d) break; // nothing left to find
-    if (seconds_now() - start > seconds * 0.6) break; // no time to finish another look
-  }
+  e->nodes = 0;
+  if (n > 1) best = think(e, &b, choices, n, seconds - (seconds_now() - start), max_depth, score, depth);
   *nodes = e->nodes;
   write_move(best, move);
   return 1;
@@ -627,7 +725,21 @@ int engine_choose(Engine *e, const char *fen, const char *moves, const char *onl
 // For the tests: the brain's score for white, and the number of lines of legal play `depth` moves long.
 int engine_value(Engine *e, const char *fen, const char *moves) {
   Board b;
-  return read_game(e, &b, fen, moves) ? b.value : -INF;
+  if (!read_game(e, &b, fen, moves)) return -INF;
+  return b.turn == WHITE ? judge(e, &b) : -judge(e, &b);
+}
+
+// The net's score for white after each move of a game, before any corrections. Returns how many there were.
+int engine_values(Engine *e, const char *moves, int *out, int most) {
+  Board b, next;
+  int n = 0;
+  if (!e->net || !read_fen(e, &b, "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1")) return 0;
+  for (Move m; n < most && (m = read_move(e, &b, &moves)); n++) {
+    play(e, &b, &next, m);
+    b = next;
+    out[n] = b.turn == WHITE ? judge(e, &b) - b.value : -judge(e, &b) - b.value;
+  }
+  return n;
 }
 
 static long long count_lines(const Engine *e, const Board *b, int depth) {

@@ -281,3 +281,80 @@ def test_games_from_before_versions_are_version_1(tmp_path):
     old = {k: v for k, v in asdict(game()).items() if k != "version"}
     (tmp_path / "games.jsonl").write_text(json.dumps(old) + "\n")
     assert Diary(tmp_path / "games.jsonl").read()[0].version == 1
+
+
+# ---- Version 3: a net that learned from practice
+
+
+@pytest.fixture
+def net(tmp_path):
+    """A net with random numbers, about as big as real ones."""
+    rng = np.random.default_rng(4)
+    numbers = rng.integers(-60, 60, size=(thinker.NET_BYTES - 4) // 2).astype("<i2")
+    path = tmp_path / "test.net"
+    path.write_bytes(numbers.tobytes() + np.array([500], dtype="<i4").tobytes())
+    return path
+
+
+@needs_c
+def test_v3_keeps_its_score_right_move_by_move(net):
+    rng = random.Random(6)
+    bot = thinker.Thinker(noisy(), megabytes=8, net=net)
+    for _ in range(10):
+        board = chess.Board()
+        while not board.is_game_over():
+            board.push(rng.choice(list(board.legal_moves)))
+            fresh = chess.Board(board.fen())
+            assert bot.value(board) == pytest.approx(bot.value(fresh), abs=1e-6)
+            assert bot.value(board) == pytest.approx(-bot.value(fresh.mirror()), abs=0.01)
+        moves = [m.uci() for m in board.move_stack]
+        assert len(bot.values(moves)) == len(moves)
+        assert bot.values(moves)[-1] == pytest.approx(bot.value(board), abs=1e-6)
+
+
+@needs_c
+def test_v3_adds_what_real_games_taught_it(net):
+    board, brain = chess.Board("4k3/8/8/8/8/8/8/Q3K3 w - - 0 1"), Brain.blank()
+    plain = thinker.Thinker(brain, megabytes=8, net=net)
+    assert plain.version == 3
+    brain.fixes[4] = 1.5  # queens are worth more than the net thought
+    brain.net = "another"
+    assert thinker.Thinker(brain, megabytes=8, net=net).value(board) == plain.value(board)
+    brain.net = plain.net
+    assert thinker.Thinker(brain, megabytes=8, net=net).value(board) == pytest.approx(plain.value(board) + 1.5, abs=0.01)
+
+
+def test_fixes_only_say_what_the_net_got_wrong(tmp_path):
+    moves = ["g1f3", "h7h5", "f3e5", "h8h6", "d2d4", "h6e6", "c1g5", "e6e5", "d4e5"]
+    alone = learn([(moves, 1.0)] * 5)
+    already_knows = learn([(moves, 1.0)] * 5, lambda m: np.full(len(m), 8.0))
+    assert np.abs(already_knows.weights).max() < np.abs(alone.weights).max() / 5
+    doubtful = learn([(moves, 1.0)] * 5, lambda m: np.zeros(len(m)), doubt=100)
+    assert np.abs(doubtful.weights).max() < np.abs(alone.weights).max() / 5
+    alone.fixes, alone.net = doubtful.weights, "abc"
+    alone.save(tmp_path / "brain.json")
+    again = Brain.load(tmp_path / "brain.json")
+    assert again.net == "abc" and np.allclose(again.fixes, alone.fixes, atol=1e-4)
+
+
+def test_a_brain_from_version_2_still_loads(tmp_path):
+    (tmp_path / "brain.json").write_text(json.dumps({"games": 3, "weights": [0.5] * SIZE}))
+    brain = Brain.load(tmp_path / "brain.json")
+    assert brain.games == 3 and not brain.fixes.any()
+
+
+@needs_c
+def test_the_real_net_can_be_read_and_likes_having_more_pieces():
+    bot = thinker.thinker(Brain.blank())
+    assert bot.version == 3
+    assert bot.value(chess.Board("rnb1kbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1")) > 1
+
+
+@needs_c
+def test_practice_makes_a_net(tmp_path):
+    from chessbot.practice import practice
+
+    brain = Brain.blank()
+    brain.weights[:5] = [0.5, 1, 1.5, 2, 3.5]
+    practice(brain, tmp_path / "new.net", rounds=2, seconds=2, threads=2, epochs=1)
+    assert thinker.Thinker(brain, megabytes=8, net=tmp_path / "new.net").choose(chess.Board(), max_depth=3)
