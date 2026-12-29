@@ -5,7 +5,7 @@ import path from "node:path";
 import test from "node:test";
 import registry from "prismarine-registry";
 import { Brain, notes, parse } from "../brain.mjs";
-import { recipeBook } from "../body.mjs";
+import { recipeBook, wander } from "../body.mjs";
 import { achievementIn, causeOf } from "../life.mjs";
 import { SERIES, spot, write } from "../milestones.mjs";
 import { NAME, VERSION, playerId, properties, rename, tidy, worldName } from "../server.mjs";
@@ -97,9 +97,20 @@ test("its brain survives a restart", () => {
 test("reading what the server says", () => {
   assert.equal(causeOf("GhostController was slain by Zombie Villager", ["zombie", "zombie_villager"]), "zombie_villager");
   assert.equal(causeOf("GhostController hit the ground too hard", ["zombie"]), "fall");
+  assert.equal(causeOf("GhostBot drowned", ["drowned"]), "drowning");
+  assert.equal(causeOf("GhostBot was slain by Drowned", ["drowned"]), "drowned");
   const json = { translate: "chat.type.advancement.task", with: ["GhostController", { translate: "chat.square_brackets", with: [{ translate: "advancements.story.mine_stone.title" }] }] };
   assert.equal(achievementIn(json, "GhostController"), "story/mine_stone");
   assert.equal(achievementIn(json, "Dante"), undefined);
+});
+
+test("wandering prefers land in sight, but still crosses a sea", () => {
+  const me = { x: 0, z: 0 }, patch = (x, z) => [0, 1, 2].map((i) => ({ x: x + i, z }));
+  assert.equal(wander(me, 0, patch(10, 0), []), 0); // land ahead
+  assert.equal(wander(me, 0, [], patch(10, 0)), 0); // nothing but sea
+  const back = wander(me, 0, patch(-12, 0), patch(10, 0)); // sea ahead, a beach behind
+  assert.ok(Math.cos(back) < -0.7);
+  assert.equal(wander(me, 0, [], []), 0);
 });
 
 test("the server is hardcore, private and new each life", () => {

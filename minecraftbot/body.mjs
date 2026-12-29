@@ -8,6 +8,7 @@ import { LOOK, parse } from "./brain.mjs";
 const { pathfinder, Movements, goals } = pathfinding;
 const SIGHT = 28; // blocks
 const AIR = new Set(["air", "cave_air", "void_air"]);
+const WET = /water|kelp|seagrass/;
 const BUSY = { go: 40, make: 20, cook: 45 }; // seconds before it gives up; 30 for the rest
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -25,6 +26,22 @@ export function recipeBook(registry) {
       if (name(id) && Object.keys(needs).length) out.push({ item: name(id), count: r.result.count, needs, table: Boolean(wide || cells.length > 4) });
     }
   return out;
+}
+
+/**
+ * Which way to wander: straight on, unless that way is mostly water and another way has dry land in sight.
+ * With only water in sight it keeps going, so it can still cross a sea.
+ * from: {x, z}; land, water: [{x, z}], the ground and the water it can see.
+ */
+export function wander(from, heading, land, water) {
+  const count = (list, a) => list.filter((p) => {
+    const x = p.x - from.x, z = p.z - from.z;
+    return Math.hypot(x, z) > 10 && Math.cos(Math.atan2(z, x) - a) > 0.9; // about 25 degrees either side
+  }).length;
+  const dry = (turn) => count(land, heading + turn) - count(water, heading + turn);
+  if (dry(0) >= 0) return heading;
+  const best = [0.8, -0.8, 1.6, -1.6, 2.4, -2.4, Math.PI].reduce((a, b) => (dry(b) > dry(a) ? b : a));
+  return dry(best) > 0 ? heading + best : heading;
 }
 
 export class Body {
@@ -351,6 +368,16 @@ export class Body {
       const dy = (height ?? p.y) - p.y;
       key = dy < -8 ? "go:down" : dy > 8 ? "go:up" : "go:around";
     }
+    if (key === "go:around") {
+      const land = [], water = [];
+      for (const [name, list] of this.look())
+        for (const at of list.values()) {
+          const top = bot.blockAt(at.offset(0, 1, 0), false);
+          if (name === "water") AIR.has(top?.name) && water.push(at);
+          else if (top && !WET.test(top.name) && bot.blockAt(at, false)?.boundingBox === "block") land.push(at); // not the sea floor
+        }
+      this.heading = wander(p, this.heading, land, water);
+    }
     const far = key === "go:around" ? 36 : 9, [x, z] = [p.x + Math.cos(this.heading) * far, p.z + Math.sin(this.heading) * far];
     try {
       if (key === "go:around") await this.walk(new goals.GoalNearXZ(x, z, 4), 35);
@@ -372,7 +399,7 @@ export class Body {
   }
   /** Is its head in the water? */
   under() {
-    return Boolean(this.bot.blockAt(this.bot.entity.position.offset(0, 1.62, 0), false)?.name.match(/water|kelp|seagrass/));
+    return Boolean(this.bot.blockAt(this.bot.entity.position.offset(0, 1.62, 0), false)?.name.match(WET));
   }
   /** Hold the jump button, which goes up in water. */
   async swim() {
