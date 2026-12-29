@@ -22,3 +22,10 @@ __pycache__/
 chessbot/.venv/
 chessbot/lichess-bot/
 chessbot/data/
+
+# The LeafGreen player. Games and saves never go in this repository
+pokebot/.venv/
+*.gba
+*.sav
+*.ss[0-9]
+*.ss

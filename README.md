@@ -99,7 +99,7 @@ From then on, `ghost run` does both steps: it makes anything new, then uploads a
 
 ## Add another game
 
-Football GM, Basketball GM, ZenGM Baseball, ZenGM Hockey and Chess are already here. The chess bot itself lives in [chessbot/](chessbot/README.md). To add another game, put one file in `ghostcontroller/games/`. The smallest version:
+Football GM, Basketball GM, ZenGM Baseball, ZenGM Hockey and Chess are already here. The chess bot itself lives in [chessbot/](chessbot/README.md). The Pokémon LeafGreen player lives in [pokebot/](pokebot/README.md). To add another game, put one file in `ghostcontroller/games/`. The smallest version:
 
 ```python
 from . import Game
