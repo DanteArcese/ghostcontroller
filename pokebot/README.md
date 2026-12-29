@@ -40,8 +40,14 @@ Pokémon that people give the AI are allowed and don't use up an area.
    ./pokebot/setup.sh
    ```
 
-2. **Open the game in mGBA.** Use the US version, dumped from your own cartridge, and start with no save file next to it. **Keep the game and its saves out of this repository.** It's public.
-3. **Load the script** in mGBA: **Tools > Scripting**, then **File > Load script**, and pick `pokebot/bridge.lua`. It should say it's ready. mGBA 0.11 can also load it by itself every time it starts, from its settings.
+2. **Get the game ready.** Use the US version, dumped from your own cartridge, in a folder with no save file next to it. **Keep the game and its saves out of this repository.** It's public.
+3. **Open it in mGBA with the script.** In mGBA 0.11 or newer:
+
+   ```sh
+   /Applications/mGBA.app/Contents/MacOS/mGBA --script pokebot/bridge.lua ~/path/to/LeafGreen.gba
+   ```
+
+   In 0.10, open the game first, then use **Tools > Scripting**, **File > Load script**. The script only answers while a game is open.
 4. **Check it:**
 
    ```sh

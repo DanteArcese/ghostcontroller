@@ -52,7 +52,6 @@ def main() -> None:
 
     home = HOME / ("leafgreen-test" if args.test else "leafgreen")
     inbox = home / "reports" if args.test else HERE.parent / "inbox"
-    home.mkdir(parents=True, exist_ok=True)
     try:
         gba = GBA()
         game = Game(gba)
@@ -65,6 +64,7 @@ def main() -> None:
     if view.party and not (home / "run.json").exists():
         raise SystemExit("This save already has Pokémon in it. A run has to start from a new game, so the referee sees everything.")
     gba.sock.close()
+    home.mkdir(parents=True, exist_ok=True)
 
     # An API key in the environment would be billed for every move. Without one, Claude Code uses your plan.
     env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}
