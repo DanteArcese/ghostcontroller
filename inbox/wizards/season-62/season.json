@@ -83,7 +83,7 @@
     },
     {
       "scene": "win",
-      "say": "We lead three to two! One more win!",
+      "say": "Down three to one, we tie the series!",
       "mood": "happy",
       "score": [
         [
@@ -98,7 +98,7 @@
     },
     {
       "scene": "lose",
-      "say": "We lost game six. And game *seven*.",
+      "say": "Then we lost game *seven*.",
       "label": "At home",
       "mood": "sad",
       "score": [
@@ -203,7 +203,7 @@
     {
       "type": "loss",
       "headline": "Lose the Finals to Utah in seven games",
-      "why": "We lead 3-2, lose game six 111 to 117 and game seven at home 117 to 123.",
+      "why": "Down 3-1, we win 110 to 107 and 119 to 108. Then we lose game seven at home, 117 to 123.",
       "importance": 10,
       "media": {
         "file": "playoffs.png"

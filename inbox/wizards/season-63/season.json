@@ -66,7 +66,7 @@
     },
     {
       "scene": "win",
-      "say": "The Finals. We lead three to two! *Again*!",
+      "say": "The Finals. This time we lead three to *two*!",
       "mood": "happy",
       "score": [
         [
@@ -200,7 +200,7 @@
     {
       "type": "loss",
       "headline": "Lose the Finals to Utah in seven games again",
-      "why": "We lead 3-2 again, lose game six at home 108 to 126 and game seven 113 to 125.",
+      "why": "We lead 3-2, lose game six at home 108 to 126 and game seven 113 to 125.",
       "importance": 10,
       "media": {
         "file": "playoffs.png"
