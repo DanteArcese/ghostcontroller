@@ -59,7 +59,7 @@ export function lesson(brain) {
   if (!cause || !f.times) return null;
   return {
     type: "lesson",
-    headline: `Its biggest worry is ${lower(cause)}`,
+    headline: `What it fears most: ${lower(cause)}`,
     why: `Nobody warned it. It has been hurt that way ${many(f.times, "time")}. So far it has worked out how to make ${many(made, "thing")}.`,
     importance: 5,
     data: { items_ever_held: Object.keys(brain.held).length, things_made: made },

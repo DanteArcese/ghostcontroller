@@ -79,6 +79,14 @@ test("it learns to avoid what kills it", () => {
   assert.ok(brain.afraidOf("zombie") && !brain.afraidOf("cow"));
 });
 
+test("hunger makes it try eating things, then remember what filled it", () => {
+  const brain = new Brain();
+  for (let i = 0; i < 60; i++) brain.record(`${["eat", "click", "go"][i % 3]}:thing_${i}`, { worked: false });
+  assert.equal(brain.decide(state({ inv: { mutton: 1 }, food: 2 }), book, random).key, "eat:mutton");
+  brain.record("eat:mutton", { fed: 2 });
+  assert.equal(brain.decide(state({ inv: { mutton: 1, stick: 1 }, food: 2 }), book, random).key, "eat:mutton");
+});
+
 test("its brain survives a restart", () => {
   const file = path.join(tmp(), "brain.json"), brain = new Brain();
   brain.record("break:dirt", { gains: { dirt: 1 } });

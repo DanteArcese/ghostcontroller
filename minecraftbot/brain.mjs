@@ -49,6 +49,7 @@ export class Brain {
   record(key, { secs = 1, gains = {}, fed = 0, hurt = 0, died = false, killed = false, achieved = [], news = 0, worked = true } = {}) {
     const f = (this.facts[key] ??= { tries: 0, worked: 0, secs: 0, gains: {}, fed: 0, hurt: 0, deaths: 0, kills: 0, achieved: [] });
     f.tries++;
+    if (fed > 0 && !f.fed) news++;
     f.worked += worked ? 1 : 0;
     f.secs += (secs - f.secs) / f.tries;
     f.fed += (fed - f.fed) / f.tries;
@@ -140,9 +141,9 @@ export class Brain {
       const score = (value * tired * (1 - this.risk(key)) ** 3 * (0.85 + 0.3 * random())) / (world.secs(key) + PATIENCE);
       if (score > (best?.score || 0)) best = { goal: key, score, why, ...step };
     };
-    const fresh = (key, times = 1) => {
+    const fresh = (key, times = 1, keen = 1) => {
       const tries = this.facts[key]?.tries || 0;
-      if (tries < times) consider(key, NEW * this.hunch(key) * 0.4 ** tries, "new");
+      if (tries < times) consider(key, keen * NEW * this.hunch(key) * 0.4 ** tries, "new");
     };
     // Things that earned an achievement in an earlier life
     for (const [key, f] of Object.entries(this.facts)) {
@@ -163,7 +164,7 @@ export class Brain {
     for (const i of held) {
       if (now.blocks.has(i)) fresh(actionKey("put", i));
       else {
-        if (now.food < 20) fresh(actionKey("eat", i));
+        if (now.food < 20) fresh(actionKey("eat", i), 1, (20 - now.food) / 2); // the hungrier, the more it will try
         fresh(actionKey("click", i));
         for (const b of Object.keys(now.near)) if (random() < 0.3) fresh(actionKey("use", b, i));
       }
