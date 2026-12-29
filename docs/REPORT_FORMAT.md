@@ -118,7 +118,7 @@ What makes a good one:
 | `moves` | for `moves` | The position and what is played from it: `{"fen": "...", "play": ["h6h8"], "black": true, "mate": true}`. `black` means we have the black pieces, and `mate` that the last move is checkmate. |
 | `rival` | no | The opponent's two colours, from this line on. Set it whenever a line names an opponent. If their main colour is close to ours, put their second colour first. |
 | `monster` | no | Minecraft only: who the scene is about. One of `zombie`, `drowned`, `skeleton`, `creeper`, `spider`, `enderman`, `bear`, `cow`, `guardian`. It shows in `rival`, `rivals`, `tackle`, `run`, `herd`, `hideout`, `injury` and `lose`. |
-| `items` | no | Minecraft only: up to 6 things to hold up, such as `["beef", "purple_dye"]`. `mine` and `practice` hit the first one, and `lava` covers the ground. The names are in `ITEMS` in `ghostcontroller/script.py`. |
+| `items` | no | Minecraft only: up to 6 things to hold up, such as `["beef", "purple_dye"]`. `mine` and `practice` hit the first one, `lava` covers the ground, and `sun` makes it day. The names are in `ITEMS` in `ghostcontroller/script.py`. |
 
 | Scene | What it shows |
 |---|---|

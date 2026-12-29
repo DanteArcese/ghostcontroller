@@ -1578,13 +1578,13 @@ function buildItem(name) {
 const lava = prop(), HOT = [0xff7a1f, 0xffb02e, 0xe8501a].map((c) => new T.MeshBasicMaterial({ color: c }));
 for (let x = -4; x <= 4; x++) for (let z = -3; z <= 3; z++) if (Math.hypot(x, z * 1.2) < 4.2) mesh(box(1, 0.1, 1), HOT[(x * x + z * 5 + 20) % 3], [x, 0, z], lava, false);
 const shelf = {};
-const item = (name) => (shelf[name] ??= buildItem(name));
+const item = (name, copy = 0) => (shelf[`${name} ${copy}`] ??= buildItem(name)); // the same thing can be held up more than once
 // Shows the line's items side by side around a point, each turning a little.
 function show(L, x, y, z, t, size = 1, gap = 0.95) {
-  const list = (L.items || []).filter((name) => name !== "lava"), wait = 0.12;
+  const list = (L.items || []).filter((name) => name !== "lava" && name !== "sun"), wait = 0.12;
   size *= min(1, 2.9 / list.length); // three fit side by side
   list.forEach((name, i) => {
-    const g = item(name), pop = 1 + 0.25 * sin(PI * clamp((t - i * wait) / 0.25));
+    const g = item(name, i), pop = 1 + 0.25 * sin(PI * clamp((t - i * wait) / 0.25));
     if (t < i * wait) return;
     g.scale.setScalar(size * pop);
     g.at(x + (i - (list.length - 1) / 2) * gap * size, y + 0.05 * sin(t * 4 + i), z, g.lie || 0, 0.45 * sin(t * 2.2 + i));
@@ -1864,6 +1864,7 @@ function draw(L, t) {
   board.scale.setScalar(1);
   ((sport === "minecraft" && country[L.scene]) || scenes[L.scene])(t / L.dur, t, L.version >> 1, L);
   if (sport === "minecraft" && L.items?.includes("lava")) lava.at(0, 0.02 + 0.03 * sin(t * 5), 0);
+  if (sport === "minecraft" && L.items?.includes("sun")) light("day");
   const now = L.start + t;
   cam.position.x += shake * sin(now * 71);
   cam.position.y += shake * sin(now * 93);
@@ -1944,7 +1945,7 @@ window.sprite = (name, t, size) => {
 window.sceneNames = Object.keys(scenes);
 window.moodNames = Object.keys(MOODS);
 window.monsterNames = Object.keys(CREATURES);
-window.itemNames = [...Object.keys(PICTURES), ...Object.keys(BLOCKS), "chest", "lava", ...Object.keys(DYES).flatMap((c) => [`${c}_dye`, `${c}_carpet`])];
+window.itemNames = [...Object.keys(PICTURES), ...Object.keys(BLOCKS), "chest", "lava", "sun", ...Object.keys(DYES).flatMap((c) => [`${c}_dye`, `${c}_carpet`])];
 window.staged = true;
 // What film.js, which draws full videos, builds on.
 export const feel = (crowdHeight, wobble = 0) => ([excite, shake] = [crowdHeight, wobble]);
