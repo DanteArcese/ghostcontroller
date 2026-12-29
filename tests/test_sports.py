@@ -15,6 +15,7 @@ from ghostcontroller.store import Store, Video
 from ghostcontroller.voice import Narrator
 
 ROOT = Path(__file__).parents[1]
+POKEMON = {"battle", "attack", "faint", "wild", "caught", "badge", "evolve", "elite"}
 NEW = {"basketball_gm": "basketball", "zengm_baseball": "baseball", "zengm_hockey": "hockey"}
 
 
@@ -42,7 +43,7 @@ def write(tmp_path):
 
 def test_every_game_is_found_with_its_sport():
     found = {g.key: g.sport for g in games.all_games()}
-    assert found == {"football_gm": "football", "chess": "chess", **NEW}
+    assert found == {"football_gm": "football", "chess": "chess", "pokemon_leafgreen": "pokemon", **NEW}
 
 
 @pytest.mark.parametrize("key", NEW)
@@ -95,7 +96,7 @@ def test_scenes_from_another_sport_are_refused(write, write_season):
 def test_sport_scenes_are_marked_and_defaults_fit():
     for name, s in SCENES.items():
         assert set(s.sports) <= set(SPORTS), name
-    assert {n for n, s in SCENES.items() if s.sports} == {"catch", "drop", "kick", "dunk", "shot", "block", "homer", "strikeout", "goal", "save", "capture", "checkmate", "promote", "clock", "handshake"}
+    assert {n for n, s in SCENES.items() if s.sports} == {"catch", "drop", "kick", "dunk", "shot", "block", "homer", "strikeout", "goal", "save", "capture", "checkmate", "promote", "clock", "handshake"} | POKEMON
     for key, sport in NEW.items():
         g = games.get(key)
         for scene in [*g.scenes.values(), g.win_scene, g.loss_scene]:
@@ -132,7 +133,7 @@ def test_chess_acts_out_how_the_game_was_won(write, cfg):
 def test_the_cartoon_is_told_the_sport_and_indoor_light(cfg):
     lines = [Line("talk", "Hi"), Line("dunk", "Slam")]
     speech = [Narrator(cfg).say(x.spoken) for x in lines]
-    for sport, sky in (("basketball", "arena"), ("hockey", "arena"), ("chess", "arena"), ("baseball", "day"), ("football", "day")):
+    for sport, sky in (("basketball", "arena"), ("hockey", "arena"), ("chess", "arena"), ("pokemon", "day"), ("baseball", "day"), ("football", "day")):
         spec, _ = cartoon.plan(cartoon.Story("A", lines, thumb=lines[-1], sport=sport), speech)
         assert (spec["sport"], spec["sky"]) == (sport, sky)
 
@@ -198,6 +199,7 @@ def test_the_repo_settings_post_the_chargers_first():
         "zengm_baseball/mets",
         "zengm_hockey/stars",
         "chess/ghost-chess",
+        "pokemon_leafgreen/leafgreen-nuzlocke",
     ]
 
 
