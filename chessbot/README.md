@@ -70,7 +70,7 @@ It keeps the Mac awake while it runs. Press Ctrl-C to stop; it finishes the game
 ## Good to know
 
 - **The rating falls before it climbs.** Lichess starts bot accounts at 3000, because most of them run very strong engines. This one will drop fast until it meets its level. Rating milestones only count once Lichess is sure of the rating (no `?` next to it).
-- **It plays other bots**, and any person who challenges it. Lichess doesn't let bots join the normal pools, and allows 100 games a day against bots.
+- **It plays other bots**, and any person who challenges it. Lichess doesn't let bots join the normal pools, and allows 100 games a day against bots. It also allows 200 challenges a day, counting ones that are turned down. If the bot says it is "rate limited", leave it running: it starts again by itself, at most 24 hours after the first of those challenges.
 - **It plays one kind of game**, 3 minutes plus 2 seconds a move, so there is one rating to follow. People can challenge it to anything from 3+1 to 5+5.
 - **Back up `chessbot/data/`.** It holds everything the bot has learned, and Git ignores it. If only `brain.json` is lost, the bot rebuilds it from `games.jsonl` after its next game.
 - **Reports are only on the Mac until they're committed.** `inbox/` is ignored by Git, so use `git add -f inbox/ghost-chess`.
