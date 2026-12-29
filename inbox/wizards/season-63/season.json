@@ -1,0 +1,211 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 63,
+    "label": "2023"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 68,
+    "losses": 14,
+    "playoffs": "final"
+  },
+  "title": "Utah. Again. In Game Seven. Again. | Basketball GM Season 63",
+  "summary": "I traded my best player twice, won 68 games and met the same two people in the Finals.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "signing",
+      "say": "Anthony Edwards said yes! It only took two *weeks*!",
+      "label": "68, potential 80",
+      "mood": "happy"
+    },
+    {
+      "scene": "injury",
+      "say": "But Luka Šamanić got worse. From 75 to *72*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "trade",
+      "say": "So I traded him. For Jaylen Brown and more!",
+      "mood": "smug"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "Twelve and four!",
+      "mood": "happy"
+    },
+    {
+      "scene": "trade",
+      "say": "Then I traded Edwards *too*. For two good players.",
+      "mood": "smug"
+    },
+    {
+      "scene": "lineup",
+      "say": "Ten good players. *No* superstar.",
+      "mood": "bold"
+    },
+    {
+      "scene": "think",
+      "say": "I asked Utah for Bradley Beal. I offered *everything*. They laughed.",
+      "mood": "angry"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "68 and 14! Utah has 68 and 14 *too*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "win",
+      "say": "The Finals. We lead three to two! *Again*!",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          120
+        ],
+        [
+          "Utah",
+          114
+        ]
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "Game six at home. Oh no.",
+      "mood": "sad",
+      "score": [
+        [
+          "Utah",
+          126
+        ],
+        [
+          "Washington",
+          108
+        ]
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "Game seven. Oh *no*.",
+      "mood": "sad",
+      "score": [
+        [
+          "Utah",
+          125
+        ],
+        [
+          "Washington",
+          113
+        ]
+      ]
+    },
+    {
+      "scene": "rival_trophy",
+      "say": "Six in a row for Utah. I do not like Utah.",
+      "mood": "angry"
+    }
+  ],
+  "events": [
+    {
+      "type": "signing",
+      "headline": "Sign Anthony Edwards",
+      "why": "Contracts moved onto Memphis, New Orleans and Atlanta keep them from paying him. He says yes on day 16: five years at 38.16 million dollars a year.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "news",
+      "headline": "Luka Šamanić drops from 75 to 72",
+      "why": "And Edwards rises from 68 to 73 in the same week.",
+      "importance": 6,
+      "mood": "worried"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Šamanić to Golden State",
+      "why": "Jaylen Brown (69), AJ Griffin and two first-round picks come back. Griffin becomes Markelle Fultz (66).",
+      "importance": 8,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Start first in the rankings",
+      "why": "A 53 percent title chance. Utah has 43.",
+      "importance": 7,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.762,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Edwards after one month",
+      "why": "The Clippers give Wendell Carter (69), Devin Vassell (69, potential 75) and two first-round picks.",
+      "importance": 9,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Utah says no",
+      "why": "Four starters and five first-round picks are not enough for Bradley Beal.",
+      "importance": 7,
+      "mood": "angry"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 68 and 14",
+      "why": "Exactly the same record as Utah.",
+      "importance": 7,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.213,
+          0.545,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "award",
+      "headline": "Markelle Fultz is Sixth Man of the Year",
+      "why": "The second Wizards player in a row to win it.",
+      "importance": 5,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Indiana, Atlanta and Chicago",
+      "why": "4-1, 4-2 and 4-1. One win in Atlanta takes overtime, 136 to 135.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "loss",
+      "headline": "Lose the Finals to Utah in seven games again",
+      "why": "We lead 3-2 again, lose game six at home 108 to 126 and game seven 113 to 125.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "sad"
+    }
+  ]
+}
