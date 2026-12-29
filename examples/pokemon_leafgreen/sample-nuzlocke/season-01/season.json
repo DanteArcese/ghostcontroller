@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "game": "pokemon_leafgreen",
+  "sample": true,
+  "series": {
+    "id": "sample-nuzlocke",
+    "title": "SAMPLE: LeafGreen Nuzlocke"
+  },
+  "season": {
+    "number": 1,
+    "label": "Sample gym"
+  },
+  "team": "Ghost",
+  "result": {
+    "milestone": "gym",
+    "text": "beat the first gym leader",
+    "badges": 1,
+    "alive": 3,
+    "lost": 0
+  },
+  "events": [
+    {
+      "type": "plan",
+      "headline": "Train until the level cap",
+      "why": "Rock moves hit hard, and a Pokémon that faints is gone forever.",
+      "importance": 5
+    },
+    {
+      "type": "gym_win",
+      "headline": "Beat Brock with Bubbles the Squirtle",
+      "why": "Water did far more damage than anything else I tried.",
+      "importance": 10,
+      "options": [
+        {
+          "label": "Lead with Bubbles, water",
+          "chosen": true
+        },
+        {
+          "label": "Lead with Gust, flying"
+        }
+      ],
+      "data": {
+        "leader": "Brock",
+        "badge": 1,
+        "level_cap": 14,
+        "pokemon": {
+          "name": "Squirtle",
+          "nickname": "Bubbles",
+          "level": 13,
+          "type": "water"
+        },
+        "foe": {
+          "name": "Onix",
+          "level": 14,
+          "type": "rock",
+          "trainer": "Brock"
+        },
+        "score": [
+          [
+            "Ghost",
+            3
+          ],
+          [
+            "Brock",
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

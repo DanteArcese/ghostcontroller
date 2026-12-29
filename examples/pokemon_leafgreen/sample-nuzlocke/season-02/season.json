@@ -1,0 +1,100 @@
+{
+  "format": 1,
+  "game": "pokemon_leafgreen",
+  "sample": true,
+  "series": {
+    "id": "sample-nuzlocke",
+    "title": "SAMPLE: LeafGreen Nuzlocke"
+  },
+  "season": {
+    "number": 2,
+    "label": "Sample loss"
+  },
+  "team": "Ghost",
+  "result": {
+    "milestone": "loss",
+    "text": "lost Gust the Pidgey for good",
+    "badges": 1,
+    "alive": 3,
+    "lost": 1
+  },
+  "script": [
+    {
+      "scene": "wild",
+      "say": "This is a *wild* Pikachu.",
+      "foe": "electric",
+      "label": "Sample"
+    },
+    {
+      "scene": "talk",
+      "say": "I sent out a *bird*.",
+      "mood": "smug"
+    },
+    {
+      "scene": "battle",
+      "say": "Gust the Pidgey. Level *eleven*.",
+      "type": "flying",
+      "foe": "electric"
+    },
+    {
+      "scene": "think",
+      "say": "Do I switch, or stay for *one more hit?*",
+      "options": [
+        {
+          "label": "Switch out"
+        },
+        {
+          "label": "One more hit",
+          "chosen": true
+        }
+      ]
+    },
+    {
+      "scene": "attack",
+      "say": "It used *Thunder Shock*.",
+      "mood": "sad",
+      "type": "flying",
+      "foe": "electric",
+      "label": "Super effective"
+    },
+    {
+      "scene": "faint",
+      "say": "In a Nuzlocke, fainted means *gone*.",
+      "type": "flying",
+      "label": "R.I.P. Gust"
+    },
+    {
+      "scene": "talk",
+      "say": "So I wrote it down. *Birds* hate *lightning*.",
+      "mood": "sad",
+      "label": "Lesson 1"
+    },
+    {
+      "scene": "team",
+      "say": "Three left. *Nobody* look at the clouds."
+    }
+  ],
+  "events": [
+    {
+      "type": "loss",
+      "headline": "Lose Gust the Pidgey",
+      "why": "I stayed in for one more hit.",
+      "importance": 10,
+      "data": {
+        "pokemon": {
+          "name": "Pidgey",
+          "nickname": "Gust",
+          "level": 11,
+          "type": "flying"
+        },
+        "foe": {
+          "name": "Pikachu",
+          "level": 12,
+          "type": "electric",
+          "move": "Thunder Shock"
+        },
+        "area": "Viridian Forest"
+      }
+    }
+  ]
+}

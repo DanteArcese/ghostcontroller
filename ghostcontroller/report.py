@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from .config import GhostError
-from .script import MOODS, SCENES, Line
+from .script import MOODS, SCENES, TYPES, Line
 
 IMAGES = {".png", ".jpg", ".jpeg", ".webp"}
 CLIPS = {".mp4", ".mov", ".webm", ".mkv"}
@@ -200,6 +200,9 @@ def _line(raw, where: str, problems: list[str]) -> Line:
         if not ok:
             problems.append(f'{where}score should look like [["Atlanta", 10], ["Dallas", 3]]')
             score = None
+    for name in ("type", "foe"):
+        if raw.get(name) is not None and raw[name] not in TYPES:
+            problems.append(f"{where}{name} should be one of: {', '.join(TYPES)}")
     options = raw.get("options") or []
     if not (isinstance(options, list) and all(isinstance(o, dict) and isinstance(o.get("label"), str) for o in options)):
         problems.append(f"{where}each option needs a label")
@@ -213,6 +216,8 @@ def _line(raw, where: str, problems: list[str]) -> Line:
         note=str(raw.get("note") or ""),
         options=[(o["label"], o.get("chosen") is True) for o in options],
         rival=_colors(raw.get("rival"), f"{where}rival", problems),
+        type=str(raw.get("type") or ""),
+        foe=str(raw.get("foe") or ""),
     )
 
 

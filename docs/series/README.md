@@ -9,8 +9,9 @@ Each series is one AI run of one team, played in its own project. That project w
 | New York Mets | ZenGM Baseball | `zengm_baseball` | `mets` | 1962 | [mets.md](mets.md) |
 | Dallas Stars | ZenGM Hockey | `zengm_hockey` | `stars` | 1968 (1967-68) | [stars.md](stars.md) |
 | AI Learns Chess | Chess on Lichess | `chess` | `ghost-chess` | The first rated game | [chessbot/](../../chessbot/README.md) |
+| Hardcore Nuzlocke | Pokémon LeafGreen | `pokemon_leafgreen` | `leafgreen-nuzlocke` | The first partner Pokémon | [Report fields](../REPORT_FORMAT.md#pokémon-leafgreen) |
 
-Videos are posted in this order: everything waiting from the Chargers first, then the Wizards, then the Mets, then the Stars, then chess. The order is `[series] order` in `ghost.toml`.
+Videos are posted in this order: everything waiting from the Chargers first, then the Wizards, then the Mets, then the Stars, then chess, then Pokémon. The order is `[series] order` in `ghost.toml`.
 
 ## Rules for every ZenGM series
 

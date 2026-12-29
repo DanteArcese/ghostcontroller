@@ -45,6 +45,7 @@ class Game:
     name = ""
     link = ""  # shown in descriptions
     sport = "football"  # picks the cartoon's venue and which scenes fit; see script.SPORTS
+    unit = "season"  # what one report covers, as a Short's opening line says it
     tags: list[str] = []
     event_tags: dict[str, str] = {}  # event type -> on-screen label
     scenes: dict[str, str] = {}  # event type -> cartoon scene, for reports without a script

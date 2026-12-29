@@ -15,8 +15,8 @@ class Set:
     sports: tuple[str, ...] = ()  # the only sports it fits; empty means every sport
 
 
-SPORTS = ("football", "basketball", "baseball", "hockey", "chess")
-FOOTBALL, BASKETBALL, BASEBALL, HOCKEY, CHESS = ((s,) for s in SPORTS)
+SPORTS = ("football", "basketball", "baseball", "hockey", "chess", "pokemon")
+FOOTBALL, BASKETBALL, BASEBALL, HOCKEY, CHESS, POKEMON = ((s,) for s in SPORTS)
 
 
 SCENES = {
@@ -42,6 +42,14 @@ SCENES = {
     "promote": Set("Our pawn reaches the last row and turns into a queen. `mood: sad` makes it a rival pawn.", 0.14, 1.8, ((0.95, "fanfare"),), sports=CHESS),
     "clock": Set("The rival runs out of time on a giant chess clock. `mood: sad` makes it us.", 0.08, 1.7, ((0.2, "tick"), (0.4, "tick"), (0.6, "tick"), (0.8, "tick"), (1.0, "ding")), sports=CHESS),
     "handshake": Set("Both players shake hands over the board. For a draw.", 0.08, 1.4, sports=CHESS),
+    "battle": Set("Two trainers send out their Pokémon, who face off.", 0.12, 1.5, ((0.1, "swish"), (0.5, "pop"), (0.7, "pop")), sports=POKEMON),
+    "attack": Set("Our Pokémon blasts the rival's with its type of attack. `mood: sad` makes theirs hit ours.", 0.15, 1.5, ((0.35, "swish"), (0.7, "thud")), sports=POKEMON),
+    "faint": Set("Our Pokémon collapses, then floats off past a small grave. Only for a Pokémon lost for good.", 0.0, 2.6, ((0.5, "thud"), (0.9, "womp")), 0.3, POKEMON),
+    "wild": Set("A wild Pokémon jumps out of the tall grass.", 0.03, 1.4, ((0.5, "swish"), (0.6, "pop")), sports=POKEMON),
+    "caught": Set("The coach throws a ball, it wobbles and clicks shut. `mood: sad` makes the Pokémon break free.", 0.08, 2.0, ((0.1, "swish"), (0.5, "pop"), (0.9, "tick"), (1.2, "tick"), (1.55, "ding")), 0.2, POKEMON),
+    "badge": Set("The coach holds up a new gym badge while the leader sulks.", 0.2, 1.5, ((0.05, "fanfare"),), 0.25, POKEMON),
+    "evolve": Set("Our Pokémon glows, grows and comes out bigger.", 0.12, 1.8, ((0.2, "tick"), (0.5, "tick"), (0.8, "tick"), (1.0, "fanfare")), 0.2, POKEMON),
+    "elite": Set("The Elite Four step out of the dark, one after the other.", 0.02, 1.6, ((0.1, "thud"), (0.4, "thud"), (0.7, "thud"), (1.0, "thud")), 0.2, POKEMON),
     "herd": Set("The whole team charges at the camera.", 0.12),
     "celebrate": Set("A big play worked.", 0.2, 1.1, ((0.05, "thud"),), 0.25),
     "team": Set("The squad lines up and one falls over.", 0.05, 1.5, ((1.1, "thud"),)),
@@ -73,6 +81,12 @@ def fits(scene: str, sport: str) -> bool:
     return not SCENES[scene].sports or sport in SCENES[scene].sports
 
 
+# The kinds of Pokémon in LeafGreen. Each has its own colour and headgear in stage.js.
+TYPES = (
+    "normal", "fire", "water", "grass", "electric", "ice", "fighting", "poison", "ground",
+    "flying", "psychic", "bug", "rock", "ghost", "dragon", "dark", "steel",
+)  # fmt: skip
+
 MOODS = ("smile", "happy", "smug", "worried", "angry", "shocked", "sad", "bold")
 
 
@@ -88,6 +102,8 @@ class Line:
     note: str = ""
     options: list[tuple[str, bool]] = field(default_factory=list)
     rival: tuple[str, str] | None = None  # opponent colours from this line on
+    type: str = ""  # Pokémon only: what kind our Pokémon in this scene is
+    foe: str = ""  # Pokémon only: what kind the other one is
 
     @property
     def spoken(self) -> str:

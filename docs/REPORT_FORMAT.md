@@ -2,7 +2,7 @@
 
 Give this file to any project that plays a game for the channel. It writes one folder per season; Ghost Controller turns those folders into videos.
 
-Games so far: [Football GM](#football-gm), [Basketball GM](#basketball-gm), [ZenGM Baseball](#zengm-baseball), [ZenGM Hockey](#zengm-hockey) and [Chess](#chess). Each series also has a setup page in [docs/series/](series/) that says which team, league and seasons to play.
+Games so far: [Football GM](#football-gm), [Basketball GM](#basketball-gm), [ZenGM Baseball](#zengm-baseball), [ZenGM Hockey](#zengm-hockey), [Chess](#chess) and [Pokémon LeafGreen](#pokémon-leafgreen). Each series also has a setup page in [docs/series/](series/) that says which team, league and seasons to play.
 
 You can paste this into the gameplay project:
 
@@ -53,7 +53,7 @@ Write `season.json` last, so a half-finished season is never picked up. Media mu
 | Field | Needed | Meaning |
 |---|---|---|
 | `format` | yes | Always `1`. |
-| `game` | yes | The game module's key: `football_gm`, `basketball_gm`, `zengm_baseball`, `zengm_hockey` or `chess`. |
+| `game` | yes | The game module's key: `football_gm`, `basketball_gm`, `zengm_baseball`, `zengm_hockey`, `chess` or `pokemon_leafgreen`. |
 | `series.id` | yes | Same for every season of one run. Letters, numbers, `-` and `_`. |
 | `series.final` | no | `true` on the last season. This triggers the full-series video. |
 | `season.number` | yes | 1, 2, 3 and so on, with no gaps. |
@@ -103,8 +103,8 @@ What makes a good one:
 - **Keep lines short**, 3 to 12 words, one idea each. 12 to 20 lines in total, and under 55 seconds spoken.
 - **Tell a story:** a problem, what the AI did about it, what went wrong or right, then a last line that is a punchline or a tease for next season.
 - **Facts must be true.** Scores, names, ages, prices, decisions and reasons come from the season. Jokes come from how the coach feels about them.
-- **Match the picture to the words.** Check who wins, who gets hurt and who holds the trophy: `crush` or `tackle`, `injury` or `rival_injury`, `trophy` or `rival_trophy`, `warning` or `fired`. In baseball, hockey and chess, check who comes out ahead: `strikeout`, `goal`, `capture`, `checkmate`, `promote` and `clock` show us winning the moment unless the line has `mood: sad`.
-- **Use your sport's scenes.** Every Short takes place in the sport's own venue: a stadium for football, a court for basketball, a ballpark for baseball, a rink for hockey and a giant board for chess. Scenes in the second table below only work in the sports listed; any other scene works everywhere.
+- **Match the picture to the words.** Check who wins, who gets hurt and who holds the trophy: `crush` or `tackle`, `injury` or `rival_injury`, `trophy` or `rival_trophy`, `warning` or `fired`. In baseball, hockey, chess and Pokémon, check who comes out ahead: `strikeout`, `goal`, `capture`, `checkmate`, `promote`, `clock`, `attack` and `caught` show us winning the moment unless the line has `mood: sad`.
+- **Use your sport's scenes.** Every Short takes place in the sport's own venue: a stadium for football, a court for basketball, a ballpark for baseball, a rink for hockey, a giant board for chess and a battle court in a meadow for Pokémon. Scenes in the second table below only work in the sports listed; any other scene works everywhere.
 - **Change the scene almost every line**, and don't use the same one twice in a row.
 
 | Field | Needed | Meaning |
@@ -116,6 +116,7 @@ What makes a good one:
 | `score`, `note` | no | For `scoreboard`: up to 3 names with points, and a line under them such as the time left or `Final`. |
 | `options` | no | For `think`: up to 4 choices, with `"chosen": true` on one. |
 | `rival` | no | The opponent's two colours, from this line on. Set it whenever a line names an opponent. If their main colour is close to ours, put their second colour first. |
+| `type`, `foe` | no | Pokémon only: the type of our Pokémon and of the other one in this scene, such as `fire` and `rock`. |
 
 | Scene | What it shows |
 |---|---|
@@ -170,6 +171,14 @@ Scenes for some sports only:
 | `promote` | chess | Our pawn reaches the last row and turns into a queen. `mood: sad` makes it a rival pawn. |
 | `clock` | chess | The rival runs out of time on a giant chess clock. `mood: sad` makes it us. |
 | `handshake` | chess | Both players shake hands over the board. For a draw. |
+| `battle` | pokemon | Two trainers send out their Pokémon, who face off. |
+| `attack` | pokemon | Our Pokémon blasts the rival's with its type of attack. `mood: sad` makes theirs hit ours. |
+| `faint` | pokemon | Our Pokémon collapses, then floats off past a small grave. Only for a Pokémon lost for good. |
+| `wild` | pokemon | A wild Pokémon jumps out of the tall grass. |
+| `caught` | pokemon | The coach throws a ball, it wobbles and clicks shut. `mood: sad` makes the Pokémon break free. |
+| `badge` | pokemon | The coach holds up a new gym badge while the leader sulks. |
+| `evolve` | pokemon | Our Pokémon glows, grows and comes out bigger. |
+| `elite` | pokemon | The Elite Four step out of the dark, one after the other. |
 
 A report that uses a scene from another sport is not made into a video; `ghost make` says which line to change.
 
@@ -338,3 +347,32 @@ Event types: `first_game`, `win`, `draw`, `upset`, `rating`, `count` (a round nu
 The bot leaves out `script`. Add one before the video is uploaded to get a funnier Short. Name other bots, but call people who play it "a human player".
 
 Chess Shorts take place on a giant board, where the ghosts wear the tops of chess pieces as hats. Only use `checkmate` and `clock` when a game really ended that way; `data.ending` says how it did.
+
+## Pokémon LeafGreen
+
+`game` is `pokemon_leafgreen`, a hardcore Nuzlocke. There are no seasons, so each report is one milestone, and `season.number` counts them: each gym, each Pokémon lost, the Elite Four, and how the run ends. Set `series.final` to `true` on the last one. If several Pokémon are lost in one battle, write one report with an event for each.
+
+Write reports to `inbox/leafgreen-nuzlocke/`. Never put a ROM or a save file in the repository.
+
+| Field | Needed | Meaning |
+|---|---|---|
+| `result.milestone` | yes | `gym`, `loss`, `elite_four`, `champion`, `wiped_out` or `other`. |
+| `result.text` | yes | The milestone in a few words, such as `beat the first gym leader`. Used in the title. |
+| `result.badges`, `result.alive`, `result.lost` | yes | Badges so far (0 to 8), Pokémon still alive, and Pokémon lost so far. |
+| `result.big` | no | One or two words for the thumbnail, such as `BADGE 1`. |
+| `result.team` | no | The Pokémon in the party, written like `data.pokemon` below. Kept for the full video. |
+
+Event types: `start`, `catch`, `evolve`, `battle`, `close_call`, `gym_win`, `loss`, `elite_four`, `champion`, `wiped_out`, `plan` and `lesson`. A report needs the event its milestone is about: `gym_win` for `gym`, and the event with the same name for `loss`, `elite_four`, `champion` and `wiped_out`.
+
+| In `data` | For | Meaning |
+|---|---|---|
+| `pokemon` | `catch`, `evolve`, `loss` (needed, with a `name`) | `{ "name": "Pidgey", "nickname": "Gust", "level": 9, "type": "flying" }`. |
+| `foe` | `battle`, `loss` | What we fought or what beat us, written the same way, plus `trainer` and `move`. |
+| `leader` | `gym_win` and `elite_four` (needed), `champion` | Who was beaten. |
+| `badge`, `level_cap` | `gym_win` | The badge's number and the level cap for that gym. |
+| `area` | `catch`, `loss` | Where it happened. |
+| `score` | any battle | Pokémon left on each side, ours first: `[["Ghost", 3], ["Brock", 0]]`. |
+
+`type` picks the ghost that plays the Pokémon. It is one of `normal`, `fire`, `water`, `grass`, `electric`, `ice`, `fighting`, `poison`, `ground`, `flying`, `psychic`, `bug`, `rock`, `ghost`, `dragon`, `dark` or `steel`; for a Pokémon with two types, use the first. Leave it out if you don't know it.
+
+The player leaves out `script`. Add one before the video is uploaded to get a funnier Short. The cartoon Pokémon are ghosts in our own style, not drawings of the real ones, so say the Pokémon's name in the line.

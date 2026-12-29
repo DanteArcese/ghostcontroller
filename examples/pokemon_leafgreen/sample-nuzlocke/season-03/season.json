@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "game": "pokemon_leafgreen",
+  "sample": true,
+  "series": {
+    "id": "sample-nuzlocke",
+    "title": "SAMPLE: LeafGreen Nuzlocke"
+  },
+  "season": {
+    "number": 3,
+    "label": "Sample Elite Four"
+  },
+  "team": "Ghost",
+  "result": {
+    "milestone": "elite_four",
+    "text": "beat Lorelei of the Elite Four",
+    "badges": 8,
+    "alive": 5,
+    "lost": 7
+  },
+  "events": [
+    {
+      "type": "elite_four",
+      "headline": "Beat Lorelei, the first of the Elite Four",
+      "why": "Electric moves went straight through her water types.",
+      "importance": 10,
+      "data": {
+        "leader": "Lorelei",
+        "pokemon": {
+          "name": "Jolteon",
+          "nickname": "Static",
+          "level": 54,
+          "type": "electric"
+        },
+        "score": [
+          [
+            "Ghost",
+            5
+          ],
+          [
+            "Lorelei",
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

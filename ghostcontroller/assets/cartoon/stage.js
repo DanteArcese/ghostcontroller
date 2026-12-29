@@ -96,7 +96,7 @@ function sign(text, w, h, ink, paper, parent, at) {
 // One stadium; the floor and what stands on it change with the sport (spec.sport).
 const world = new T.Group();
 S.add(world);
-const venues = { football: new T.Group(), basketball: new T.Group(), baseball: new T.Group(), hockey: new T.Group(), chess: new T.Group() };
+const venues = { football: new T.Group(), basketball: new T.Group(), baseball: new T.Group(), hockey: new T.Group(), chess: new T.Group(), pokemon: new T.Group() };
 for (const v of Object.values(venues)) world.add(v);
 let sport = "football";
 const turf = canvasTexture(1024, 2048, (g, w, h) => {
@@ -411,6 +411,60 @@ for (const [kind, f, r] of [["knight", 6, 4], ["bishop", 1, 3], ["pawn", 0, 1], 
   p.position.set(fileX(f), 0, rankZ(r));
   p.rotation.y = PI;
 }
+// Pokémon: a battle court cut into a meadow, with tall grass, trees and boulders around it.
+const TYPES = {
+  normal: 0xcdbb95, fire: 0xf2803a, water: 0x4f94ea, grass: 0x62bd56, electric: 0xf7cf3c, ice: 0x9fe0e6, fighting: 0xc4513f, poison: 0xa764bd, ground: 0xd6b365,
+  flying: 0x9fb2f2, psychic: 0xf4719a, bug: 0xa6b932, rock: 0xb09a62, ghost: 0x7a66a6, dragon: 0x6f5be0, dark: 0x5d5062, steel: 0xb4bccb,
+}; // prettier-ignore
+const meadow = canvasTexture(1024, 1024, (g, w) => {
+  const u = w / 40, line = (width) => ((g.lineWidth = width * u), g.stroke()); // 40 by 40
+  for (let i = 0; i < 1600; i++) {
+    g.fillStyle = ["#5fae4c", "#58a546", "#66b653", "#549f43"][i % 4];
+    g.fillRect((i % 40) * u, Math.floor(i / 40) * u, u + 1, u + 1);
+  }
+  g.fillStyle = "#d8bd7c";
+  g.beginPath();
+  g.roundRect(13 * u, 10 * u, 14 * u, 20 * u, 2 * u);
+  g.fill();
+  g.strokeStyle = WHITE;
+  g.beginPath();
+  g.roundRect(14 * u, 11 * u, 12 * u, 18 * u, 1.2 * u);
+  g.moveTo(14 * u, 20 * u);
+  g.lineTo(26 * u, 20 * u);
+  line(0.16);
+  g.beginPath();
+  g.arc(20 * u, 20 * u, 2.6 * u, 0, PI * 2);
+  line(0.16);
+});
+mesh(new T.PlaneGeometry(40, 40), new T.MeshStandardMaterial({ map: meadow, roughness: 1 }), [0, 0.005, 0], venues.pokemon, false).rotation.x = -PI / 2;
+{
+  // Its own random numbers, so the other sports keep looking exactly as they did.
+  let n = 11;
+  const any = (a, b) => lerp(a, b, (n = (n * 16807) % 2147483647) / 2147483647);
+  const blade = new T.ConeGeometry(0.13, 1, 4).translate(0, 0.5, 0);
+  const grass = new T.InstancedMesh(blade, mat(0xffffff, { roughness: 1 }), 5200);
+  const place = new T.Object3D(), greens = ["#2f8a3a", "#3b9b45", "#277a33"].map((c) => new T.Color(c));
+  for (let i = 0; i < grass.count; i++) {
+    // Patches on both sides and one behind the court.
+    const side = i % 5 < 2 ? -1 : i % 5 < 4 ? 1 : 0;
+    place.position.set(side ? side * any(7.6, 13) : any(-7, 7), 0, side ? any(-17, 5) : any(-17, -10.5));
+    place.rotation.set(any(-0.3, 0.3), any(0, 3), any(-0.3, 0.3));
+    place.scale.setScalar(any(0.7, 1.3));
+    place.updateMatrix();
+    grass.setMatrixAt(i, place.matrix);
+    grass.setColorAt(i, greens[i % 3]);
+  }
+  grass.frustumCulled = false;
+  grass.receiveShadow = true;
+  venues.pokemon.add(grass);
+  const bark = mat(0x7a4f2c), leaves = [mat(0x2f8f45), mat(0x3fa552)], stone = mat(0x9aa0a8, { roughness: 1 });
+  for (let i = 0; i < 26; i++) {
+    const x = i < 16 ? (i % 2 ? 1 : -1) * any(15, 24) : any(-13, 13), z = i < 16 ? any(-34, 6) : any(-34, -20), h = any(0.9, 1.4);
+    mesh(new T.CylinderGeometry(0.3, 0.42, 2 * h, 10), bark, [x, h, z], venues.pokemon, false);
+    for (const [dx, y, r] of [[0, 3.1, 1.7], [0.9, 2.5, 1.2], [-0.9, 2.6, 1.25]]) mesh(ball3(r * h, 16, 12), leaves[i % 2], [x + dx * h, y * h, z], venues.pokemon, false);
+  }
+  for (const [x, z, r] of [[-6.9, -9.4, 0.8], [-6.2, -8.6, 0.45], [7, -9.2, 0.9], [6.9, 6, 0.6], [-7, 5.4, 0.7]]) mesh(new T.DodecahedronGeometry(r), stone, [x, r * 0.6, z], venues.pokemon, false).rotation.set(x, z, r);
+}
 const board = new T.Group();
 board.position.set(0, 23, -66);
 world.add(board);
@@ -456,9 +510,11 @@ function showBoard(rows, note = "", noteColor = GOLD) {
 const gear = [];
 // What the players wear on their heads in each sport.
 function wear(name) {
-  for (const { helmet, mask, brim, band, top, digits } of gear) {
+  for (const { helmet, mask, brim, band, top, digits, shirt, dress } of gear) {
     top.visible = name === "chess";
-    digits.visible = name !== "chess";
+    digits.visible = name !== "chess" && name !== "pokemon";
+    shirt.visible = name !== "pokemon"; // the band around it stays, in the team's colour
+    dress(null);
     helmet.forEach((m, i) => (m.visible = name === "football" || name === "hockey" || (name === "baseball" && i < 2)));
     mask.forEach((m) => (m.visible = name === "football"));
     brim.visible = name === "baseball";
@@ -477,18 +533,83 @@ const bodyShape = (() => {
   g.computeVertexNormals();
   return g;
 })();
+const typeMats = Object.fromEntries(Object.entries(TYPES).map(([k, c]) => [k, mat(c, two)]));
+const glowing = new T.MeshBasicMaterial({ color: 0xffffff });
+// What each type wears on its head. The top of the head is at 0.
+const PERKS = (() => {
+  const cone = (r, h, sides = 16) => new T.ConeGeometry(r, h, sides), bar = (r, h) => new T.CylinderGeometry(r, r, h, 10), pair = [-1, 1];
+  const add = (g, shape, color, at, turn = [0, 0, 0], size = [1, 1, 1], o = {}) => {
+    const m = mesh(shape, mat(color, o), at, g);
+    m.rotation.set(...turn);
+    m.scale.set(...size);
+  };
+  return {
+    normal: (g) => pair.forEach((s) => add(g, ball3(0.22), 0xa98f63, [s * 0.45, 0, 0], [0, 0, -s * 0.4], [0.9, 1.7, 0.5])),
+    fire(g) {
+      for (const [x, h, r] of [[0, 1, 0.3], [-0.26, 0.62, 0.2], [0.26, 0.7, 0.2]]) add(g, cone(r, h), 0xff4f1f, [x, h / 2 - 0.05, 0], [0, 0, -x * 0.7], [1, 1, 1], { emissive: 0x9a2200 });
+      add(g, cone(0.17, 0.62), 0xffd23d, [0, 0.27, 0.2], [0, 0, 0], [1, 1, 1], { emissive: 0xa86a00 });
+    },
+    water(g) {
+      add(g, ball3(0.28), 0x1f63d6, [0, 0.24, 0], [0, 0, 0], [1, 1, 1], { roughness: 0.15 });
+      add(g, cone(0.25, 0.5), 0x1f63d6, [0, 0.58, 0], [0, 0, 0], [1, 1, 1], { roughness: 0.15 });
+    },
+    grass(g) {
+      add(g, bar(0.05, 0.4), 0x2c7a35, [0, 0.2, 0]);
+      pair.forEach((s) => add(g, ball3(0.3), 0x2f9a3c, [s * 0.32, 0.5, 0], [0, 0, s * 0.5], [1.25, 0.4, 0.7]));
+    },
+    electric(g) {
+      const s = new T.Shape();
+      [[0.12, 0], [-0.22, 0.48], [0, 0.48], [-0.1, 0.95], [0.3, 0.36], [0.08, 0.36]].forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y)));
+      add(g, new T.ExtrudeGeometry(s, { depth: 0.14, bevelEnabled: false }), 0xff9d00, [-0.05, 0, -0.07], [0, 0, 0], [1.15, 1.15, 1], { emissive: 0x8a4a00 });
+    },
+    ice(g) {
+      for (const [x, y, r] of [[0, 0.38, 0.32], [-0.34, 0.18, 0.2], [0.34, 0.2, 0.22]]) add(g, new T.OctahedronGeometry(r), 0xe6fbff, [x, y, 0], [0, 0.4, -x], [0.7, 1.5, 0.7], { roughness: 0.1 });
+    },
+    fighting(g) {
+      add(g, new T.TorusGeometry(0.62, 0.08, 10, 40), 0xf4f3ee, [0, -0.2, 0], [PI / 2, 0, 0]);
+      pair.forEach((s) => add(g, box(0.14, 0.5, 0.05), 0xf4f3ee, [0.62 + s * 0.08, -0.4, -0.1], [0, 0, 0.35 + s * 0.2]));
+    },
+    poison(g) {
+      for (const [x, y, r] of [[0, 0.2, 0.27], [-0.32, 0.1, 0.18], [0.3, 0.24, 0.2], [0.1, 0.62, 0.13]]) add(g, ball3(r), 0x6d2f8a, [x, y, 0], [0, 0, 0], [1, 1, 1], { roughness: 0.15 });
+    },
+    ground: (g) => [-0.4, 0, 0.4].forEach((x) => add(g, cone(0.22, x ? 0.42 : 0.65, 5), 0x8a5f2c, [x, x ? 0.1 : 0.28, 0], [0, 0, -x * 0.8])),
+    flying: (g) => pair.forEach((s) => [0, 1, 2].forEach((i) => add(g, ball3(0.3), 0xf4f7ff, [s * (0.62 + i * 0.06), -0.12 + i * 0.2, -0.1], [0, 0, s * (0.35 + i * 0.35)], [1.3 - i * 0.2, 0.3, 0.5]))),
+    psychic(g) {
+      add(g, new T.TorusGeometry(0.42, 0.05, 10, 40), 0xffe27a, [0, 0.4, 0], [PI / 2 - 0.25, 0, 0], [1, 1, 1], { emissive: 0x8a6a10 });
+      add(g, ball3(0.14), 0xb0206a, [0, 0.42, 0], [0, 0, 0], [1, 1, 1], { roughness: 0.1 });
+    },
+    bug: (g) =>
+      pair.forEach((s) => {
+        add(g, bar(0.035, 0.6), 0x3c4413, [s * 0.3, 0.28, 0], [0, 0, -s * 0.45]);
+        add(g, ball3(0.11), 0x3c4413, [s * 0.44, 0.56, 0]);
+      }),
+    rock(g) {
+      for (const [x, y, r] of [[0, 0.16, 0.34], [-0.4, 0, 0.22], [0.4, 0.02, 0.25]]) add(g, new T.DodecahedronGeometry(r), 0x7d6c45, [x, y, 0], [x, 1 + x, r]);
+    },
+    ghost: (g) => [-0.3, 0, 0.3].forEach((x) => add(g, cone(0.15, x ? 0.5 : 0.8), 0x3f2f6b, [x, x ? 0.18 : 0.34, 0], [0, 0, x ? -x * 1.6 : 0.25])),
+    dragon(g) {
+      pair.forEach((s) => add(g, cone(0.13, 0.75), 0xf3ead0, [s * 0.4, 0.22, -0.1], [-0.5, 0, -s * 0.45]));
+      add(g, cone(0.16, 0.4, 4), 0xf0a030, [0, 0.2, 0]);
+    },
+    dark: (g) => pair.forEach((s) => add(g, cone(0.17, 0.75, 4), 0x1c1822, [s * 0.42, 0.2, 0], [0, 0, -s * 0.3])),
+    steel(g) {
+      add(g, new T.CylinderGeometry(0.4, 0.4, 0.22, 6), 0x79839a, [0, 0.12, 0], [0, 0, 0], [1, 1, 1], { metalness: 0.5, roughness: 0.3 });
+      add(g, bar(0.16, 0.34), 0xdfe5f0, [0, 0.2, 0], [0, 0, 0], [1, 1, 1], { metalness: 0.5, roughness: 0.3 });
+    },
+  };
+})();
 let mirror = 1; // -1 swaps left and right for the whole scene
 
 function ghost({ skin = usSkin, main, trim, hat, num, coach, old, chess = "pawn" }) {
-  let digits;
+  let digits, shirt;
   const root = new T.Group(), tilt = new T.Group(), face = new T.Group();
   S.add(root);
   root.add(tilt);
   tilt.add(face);
   face.position.y = 1.42;
-  mesh(bodyShape, skin, null, tilt);
+  const body = mesh(bodyShape, skin, null, tilt);
   if (main) {
-    mesh(new T.CylinderGeometry(0.8, 0.83, 0.62, 48, 1, true), main, [0, 0.68, 0], tilt);
+    shirt = mesh(new T.CylinderGeometry(0.8, 0.83, 0.62, 48, 1, true), main, [0, 0.68, 0], tilt);
     mesh(new T.CylinderGeometry(0.812, 0.818, 0.07, 48, 1, true), trim, [0, 0.95, 0], tilt);
     const t = canvasTexture(256, 128, (g, w, h) => {
       g.font = "120px Anton";
@@ -546,7 +667,24 @@ function ghost({ skin = usSkin, main, trim, hat, num, coach, old, chess = "pawn"
     top.scale.setScalar(0.85);
     face.add(top);
     TOPS[chess](top, hat, trim);
-    gear.push({ helmet: [...helmet, stripe], mask, brim, band, top, digits });
+    // In Pokémon the ghosts are the Pokémon: a colour and headgear for each type. null is the team kit.
+    const perks = {};
+    const dress = (type, glow) => {
+      for (const k in perks) perks[k].visible = false;
+      const color = glow || typeMats[type];
+      body.material = color || skin;
+      arms.forEach((a) => a.children.forEach((m, i) => (m.material = color || (i ? skin : main))));
+      if (!type) return;
+      if (!perks[type]) {
+        perks[type] = new T.Group();
+        perks[type].position.y = 0.56;
+        face.add(perks[type]);
+        PERKS[type](perks[type]);
+      }
+      perks[type].visible = !glow;
+    };
+    root.dress = dress;
+    gear.push({ helmet: [...helmet, stripe], mask, brim, band, top, digits, shirt, dress });
   }
   if (old) {
     const hair = mat(0xcfd3da), wood = mat(0x7a4a22);
@@ -591,7 +729,27 @@ const us = [[23, "pawn"], [71, "knight"], [55, "rook"], [9, "bishop"], [84, "que
 const them = [[90, "king"], [52, "rook"], [99, "knight"], [41, "queen"], [33, "bishop"]].map(([num, chess]) => ghost({ skin: themSkin, main: themMain, trim: themTrim, hat: themHat, num, chess }));
 const veteran = ghost({ main: usMain, trim: usTrim, num: 40, old: true });
 const referee = ghost({ main: mat(0x15171f, two), trim: mat(0xffffff, two), num: "R" });
-const cast = [coach, veteran, referee, ...us, ...them];
+// The people we battle in Pokémon: gym leaders, and the Elite Four. The first one is the leader.
+const trainers = [0, 1, 2, 3].map((i) => {
+  const t = ghost({ skin: themSkin, main: themMain, trim: themTrim, num: "" }), tilt = t.children[0], face = tilt.children[0];
+  mesh(new T.CylinderGeometry(0.86, 1.15, 1.3, 32, 1, true, PI / 2 + 0.35, PI - 0.7), themHat, [0, 0.72, 0], tilt); // cape
+  const hair = mat([0x2b2230, 0xb5482a, 0xe8c25a, 0x6d7fa8][i]), at = (shape, p, turn = [0, 0, 0]) => mesh(shape, i ? hair : themHat, p, face).rotation.set(...turn);
+  if (i !== 2) at(new T.SphereGeometry(0.78, 32, 16, 0, PI * 2, 0, 1.05), [0, 0.02, -0.03]);
+  if (i === 0) at(new T.CylinderGeometry(0.55, 0.55, 0.05, 28, 1, false, -PI / 2, PI), [0, 0.42, 0.45], [0.15, 0, 0]); // a cap
+  if (i === 1) for (const s of [-1, 1]) at(ball3(0.3), [s * 0.62, 0.55, -0.1]); // buns
+  if (i === 2) for (let k = -2; k <= 2; k++) at(new T.ConeGeometry(0.24, 0.85, 8), [k * 0.27, 0.8 - abs(k) * 0.13, 0], [0, 0, -k * 0.35]); // spikes
+  if (i === 3) at(ball3(0.34), [0, 0.92, -0.1]); // a topknot
+  return t;
+});
+const cast = [coach, veteran, referee, ...us, ...them, ...trainers];
+// In Pokémon scenes with the whole team, everyone keeps their own type.
+const US_TYPES = ["grass", "fire", "water", "electric", "rock", "flying", "psychic"], THEM_TYPES = ["rock", "poison", "dragon", "ice", "fighting"];
+const WHOLE_TEAM = new Set(["team", "herd", "lineup", "win", "lose", "trophy", "rival_trophy", "celebrate", "badge", "elite", "talk", "rivals"]);
+function dressTypes(L) {
+  const one = !WHOLE_TEAM.has(L.scene);
+  us.forEach((g, i) => g.dress((one && L.type) || US_TYPES[i]));
+  them.forEach((g, i) => g.dress((one && L.foe) || THEM_TYPES[i]));
+}
 
 // ---------- props ----------
 const props = new T.Group();
@@ -626,6 +784,59 @@ balls.baseball.push(ball.children.at(-1));
   ball.add(small);
   balls.chess = [small];
 }
+// A capsule that opens, for throwing at Pokémon.
+function capsuleModel(parent, r) {
+  const lid = new T.Group();
+  lid.position.z = -r;
+  parent.add(lid);
+  mesh(new T.SphereGeometry(r, 28, 12, 0, PI * 2, 0, PI / 2), usHat, [0, 0, r], lid);
+  mesh(new T.SphereGeometry(r, 28, 12, 0, PI * 2, PI / 2, PI / 2), mat(0xf4f3ee, two), null, parent);
+  mesh(new T.CylinderGeometry(r * 1.02, r * 1.02, r * 0.16, 28, 1, true), black, null, parent);
+  mesh(ball3(r * 0.24, 14, 10), mat(0xffd23d, { emissive: 0x6a4a00 }), [0, 0, r * 0.98], parent);
+  return lid;
+}
+{
+  const small = new T.Group();
+  capsuleModel(small, 0.28);
+  ball.add(small);
+  balls.pokemon = [small];
+}
+const capsules = [prop(), prop()];
+const lids = capsules.map((c) => capsuleModel(c, 0.34));
+const grave = prop();
+{
+  const stone = mat(0x9ba3ae, { roughness: 1 });
+  mesh(box(1, 0.95, 0.26), stone, [0, 0.47, 0], grave);
+  mesh(new T.CylinderGeometry(0.5, 0.5, 0.26, 28, 1, false, -PI / 2, PI), stone, [0, 0.95, 0], grave).rotation.x = -PI / 2;
+  sign("R.I.P.", 0.8, 0.4, "#2c313b", "#9ba3ae", grave, [0, 0.85, 0.135]);
+  mesh(ball3(0.8, 24, 12), mat(0x6b4a2c, { roughness: 1 }), [0, -0.05, 0.75], grave).scale.set(0.75, 0.25, 1);
+  for (const [x, c] of [[-0.42, 0xff6b8a], [0.42, 0xffd23d], [0.25, 0xffffff]]) {
+    mesh(new T.CylinderGeometry(0.02, 0.02, 0.35, 6), mat(0x2f8a3a), [x, 0.17, 0.4], grave);
+    mesh(ball3(0.1, 10, 8), mat(c), [x, 0.38, 0.4], grave);
+  }
+}
+const halo = prop();
+mesh(new T.TorusGeometry(0.42, 0.05, 10, 40), new T.MeshBasicMaterial({ color: GOLD }), null, halo).rotation.x = PI / 2;
+const steps = prop();
+mesh(box(4.6, 0.95, 2.6), mat(0x3a4056), [0, 0.47, 0.3], steps);
+mesh(box(4, 0.95, 1.9), mat(0x4a5270), [0, 1.42, -0.05], steps);
+const badge = prop();
+{
+  const gold = mat(0xffc83a, { metalness: 0.7, roughness: 0.25 });
+  mesh(new T.CylinderGeometry(0.62, 0.62, 0.12, 8), gold, null, badge).rotation.x = PI / 2;
+  for (const s of [-1, 1]) mesh(new T.OctahedronGeometry(0.36), themHat, [0, 0, s * 0.06], badge).scale.z = 0.4;
+}
+const tuft = prop();
+for (let i = 0; i < 44; i++) {
+  const a = i * 2.4, r = 0.21 * Math.sqrt(i), b = mesh(new T.ConeGeometry(0.13, 1.1 + 0.3 * sin(i * 5), 4), mat([0x2f8a3a, 0x3b9b45, 0x277a33][i % 3], { roughness: 1 }), [r * cos(a), 0.5, 0.55 * r * sin(a)], tuft);
+  b.rotation.set(0.25 * sin(i), i, 0.25 * cos(i * 3));
+}
+const sparkMat = new T.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 0.6 });
+const sparks = [...Array(14)].map((_, i) => {
+  const p = prop();
+  mesh(new T.IcosahedronGeometry(0.16 + 0.05 * (i % 4)), sparkMat, null, p);
+  return p;
+});
 const bat = prop();
 mesh(new T.CylinderGeometry(0.06, 0.028, 1.05, 14), mat(0xc28a4e, { roughness: 0.5 }), [0, 0.52, 0], bat);
 // A hockey stick stands on its blade. Lean it with rz < 0; ry = PI turns it to face the other way.
@@ -648,7 +859,7 @@ const trophy = prop();
   // A football on top, a round ball, a big silver cup, or a king's crown.
   const top = (...sports) => (m) => ((m.name = `top ${sports.join(" ")}`), m);
   top("football")(mesh(ball3(0.3, 24), gold, [0, 0.95, 0], trophy)).scale.set(1.0, 1.35, 1.0);
-  top("basketball", "baseball")(mesh(ball3(0.36, 24), gold, [0, 0.98, 0], trophy));
+  top("basketball", "baseball", "pokemon")(mesh(ball3(0.36, 24), gold, [0, 0.98, 0], trophy));
   const silver = mat(0xd5dde8, { metalness: 0.1, roughness: 0.3 });
   for (const [r1, r2, h, y] of [[0.3, 0.33, 0.42, 0.39], [0.2, 0.28, 0.22, 0.71], [0.37, 0.2, 0.3, 0.97], [0.4, 0.4, 0.05, 1.13]]) top("hockey")(mesh(new T.CylinderGeometry(r1, r2, h, 28), silver, [0, y, 0], trophy));
   const king = new T.Group();
@@ -1048,6 +1259,115 @@ const scenes = {
     look(0, 2.2, lerp(8.8, 8, k), 0, 1.5, 0, 44);
     excite = 0.25;
   },
+  // ---- Pokémon: our ghosts and the rivals are the Pokémon, dressed by L.type and L.foe ----
+  battle(k, t, v) {
+    // Both trainers throw, and the Pokémon pop out facing each other.
+    const send = (g, who, i, side, at) => {
+      const f = clamp((t - 0.1 - i * 0.2) / 0.4), out = ease((t - at) / 0.3);
+      who.pose({ x: side * 1.55, z: -3.2, y: 0.35, ry: -side * 0.3, m: out ? "grin" : "flat", b: 0.35, l: side > 0 ? 2.2 - f : 0.4, r: side > 0 ? 0.4 : 2.2 - f });
+      if (f < 1) capsules[i].at(lerp(side * 1.2, side * 1.02, f), lerp(2.2, 0.5, f) + 1.1 * sin(f * PI), lerp(-2.7, 0.4, f), t * 14);
+      if (out > 0) g.pose({ x: side * 1.02, z: 0.4, s: 0.3 + 0.75 * out, ry: -side * 0.75, b: 0.5, m: "flat", up: 0.12 * hop(t, i * 2, 7), q: 0.2 * (1 - out), l: 0.8, r: 0.8 });
+    };
+    send(us[v % 7], coach, 0, -1, 0.5);
+    send(them[v % 5], trainers[0], 1, 1, 0.7);
+    look(0, 2, lerp(11, 10.2, k), 0, 1.75, 0, 46);
+    excite = 0.5;
+  },
+  attack(k, t, v, L) {
+    // A blast in the attacker's colour. The attacker is ours unless the mood is sad.
+    const ours = L.mood !== "sad", a = v % (ours ? 7 : 5), hitter = ours ? us[a] : them[a], victim = ours ? them[(v + 1) % 5] : us[(v + 2) % 7];
+    const wind = clamp(t / 0.35), f = clamp((t - 0.35) / 0.35), hit = t > 0.7, d = ease((t - 0.7) / 0.45);
+    hitter.pose({ x: -1.15 + 0.25 * sin(clamp((t - 0.25) / 0.3) * PI), z: 0.5, ry: 0.85, rx: t < 0.35 ? -0.25 * wind : 0.15, m: t > 0.35 ? "o" : "flat", b: 0.5, l: 1.2, r: 1.2, lf: -0.8, rf: -0.8, up: hit ? 0.15 * hop(t, 0, 8) : 0 });
+    victim.pose({ x: 1.05 - 0.8 * d, y: 0.65 * d + 0.7 * sin(clamp((t - 0.7) / 0.5) * PI), z: 0.1 - 0.4 * d, ry: -0.7 * (1 - d), rz: -1.45 * d, m: hit ? "o" : "flat", b: hit ? -0.35 : 0.4, l: hit ? 1.6 : 0.6, r: hit ? 1.6 : 0.6 });
+    sparkMat.color.set(TYPES[(ours ? L.type : L.foe) || (ours ? US_TYPES : THEM_TYPES)[a]]);
+    sparkMat.emissive.copy(sparkMat.color);
+    sparks.forEach((s, i) => {
+      if (!hit && t > 0.3) {
+        const at = clamp(f * 1.35 - i * 0.025);
+        s.at(lerp(-0.6, 0.9, at), 1.15 + 0.3 * sin(i * 2 + t * 22) * at, 0.9 + 0.25 * cos(i * 2 + t * 22) * at, t * 9, i);
+      } else if (hit && d < 0.98) s.at(0.9 + 2 * d * cos(i * 0.9), 1.2 + 2 * d * sin(i * 0.9), 0.8 + 0.4 * sin(i * 3), t * 9, i);
+    });
+    (ours ? coach : trainers[0]).pose({ x: -1.5, z: -3.2, y: 0.35, ry: 0.3, m: hit ? "grin" : "flat", b: 0.35, r: 1.9, l: hit ? 2.4 : 0.4 });
+    (ours ? trainers[0] : coach).pose({ x: 1.5, z: -3.2, y: 0.35, ry: -0.3, m: hit ? "o" : "flat", b: -0.35, l: hit ? 1.7 : 0.4, r: hit ? 1.7 : 0.4 });
+    look(0, 1.9, lerp(9.8, 9.2, k), 0, 1.7, 0, 46);
+    shake = hit && t < 0.95 ? 0.18 : 0;
+    excite = hit ? (ours ? 0.9 : 0.05) : 0.35;
+  },
+  faint(k, t, v) {
+    // It drops, a grave appears, and it floats off with a halo.
+    light("gloom");
+    const f = ease((t - 0.2) / 0.3), rise = clamp((t - 0.95) / 2.4), up = rise > 0, x = up ? -0.75 : lerp(-0.75, -1.5, f), y = up ? 0.3 + 2.3 * ease(rise) : 0.75 * f;
+    us[(v + 1) % 7].pose({ x: x + (up ? 0.12 * sin(t * 2.5) : 0), y, z: 0.6, rz: up ? 0.08 * sin(t * 2.5) : -1.5 * f, s: up ? 0.72 : 1, m: up ? "smile" : t > 0.2 ? "o" : "flat", b: -0.3, l: up ? 1.5 + 0.3 * sin(t * 6) : 0.5, r: up ? 1.5 - 0.3 * sin(t * 6) : 0.5 });
+    if (up) halo.at(x + 0.12 * sin(t * 2.5), y + 2, 0.6, 0.2);
+    grave.at(1.05, lerp(-1.6, 0, ease((t - 0.8) / 0.35)), 0.3, 0, -0.2);
+    coach.pose({ x: 0.15, z: -1.7, m: t > 0.2 ? "sad" : "o", b: -0.45, fx: up ? -0.2 : 0.2, ry: -0.1, l: 0.3, r: 0.3 });
+    look(0, 1.9, lerp(9.2, 8.6, k), 0, 1.75, 0, 46);
+    shake = t > 0.45 && t < 0.6 ? 0.1 : 0;
+    excite = 0;
+  },
+  wild(k, t, v, L) {
+    const out = clamp((t - 0.45) / 0.5), wow = out > 0.2, g = them[v % 5];
+    if (L.type && !L.foe) g.dress(L.type);
+    tuft.at(0.45, 0, 0.3, 0, 0, t < 0.5 ? 0.06 * sin(t * 45) : 0);
+    g.pose({ x: 0.45, y: out < 1 ? lerp(-2.4, 0.25, out) + 1.7 * sin(out * PI) : 0.25, z: -0.35, m: "grin", b: 0.35, l: 2.2, r: 2.2, up: out < 1 ? 0 : 0.25 * hop(t, 0, 7) });
+    coach.pose({ x: -1.1, z: 1.2, s: 0.75, ry: 0.9, m: wow ? "o" : "smile", b: wow ? -0.3 : 0, l: wow ? 1.8 : 0.3, r: wow ? 1.8 : 0.3, up: wow && out < 1 ? 0.3 * sin(out * PI) : 0 });
+    look(0, 1.7, lerp(8.8, 8, k), 0, 1.5, 0, 46);
+    excite = 0.1;
+  },
+  caught(k, t, v, L) {
+    const good = L.mood !== "sad", g = them[v % 5], f = clamp((t - 0.1) / 0.4), shrink = ease((t - 0.5) / 0.25), drop = clamp((t - 0.7) / 0.18), free = !good && t > 1.45, done = t > 1.55;
+    if (L.type && !L.foe) g.dress(L.type);
+    const wobble = [0.9, 1.2].reduce((sum, at) => sum + (t > at && t < at + 0.22 ? 0.5 * sin(((t - at) / 0.22) * PI * 2) : 0), 0);
+    coach.pose({ x: -1.1, z: 1.1, ry: 0.7, s: 0.8, r: t < 0.15 ? 2.6 : done && good ? 2.5 : 0.8, l: done && good ? 2.5 : 0.4, m: done ? (good ? "grin" : "o") : "flat", b: done && !good ? -0.35 : 0.25, up: done && good ? 0.35 * hop(t, 0, 8) : 0 });
+    if (f < 1) capsules[0].at(lerp(-0.9, 0.75, f), lerp(2, 1.5, f) + 0.8 * sin(f * PI), lerp(1.2, 0.5, f), t * 14);
+    else capsules[0].at(0.75, lerp(1.5, 0.34, drop * drop), 0.6, 0, 0, wobble);
+    if (free || (t > 0.45 && t < 0.75)) lids[0].rotation.x = -1.3;
+    if (shrink < 1 || free) {
+      const back = ease((t - 1.45) / 0.25), s = free ? 0.1 + 0.9 * back : max(0.02, 1 - shrink);
+      g.pose({ x: 0.75, y: free ? 0.7 * sin(back * PI) : 1.3 * shrink, z: free ? -0.7 : -0.1, s, m: free ? "grin" : f > 0.7 ? "o" : "smile", b: free ? 0.45 : 0, l: free ? 2 : 0.4, r: free ? 2 : 0.4 });
+    }
+    if (good && done) stars.forEach((s, i) => s.at(0.75 + (0.5 + 0.6 * ease((t - 1.55) / 0.4)) * cos(i * 1.26 + t), 0.9 + 0.5 * sin(i * 1.26 + t), 0.7, t * 3, t * 4));
+    look(0, 1.7, lerp(8.8, 8, k), 0, 1.45, 0, 46);
+    excite = done ? (good ? 0.7 : 0.05) : 0.2;
+  },
+  badge(k, t, v) {
+    const show = ease(t / 0.35);
+    coach.pose({ x: -0.35, z: 0.4, m: "grin", l: 2.7, r: 2.7, up: 0.2 * hop(t, 0, 7) });
+    badge.at(-0.35, lerp(1.6, 3.05, show) + 0.2 * hop(t, 0, 7), 0.5, 0, (1 - show) * 8 + 0.5 * sin(t * 2.5));
+    badge.scale.setScalar(0.3 + 0.95 * show);
+    trainers[0].pose({ x: 1.45, z: -1.1, ry: -0.4, m: "sad", b: -0.45, fx: 0.2, l: 0.3, r: 0.3 });
+    [0, 1, 2].forEach((i) => us[(v + i * 2) % 7].pose({ x: [-1.75, 0.35, -0.75][i], z: [-1.6, -2.9, -3.6][i], m: "grin", l: 2.5, r: 2.5, up: 0.5 * hop(t, i, 8) }));
+    confetti(t + 1);
+    look(0, 1.6, lerp(9, 8.2, k), 0, 1.9, 0, 46);
+    excite = 1;
+  },
+  evolve(k, t, v, L) {
+    const n = (v + 1) % 7, g = us[n], done = t > 1, grow = ease((t - 0.95) / 0.3), pulse = 0.5 + 0.5 * sin(t * t * 30);
+    if (!done) g.dress(L.type || US_TYPES[n], glowing);
+    g.pose({ s: done ? 1 + 0.35 * grow : 0.72 + 0.16 * pulse * clamp(t * 2), spin: done ? 0 : t * t * 6, m: done ? "grin" : "flat", b: done ? 0.35 : 0, l: done ? 2.3 : 0.3, r: done ? 2.3 : 0.3, up: done ? 0.25 * hop(t - 1, 0, 6) : 0 });
+    stars.forEach((s, i) => {
+      const r = done ? 1.3 + 0.3 * grow : 2 - t;
+      s.at(r * cos(t * 4 + i * 1.26), 1.3 + 0.9 * sin(t * 3 + i * 2), r * sin(t * 4 + i * 1.26), t * 3, t * 4);
+    });
+    coach.pose({ x: -1.5, z: -2.6, ry: 0.4, m: done ? "grin" : "o", l: done ? 2.4 : 0.8, r: done ? 2.4 : 0.8, up: done ? 0.4 * hop(t, 0, 8) : 0 });
+    if (done) confetti(t);
+    look(0, 1.6, lerp(8.6, 7.6, k), 0, 1.6, 0, 46);
+    shake = t > 0.95 && t < 1.15 ? 0.1 : 0;
+    excite = done ? 0.8 : 0.1;
+  },
+  elite(k, t) {
+    // Four trainers step out of the dark, one after the other.
+    light("gloom");
+    steps.at(0, 0, -3.4);
+    trainers.forEach((p, i) => {
+      const at = t - 0.1 - i * 0.3, back = i > 1;
+      if (at > 0) p.pose({ x: (i % 2 ? 1 : -1) * (back ? 0.85 : 1.3), y: back ? 1.9 : 0, z: back ? -3.4 : -1, s: 1.15 + 0.25 * (1 - ease(at / 0.25)), b: 0.55, m: i % 2 ? "smile" : "flat", rz: 0.03 * sin(t * 3 + i), l: 0.5, r: 0.5 });
+    });
+    coach.pose({ x: 0, z: 2.9, s: 0.62, ry: PI, up: 0.02 * hop(t, 0, 14) });
+    look(0, 1.5, lerp(10, 9, k), 0, 2, -1, 46);
+    shake = (t - 0.1) % 0.3 < 0.1 && t > 0.1 && t < 1.1 ? 0.07 : 0;
+    excite = 0;
+  },
   herd(k, t) {
     const z = lerp(-9, 1, k);
     us.forEach((u, i) => u.pose({ x: (((i * 2) % 7) - 3) * 1.25, z: z - (i % 3) * 1.8, up: 0.4 * hop(t, i, 13), rx: 0.25, m: "grin", b: 0.35, l: 1.1 + 0.5 * sin(t * 13 + i), r: 1.1 - 0.5 * sin(t * 13 + i) }));
@@ -1330,6 +1650,8 @@ function draw(L, t) {
   farHoop.rotation.z = 0;
   lampMat.emissiveIntensity = 0;
   army.forEach((p) => (p.visible = true));
+  lids.forEach((l) => (l.rotation.x = 0));
+  if (sport === "pokemon") dressTypes(L);
   for (const side of [men.us, men.them]) for (const k of ["queen", "king"]) side[k].scale.setScalar(1);
   paintTeam(themMain, themHat, themTrim, L.rival);
   themSkin.color.set(L.rival[0]).lerp(new T.Color(WHITE), 0.72);
@@ -1345,7 +1667,7 @@ function draw(L, t) {
   R.render(S, cam);
   g2.drawImage(R.domElement, 0, 0, width, height);
 }
-const GROUND = { football: 0x1d5c28, basketball: 0x2a2320, baseball: 0x1d5c28, hockey: 0x23262f, chess: 0x35161f };
+const GROUND = { football: 0x1d5c28, basketball: 0x2a2320, baseball: 0x1d5c28, hockey: 0x23262f, chess: 0x35161f, pokemon: 0x4c9440 };
 window.setup = (s) => {
   spec = s;
   if (s.wide) widen(...s.wide);

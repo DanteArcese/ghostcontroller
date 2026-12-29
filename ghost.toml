@@ -25,6 +25,7 @@ order = [
   "zengm_baseball/mets",           # New York Mets (ZenGM Baseball)
   "zengm_hockey/stars",            # Dallas Stars (ZenGM Hockey)
   "chess/ghost-chess",             # AI Learns Chess (Lichess)
+  "pokemon_leafgreen/leafgreen-nuzlocke",  # Hardcore Nuzlocke (Pokémon LeafGreen)
 ]
 
 [video]

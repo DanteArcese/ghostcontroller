@@ -100,6 +100,8 @@ def plan(story: Story, speech: list[Speech]) -> tuple[dict, np.ndarray]:
             "note": line.note.upper(),
             "options": [{"label": text, "chosen": chosen} for text, chosen in line.options[:4]],
             "rival": rival,
+            "type": line.type,
+            "foe": line.foe,
             "version": version,
         }
 

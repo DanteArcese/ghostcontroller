@@ -38,7 +38,7 @@ def short_story(voice: Narrator, game: Game, season: Season, limit: float) -> tu
         if seconds + 0.5 > limit:
             raise TooLong(f"{season.path}: the script takes {seconds:.0f} seconds, over the {limit:.0f} allowed. Shorten it.")
     else:
-        opening = Line("team", f"{game.intro(season)}, season {season.number}.", label=f"Season {season.number}")
+        opening = Line("team", f"{game.intro(season)}, {game.unit} {season.number}.", label=f"{game.unit.title()} {season.number}")
         left = limit - 0.5 - speak([opening, ending])[1]
         chosen = []
         # sorted() is stable, so equally important moments keep their order.
