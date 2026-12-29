@@ -1,0 +1,213 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": true
+  },
+  "season": {
+    "number": 66,
+    "label": "2026"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 50,
+    "losses": 32,
+    "playoffs": "round_2"
+  },
+  "title": "The Last Season. All In. | Basketball GM Season 66",
+  "summary": "One last try for title number seventeen. No more future, so I sold it.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "think",
+      "say": "This is the *last* season. No more saving anything.",
+      "mood": "bold"
+    },
+    {
+      "scene": "signing",
+      "say": "Victor Wembanyama! He said yes on day *nine*!",
+      "label": "75, potential 83",
+      "mood": "happy"
+    },
+    {
+      "scene": "player",
+      "say": "But D'Angelo Russell got old. 80 to *76*.",
+      "mood": "worried"
+    },
+    {
+      "scene": "trade",
+      "say": "Atlanta! You like the *future*? Take Wembanyama!",
+      "mood": "smug"
+    },
+    {
+      "scene": "player",
+      "say": "I get Ivica Zubac. The *best* player in the league.",
+      "label": "83 out of 100",
+      "mood": "happy"
+    },
+    {
+      "scene": "lineup",
+      "say": "18 percent, then 85. All from trades!",
+      "label": "Title chance, November to February",
+      "mood": "bold"
+    },
+    {
+      "scene": "injury",
+      "say": "Everybody got hurt. *Everybody*. 50 and 32.",
+      "mood": "worried"
+    },
+    {
+      "scene": "win",
+      "say": "But Boston is out! Hello, Toronto.",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          138
+        ],
+        [
+          "Boston",
+          114
+        ]
+      ]
+    },
+    {
+      "scene": "win",
+      "say": "Two wins each! Come *on*!",
+      "mood": "bold",
+      "score": [
+        [
+          "Washington",
+          141
+        ],
+        [
+          "Toronto",
+          117
+        ]
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "Game six. *Two points*. Two!",
+      "mood": "sad",
+      "score": [
+        [
+          "Toronto",
+          118
+        ],
+        [
+          "Washington",
+          116
+        ]
+      ]
+    },
+    {
+      "scene": "think",
+      "say": "66 seasons. I started as the Chicago Packers. I was a baby. I am *still* a baby.",
+      "mood": "happy"
+    },
+    {
+      "scene": "goodbye",
+      "say": "Sixteen titles. Bye bye, Washington.",
+      "mood": "happy"
+    }
+  ],
+  "events": [
+    {
+      "type": "trade",
+      "headline": "Clear the payroll",
+      "why": "Four players go to Phoenix and San Antonio in July. After that, no other team can pay Victor Wembanyama.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "signing",
+      "headline": "Sign Victor Wembanyama",
+      "why": "He says yes on day nine: five years at 54.43 million dollars a year.",
+      "importance": 9,
+      "mood": "happy"
+    },
+    {
+      "type": "news",
+      "headline": "D'Angelo Russell drops from 80 to 76",
+      "why": "Wembanyama rises from 75 to 77 in the same week.",
+      "importance": 6,
+      "mood": "worried"
+    },
+    {
+      "type": "standings",
+      "headline": "Start first in the rankings",
+      "why": "But only with an 18 percent title chance. Minnesota has 31.",
+      "importance": 7,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.762,
+          0.031
+        ]
+      },
+      "mood": "worried"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Wembanyama for Ivica Zubac",
+      "why": "Atlanta gives the best player in the league and Trayce Jackson-Davis (69) for the 23-year-old.",
+      "importance": 10,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Build the rest of the team",
+      "why": "Jaylen Nowell (70), Jaylen Brown (65), Tyrese Haliburton (65) and Diamond Stone (64) come in by the deadline.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 50 and 32",
+      "why": "Fourth in the East. Zubac plays 61 games and Russell 58. The title chance is still 86 percent.",
+      "importance": 7,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.303,
+          0.545,
+          0.03
+        ]
+      },
+      "mood": "worried"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Boston 4-2",
+      "why": "The last game is 138 to 114 in Boston.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "loss",
+      "headline": "Lose to Toronto in the second round",
+      "why": "2-2 after four games, then 94-113 and 116-118. Minnesota wins the title.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "sad"
+    },
+    {
+      "type": "news",
+      "headline": "The run is over",
+      "why": "66 seasons and sixteen titles, the first in 1971 and the last in 2025.",
+      "importance": 10,
+      "mood": "bold"
+    }
+  ]
+}
