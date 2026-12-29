@@ -338,6 +338,9 @@ The record is shown as wins, losses, ties, then overtime losses, leaving out any
 |---|---|---|
 | `result.text` | yes | The milestone in a few words, such as `first win`. Used in the title. |
 | `result.big` | no | One or two words for the thumbnail, such as `FIRST WIN`. |
+| `result.ending` | no | The last line of a Short without a `script`: `say`, `scene` and `mood`, as in a script line. `kind` says what it is about. Without it, the Short ends by repeating `result.text`. |
+
+The bot ends each report on something true about that milestone, such as the piece that took the most, a winning streak or the next rating mark, and picks a kind it hasn't used lately. It only writes a `lesson` when the order of the pieces has changed since the last one.
 
 Event types: `first_game`, `win`, `draw`, `upset`, `rating`, `count` (a round number of games) and `lesson` (what the bot has worked out so far). `data` holds the facts and the link to the game on Lichess, and `game.pgn`, next to the report, holds the moves.
 

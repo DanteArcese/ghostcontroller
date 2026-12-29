@@ -11,11 +11,12 @@ import pytest
 
 chess = pytest.importorskip("chess")
 
-from chessbot import milestones, thinker
+from chessbot import closings, milestones, thinker
 from chessbot.brain import SIZE, Brain, learn
 from chessbot.diary import Diary, Record
 from chessbot.search import WON, Searcher
 from ghostcontroller import games, report
+from ghostcontroller.script import MOODS, fits
 
 FOOLS_MATE = ["f2f3", "e7e5", "g2g4", "d8h4"]
 
@@ -156,6 +157,52 @@ def test_milestones():
 def test_a_rating_never_passes_a_mark_on_the_way_down():
     falling = [game("a", rating=3000, provisional=True), game("b", rating=2500, provisional=True)]
     assert "2500" not in json.dumps([m.headline for m in milestones.spot(falling[:1], falling[1])])
+
+
+def test_shorts_end_on_something_true_and_different_each_time(tmp_path):
+    lost = [game(str(i)) for i in range(9)]
+    mate = game("m", result=1.0, moves=FOOLS_MATE)  # black mates with the queen on h4
+    said = {c.kind: c.say for c in closings.options(lost, mate)}
+    assert said["last_move"] == "The final blow came from a *queen*, on h4."
+    assert said["record"] == "The record so far: *1 win* and 9 losses."
+    assert "last_move" not in {c.kind for c in closings.options(lost, mate, about_game=False)}
+
+    wins = [replace(mate, id=str(i), opponent=f"bot{i}") for i in range(4)]
+    for i, g in enumerate(wins):
+        moments = [milestones.Moment("win", "Win", "", "win", "WIN", 9, "happy")]
+        milestones.write(tmp_path, moments, g, Brain.blank(), before=[*lost, *wins[:i]])
+    seasons = [report.load(p) for p in sorted(tmp_path.rglob("season.json"))]
+    module = games.get("chess")
+    assert all(module.problems(s) == [] for s in seasons)
+    endings = [module.ending(s) for s in seasons]
+    assert len({e.say for e in endings}) == len(wins) and all(e.label == "WIN" for e in endings)
+    assert module.problems(replace(seasons[0], result={"text": "win", "ending": {"scene": "goal", "say": "Hi"}}))
+
+
+def test_every_kind_of_ending_has_a_scene_that_fits_chess():
+    # Taking with the same knight three times, which makes it the star.
+    moves = "b1c3 h7h6 c3d5 h6h5 d5e7 h5h4 e7c8 h4h3 c8a7 h3g2".split()
+    for result in (1.0, 0.0):
+        for c in closings.options([game("a")], game("b", white=True, result=result, moves=moves, ending="resign")):
+            assert fits(c.scene, "chess") and c.mood in MOODS
+    star = {c.kind: c for c in closings.options([], game("b", white=True, result=1.0, moves=moves, ending="resign"))}["star"]
+    assert star.say == "The star of the game was a *knight*. It took 3 pieces." and star.scene == "capture"
+
+
+def test_the_piece_order_is_only_told_when_it_changes():
+    class Told:
+        games = 5
+
+        def __init__(self, **values):
+            self.piece_values = lambda: {"pawn": 1.0, "knight": 2.0, "bishop": 3.0, "rook": 4.0, "queen": 5.0, **values}
+
+    order = ["queen", "rook", "bishop", "knight", "pawn"]
+    assert "favorite" in milestones.lesson(Told())["headline"]
+    assert milestones.lesson(Told(), order) is None
+    assert milestones.lesson(Told(knight=3.05), order) is None  # too close to call
+    changed = milestones.lesson(Told(pawn=4.5), order)
+    assert changed["headline"] == "It changed its mind about the pawn"
+    assert "queen, pawn, rook, bishop, then knight" in changed["why"]
 
 
 def test_a_report_can_be_read_by_the_video_pipeline(tmp_path):
