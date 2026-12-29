@@ -49,6 +49,7 @@ class Game:
     event_tags: dict[str, str] = {}  # event type -> on-screen label
     scenes: dict[str, str] = {}  # event type -> cartoon scene, for reports without a script
     moods: dict[str, str] = {}  # event type -> how the coach reacts
+    needs_script = False  # True: a report without a script waits for one, instead of using the standard story
     spoken: dict[str, str] = {}  # abbreviation -> how the voice says it
 
     def problems(self, season: Season) -> list[str]:
