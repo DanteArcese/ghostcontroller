@@ -105,7 +105,7 @@ MONSTERS = ("zombie", "drowned", "skeleton", "creeper", "spider", "enderman", "b
 DYES = ("red", "orange", "yellow", "blue", "purple", "gray", "pink", "magenta", "black", "white", "brown", "green")
 ITEMS = (
     *("hoe", "stick", "beef", "mutton", "feather", "flower", "salmon", "boat", "helmet", "boots", "stew", "red_mushroom", "brown_mushroom", "seaweed", "arrow"),
-    *("dirt", "grass", "coarse_dirt", "sand", "gravel", "log", "stone", "gold", "copper", "iron", "obsidian", "chest", "lava"),
+    *("dirt", "grass", "coarse_dirt", "sand", "gravel", "log", "stone", "gold", "copper", "iron", "obsidian", "chest", "lava", "sun"),
     *(f"{c}_{kind}" for c in DYES for kind in ("dye", "carpet")),
 )
 MOODS = ("smile", "happy", "smug", "worried", "angry", "shocked", "sad", "bold")
