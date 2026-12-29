@@ -1,0 +1,223 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 65,
+    "label": "2025"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 60,
+    "losses": 22,
+    "playoffs": "round_2"
+  },
+  "title": "77 Percent To Win. Then Came Miami. | Basketball GM Season 65",
+  "summary": "I rebuilt a falling champion in one day. The numbers loved us. Miami did not.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "trophy",
+      "say": "We are the *champions*! Let's do it again!",
+      "mood": "happy"
+    },
+    {
+      "scene": "player",
+      "say": "October. Isaac got worse. Everybody got worse!",
+      "label": "Rating 128 to 104",
+      "mood": "shocked"
+    },
+    {
+      "scene": "trade",
+      "say": "Chicago! Take two players. Give me D'Angelo Russell.",
+      "label": "80 out of 100",
+      "mood": "smug"
+    },
+    {
+      "scene": "trade",
+      "say": "And a center! And another one! And a guard who is *35*!",
+      "mood": "happy"
+    },
+    {
+      "scene": "lineup",
+      "say": "First again. It took one day.",
+      "label": "Rating 132",
+      "mood": "bold"
+    },
+    {
+      "scene": "trade",
+      "say": "Isaac goes to Boston for Zhaire Smith.",
+      "mood": "smug"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "60 and 22! The computer says 77 percent!",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "Detroit is gone. Miami, you are *next*.",
+      "mood": "smug",
+      "score": [
+        [
+          "Washington",
+          139
+        ],
+        [
+          "Detroit",
+          108
+        ]
+      ]
+    },
+    {
+      "scene": "win",
+      "say": "Two games to one!",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          110
+        ],
+        [
+          "Miami",
+          102
+        ]
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "Hey. We lost by *29*. At home.",
+      "mood": "worried",
+      "score": [
+        [
+          "Miami",
+          114
+        ],
+        [
+          "Washington",
+          85
+        ]
+      ]
+    },
+    {
+      "scene": "lose",
+      "say": "And that is it. Miami was *next*. Not us.",
+      "mood": "sad",
+      "score": [
+        [
+          "Miami",
+          109
+        ],
+        [
+          "Washington",
+          93
+        ]
+      ]
+    },
+    {
+      "scene": "think",
+      "say": "One more season. The *last* one.",
+      "mood": "bold"
+    }
+  ],
+  "events": [
+    {
+      "type": "signing",
+      "headline": "Keep Jonathan Isaac",
+      "why": "He signs for five years at 44.84 million dollars a year. Talen Horton-Tucker (68) leaves.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "news",
+      "headline": "The October drop",
+      "why": "Isaac falls from 77 to 73, Vassell from 73 to 70, Korkmaz from 69 to 63. The Wizards go from first to fourth.",
+      "importance": 8,
+      "mood": "shocked"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for D'Angelo Russell",
+      "why": "Chicago gives an 80, Dominick Barlow and two first-round picks for Devin Vassell and Furkan Korkmaz.",
+      "importance": 10,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Rebuild the lineup in one day",
+      "why": "Justin Patton (68), Diamond Stone (65), Josh Selby (64) and Isaiah Crawford (63) arrive in three trades.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Start first in the rankings",
+      "why": "A 66 percent title chance.",
+      "importance": 7,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.762,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Isaac to Boston",
+      "why": "Zhaire Smith (74), two bench players and two first-round picks come back.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for Jaylen Nowell",
+      "why": "Brooklyn gets two players and four first-round picks on deadline day.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 60 and 22",
+      "why": "Second in the East behind Atlanta, with a 77 percent title chance.",
+      "importance": 7,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.244,
+          0.545,
+          0.03
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Detroit 4-1",
+      "why": "The last game is 139 to 108.",
+      "importance": 5,
+      "mood": "happy"
+    },
+    {
+      "type": "loss",
+      "headline": "Lose to Miami in the second round",
+      "why": "From two games to one up to a 4-2 loss: 103-117, 85-114 and 93-109. Atlanta wins the title.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "sad"
+    }
+  ]
+}
