@@ -96,7 +96,7 @@ function sign(text, w, h, ink, paper, parent, at) {
 // One stadium; the floor and what stands on it change with the sport (spec.sport).
 const world = new T.Group();
 S.add(world);
-const venues = { football: new T.Group(), basketball: new T.Group(), baseball: new T.Group(), hockey: new T.Group(), chess: new T.Group() };
+const venues = { football: new T.Group(), basketball: new T.Group(), baseball: new T.Group(), hockey: new T.Group(), chess: new T.Group(), minecraft: new T.Group() };
 for (const v of Object.values(venues)) world.add(v);
 let sport = "football";
 const turf = canvasTexture(1024, 2048, (g, w, h) => {
@@ -113,16 +113,17 @@ const turf = canvasTexture(1024, 2048, (g, w, h) => {
 mesh(new T.PlaneGeometry(50, 100), new T.MeshStandardMaterial({ map: turf, roughness: 1 }), [0, 0, 0], venues.football, false).rotation.x = -PI / 2;
 const groundMat = mat(0x1d5c28);
 mesh(new T.PlaneGeometry(300, 300), groundMat, [0, -0.05, 0], world, false).rotation.x = -PI / 2;
-const SEATS = 5200;
+const SEATS = 5200, bleachers = new T.Group();
+world.add(bleachers);
 const crowd = new T.InstancedMesh(box(0.62, 0.95, 0.5), mat(0xffffff), SEATS);
 crowd.frustumCulled = false;
-world.add(crowd);
+bleachers.add(crowd);
 const seats = [];
 const wall = mat(0x2a1a5e);
 function stand(angle, distance, length) {
   const g = new T.Group();
   g.rotation.y = angle;
-  world.add(g);
+  bleachers.add(g);
   mesh(box(length, 2, 0.5), wall, [0, 1, -distance], g, false);
   for (let row = 0; row < 16; row++) {
     mesh(box(length, 1, 1.3), mat(0x4a4f60), [0, 1.4 + row * 0.95, -distance - 1 - row * 1.25], g, false);
@@ -411,6 +412,31 @@ for (const [kind, f, r] of [["knight", 6, 4], ["bishop", 1, 3], ["pawn", 0, 1], 
   p.position.set(fileX(f), 0, rankZ(r));
   p.rotation.y = PI;
 }
+// Minecraft: open country made of blocks, with no stands. All of it is drawn here; none of it comes from the game.
+const SOIL = mat(0x8a5f3c), GRASS = mat(0x62b047), STONE = mat(0x8b8f98), LOG = mat(0x6e4a2a), LEAF = mat(0x3f8a35);
+{
+  const land = venues.minecraft, height = (x, z) => Math.round(max(0, (Math.hypot(x, z + 2) - 13) * 0.22 + 1.3 * sin(x * 0.35) * cos(z * 0.3)));
+  const at = [];
+  for (let x = -34; x <= 34; x += 2) for (let z = -44; z <= 20; z += 2) at.push([x, z, abs(x) < 9 && z > -9 ? 0 : min(9, height(x, z))]);
+  const tops = new T.InstancedMesh(box(2, 0.5, 2), mat(0xffffff), at.length), sides = new T.InstancedMesh(box(2, 1, 2), SOIL, at.length);
+  const m = new T.Matrix4(), greens = ["#62b047", "#5aa640", "#69b84e"].map((c) => new T.Color(c));
+  at.forEach(([x, z, h], i) => {
+    tops.setMatrixAt(i, m.makeTranslation(x, h * 2 - 0.25, z));
+    tops.setColorAt(i, greens[Math.floor(rnd() * 3)]);
+    sides.setMatrixAt(i, m.makeScale(1, max(0.1, h * 2), 1).setPosition(x, h - 0.5, z));
+  });
+  for (const i of [tops, sides]) {
+    i.receiveShadow = true;
+    i.frustumCulled = false;
+    land.add(i);
+  }
+  for (const [x, z] of [[-6, -10], [7, -12], [-12, -4], [13, -6], [0, -17], [-9, 6]]) {
+    const y = abs(x) < 9 && z > -9 ? 0 : min(9, height(x, z)) * 2;
+    mesh(box(0.9, 4, 0.9), LOG, [x, y + 2, z], land);
+    mesh(box(4, 1.8, 4), LEAF, [x, y + 4.4, z], land);
+    mesh(box(2.2, 1.2, 2.2), LEAF, [x, y + 5.9, z], land);
+  }
+}
 const board = new T.Group();
 board.position.set(0, 23, -66);
 world.add(board);
@@ -626,6 +652,7 @@ balls.baseball.push(ball.children.at(-1));
   ball.add(small);
   balls.chess = [small];
 }
+balls.minecraft = [mesh(box(0.5, 0.36, 0.5), SOIL, [0, -0.06, 0], ball), mesh(box(0.5, 0.14, 0.5), GRASS, [0, 0.19, 0], ball)];
 const bat = prop();
 mesh(new T.CylinderGeometry(0.06, 0.028, 1.05, 14), mat(0xc28a4e, { roughness: 0.5 }), [0, 0.52, 0], bat);
 // A hockey stick stands on its blade. Lean it with rz < 0; ry = PI turns it to face the other way.
@@ -657,6 +684,7 @@ const trophy = prop();
   trophy.add(king);
   TOPS.king(king, gold, gold);
   top("chess")(king);
+  top("minecraft")(mesh(box(0.6, 0.6, 0.6), gold, [0, 0.97, 0], trophy)).rotation.y = PI / 4;
   for (const y of [0.3, 0.45]) top("hockey")(mesh(new T.CylinderGeometry(0.335, 0.335, 0.03, 28), gold, [0, y, 0], trophy));
 }
 function dressTrophy(root) {
@@ -743,6 +771,68 @@ const sides = [-0.85, 0.85].map((x, i) => {
   mesh(new T.CylinderGeometry(0.22, 0.22, 0.3, 24), i ? themMain : usMain, [0, 0.1, 0], button);
   return { minute, hour, flag, button };
 });
+// ---- minecraft: tools, blocks, a doorway to somewhere else, and a dragon ----
+const pickaxe = prop(); // held at the bottom of its handle
+{
+  const head = mat(0x9fe8e0, { roughness: 0.3 });
+  for (let i = 0; i < 6; i++) mesh(box(0.13, 0.2, 0.13), LOG, [0, 0.1 + i * 0.2, 0], pickaxe);
+  for (const [x, y] of [[0, 1.3], [-0.2, 1.3], [0.2, 1.3], [-0.4, 1.2], [0.4, 1.2], [-0.56, 1.04], [0.56, 1.04]]) mesh(box(0.21, 0.2, 0.17), head, [x, y, 0], pickaxe);
+}
+const ore = prop();
+mesh(box(1.5, 1.5, 1.5), STONE, [0, 0.75, 0], ore);
+const gemMat = mat(0x55e6dc, { roughness: 0.2, emissive: 0x0f5a55 });
+for (const [x, y] of [[-0.4, 1.1], [0.35, 1.2], [0.05, 0.7], [-0.45, 0.35], [0.45, 0.4]]) mesh(box(0.24, 0.24, 1.54), gemMat, [x, y, 0], ore, false);
+const gem = prop();
+mesh(new T.OctahedronGeometry(0.34), gemMat, null, gem);
+const rubble = [...Array(12)].map((_, i) => {
+  const c = prop();
+  mesh(box(0.3, 0.3, 0.3), i % 3 ? STONE : gemMat, null, c);
+  c.r = [rnd() - 0.5, rnd(), rnd() - 0.5];
+  return c;
+});
+const workbench = prop();
+mesh(box(1.3, 0.95, 1), LOG, [0, 0.48, 0], workbench);
+mesh(box(1.4, 0.16, 1.1), mat(0xc49a5c), [0, 1, 0], workbench);
+const hut = prop(); // open towards the camera
+for (let x = -2; x <= 2; x++) for (let y = 0; y < 3; y++) {
+  mesh(box(0.98, 0.98, 0.98), SOIL, [x, y + 0.5, -1.2], hut);
+  if (abs(x) === 2) mesh(box(0.98, 0.98, 0.98), SOIL, [x, y + 0.5, -0.2], hut);
+}
+for (let x = -2; x <= 2; x++) for (const z of [-1.2, -0.2]) mesh(box(0.98, 0.5, 0.98), GRASS, [x, 3.25, z], hut);
+const eyes = [...Array(5)].map(() => {
+  const e = prop();
+  for (const x of [-0.16, 0.16]) mesh(box(0.17, 0.12, 0.05), new T.MeshBasicMaterial({ color: 0xff4a3d }), [x, 0, 0], e, false);
+  return e;
+});
+const gate = prop(), swirl = new T.MeshBasicMaterial({ color: 0x9b4dff, transparent: true, opacity: 0.75, side: T.DoubleSide });
+{
+  const dark = mat(0x1d1430, { roughness: 0.25 });
+  for (let y = 0; y < 5; y++) for (const x of [-1.5, 1.5]) mesh(box(0.98, 0.98, 0.98), dark, [x, y + 0.5, 0], gate);
+  for (const x of [-0.5, 0.5]) for (const y of [0.05, 4.5]) mesh(box(0.98, y < 1 ? 0.12 : 0.98, 0.98), dark, [x, y, 0], gate);
+  mesh(new T.PlaneGeometry(2, 4), swirl, [0, 2, 0], gate, false);
+}
+const dragon = prop(), wings = [];
+{
+  const hide = mat(0x241a33), bone = mat(0x5d5470), glow = new T.MeshBasicMaterial({ color: 0xd66bff });
+  mesh(box(1.5, 1.2, 3), hide, null, dragon);
+  for (let i = 0; i < 5; i++) mesh(box(0.7 - i * 0.1, 0.6 - i * 0.08, 0.8), hide, [0, 0.1, -1.8 - i * 0.75], dragon);
+  for (let i = 0; i < 3; i++) mesh(box(0.7, 0.7, 0.6), hide, [0, 0.25 + i * 0.2, 1.7 + i * 0.5], dragon);
+  mesh(box(1.1, 0.9, 1.2), hide, [0, 0.9, 3.4], dragon);
+  mesh(box(0.8, 0.4, 0.8), hide, [0, 0.7, 4.3], dragon);
+  for (const x of [-0.3, 0.3]) {
+    mesh(box(0.26, 0.16, 0.05), glow, [x, 1.05, 4.02], dragon, false);
+    mesh(box(0.16, 0.5, 0.16), bone, [x, 1.55, 3.2], dragon);
+  }
+  for (let i = 0; i < 6; i++) mesh(box(0.16, 0.4, 0.35), bone, [0, 0.75 - i * 0.05, 1.2 - i * 0.7], dragon);
+  for (const s of [-1, 1]) {
+    const w = new T.Group();
+    w.position.set(s * 0.7, 0.4, 0.3);
+    dragon.add(w);
+    mesh(box(3.6, 0.18, 0.25), bone, [s * 1.8, 0, 0.9], w);
+    mesh(box(3.5, 0.07, 2.1), hide, [s * 1.8, 0, -0.2], w);
+    wings.push(w);
+  }
+}
 const M = new T.Matrix4(), Q = new T.Quaternion(), E = new T.Euler(), V = new T.Vector3(), ONE = new T.Vector3(1, 1, 1);
 const bits = new T.InstancedMesh(box(0.16, 0.16, 0.03), new T.MeshBasicMaterial(), 260);
 const drops = new T.InstancedMesh(box(0.02, 0.55, 0.02), new T.MeshBasicMaterial({ color: 0xaac4e8, transparent: true, opacity: 0.55 }), 400);
@@ -1048,6 +1138,74 @@ const scenes = {
     look(0, 2.2, lerp(8.8, 8, k), 0, 1.5, 0, 44);
     excite = 0.25;
   },
+  // ---- minecraft ----
+  mine(k, t, v, L) {
+    // Three swings and the block gives way. When it's sad, the pickaxe does instead.
+    const good = L.mood !== "sad", broke = t > 1, d = max(0, t - 1), swing = broke ? 0 : abs(sin(t * PI * 3)), ghosty = us[(v * 2 + 1) % 7];
+    ghosty.pose({ x: -1.35, z: 0.1, ry: 0.9, m: broke ? (good ? "grin" : "o") : "flat", b: broke ? (good ? 0 : -0.35) : 0.35, l: broke && good ? 2.5 : 0.4, r: broke && good ? 2.5 : 1.2, rf: -0.4, up: broke && good ? 0.4 * hop(d, 0, 8) : 0 });
+    if (!broke) pickaxe.at(-0.55, 0.75, 0.85, 0, 0, 0.35 - 1.35 * swing);
+    else if (!good) pickaxe.at(-0.4 + d, max(0.1, 0.9 + 3 * d - 7 * d * d), 1.1, d * 9, 0, d * 7);
+    if (!broke || !good) ore.at(1.1 + (swing > 0.9 ? 0.05 : 0), 0, 0);
+    else {
+      rubble.forEach((c, i) => c.at(1.1 + c.r[0] * (1 + 5 * d), max(0.15, 0.4 + c.r[1] + (2 + 3 * c.r[1]) * d - 8 * d * d), c.r[2] * (1 + 4 * d), d * i, d * 5));
+      gem.at(1.1, 0.7 + 1.5 * ease(d / 0.4) + 0.1 * sin(t * 6), 0.3, 0, t * 4);
+    }
+    look(0.4, 1.8, lerp(9.2, 8.5, k), 0.05, 1.5, 0, 46);
+    shake = !broke && swing > 0.93 ? 0.05 : 0;
+  },
+  craft(k, t, v) {
+    const done = t > 0.8, near = us[(v + 2) % 7];
+    near.pose({ x: 0, z: -1.1, m: done ? "grin" : "flat", b: done ? 0 : 0.35, l: done ? 2.5 : 1 + 0.6 * sin(t * 22), r: done ? 2.5 : 1 - 0.6 * sin(t * 22), lf: done ? 0 : -0.9, rf: done ? 0 : -0.9, up: done ? 0.3 * hop(t - 0.8, 0, 8) : 0 });
+    workbench.at(0, 0, 0.4);
+    if (done) {
+      const f = ease((t - 0.8) / 0.3);
+      pickaxe.at(0.2 * sin(t * 2), 1.4 + 0.9 * f, 1, 0, t * 3);
+      stars.forEach((s, i) => s.at((0.9 + 0.3 * f) * cos(t * 3 + i * 1.26), 2.6 + 0.4 * sin(t * 5 + i * 2), 1 + 0.6 * sin(t * 3 + i * 1.26), t * 3, t * 4));
+    } else rubble.slice(1, 6).forEach((c, i) => c.at(c.r[0] * 1.4, 1.3 + abs(sin(t * 9 + i * 2)) * 0.7, 0.6 + c.r[2] * 0.6, t * 7, i));
+    look(0.5, 1.9, lerp(7, 6.2, k), 0, 1.6, 0, 44);
+  },
+  hideout(k, t, v) {
+    // A night in a dirt hut, with company outside.
+    light("night");
+    hut.at(0, 0, -0.4);
+    us[(v + 3) % 7].pose({ z: -0.5, m: "flat", b: -0.4, fy: 0.5 * sin(t * 4), up: 0.02 * sin(t * 40), l: 0.6, r: 0.6 });
+    eyes.forEach((e, i) => {
+      if ((t * 1.3 + i * 0.7) % 2.4 > 0.15) e.at([-3.5, 3.4, -2.9, 3, 0.2][i], [1.2, 1.5, 2.6, 0.8, 4.3][i] + 0.05 * sin(t * 3 + i), [0.4, 0, -1.4, 1, -1][i], 0, 0.15 * sin(t + i));
+    });
+    look(lerp(-0.7, 0.7, k), 1.9, lerp(9.6, 8.4, k), 0, 1.7, 0, 46);
+  },
+  portal(k, t, v) {
+    light("gloom");
+    const f = clamp((t - 0.5) / 0.8);
+    gate.at(0, 0, -2.2);
+    swirl.opacity = 0.65 + 0.2 * sin(t * 7);
+    coach.pose({ x: 0.15 * sin(t * 5) * (1 - f), z: lerp(1.2, -2, f), ry: PI * ease(t / 0.4), s: 1 - 0.45 * f, m: "o", b: -0.3, up: 0.12 * hop(t, 0, 10), l: 0.8, r: 0.8 });
+    stars.forEach((s, i) => s.at((1.2 - 0.6 * f) * cos(t * 4 + i * 1.26), 2 + 1.3 * sin(t * 4 + i * 1.26), -1.7, t * 3, t * 4));
+    look(0.9, 1.9, lerp(9.2, 7.4, k), 0, 2.1, -2, 46);
+    shake = 0.03;
+  },
+  dragon(k, t, v, L) {
+    // It swoops in. We bring it down, unless the mood is sad.
+    light("gloom");
+    const ours = L.mood !== "sad", hit = 0.9, f = ease(t / hit), d = clamp((t - hit) / 0.6), down = t > hit;
+    const flap = ours && down ? 0.9 : 0.55 * sin(t * 11);
+    wings.forEach((w, i) => (w.rotation.z = (i ? 1 : -1) * flap));
+    if (ours) dragon.at(lerp(5, 1.2, f), lerp(7, 4, f) - (down ? 3.2 * d * d : 0), lerp(-16, -5.5, f), 0.25 * f - 0.25 * d, -0.35, 0.5 * d);
+    else dragon.at(lerp(5, 0, f) - 5 * d, lerp(7, 2.9, f) + 3 * d, lerp(-16, -2.2, f) + 2 * d, 0.3, -0.35 - 0.5 * d);
+    const fall = ours ? 0 : ease(d * 1.4);
+    coach.pose({ x: -1.1 + 2 * fall, y: 0.75 * fall, z: 0.9, ry: ours && down ? 0 : 0.35, rz: 1.45 * fall, m: down ? (ours ? "grin" : "o") : "flat", b: ours ? 0.4 : -0.4, l: down ? 2.4 : 0.6, r: down ? 2.4 : 1.7, up: ours && down ? 0.5 * hop(t - hit, 0, 8) : 0 });
+    if (ours && t > 1.45) confetti(t);
+    look(-0.5, 1.6, lerp(9, 8.3, k), 0, 2.5, -1.5, 52);
+    shake = ours ? (d > 0.95 && t < 1.8 ? 0.2 : 0) : down && t < hit + 0.3 ? 0.22 : 0;
+  },
+  respawn(k, t, v) {
+    // A fresh world, and the same ghost dropped into it.
+    const land = 0.55, f = clamp(t / land), d = t - land;
+    coach.pose({ y: 3.4 * (1 - f * f), m: t < land ? "o" : "smile", q: d > 0 ? -0.35 * Math.exp(-d * 6) * cos(d * 22) : 0.15, l: d > 0 ? 0.4 : 2.6, r: d > 0 ? 0.4 : 2.6, fy: d > 0.4 ? 0.6 * sin(d * 4) : 0, fx: 0 });
+    if (d > 0 && d < 0.8) rubble.forEach((c, i) => c.at((1 + 3 * d) * cos(i * 0.52), 0.5 + 2.4 * d - 5 * d * d, (1 + 3 * d) * sin(i * 0.52), d * 9, i));
+    look(0, 2.1, lerp(8.6, 7.6, k), 0, 1.6, 0, 46);
+    shake = d > 0 && d < 0.2 ? 0.14 : 0;
+  },
   herd(k, t) {
     const z = lerp(-9, 1, k);
     us.forEach((u, i) => u.pose({ x: (((i * 2) % 7) - 3) * 1.25, z: z - (i % 3) * 1.8, up: 0.4 * hop(t, i, 13), rx: 0.25, m: "grin", b: 0.35, l: 1.1 + 0.5 * sin(t * 13 + i), r: 1.1 - 0.5 * sin(t * 13 + i) }));
@@ -1327,6 +1485,7 @@ function draw(L, t) {
   shake = 0;
   light(spec.sky);
   showBoard([[spec.name]]);
+  board.visible = sport !== "minecraft" || L.scene === "scoreboard";
   farHoop.rotation.z = 0;
   lampMat.emissiveIntensity = 0;
   army.forEach((p) => (p.visible = true));
@@ -1345,13 +1504,14 @@ function draw(L, t) {
   R.render(S, cam);
   g2.drawImage(R.domElement, 0, 0, width, height);
 }
-const GROUND = { football: 0x1d5c28, basketball: 0x2a2320, baseball: 0x1d5c28, hockey: 0x23262f, chess: 0x35161f };
+const GROUND = { football: 0x1d5c28, basketball: 0x2a2320, baseball: 0x1d5c28, hockey: 0x23262f, chess: 0x35161f, minecraft: 0x4f9a3a };
 window.setup = (s) => {
   spec = s;
   if (s.wide) widen(...s.wide);
   sport = s.sport in venues ? s.sport : "football";
   for (const k in venues) venues[k].visible = k === sport;
   for (const k in balls) balls[k].forEach((m) => (m.visible = k === sport));
+  bleachers.visible = sport !== "minecraft";
   groundMat.color.set(GROUND[sport]);
   wear(sport);
   dressTrophy(trophy);

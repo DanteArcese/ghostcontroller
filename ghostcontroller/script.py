@@ -15,8 +15,8 @@ class Set:
     sports: tuple[str, ...] = ()  # the only sports it fits; empty means every sport
 
 
-SPORTS = ("football", "basketball", "baseball", "hockey", "chess")
-FOOTBALL, BASKETBALL, BASEBALL, HOCKEY, CHESS = ((s,) for s in SPORTS)
+SPORTS = ("football", "basketball", "baseball", "hockey", "chess", "minecraft")
+FOOTBALL, BASKETBALL, BASEBALL, HOCKEY, CHESS, MINECRAFT = ((s,) for s in SPORTS)
 
 
 SCENES = {
@@ -42,6 +42,12 @@ SCENES = {
     "promote": Set("Our pawn reaches the last row and turns into a queen. `mood: sad` makes it a rival pawn.", 0.14, 1.8, ((0.95, "fanfare"),), sports=CHESS),
     "clock": Set("The rival runs out of time on a giant chess clock. `mood: sad` makes it us.", 0.08, 1.7, ((0.2, "tick"), (0.4, "tick"), (0.6, "tick"), (0.8, "tick"), (1.0, "ding")), sports=CHESS),
     "handshake": Set("Both players shake hands over the board. For a draw.", 0.08, 1.4, sports=CHESS),
+    "mine": Set("Our ghost smashes a block and a gem pops out. `mood: sad` breaks the pickaxe instead.", 0.0, 1.6, ((0.17, "tick"), (0.5, "tick"), (0.83, "tick"), (1.0, "thud")), sports=MINECRAFT),
+    "craft": Set("Our ghost builds a tool at a workbench.", 0.0, 1.4, ((0.2, "tick"), (0.45, "tick"), (0.8, "ding")), sports=MINECRAFT),
+    "hideout": Set("A nervous night in a dirt hut, with eyes in the dark outside.", 0.0, 1.4, sports=MINECRAFT),
+    "portal": Set("The coach walks into a glowing doorway to another place.", 0.0, 1.5, ((0.5, "swish"),), 0.2, MINECRAFT),
+    "dragon": Set("The dragon swoops in and we bring it down. `mood: sad` makes it flatten us.", 0.0, 1.9, ((0.1, "swish"), (0.9, "thud")), 0.25, MINECRAFT),
+    "respawn": Set("The coach drops into a brand new world. For starting again after a death.", 0.0, 1.4, ((0.55, "thud"),), sports=MINECRAFT),
     "herd": Set("The whole team charges at the camera.", 0.12),
     "celebrate": Set("A big play worked.", 0.2, 1.1, ((0.05, "thud"),), 0.25),
     "team": Set("The squad lines up and one falls over.", 0.05, 1.5, ((1.1, "thud"),)),
