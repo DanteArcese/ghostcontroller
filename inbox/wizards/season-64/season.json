@@ -1,0 +1,204 @@
+{
+  "format": 1,
+  "game": "basketball_gm",
+  "series": {
+    "id": "wizards",
+    "title": "Washington Wizards",
+    "final": false
+  },
+  "season": {
+    "number": 64,
+    "label": "2024"
+  },
+  "team": "Washington Wizards",
+  "result": {
+    "wins": 62,
+    "losses": 20,
+    "playoffs": "champion"
+  },
+  "title": "I Sold My Worst Mistake To My Biggest Rival | Basketball GM Season 64",
+  "summary": "Two expensive stars got worse in one night. So I called Utah, and Utah said yes.",
+  "colors": [
+    "#002B5C",
+    "#e31837"
+  ],
+  "script": [
+    {
+      "scene": "signing",
+      "say": "Evan Mobley! He said yes on day *one*!",
+      "label": "70, potential 76",
+      "mood": "happy"
+    },
+    {
+      "scene": "signing",
+      "say": "And Jonathan Kuminga! *Two* young stars!",
+      "label": "65, potential 75",
+      "mood": "smug"
+    },
+    {
+      "scene": "think",
+      "say": "October. Mobley got worse. Kuminga got worse. *Oh no*.",
+      "label": "70 to 65, 65 to 63",
+      "mood": "shocked"
+    },
+    {
+      "scene": "player",
+      "say": "But Jonathan Isaac! From 72 to *77*!",
+      "mood": "happy"
+    },
+    {
+      "scene": "think",
+      "say": "Who would still want Evan Mobley?",
+      "mood": "worried"
+    },
+    {
+      "scene": "trade",
+      "say": "*Utah*! They gave me five players for him!",
+      "mood": "smug"
+    },
+    {
+      "scene": "lineup",
+      "say": "We went up. Utah went *down*. From one trade!",
+      "label": "Washington 128, Utah 101",
+      "mood": "bold"
+    },
+    {
+      "scene": "trade",
+      "say": "Kuminga goes to Charlotte. Hello, Furkan Korkmaz.",
+      "mood": "smug"
+    },
+    {
+      "scene": "scoreboard",
+      "say": "62 and 20! First in the East!",
+      "mood": "happy"
+    },
+    {
+      "scene": "win",
+      "say": "The Finals. It is Utah. *Of course* it is Utah.",
+      "mood": "bold",
+      "score": [
+        [
+          "Washington",
+          110
+        ],
+        [
+          "Utah",
+          99
+        ]
+      ]
+    },
+    {
+      "scene": "win",
+      "say": "Four games. Four wins. *No* game seven!",
+      "mood": "happy",
+      "score": [
+        [
+          "Washington",
+          135
+        ],
+        [
+          "Utah",
+          119
+        ]
+      ]
+    },
+    {
+      "scene": "trophy",
+      "say": "Sixteen titles! And I like Utah a little now.",
+      "mood": "happy"
+    }
+  ],
+  "events": [
+    {
+      "type": "signing",
+      "headline": "Sign Evan Mobley and Jonathan Kuminga",
+      "why": "Two of the best young free agents, five years each. Four older players leave to make room.",
+      "importance": 8,
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade for Jonathan Isaac",
+      "why": "Phoenix takes Wendell Carter (69) and gives a 72.",
+      "importance": 8,
+      "mood": "smug"
+    },
+    {
+      "type": "news",
+      "headline": "The October changes",
+      "why": "Mobley falls from 70 to 65 and Kuminga from 65 to 63. Isaac jumps to 77 and Devin Vassell to 73.",
+      "importance": 9,
+      "mood": "shocked"
+    },
+    {
+      "type": "standings",
+      "headline": "Start first in the rankings",
+      "why": "A 49 percent title chance. Utah has 43.",
+      "importance": 7,
+      "media": {
+        "file": "preseason.png",
+        "focus": [
+          0.082,
+          0.217,
+          0.762,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Mobley to Utah",
+      "why": "Talen Horton-Tucker (68) and four more players come back. The rating: Washington 128, Utah down from 121 to 101.",
+      "importance": 10,
+      "mood": "smug"
+    },
+    {
+      "type": "trade",
+      "headline": "Trade Kuminga to Charlotte",
+      "why": "Furkan Korkmaz (69) arrives on deadline day.",
+      "importance": 7,
+      "mood": "smug"
+    },
+    {
+      "type": "standings",
+      "headline": "Finish 62 and 20",
+      "why": "First in the East, with a 90 percent title chance.",
+      "importance": 7,
+      "media": {
+        "file": "standings.png",
+        "focus": [
+          0.082,
+          0.213,
+          0.551,
+          0.031
+        ]
+      },
+      "mood": "happy"
+    },
+    {
+      "type": "award",
+      "headline": "Two awards",
+      "why": "Isaac is Defensive Player of the Year. Vassell is Most Improved Player.",
+      "importance": 6,
+      "mood": "happy"
+    },
+    {
+      "type": "game",
+      "headline": "Beat Cleveland, Boston and Toronto",
+      "why": "4-0, 4-0 and 4-1. The only loss is 87 to 115 in Toronto.",
+      "importance": 7,
+      "mood": "happy"
+    },
+    {
+      "type": "title",
+      "headline": "Sweep Utah in the Finals",
+      "why": "110-99, 133-126, 112-99 and 135-119. The sixteenth title, and the first since 2017. Isaac is Finals MVP.",
+      "importance": 10,
+      "media": {
+        "file": "playoffs.png"
+      },
+      "mood": "happy"
+    }
+  ]
+}
