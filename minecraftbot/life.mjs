@@ -6,8 +6,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // Damage that doesn't come from a mob, as the game names it.
 const CAUSES = { fall: /fell|hit the ground/, lava: /lava/, fire: /burn|flames|fire/, drowning: /drown/, hunger: /starved/, suffocation: /suffocated/, explosion: /blew up|blown up/, cold: /froze/, void: /fell out of the world/ };
 export function causeOf(text, mobs) {
-  // "GhostBot drowned" is water. "GhostBot was slain by Drowned" is the monster.
-  const said = text.toLowerCase().replace(/^(\S+) drowned/, "$1 drown"), mob = mobs.filter((m) => said.includes(m.replaceAll("_", " "))).sort((a, b) => b.length - a.length)[0];
+  // "GhostBot drowned" is water. "GhostBot was slain by Drowned" is the monster. Whole words only: "suffocated" has a cat in it.
+  const said = text.toLowerCase().replace(/^(\S+) drowned/, "$1 drown"), mob = mobs.filter((m) => new RegExp(`\\b${m.replaceAll("_", " ")}\\b`).test(said)).sort((a, b) => b.length - a.length)[0];
   return mob || Object.keys(CAUSES).find((c) => CAUSES[c].test(said)) || "";
 }
 export function achievementIn(json, name) {

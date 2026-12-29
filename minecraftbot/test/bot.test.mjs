@@ -98,6 +98,7 @@ test("reading what the server says", () => {
   assert.equal(causeOf("GhostController was slain by Zombie Villager", ["zombie", "zombie_villager"]), "zombie_villager");
   assert.equal(causeOf("GhostController hit the ground too hard", ["zombie"]), "fall");
   assert.equal(causeOf("GhostBot drowned", ["drowned"]), "drowning");
+  assert.equal(causeOf("GhostBot suffocated in a wall", ["cat"]), "suffocation");
   assert.equal(causeOf("GhostBot was slain by Drowned", ["drowned"]), "drowned");
   const json = { translate: "chat.type.advancement.task", with: ["GhostController", { translate: "chat.square_brackets", with: [{ translate: "advancements.story.mine_stone.title" }] }] };
   assert.equal(achievementIn(json, "GhostController"), "story/mine_stone");
