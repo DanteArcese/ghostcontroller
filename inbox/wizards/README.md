@@ -69,6 +69,7 @@ One folder per season, in the format of `docs/REPORT_FORMAT.md`. The last season
 | 63 | 2023 | Washington Wizards | 68-14 | Lost the final | The Wizards win 68 games and lose game seven of the Finals to Utah for the second year in a row. |
 | 64 | 2024 | Washington Wizards | 62-20 | **Champions** | The Wizards trade a fallen star to Utah, go 62-20 and sweep Utah in the Finals for their sixteenth title. |
 | 65 | 2025 | Washington Wizards | 60-22 | Lost in round 2 | The Wizards rebuild around D'Angelo Russell, win 60 games and lose to Miami in the second round as 77 percent favourites. |
+| 66 | 2026 | Washington Wizards | 50-32 | Lost in round 2 | The last season: Wembanyama becomes Ivica Zubac, the Wizards go 50-32 and lose to Toronto by two points in game six. |
 
 ## Good to know
 
