@@ -19,6 +19,7 @@ from .diary import Record
 SERIES = "ghost-chess"
 UPSET = 200  # rating points
 QUICK = 25  # moves
+FASTER = 5  # how many moves a new fastest checkmate has to save to be worth another Short
 CLEAR = 0.1  # how much more one piece must be worth than another to say it ranks higher
 ROUND_NUMBERS = {100, 250, 500, 1000, 2500, 5000, 10000}
 ENDINGS = {"mate": "checkmate", "resign": "resignation", "outoftime": "time running out", "timeout": "a player leaving"}
@@ -87,7 +88,7 @@ def spot(before: list[Record], g: Record) -> list[Moment]:
             mates = [b.length for b in wins if b.ending == "mate"]
             if not mates:
                 add("win", "Deliver checkmate for the first time", f"It beat {_against(g)}, {how}.", "first checkmate", "CHECKMATE", 9, "happy")
-            elif g.length <= QUICK and g.length < min(mates):
+            elif g.length <= QUICK and g.length <= min(mates) - FASTER:
                 add("win", f"Checkmate in {g.length} moves, the fastest yet", f"The opponent was {_against(g)}. The old best was {min(mates)} moves.", f"checkmate in {g.length} moves", f"{g.length} MOVES", 7, "smug")
         best = max((_gap(b) for b in wins), default=0)
         if _gap(g) >= max(UPSET, best + 50):

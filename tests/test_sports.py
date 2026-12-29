@@ -95,7 +95,7 @@ def test_scenes_from_another_sport_are_refused(write, write_season):
 def test_sport_scenes_are_marked_and_defaults_fit():
     for name, s in SCENES.items():
         assert set(s.sports) <= set(SPORTS), name
-    assert {n for n, s in SCENES.items() if s.sports} == {"catch", "drop", "kick", "dunk", "shot", "block", "homer", "strikeout", "goal", "save", "capture", "checkmate", "promote", "clock", "handshake", "mine", "craft", "hideout", "portal", "dragon", "respawn"}
+    assert {n for n, s in SCENES.items() if s.sports} == {"catch", "drop", "kick", "dunk", "shot", "block", "homer", "strikeout", "goal", "save", "capture", "checkmate", "promote", "clock", "handshake", "moves", "mine", "craft", "hideout", "portal", "dragon", "respawn"}
     for key, sport in NEW.items():
         g = games.get(key)
         for scene in [*g.scenes.values(), g.win_scene, g.loss_scene]:
@@ -127,6 +127,40 @@ def test_chess_acts_out_how_the_game_was_won(write, cfg):
     story, _ = pipeline.short_story(Narrator(cfg), chess, s, 55)
     assert story.sport == "chess" and all(fits(x.scene, "chess") for x in story.lines)
     assert all(fits(x, "chess") for x in chess.scenes.values())
+
+
+MATE = {"fen": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2", "play": ["d8h4"], "black": True, "mate": True}
+
+
+def test_chess_shorts_can_play_real_moves(write, cfg):
+    s = write("chess", result={"text": "win"}, script=[{"scene": "moves", "say": "Mate.", "moves": MATE}])
+    moves = s.script[0].moves
+    story, speech = pipeline.short_story(Narrator(cfg), games.get("chess"), s, 55)
+    assert cartoon.line_seconds(story.lines[0], speech[0]) >= moves.seconds
+    drawn = cartoon.plan(story, speech)[0]["lines"][0]["moves"]
+    assert drawn["fen"] == MATE["fen"] and drawn["mate"] and len(drawn["at"]) == 1
+    for bad in ({"scene": "moves", "say": "Mate."}, {"scene": "moves", "say": "Mate.", "moves": {**MATE, "play": ["Qh4"]}}, {"scene": "talk", "say": "Mate.", "moves": MATE}):
+        with pytest.raises(GhostError, match="moves"):
+            write("chess", result={"text": "win"}, script=[bad])
+
+
+def test_chess_waits_for_a_script(write, cfg, monkeypatch, capsys):
+    made = []
+    monkeypatch.setattr(pipeline, "_short", lambda cfg, store, voice, s: made.append(s.number))
+    store = Store(cfg.library)
+
+    def video(n, status):
+        store.put(Video(f"chess/run/season-{n:02d}/short", "short", "T", "D", [], "a", "b", "old", status=status))
+
+    for n, status in ((1, "uploaded"), (2, "ready"), (3, "ready"), (9, "ready")):
+        video(n, status)
+    plain = write("chess", 2, result={"text": "first win"})
+    told = write("chess", 3, result={"text": "upset"}, script=[{"scene": "talk", "say": "Hi."}])
+    assert pipeline.make(cfg, store, [plain, told]) == []
+    assert made == [3]
+    assert "season-02 (first win) waits for a script" in capsys.readouterr().out
+    # Neither the plain Short nor one whose report is gone may be uploaded; what is on YouTube is kept.
+    assert {k.split("/")[2] for k in store.videos} == {"season-01", "season-03"}
 
 
 def test_minecraft_acts_out_its_milestones(write, cfg):
