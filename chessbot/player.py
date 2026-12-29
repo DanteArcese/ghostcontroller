@@ -104,6 +104,6 @@ def remember(game, board: chess.Board, brain: Brain, searcher) -> None:
     new.save(DATA / "brain.json")
     logger.info(f"Learned from {new.games} games. Piece values: {new.piece_values()}")
 
-    path = milestones.write(REPORTS, milestones.spot(before, record), record, new, game.username)
+    path = milestones.write(REPORTS, milestones.spot(before, record), record, new, game.username, before)
     if path:
         logger.info(f"Milestone! Wrote {path}")

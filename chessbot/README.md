@@ -14,6 +14,7 @@ An AI that starts out knowing only the rules of chess, plays rated blitz on Lich
 | `diary.py` | Every game it has played, in `data/games.jsonl`. |
 | `player.py` | Connects it to [lichess-bot](https://github.com/lichess-bot-devs/lichess-bot), which talks to Lichess. |
 | `milestones.py` | Spots first wins, rating marks, upsets and the like, and writes them to `inbox/ghost-chess/` for the video pipeline. |
+| `closings.py` | Picks what each milestone's Short ends on, so they don't all end the same way. |
 
 The bot learns in two ways, and both use only its own games:
 
