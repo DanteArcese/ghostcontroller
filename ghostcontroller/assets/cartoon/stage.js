@@ -1483,6 +1483,273 @@ const scenes = {
   },
 };
 
+// What stands in the way: animals and monsters made of boxes, facing the camera. Each part is [w, h, d, x, y, z, color].
+const DARK = 0x15171f, legs = (color, w, h, x, z) => [[-x, -z], [x, -z], [-x, z], [x, z]].map(([a, b]) => [w, h, w, a, h / 2, b, color]);
+const look2 = (y, z, color = DARK, x = 0.2, size = 0.17) => [-x, x].map((a) => [size, size * 0.8, 0.04, a, y, z, color]);
+const walker = (skin, top, bottom, reach) => [
+  [0.4, 0.8, 0.38, -0.21, 0.4, 0, bottom], [0.4, 0.8, 0.38, 0.21, 0.4, 0, bottom], [0.86, 0.9, 0.44, 0, 1.25, 0, top], [0.8, 0.8, 0.8, 0, 2.1, 0, skin],
+  ...[-0.62, 0.62].map((x) => (reach ? [0.32, 0.32, 1, x, 1.5, 0.45, skin] : [0.3, 0.95, 0.3, x, 1.2, 0, skin])),
+];
+const CREATURES = {
+  zombie: [...walker(0x5f9a4e, 0x2f8f96, 0x3f4a8c, true), ...look2(2.15, 0.41), [0.3, 0.08, 0.04, 0, 1.87, 0.41, DARK]],
+  drowned: [...walker(0x4aa596, 0x5a7f6a, 0x3a5f66, true), ...look2(2.15, 0.41, 0x9ffcff), [0.34, 0.08, 0.04, 0, 1.87, 0.41, DARK], [0.84, 0.16, 0.84, 0, 2.46, 0, 0x2f6b4a], [0.14, 0.7, 0.05, 0.3, 2.1, 0.43, 0x2f6b4a]],
+  skeleton: [
+    ...[-0.18, 0.18].map((x) => [0.16, 0.85, 0.16, x, 0.42, 0, 0xd9d9d2]), [0.16, 0.85, 0.16, 0, 1.25, 0, 0xd9d9d2], ...[1.05, 1.28, 1.51].map((y) => [0.66, 0.1, 0.3, 0, y, 0, 0xd9d9d2]),
+    [0.76, 0.76, 0.76, 0, 2.05, 0, 0xe6e6df], ...look2(2.1, 0.39, DARK, 0.18, 0.2), [0.4, 0.08, 0.04, 0, 1.82, 0.39, DARK], [0.14, 0.14, 0.8, -0.48, 1.45, 0.35, 0xd9d9d2], [0.14, 0.14, 0.8, 0.48, 1.45, 0.35, 0xd9d9d2],
+    ...[[0.95, 0.3], [1.2, 0.42], [1.45, 0.46], [1.7, 0.42], [1.95, 0.3]].map(([y, z]) => [0.1, 0.27, 0.12, -0.48, y, 0.45 + z, 0x8a5a30]),
+  ],
+  creeper: [...legs(0x4c9c3f, 0.42, 0.5, 0.22, 0.34), [0.8, 1.15, 0.5, 0, 1.05, 0, 0x63b552], [0.86, 0.86, 0.86, 0, 2.05, 0, 0x6cc05a], ...look2(2.16, 0.44, DARK, 0.2, 0.22), [0.2, 0.3, 0.04, 0, 1.88, 0.44, DARK], [0.13, 0.26, 0.04, -0.15, 1.78, 0.44, DARK], [0.13, 0.26, 0.04, 0.15, 1.78, 0.44, DARK]],
+  spider: [
+    [1.3, 0.95, 1.4, 0, 0.95, -1.05, 0x5a4a52], [0.7, 0.6, 0.6, 0, 0.85, -0.1, 0x46383f], [1, 0.8, 0.8, 0, 0.9, 0.5, 0x66545d],
+    ...look2(1.05, 0.91, 0xff3b30, 0.15, 0.17), ...look2(1.18, 0.91, 0xff3b30, 0.38, 0.12), ...[-1, 1].flatMap((s) => [-0.5, -0.15, 0.2, 0.55].flatMap((z) => [[0.9, 0.13, 0.13, s * 0.85, 1.15, z, 0x2c242a], [0.13, 1.2, 0.13, s * 1.3, 0.6, z, 0x2c242a]])),
+  ],
+  enderman: [...[-0.2, 0.2].map((x) => [0.17, 1.5, 0.17, x, 0.75, 0, 0x17151d]), [0.72, 0.9, 0.38, 0, 1.95, 0, 0x1c1a24], ...[-0.48, 0.48].map((x) => [0.16, 1.6, 0.16, x, 1.6, 0, 0x17151d]), [0.76, 0.7, 0.7, 0, 2.75, 0, 0x1c1a24], ...look2(2.75, 0.36, 0xe07bff, 0.2, 0.24)],
+  bear: [...legs(0xe4e6e2, 0.42, 0.7, 0.42, 0.65), [1.4, 1.05, 2, 0, 1.15, 0, 0xf4f5f1], [0.85, 0.8, 0.7, 0, 1.45, 1.25, 0xf4f5f1], [0.46, 0.34, 0.3, 0, 1.28, 1.7, 0xdcdedb], [0.2, 0.13, 0.05, 0, 1.4, 1.87, DARK], ...look2(1.6, 1.61), [0.2, 0.2, 0.15, -0.38, 1.92, 1.15, 0xe4e6e2], [0.2, 0.2, 0.15, 0.38, 1.92, 1.15, 0xe4e6e2]],
+  // The kind with mushrooms on its back.
+  cow: [
+    ...legs(0xa3262b, 0.34, 0.75, 0.32, 0.6), [1.15, 0.95, 1.8, 0, 1.15, 0, 0xb92f34], [0.5, 0.3, 0.05, 0.2, 1.3, 0.91, 0xece7e2], [0.7, 0.7, 0.55, 0, 1.6, 1.1, 0xb92f34], [0.5, 0.26, 0.1, 0, 1.4, 1.4, 0xe8cfc4], ...look2(1.7, 1.39, DARK, 0.24, 0.13),
+    ...[[-0.25, 0.4], [0.25, -0.1], [-0.15, -0.6]].flatMap(([x, z]) => [[0.12, 0.25, 0.12, x, 1.75, z, 0xece7e2], [0.42, 0.22, 0.42, x, 1.95, z, 0xe04a45]]),
+  ],
+  guardian: [[1.5, 1.5, 1.5, 0, 1.5, 0, 0x5f9488], [0.75, 0.75, 0.05, 0, 1.55, 0.77, 0xf3ead9], [0.34, 0.4, 0.05, 0, 1.55, 0.8, 0xc23b3b], ...[[1, 1], [-1, 1], [1, -1], [-1, -1]].map(([x, y]) => [0.5, 0.2, 0.2, x, 1.5 + y * 0.5, 0, 0xe08a3c]), [0.2, 0.6, 0.2, 0, 2.5, 0, 0xe08a3c], [0.35, 0.35, 1.2, 0, 1.4, -1.2, 0x5f9488]],
+};
+const paints = {};
+const paint = (c) => (paints[c] ??= mat(c));
+// Three of each, made the first time a story needs them.
+const herdOf = {};
+const creature = (kind, n) =>
+  ((herdOf[kind] ??= [...Array(3)].map(() => {
+    const c = prop();
+    for (const [w, h, d, x, y, z, color] of CREATURES[kind]) mesh(box(w, h, d), paint(color), [x, y, z], c);
+    return c;
+  })))[n];
+
+// Things to hold up. Pictures are drawn as pixels, and blocks are cubes: [side, top].
+const PIXELS = {
+  "#": 0x2b2f3d, w: 0xf4f1e8, b: 0x8a5a30, d: 0x5e3b1e, t: 0xc49a5c, r: 0xd2433f, R: 0x94262b, p: 0xf0a6a0, y: 0xf6cf3f, g: 0x4f9a3a, G: 0x2f6b2a, s: 0x9aa0ab, o: 0xe8853a, k: 0xe58fb4,
+};
+const PICTURES = {
+  hoe: ["  ttt   ", " tt bb  ", "    bb  ", "   bb   ", "  bb    ", " bb     ", "bb      "],
+  stick: ["      bb", "     bd ", "    bd  ", "   bd   ", "  bd    ", " bd     ", "bd      "],
+  beef: ["   rrrr ", " rrrprrr", "rrpprrrr", "rprrrprR", "rrrrprRR", " RrrrRR ", "  RRRR  "],
+  mutton: ["  bbbb  ", " bbttbb ", "bbttbbbd", "bbbbbbdd", " bbbbdd ", "   ddww ", "      ww"],
+  feather: ["     www", "   wwws ", "  wwwsw ", " wwwsww ", " wwsww  ", "  sww   ", " s      "],
+  flower: ["  yy yy ", " yyoyyy ", "  yooy  ", "  yyyy  ", "   gg   ", " g gg g ", "  gggg  "],
+  salmon: ["        ", "  rrrr  ", " rrrrrr r", "r#rrrrrrr", " ppppprrr", "  ppp   r", "        "],
+  boat: ["        ", "t      t", "tt    tt", "tttttttt", "dbbbbbbd", " dbbbbd ", "  dddd  "],
+  helmet: ["        ", "  bbbb  ", " bttbbb ", "bbtbbbbb", "bbbbbbbb", "bb    bb", "bd    db"],
+  boots: ["bb   bb ", "bb   bb ", "bt   bt ", "bb   bb ", "bbb  bbb", "bbbb bbbb", "dddd dddd"],
+  stew: ["        ", " ttrttt ", "bttttrtb", "bbbbbbbb", " bbbbbb ", " dbbbbd ", "  dddd  "],
+  red_mushroom: ["  rrrr  ", " rwrrwr ", "rrrrrrrr", "rwrrwrrr", "   ww   ", "   ww   ", "   ww   "],
+  brown_mushroom: ["        ", "  tttt  ", " tttttt ", "bbbbbbbb", "   ww   ", "   ww   ", "   ww   "],
+  seaweed: [" g   g  ", " gg gg  ", "  g g  g", " gg gg g", " g   ggg", " gg  g  ", "  g gg  "],
+  arrow: ["     sss", "      ss", "    d ss", "   d    ", " wd     ", "wwd     ", " ww     "],
+};
+const DYES = { red: 0xd2433f, orange: 0xf08a2e, yellow: 0xf6cf3f, blue: 0x3f5fd0, purple: 0x8a3fc4, gray: 0xa7adb5, pink: 0xf09ac0, magenta: 0xc74fbd, black: 0x23252d, white: 0xf4f1e8, brown: 0x7a4a2a, green: 0x5a8f2f };
+const BLOCKS = {
+  dirt: [0x8a5f3c, 0x7c5434], grass: [0x8a5f3c, 0x62b047], coarse_dirt: [0x6f4c30, 0x5b3d25], sand: [0xe6d9a2, 0xefe4b4], gravel: [0x8d8884, 0x9a9591], log: [0xe8e4d8, 0xc9a877], stone: [0x8b8f98, 0x989ca5],
+  gold: [0x8b8f98, 0x8b8f98, 0xf8d64a], copper: [0x8b8f98, 0x8b8f98, 0xe07b4c], iron: [0x8b8f98, 0x8b8f98, 0xe2c0a5], obsidian: [0x1d1430, 0x2a1d45, 0x4a2f78],
+};
+function buildItem(name) {
+  const g = prop(), [color, kind] = [name.split("_")[0], name.split("_").at(-1)];
+  const pixels = (rows, colorOf) => rows.forEach((row, y) => [...row].forEach((c, x) => c !== " " && mesh(box(0.125, 0.125, 0.14), paint(colorOf(c)), [(x - 3.5) * 0.125, (3 - y) * 0.125, 0], g)));
+  if (PICTURES[name]) pixels(PICTURES[name], (c) => PIXELS[c]);
+  else if (kind === "dye") pixels(["        ", "   cc   ", "  cccc  ", " cccccc ", " cclccc ", "cccccccc", " cccccc "], (c) => (c === "l" ? 0xffffff : DYES[color]));
+  else if (kind === "carpet") {
+    mesh(box(1.1, 0.1, 1.1), paint(DYES[color]), [0, 0, 0], g);
+    g.lie = 0.5;
+  } else if (name === "chest") {
+    mesh(box(0.9, 0.5, 0.8), paint(0x9a6a34), [0, -0.15, 0], g);
+    mesh(box(0.94, 0.28, 0.84), paint(0xb07c3e), [0, 0.26, 0], g);
+    mesh(box(0.16, 0.24, 0.08), paint(0xd9dce2), [0, 0.1, 0.44], g);
+    g.lie = 0.2;
+  } else {
+    const [side, top, spots] = BLOCKS[name];
+    mesh(box(0.8, 0.8, 0.8), paint(side), null, g);
+    mesh(box(0.82, 0.16, 0.82), paint(top), [0, 0.34, 0], g);
+    if (spots) for (const [x, y] of [[-0.2, 0.12], [0.2, 0.2], [0.05, -0.12], [-0.24, -0.24], [0.26, -0.2]]) {
+      mesh(box(0.15, 0.15, 0.84), paint(spots), [x, y, 0], g, false);
+      mesh(box(0.84, 0.15, 0.15), paint(spots), [0, y, x], g, false);
+    }
+    g.lie = 0.3;
+  }
+  return g;
+}
+// Lava isn't held up: it spreads over the ground under whoever is in the scene.
+const lava = prop(), HOT = [0xff7a1f, 0xffb02e, 0xe8501a].map((c) => new T.MeshBasicMaterial({ color: c }));
+for (let x = -4; x <= 4; x++) for (let z = -3; z <= 3; z++) if (Math.hypot(x, z * 1.2) < 4.2) mesh(box(1, 0.1, 1), HOT[(x * x + z * 5 + 20) % 3], [x, 0, z], lava, false);
+const shelf = {};
+const item = (name) => (shelf[name] ??= buildItem(name));
+// Shows the line's items side by side around a point, each turning a little.
+function show(L, x, y, z, t, size = 1, gap = 0.95) {
+  const list = (L.items || []).filter((name) => name !== "lava"), wait = 0.12;
+  size *= min(1, 2.9 / list.length); // three fit side by side
+  list.forEach((name, i) => {
+    const g = item(name), pop = 1 + 0.25 * sin(PI * clamp((t - i * wait) / 0.25));
+    if (t < i * wait) return;
+    g.scale.setScalar(size * pop);
+    g.at(x + (i - (list.length - 1) / 2) * gap * size, y + 0.05 * sin(t * 4 + i), z, g.lie || 0, 0.45 * sin(t * 2.2 + i));
+  });
+}
+
+// Out here there is no team: the coach does it all, and the opponents are monsters.
+const swat = (t) => abs(sin(t * PI * 2.6));
+const country = {
+  player(k, t, v, L) {
+    const p = { sad: { m: "sad", b: -0.4 }, angry: { m: "flat", b: 0.5 }, shocked: { m: "o" }, bold: { m: "grin", b: 0.3 } }[L.mood] || { m: "grin" };
+    if (L.items) {
+      coach.pose({ ...p, fx: -0.2, l: 2.5, r: 2.5, up: 0.08 * hop(t, 0, 7), rz: 0.05 * sin(t * 5) });
+      show(L, 0, 2.95, 0.2, t);
+      look([0.4, -1.4, 1.2][v % 3], 1.6, lerp(7.2, 6.4, k), 0, 1.75, 0);
+    } else {
+      coach.pose({ ...p, x: lerp(-1, 0.7, k), ry: 0.5, up: 0.3 * hop(t, 0, 9), l: 1.2, r: 1.2 });
+      look(0.3, 1.3, 6.6, 0, 1.4, 0);
+    }
+  },
+  rookie: (...a) => country.player(...a),
+  team(k, t, v, L) {
+    coach.pose({ z: -0.6, m: t < 0.9 ? "smile" : "flat", b: t < 0.9 ? 0 : -0.3, fx: -0.15, l: 1.6, r: 1.6 });
+    show(L, 0, 2.75, 0.2, t, 0.9);
+    look(lerp(-0.5, 0.5, k), 1.8, 8, 0, 1.7, 0);
+  },
+  veteran(k, t) {
+    // Days and nights go by.
+    const night = Math.floor(t * 2.4) % 2;
+    light(night ? "night" : "day");
+    coach.pose({ m: "flat", b: night ? -0.3 : 0, fy: 0.5 * sin(t * 2), up: 0.03 * sin(t * 5) });
+    look(lerp(-1.4, 1.4, k), 1.5, 8, 0, 1.6, 0);
+  },
+  run(k, t, v, L) {
+    const z = lerp(-6, 2, k), x = (L.monster ? 0.55 : 0) + 0.4 * sin(k * 8);
+    coach.pose({ x, z, up: 0.35 * hop(t, 0, 13), rx: 0.25, m: "o", b: -0.4, l: 1.8 + 0.4 * sin(t * 20), r: 1.8 - 0.4 * sin(t * 20), rz: 0.12 * sin(t * 13) });
+    if (L.monster) creature(L.monster, 0).at(-0.85, 0.25 * hop(t, 1, 11), z - 1.7, 0.12, 0, 0.08 * sin(t * 11));
+    show(L, 1.2, 2.6, z, t);
+    look(1.2, 1.3, 8, 0, 1.4, z, 48);
+    shake = 0.05;
+  },
+  tackle(k, t, v, L) {
+    const hit = 0.5, f = clamp(t / hit), d = ease((t - hit) / 0.45);
+    coach.pose({ x: lerp(-0.75, -0.45, f) + d * 1.35, y: 0.7 * d + 0.9 * sin(clamp((t - hit) / 0.5) * PI), rz: 1.45 * d, ry: 0.6 * (1 - d), m: d ? "o" : "grin", b: d ? -0.3 : 0.4, r: d ? 2 : 1.6, l: 1 });
+    creature(L.monster || "zombie", 0).at(lerp(3.2, 0.9, f) - 0.4 * d, 0.15 * hop(t, 0, 8), -0.9 - 1.9 * d, 0, -0.45 * (1 - d), 0.1 * sin(t * 9));
+    if (L.items) {
+      const g = item(L.items[0]);
+      g.scale.setScalar(0.9);
+      g.at(-0.2, 1.7 + 1.6 * sin(clamp((t - hit) / 0.8) * PI * 0.8), 0.7, 0, 0, -0.5 * swat(t) - t * 7 * d);
+    }
+    if (d) stars.forEach((s, i) => s.at(-0.95 + 0.8 * cos(t * 4 + i * 1.26), 2.1 + 0.1 * sin(t * 6 + i), 0.6 * sin(t * 4 + i * 1.26), t * 3, t * 4));
+    look(0.3, 1.6, lerp(9, 8, k), 0, 1.5, 0);
+    shake = d > 0 && t < hit + 0.25 ? 0.16 : 0;
+  },
+  rivals(k, t, v, L) {
+    light("gloom");
+    const near = lerp(-5, -1.4, k);
+    [0, 1, 2].forEach((i) => creature(L.monster || ["zombie", "skeleton", "creeper"][i], i).at([0, -1.7, 1.7][i], 0.1 * hop(t, i, 5), near - [0, 1.4, 1.4][i], 0, [0, 0.2, -0.2][i], 0.05 * sin(t * 5 + i)));
+    look(0, 0.9, 7, 0, 2, -2, 48);
+  },
+  rival(k, t, v, L) {
+    light("gloom");
+    creature(L.monster || "zombie", 0).at(0, 0, 0, 0, 0.35 * sin(t * 1.5) - 0.1, 0.03 * sin(t * 6));
+    show(L, 0, 3.2, 0, t);
+    look(0.6, 1.5, lerp(9, 6, ease(k * 2)), 0, 1.6, 0);
+    shake = 0.03;
+  },
+  herd(k, t, v, L) {
+    if (!L.monster) {
+      // Running from nobody.
+      coach.pose({ x: lerp(-1.6, 1.6, (t * 0.7) % 1), z: 0, ry: 1.2, rx: 0, up: 0.35 * hop(t, 0, 13), m: "o", b: -0.4, l: 1.9, r: 1.9 });
+      return look(0, 2.2, 8.6, 0, 1.4, 0, 46);
+    }
+    coach.pose({ x: -0.9, z: 1.2, m: "grin", l: 2.2, r: 2.2, ry: -0.2, up: 0.2 * hop(t, 0, 8), s: 0.8 });
+    [0, 1, 2].forEach((i) => creature(L.monster, i).at([0.6, -1.2, 1.3][i], 0.05 * hop(t, i * 2, 5), [-0.8, -2.6, -3.4][i], 0, [-0.5, 0.5, -0.2][i] + 0.1 * sin(t + i)));
+    look(0, 1.9, lerp(9, 8, k), 0, 1.5, 0, 46);
+  },
+  injury(k, t, v, L) {
+    coach.pose({ x: 0.9, y: 0.75, rz: 1.5, m: "o", b: -0.35, l: 0.8, r: 0.5 + 0.3 * sin(t * 6) });
+    stars.forEach((s, i) => s.at(-0.95 + 0.9 * cos(t * 4 + i * 1.26), 1.8 + 0.1 * sin(t * 6 + i), 0.75 * sin(t * 4 + i * 1.26), t * 3, t * 4));
+    if (L.monster) creature(L.monster, 0).at(0.4, 0, -2.6, 0, -0.1, 0.04 * sin(t * 5));
+    show(L, 0.2, 2.9, -0.5, t);
+    look(0, 2.2, lerp(8.2, 7.4, k), 0, 1.35, 0);
+    shake = t < 0.25 ? 0.14 : 0;
+  },
+  practice(k, t, v, L) {
+    // Punching something that doesn't care.
+    const g = item(L.items?.[0] || "stone"), s = swat(t);
+    coach.pose({ x: -0.65 + 0.1 * s, ry: 0.9, m: "flat", b: 0.5, r: 0.5, l: 0.6, rf: -1.6 * s, lf: -1.6 * (1 - s), up: 0.05 * s });
+    g.scale.setScalar(1.25);
+    g.at(0.85 + 0.03 * sin(t * 60) * (s > 0.9), 0.52, 0.5, 0, -0.35);
+    look(0.2, 1.7, lerp(7.4, 6.6, k), 0.1, 1.2, 0);
+    shake = s > 0.95 ? 0.04 : 0;
+  },
+  mine(k, t, v, L) {
+    const good = L.mood !== "sad", broke = t > 1, d = max(0, t - 1), s = broke ? 0 : swat(t), g = item(L.items?.[0] || "stone");
+    coach.pose({ x: -0.7, z: 0.1, ry: broke ? 0.3 : 0.9, m: broke ? (good ? "grin" : "o") : "flat", b: broke ? (good ? 0 : -0.35) : 0.35, l: broke && good ? 2.5 : 0.5, r: broke && good ? 2.5 : 0.7, rf: -1.6 * s, up: broke && good ? 0.4 * hop(d, 0, 8) : 0 });
+    if (!broke) {
+      g.scale.setScalar(1.35);
+      g.at(0.85, 0.56 + (s > 0.9 ? 0.05 : 0), 0, 0, -0.4);
+    } else {
+      rubble.forEach((c, i) => i % 3 && c.at(1 + c.r[0] * (1 + 4 * d), max(0.15, 0.4 + c.r[1] + (2 + 3 * c.r[1]) * d - 8 * d * d), c.r[2] * (1 + 4 * d), d * i, d * 5));
+      if (good) {
+        g.scale.setScalar(0.8);
+        g.at(0.8, 0.9 + 1.2 * ease(d / 0.4) + 0.1 * sin(t * 6), 0.3, 0.3, t * 3);
+      }
+    }
+    look(0.4, 1.8, lerp(8.4, 7.6, k), 0.05, 1.5, 0, 46);
+    shake = s > 0.93 ? 0.05 : 0;
+  },
+  craft(k, t, v, L) {
+    const done = t > 0.8, a = sin(t * 22);
+    coach.pose({ z: -1.1, m: done ? "grin" : "flat", b: done ? 0 : 0.35, l: done ? 2.5 : 1 + 0.6 * a, r: done ? 2.5 : 1 - 0.6 * a, lf: done ? 0 : -0.9, rf: done ? 0 : -0.9, up: done ? 0.2 * hop(t - 0.8, 0, 8) : 0 });
+    workbench.at(0, 0, 0.4);
+    if (done) {
+      show(L, 0, 1.7 + 1.1 * ease((t - 0.8) / 0.3), 0.6, t - 0.8);
+      stars.forEach((s, i) => s.at(1.3 * cos(t * 3 + i * 1.26), 3 + 0.4 * sin(t * 5 + i * 2), 0.6 * sin(t * 3 + i * 1.26), t * 3, t * 4));
+    } else rubble.slice(1, 6).forEach((c, i) => c.at(c.r[0] * 1.4, 1.3 + abs(sin(t * 9 + i * 2)) * 0.7, 0.6 + c.r[2] * 0.6, t * 7, i));
+    look(0.5, 1.9, lerp(7.6, 6.8, k), 0, 1.75, 0, 44);
+  },
+  hideout(k, t, v, L) {
+    light("night");
+    hut.at(0, 0, -0.4);
+    coach.pose({ z: -0.4, m: "flat", b: -0.4, fy: 0.5 * sin(t * 4), up: 0.02 * sin(t * 40), l: 0.6, r: 0.6 });
+    eyes.forEach((e, i) => {
+      if ((t * 1.3 + i * 0.7) % 2.4 > 0.15) e.at([-1.9, 2, -1.6, 1.8, 0.2][i], [4.3, 4.6, 5.2, 5.5, 4.9][i] + 0.05 * sin(t * 3 + i), -2.5, 0, 0.15 * sin(t + i));
+    });
+    if (L.monster) creature(L.monster, 0).at(lerp(-2.6, 2.4, k), 0, 1.6, 0, 1.4);
+    look(lerp(-0.7, 0.7, k), 1.9, lerp(9.6, 8.4, k), 0, 1.7, 0, 46);
+  },
+  celebrate(k, t, v, L) {
+    coach.pose({ up: 0.8 * hop(t, 0, 5), spin: L.items ? 0 : t * 7, m: "grin", l: 2.5, r: 2.5 });
+    show(L, 0, 2.85 + 0.8 * hop(t, 0, 5), 0.2, t, 1.1);
+    confetti(t);
+    look(0, 1.6, lerp(8.4, 7.8, k), 0, 2.1, 0, 48);
+    shake = t < 0.2 ? 0.12 : 0;
+  },
+  win(k, t, v, L) {
+    light(t < 0.5 ? "sunset" : "day");
+    country.celebrate(k, t, v, L);
+  },
+  lose(k, t, v, L) {
+    scenes.lose(k, t, 0, L);
+    if (L.monster) {
+      creature(L.monster, 0).at(0.3, 0, -2.4, 0, 0, 0.05 * sin(t * 5));
+      look(0, 2.2, lerp(6.6, 7.4, k), 0, 1.3, 0);
+    }
+    show(L, 0, 2.4, 0, t);
+  },
+  talk(k, t, v, L) {
+    if (!L.items) return scenes.talk(k, t, v % 4 === 3 ? 0 : v, L);
+    coach.pose(mood(L.mood || "smile", t));
+    show(L, 0, 2.75, 0.2, t, 0.8);
+    look([-0.8, 0.8][v % 2], 1.6, lerp(6.4, 5.8, k), 0, 1.65, 0);
+  },
+  scoreboard(k, t, v, L) {
+    // The big board stands right behind the coach, in front of the hills.
+    board.position.set(0, 6.6, -7);
+    board.scale.setScalar(0.42);
+    showBoard(L.score || [[spec.name]], L.note || "", L.mood === "sad" ? "#ff5b5b" : GOLD);
+    coach.pose({ z: 3.2, s: 0.9, ...mood(L.mood || "smug", t), ry: 0.15 });
+    look([0, 1.2, -1.2][v % 3], 3.2, lerp(11.8, 11, k), 0, 4, -6, 50);
+  },
+};
+
 // ---------- words on top ----------
 function rounded(x, y, w, h, r) {
   g2.beginPath();
@@ -1593,7 +1860,10 @@ function draw(L, t) {
   for (const side of [men.us, men.them]) for (const k of ["queen", "king"]) side[k].scale.setScalar(1);
   paintTeam(themMain, themHat, themTrim, L.rival);
   themSkin.color.set(L.rival[0]).lerp(new T.Color(WHITE), 0.72);
-  scenes[L.scene](t / L.dur, t, L.version >> 1, L);
+  board.position.set(0, 23, -66);
+  board.scale.setScalar(1);
+  ((sport === "minecraft" && country[L.scene]) || scenes[L.scene])(t / L.dur, t, L.version >> 1, L);
+  if (sport === "minecraft" && L.items?.includes("lava")) lava.at(0, 0.02 + 0.03 * sin(t * 5), 0);
   const now = L.start + t;
   cam.position.x += shake * sin(now * 71);
   cam.position.y += shake * sin(now * 93);
@@ -1673,6 +1943,8 @@ window.sprite = (name, t, size) => {
 };
 window.sceneNames = Object.keys(scenes);
 window.moodNames = Object.keys(MOODS);
+window.monsterNames = Object.keys(CREATURES);
+window.itemNames = [...Object.keys(PICTURES), ...Object.keys(BLOCKS), "chest", "lava", ...Object.keys(DYES).flatMap((c) => [`${c}_dye`, `${c}_carpet`])];
 window.staged = true;
 // What film.js, which draws full videos, builds on.
 export const feel = (crowdHeight, wobble = 0) => ([excite, shake] = [crowdHeight, wobble]);
