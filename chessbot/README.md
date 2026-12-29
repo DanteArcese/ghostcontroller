@@ -6,14 +6,21 @@ An AI that starts out knowing only the rules of chess, plays rated blitz on Lich
 
 | File | What it does |
 |---|---|
-| `brain.py` | What the bot believes: a number for each piece, and for each piece on each square. **They all start at zero.** |
+| `practice.net` | What the bot believes: a small neural network it taught itself by playing itself. |
+| `practice.py` | Makes `practice.net`. `practice.c` does the playing and learning. |
+| `brain.py` | What it learns from its real games: a number for each piece, and for each piece on each square. **They all start at zero.** |
 | `think.c` | How it thinks: tries moves and replies ahead, and keeps the line it believes ends best. `thinker.py` compiles it and passes positions over. |
-| `search.py` | Version 1 of the same, in Python. Used if `think.c` can't be compiled. |
+| `search.py` | Version 1 of the same, in Python. Used, without the net, if `think.c` can't be compiled. |
 | `diary.py` | Every game it has played, in `data/games.jsonl`. |
 | `player.py` | Connects it to [lichess-bot](https://github.com/lichess-bot-devs/lichess-bot), which talks to Lichess. |
 | `milestones.py` | Spots first wins, rating marks, upsets and the like, and writes them to `inbox/ghost-chess/` for the video pipeline. |
 
-After each game the bot looks back over its last 1,000 games and works out which pieces, on which squares, belonged to the side that won. Losses teach it too, because it sees what the winner had. It knows no openings, no piece values and no strategy, and it uses no other chess engine. The [`chess`](https://python-chess.readthedocs.io) Python package supplies the rules, such as which moves are legal, and lichess-bot needs it anyway.
+The bot learns in two ways, and both use only its own games:
+
+- **From real games.** After each one it looks back over its last 1,000 games and works out which pieces, on which squares, belonged to the side that won. Losses teach it too, because it sees what the winner had. This was its whole brain at first. Now it also works out where the net's judgment was wrong in the games played with that net, and adjusts for it. It does that cautiously, because the net has seen far more positions.
+- **From practice.** The first round of practice started from what 75 real games had taught it. It played itself thousands of times, and a blank network learned to predict what each position led to. The next round used that network, and so on for five rounds and about 93,000 games.
+
+It has no opening book, endgame tables or built-in piece values, nobody told it any strategy, and it uses no other chess engine. The [`chess`](https://python-chess.readthedocs.io) Python package supplies the rules, such as which moves are legal, and lichess-bot needs it anyway.
 
 ### Versions
 
@@ -22,9 +29,12 @@ Each upgrade comes from something the bot's own games showed was going wrong. Wh
 | Version | Games | What changed |
 |---|---|---|
 | 1 | 1 to 40 | The first one. It settled around 1500, with 10 wins, 3 draws and 27 losses. |
-| 2 | 41 on | Follows captures to the end before judging a position, spends less time on unlikely moves, and is written in C, so it sees about 50 times as many positions. It won all 71 test games against version 1, with the same brain. |
+| 2 | 41 to the switch | Follows captures to the end before judging a position, spends less time on unlikely moves, and is written in C, so it sees about 50 times as many positions. It won all 71 test games against version 1, with the same brain. |
+| 3 | After that | Judges positions with a neural network it taught itself, instead of 390 numbers. Version 2 kept thinking it was better in games it was slowly losing. Version 3 won 112 of 114 test games against version 2, with the same thinking time. |
 
-**Left for later versions:** a brain that sees how pieces work together. The 390 numbers it has now can't describe things like a king in danger, and more games no longer teach them much.
+Each game in `data/games.jsonl` says which version played it.
+
+**Left for later versions:** more practice, which was still helping when it stopped, a bigger network, and thinking on several processor cores at once.
 
 ## Setup on the Mac
 

@@ -28,6 +28,7 @@ class OutOfTime(Exception):
 
 
 class Searcher:
+    net = ""
     version = 1  # kept with each game, to see what an upgrade changed
 
     def __init__(self, brain: Brain, rng: random.Random | None = None):
