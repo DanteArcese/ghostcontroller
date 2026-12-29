@@ -341,3 +341,17 @@ def test_minecraft_lines_name_monsters_and_items(write):
     assert (said.monster, said.items) == ("drowned", ["hoe"])
     with pytest.raises(GhostError, match=r"(?s)monster should be.*items should be"):
         write("minecraft", 2, {"text": "died"}, [{**line, "monster": "ghost", "items": ["sword"]}])
+
+
+@pytest.mark.parametrize("game", ["chess", "minecraft"])
+def test_making_one_short_keeps_the_others(game, write, cfg, monkeypatch):
+    monkeypatch.setattr(pipeline, "_short", lambda *a: None)
+    script = [{"scene": "talk", "say": "Hi."}]
+    seasons = [write(game, n, {"text": "first win"}, script) for n in (1, 2, 3)]
+    store = Store(cfg.library)
+    for n in (1, 2, 3, 9):
+        store.put(Video(f"{game}/run/season-{n:02d}/short", "short", "T", "D", [], "a", "b", "old"))
+    seasons[2].path.write_text("{ half written")  # can't be read right now, but it isn't gone
+    pipeline.make(cfg, store, [seasons[0]])
+    # Season 9 has no report any more, so its Short may not be uploaded.
+    assert {k.split("/")[2] for k in store.videos} == {"season-01", "season-02", "season-03"}
