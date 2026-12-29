@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-command -v node >/dev/null && node -e 'process.exit(process.versions.node.split(".")[0] < 22)' || {
+command -v node >/dev/null && node -e 'process.exit(process.versions.node.split(".")[0] < 22 ? 1 : 0)' || {
   echo "This needs Node 22 or newer. Run: brew install node" >&2
   exit 1
 }
