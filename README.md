@@ -99,7 +99,7 @@ From then on, `ghost run` does both steps: it makes anything new, then uploads a
 
 ## Add another game
 
-Football GM, Basketball GM, ZenGM Baseball, ZenGM Hockey and Chess are already here. The chess bot itself lives in [chessbot/](chessbot/README.md). To add another game, put one file in `ghostcontroller/games/`. The smallest version:
+Football GM, Basketball GM, ZenGM Baseball, ZenGM Hockey, Chess and Minecraft are already here. The bots that play the last two live in [chessbot/](chessbot/README.md) and [minecraftbot/](minecraftbot/README.md). To add another game, put one file in `ghostcontroller/games/`. The smallest version:
 
 ```python
 from . import Game
@@ -116,7 +116,7 @@ GAME = Checkers()
 
 It's picked up automatically and works with any report whose `game` is `checkers` and whose `result` has a `text`, such as `{"text": "won in 34 moves"}`. Add methods for better titles, result screens and drawn cards; `football_gm.py` shows how, and the other ZenGM games share `_zengm.py`.
 
-A game's `sport` picks where its Shorts take place: a stadium (`football`, the default), a court (`basketball`), a ballpark (`baseball`), a rink (`hockey`) or a giant chessboard (`chess`). Scenes made for one sport, such as `dunk` or `goal`, are marked in `ghostcontroller/script.py`. A new venue or scene goes in `ghostcontroller/assets/cartoon/stage.js` and is described in `script.py`.
+A game's `sport` picks where its Shorts take place: a stadium (`football`, the default), a court (`basketball`), a ballpark (`baseball`), a rink (`hockey`), a giant chessboard (`chess`) or open country made of blocks (`minecraft`). Scenes made for one sport, such as `dunk` or `goal`, are marked in `ghostcontroller/script.py`. A new venue or scene goes in `ghostcontroller/assets/cartoon/stage.js` and is described in `script.py`.
 
 ## Development
 

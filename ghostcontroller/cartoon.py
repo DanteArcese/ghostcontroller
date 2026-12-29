@@ -41,7 +41,7 @@ class Story:
     thumb: Line
     colors: tuple[str, str] | None = None
     number: int = 1
-    sport: str = "football"  # the venue: a stadium, court, ballpark, rink or chessboard
+    sport: str = "football"  # the venue: a stadium, court, ballpark, rink, chessboard or open country
 
 
 INDOORS = {"basketball", "hockey", "chess"}

@@ -1,0 +1,411 @@
+// The bot's eyes and hands. It can walk, look, and press the same buttons a player can.
+// It has no opinion about any of it: what is worth doing is up to brain.mjs.
+import mineflayer from "mineflayer";
+import pathfinding from "mineflayer-pathfinder";
+import { Vec3 } from "vec3";
+import { LOOK, parse } from "./brain.mjs";
+
+const { pathfinder, Movements, goals } = pathfinding;
+const SIGHT = 28; // blocks
+const AIR = new Set(["air", "cave_air", "void_air"]);
+const BUSY = { go: 40, make: 20, cook: 45 }; // seconds before it gives up; 30 for the rest
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** The recipes in the game's recipe book, with what each needs. The brain only gets to see some. */
+export function recipeBook(registry) {
+  const name = (id) => registry.items[id]?.name, out = [];
+  for (const [id, list] of Object.entries(registry.recipes))
+    for (const r of list) {
+      const needs = {}, cells = (r.inShape ? r.inShape.flat() : r.ingredients).filter((c) => c !== null && c !== undefined);
+      for (const c of cells) {
+        const i = name(c?.id ?? c);
+        if (i) needs[i] = (needs[i] || 0) + 1;
+      }
+      const wide = r.inShape && (r.inShape.length > 2 || r.inShape.some((row) => row.length > 2));
+      if (name(id) && Object.keys(needs).length) out.push({ item: name(id), count: r.result.count, needs, table: Boolean(wide || cells.length > 4) });
+    }
+  return out;
+}
+
+export class Body {
+  constructor(options) {
+    this.bot = mineflayer.createBot({ ...options, respawn: false, hideErrors: true });
+    this.bot.loadPlugin(pathfinder);
+    this.spots = new Map(); // what it has seen in this life: block name -> [positions]
+    this.heading = Math.random() * Math.PI * 2;
+    this.stopped = false;
+  }
+  ready() {
+    const { bot } = this;
+    const moves = new Movements(bot);
+    moves.allowParkour = false;
+    bot.pathfinder.setMovements(moves);
+    bot.pathfinder.thinkTimeout = 4000;
+    // It walks through things with the tool it believes in, not the one the game data says is right.
+    bot.pathfinder.bestHarvestTool = (block) => this.items().find((i) => i.name === this.brain.toolFor(block.name, this.tools())) || null;
+    if (process.env.GHOST_DEBUG) {
+      bot.on("path_update", (r) => console.log(`  path ${r.status} ${r.path.length} steps, ${r.visitedNodes} seen, ${Math.round(r.time)} ms`));
+      bot.on("path_reset", (why) => console.log(`  path reset: ${why}`));
+    }
+    this.book = recipeBook(bot.registry);
+    this.blockNames = new Set(bot.registry.blocksArray.map((b) => b.name));
+  }
+
+  // ---------- senses ----------
+  items() {
+    return this.bot.inventory.items();
+  }
+  inv() {
+    const out = {};
+    for (const i of this.items()) out[i.name] = (out[i.name] || 0) + i.count;
+    for (const s of [5, 6, 7, 8, 45]) {
+      const i = this.bot.inventory.slots[s];
+      if (i) out[i.name] = (out[i.name] || 0) + i.count;
+    }
+    return out;
+  }
+  /** Things with a wear bar. */
+  tools() {
+    return [...new Set(this.items().filter((i) => this.bot.registry.itemsByName[i.name]?.maxDurability).map((i) => i.name))];
+  }
+  /** Looks around: lines of sight in every direction, stopping at the first solid block. No seeing through walls. */
+  look(rays = 500) {
+    const { bot, spots } = this, eye = bot.entity.position.offset(0, 1.62, 0), states = bot.registry.blocksByStateId, found = new Map();
+    const turn = Math.random() * 6.28;
+    for (let i = 0; i < rays; i++) {
+      const y = 1 - (2 * (i + 0.5)) / rays, flat = Math.sqrt(1 - y * y), a = i * 2.39996 + turn;
+      const d = [Math.cos(a) * flat, y, Math.sin(a) * flat];
+      let last = "";
+      for (let s = 0.4; s < SIGHT; s += 0.45) {
+        const p = new Vec3(Math.floor(eye.x + d[0] * s), Math.floor(eye.y + d[1] * s), Math.floor(eye.z + d[2] * s)), id = `${p.x},${p.y},${p.z}`;
+        if (id === last) continue;
+        last = id;
+        const block = states[bot.world.getBlockStateId(p) || 0];
+        if (!block || AIR.has(block.name)) continue;
+        if (!found.has(block.name)) found.set(block.name, new Map());
+        found.get(block.name).set(id, p);
+        if (block.boundingBox === "block" && !block.transparent) break;
+      }
+    }
+    for (const [name, list] of found) {
+      const old = (spots.get(name) || []).filter((p) => !list.has(`${p.x},${p.y},${p.z}`));
+      spots.set(name, [...list.values(), ...old].slice(0, 60));
+    }
+    return found;
+  }
+  /** The nearest place it remembers seeing a block that is still there. */
+  find(name) {
+    const { bot } = this, here = bot.entity.position, list = this.spots.get(name) || [];
+    const still = list.filter((p) => {
+      const b = bot.blockAt(p, false);
+      return !b || b.name === name; // out of range: trust the memory
+    });
+    if (still.length) this.spots.set(name, still);
+    else this.spots.delete(name);
+    return still.reduce((best, p) => (!best || p.distanceTo(here) < best.distanceTo(here) ? p : best), null);
+  }
+  near() {
+    const out = {}, here = this.bot.entity.position;
+    for (const name of [...this.spots.keys()]) {
+      const p = this.find(name);
+      if (p) out[name] = p.distanceTo(here) / 3 + 1;
+    }
+    return out;
+  }
+  creatures(range = 24) {
+    const { bot } = this, here = bot.entity.position;
+    return Object.values(bot.entities)
+      .filter((e) => e !== bot.entity && e.position.distanceTo(here) < range && !["player", "object", "orb", "other", "projectile"].includes(e.type) && e.name !== "item")
+      .sort((a, b) => a.position.distanceTo(here) - b.position.distanceTo(here));
+  }
+  dark() {
+    const t = this.bot.time.timeOfDay;
+    return t > 13000 && t < 23000;
+  }
+  /** Walled in on every side? */
+  sheltered() {
+    const p = this.bot.entity.position.floored(), solid = (x, y, z) => this.bot.blockAt(p.offset(x, y, z), false)?.boundingBox === "block";
+    return solid(0, 2, 0) && solid(0, -1, 0) && [0, 1].every((y) => solid(1, y, 0) && solid(-1, y, 0) && solid(0, y, 1) && solid(0, y, -1));
+  }
+
+  // ---------- moving ----------
+  stop() {
+    this.stopped = true;
+    try {
+      this.bot.pathfinder.setGoal(null);
+      this.bot.stopDigging();
+      this.bot.clearControlStates();
+    } catch {}
+  }
+  check() {
+    if (this.stopped || !this.bot.isAlive) throw new Error("stopped");
+  }
+  async walk(goal, seconds = 30) {
+    this.check();
+    let timer, stuck = 0, jam;
+    try {
+      await Promise.race([
+        this.bot.pathfinder.goto(goal),
+        new Promise((_, no) => {
+          timer = setTimeout(() => no(new Error("too far")), seconds * 1000);
+          this.bot.on("path_reset", (jam = (why) => why === "stuck" && ++stuck >= 2 && no(new Error("stuck"))));
+        }),
+      ]);
+    } finally {
+      clearTimeout(timer);
+      this.bot.off("path_reset", jam);
+      if (this.bot.isAlive) this.bot.pathfinder.setGoal(null);
+    }
+    this.check();
+  }
+  async reach(name) {
+    const p = this.find(name);
+    if (!p) throw new Error(`can't see ${name}`);
+    if (this.bot.entity.position.offset(0, 1.6, 0).distanceTo(p.offset(0.5, 0.5, 0.5)) > 4) {
+      try {
+        await this.walk(new goals.GoalGetToBlock(p.x, p.y, p.z));
+      } catch (e) {
+        if (!this.stopped) this.spots.set(name, (this.spots.get(name) || []).filter((q) => !q.equals(p))); // can't get there: forget it
+        throw e;
+      }
+    }
+    const block = this.bot.blockAt(p);
+    if (block?.name !== name) throw new Error(`${name} is gone`);
+    return block;
+  }
+  async hold(name) {
+    if (!name) {
+      if (this.bot.heldItem && this.bot.inventory.emptySlotCount()) await this.bot.unequip("hand");
+      return;
+    }
+    const item = this.items().find((i) => i.name === name);
+    if (!item) throw new Error(`no ${name}`);
+    await this.bot.equip(item, "hand");
+  }
+  async gather() {
+    await sleep(350);
+    for (let i = 0; i < 4; i++) {
+      const drop = Object.values(this.bot.entities).find((e) => e.name === "item" && e.position.distanceTo(this.bot.entity.position) < 6);
+      if (!drop) break;
+      const p = drop.position;
+      await this.walk(new goals.GoalNear(p.x, p.y, p.z, 0.8), 5).catch(() => {});
+      this.check();
+      await sleep(250);
+    }
+  }
+  async place(name) {
+    await this.hold(name);
+    const { bot } = this, here = bot.entity.position.floored();
+    for (const y of [-1, 0, -2])
+      for (const [x, z] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [2, 0], [0, 2], [-2, 0], [0, -2]]) {
+        const under = bot.blockAt(here.offset(x, y, z)), above = bot.blockAt(here.offset(x, y + 1, z));
+        if (under?.boundingBox !== "block" || !AIR.has(above?.name)) continue;
+        await bot.placeBlock(under, new Vec3(0, 1, 0));
+        const now = bot.blockAt(above.position)?.name;
+        if (now && !AIR.has(now)) this.spots.set(now, [above.position, ...(this.spots.get(now) || [])]);
+        return;
+      }
+    throw new Error("nowhere to put it");
+  }
+
+  // ---------- doing ----------
+  /**
+   * Does one action and says what came of it. `reached` is false when it never got as far as trying.
+   * step: { key, look, recipe } from Brain.decide
+   */
+  async act(step) {
+    const { bot } = this, { verb, target, tool } = parse(step.key), before = this.inv(), health = bot.health, food = bot.food, start = Date.now();
+    this.stopped = false;
+    this.reached = false;
+    let worked = true, killed = false, problem = "", timer;
+    const work = (async () => {
+      if (verb === "go") await this.go(step);
+      else if (verb === "make") await this.make(target, step.recipe);
+      else if (verb === "cook") await this.cook(target, tool);
+      else if (verb === "hit") killed = await this.hit(target, tool);
+      else if (verb === "break") await this.break(target, tool);
+      else if (verb === "put") (this.reached = true), await this.place(target);
+      else if (verb === "touch" || verb === "use") {
+        const block = await this.reach(target);
+        await this.hold(tool);
+        this.reached = true;
+        await bot.activateBlock(block);
+        await sleep(600);
+        if (bot.currentWindow) bot.closeWindow(bot.currentWindow);
+        if (tool) {
+          await bot.lookAt(block.position.offset(0.5, 0.5, 0.5), true);
+          bot.activateItem(); // buckets and the like work on what is looked at
+          await sleep(400);
+          bot.deactivateItem();
+        }
+      } else if (verb === "enter") {
+        const p = this.find(target);
+        if (!p) throw new Error("gone");
+        await this.walk(new goals.GoalNear(p.x, p.y, p.z, 1));
+        this.reached = true;
+        await bot.lookAt(p.offset(0.5, 1, 0.5), true);
+        bot.setControlState("forward", true);
+        await sleep(700);
+        bot.clearControlStates();
+        await sleep(5000); // some things take a moment
+      } else {
+        await this.hold(target);
+        this.reached = true;
+        if (verb === "eat") {
+          await Promise.race([bot.consume(), sleep(2600)]);
+          await sleep(300);
+          worked = bot.food > food || (this.inv()[target] || 0) < before[target];
+        } else {
+          bot.activateItem(); // wears it, throws it, or does nothing
+          await sleep(900);
+          bot.deactivateItem();
+          worked = !bot.heldItem || bot.heldItem.name !== target || bot.heldItem.count < before[target];
+        }
+      }
+    })();
+    try {
+      await Promise.race([work, new Promise((_, no) => (timer = setTimeout(() => no(new Error("took too long")), (BUSY[verb] || 30) * 1000)))]);
+    } catch (e) {
+      [worked, problem] = [false, e?.message || String(e)];
+    }
+    clearTimeout(timer);
+    const interrupted = this.stopped;
+    if (problem) this.stop();
+    await Promise.race([work.catch(() => {}), sleep(1500)]); // let it let go before the next action starts
+    if (bot.currentWindow && bot.isAlive) bot.closeWindow(bot.currentWindow);
+    const after = this.inv(), gains = {};
+    for (const [i, n] of Object.entries(after)) if (n > (before[i] || 0)) gains[i] = n - (before[i] || 0);
+    if (verb === "make" && !gains[target]) worked = false;
+    return { worked, killed, problem, interrupted, reached: this.reached || worked, secs: (Date.now() - start) / 1000, gains, fed: Math.max(0, bot.food - food), hurt: Math.max(0, health - bot.health) };
+  }
+  async break(name, tool) {
+    const block = await this.reach(name);
+    await this.hold(tool);
+    this.reached = true;
+    if (!block.diggable) throw new Error("it won't budge");
+    await this.bot.dig(block, true);
+    this.check();
+    await this.gather();
+  }
+  async make(name, recipe) {
+    const table = recipe?.table ? await this.reach("crafting_table") : null, id = this.bot.registry.itemsByName[name].id;
+    const [how] = this.bot.recipesFor(id, null, 1, table);
+    if (!how) throw new Error("missing something");
+    this.reached = true;
+    await this.bot.craft(how, 1, table);
+    await sleep(200);
+  }
+  async cook(name, fuel) {
+    const oven = await this.bot.openFurnace(await this.reach("furnace")), ids = this.bot.registry.itemsByName;
+    this.reached = true;
+    try {
+      if (oven.outputItem()) await oven.takeOutput();
+      for (const [slot, take] of [[oven.inputItem(), "takeInput"], [oven.fuelItem(), "takeFuel"]]) if (slot && ![name, fuel].includes(slot.name)) await oven[take]();
+      const count = Math.min(3, this.inv()[name] || 1);
+      await oven.putInput(ids[name].id, null, count);
+      await oven.putFuel(ids[fuel].id, null, Math.min(3, this.inv()[fuel] || 1));
+      for (let i = 0; i < 70 && !this.stopped; i++) {
+        await sleep(500);
+        if (i > 5 && !oven.fuel) throw new Error("it won't light");
+        if ((oven.outputItem()?.count || 0) >= count) break;
+      }
+      if (oven.outputItem()) await oven.takeOutput();
+      else throw new Error("nothing came out");
+    } finally {
+      for (const [slot, take] of [[oven.inputItem(), "takeInput"], [oven.fuelItem(), "takeFuel"]]) if (slot && this.bot.isAlive) await oven[take]().catch(() => {});
+      oven.close();
+    }
+  }
+  async hit(name, tool, seconds = 20) {
+    const mob = this.creatures().find((e) => e.name === name);
+    if (!mob) throw new Error("it's gone");
+    if (tool) await this.hold(tool).catch(() => {});
+    const { bot } = this, end = Date.now() + seconds * 1000;
+    let hits = 0, dead = false;
+    const died = (e) => e === mob && (dead = true);
+    bot.on("entityDead", died);
+    try {
+      while (!dead && Date.now() < end) {
+        this.check();
+        if (!bot.entities[mob.id]) break;
+        if (mob.position.distanceTo(bot.entity.position) > 3) await this.walk(new goals.GoalNear(mob.position.x, mob.position.y, mob.position.z, 2), 3).catch(() => this.check());
+        else {
+          this.reached = true;
+          await bot.lookAt(mob.position.offset(0, mob.height * 0.7, 0), true);
+          bot.attack(mob);
+          hits++;
+          await sleep(650);
+        }
+      }
+    } finally {
+      bot.off("entityDead", died);
+    }
+    if (dead || (hits && !bot.entities[mob.id])) await this.gather();
+    if (!hits) throw new Error("couldn't get close");
+    return dead;
+  }
+  async go({ key, look, height }) {
+    this.reached = true;
+    const { bot } = this, p = bot.entity.position;
+    if (key === LOOK) {
+      const dy = (height ?? p.y) - p.y;
+      key = dy < -8 ? "go:down" : dy > 8 ? "go:up" : "go:around";
+    }
+    const far = key === "go:around" ? 36 : 9, [x, z] = [p.x + Math.cos(this.heading) * far, p.z + Math.sin(this.heading) * far];
+    try {
+      if (key === "go:around") await this.walk(new goals.GoalNearXZ(x, z, 4), 35);
+      else await this.walk(new goals.GoalNear(x, p.y + (key === "go:down" ? -8 : 8), z, 3), 35);
+    } catch (e) {
+      this.heading += 1 + Math.random() * 3; // blocked: try another way
+      if (bot.entity.position.distanceTo(p) < 6) throw e;
+    }
+    if (Math.random() < 0.15) this.heading += Math.random() - 0.5;
+    if (look) this.look();
+  }
+  /** Get away from whatever is closest. */
+  async run() {
+    this.stopped = false;
+    const [mob] = this.creatures(16);
+    if (!mob) return;
+    const p = this.bot.entity.position, a = Math.atan2(p.z - mob.position.z, p.x - mob.position.x);
+    await this.walk(new goals.GoalNearXZ(p.x + Math.cos(a) * 18, p.z + Math.sin(a) * 18, 3), 6).catch(() => {});
+  }
+  /** Is its head in the water? */
+  under() {
+    return Boolean(this.bot.blockAt(this.bot.entity.position.offset(0, 1.62, 0), false)?.name.match(/water|kelp|seagrass/));
+  }
+  /** Hold the jump button, which goes up in water. */
+  async swim() {
+    this.stopped = false;
+    this.bot.setControlState("jump", true);
+    for (let i = 0; i < 8 && !this.stopped && this.bot.isAlive; i++) await sleep(500);
+    this.bot.clearControlStates();
+  }
+  /** Dig in, pull the ground shut overhead, and wait a while. */
+  async hide() {
+    this.stopped = false;
+    const { bot } = this;
+    if (!this.sheltered()) {
+      try {
+        for (let i = 0; i < 3 && !this.stopped; i++) {
+          const under = bot.blockAt(bot.entity.position.offset(0, -0.5, 0)), below = under && bot.blockAt(under.position.offset(0, -1, 0));
+          if (!under || under.boundingBox !== "block" || below?.boundingBox !== "block") break;
+          await this.hold(this.brain.toolFor(under.name, this.tools()));
+          await bot.dig(under, true);
+          await sleep(350);
+        }
+        const p = bot.entity.position.floored(), lid = this.items().find((i) => this.bot.registry.blocksByName[i.name]?.boundingBox === "block");
+        if (lid) {
+          await this.hold(lid.name);
+          for (const [x, z] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+            const side = bot.blockAt(p.offset(x, 2, z));
+            if (side?.boundingBox !== "block") continue;
+            await bot.placeBlock(side, new Vec3(-x, 0, -z));
+            break;
+          }
+        }
+      } catch {}
+    }
+    for (let i = 0; i < 16 && !this.stopped && bot.isAlive; i++) await sleep(500);
+  }
+}

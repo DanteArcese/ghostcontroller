@@ -1,0 +1,161 @@
+// One life, from appearing in a world to dying in it: sense, decide, act, learn.
+import { FEELINGS, parse } from "./brain.mjs";
+import { Body } from "./body.mjs";
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Damage that doesn't come from a mob, as the game names it.
+const CAUSES = { fall: /fell|hit the ground/, lava: /lava/, fire: /burn|flames|fire/, drowning: /drown/, hunger: /starved/, suffocation: /suffocated/, explosion: /blew up|blown up/, cold: /froze/, void: /fell out of the world/ };
+export function causeOf(text, mobs) {
+  const said = text.toLowerCase(), mob = mobs.filter((m) => said.includes(m.replaceAll("_", " "))).sort((a, b) => b.length - a.length)[0];
+  return mob || Object.keys(CAUSES).find((c) => CAUSES[c].test(said)) || "";
+}
+export function achievementIn(json, name) {
+  const text = JSON.stringify(json);
+  return text.includes(name) && text.match(/"chat\.type\.advancement\.\w+"/) ? text.match(/advancements\.([\w.]+?)\.title/)?.[1].replaceAll(".", "/") : undefined;
+}
+
+/**
+ * Plays until death or until `quit()` says to stop. Resolves to true if it died.
+ * life: { number, seconds, nights, earned: [], text, cause, score }, kept up to date for saving.
+ * tell(news): called with anything that is a first for the bot. save(): called after each action.
+ */
+export async function live({ brain, life, options, tell, save, log, quit }) {
+  const body = new Body(options), { bot } = body;
+  body.brain = brain;
+  const failed = {};
+  let over = "", began = Date.now() - life.seconds * 1000, health = 20, achieved = [], wasDark = false, news = 0;
+  await new Promise((ok, no) => {
+    bot.once("spawn", ok);
+    bot.once("error", no);
+    bot.once("end", (why) => no(new Error(`couldn't join: ${why}`)));
+    bot.once("kicked", (why) => no(new Error(`couldn't join: ${JSON.stringify(why)}`)));
+  });
+  bot.on("error", (e) => log(`connection trouble: ${e.message}`));
+  bot.on("end", () => ((over ||= "lost"), body.stop()));
+  body.ready();
+  const mobs = bot.registry.entitiesArray.map((e) => e.name);
+  bot.on("message", (m) => {
+    const got = achievementIn(m.json, bot.username);
+    if (got && !life.earned.includes(got)) {
+      life.earned.push(got);
+      achieved.push(got);
+      log(`achievement: ${got}`);
+    }
+    const text = m.toString();
+    if (text.startsWith(`${bot.username} `) && (m.json?.translate || "").startsWith("death.")) life.text = text;
+  });
+  let hitBy = null;
+  bot.on("entityHurt", (who, by) => {
+    if (who === bot.entity) hitBy = by?.name || null;
+  });
+  bot.on("health", () => {
+    const lost = health - bot.health;
+    health = bot.health;
+    if (lost <= 0) return;
+    const close = body.creatures(4)[0]?.name;
+    brain.hurtBy(hitBy || (close && brain.afraidOf(close) ? close : "surroundings"), Math.round(lost * 10) / 10);
+    hitBy = null;
+    if (lost >= 1) body.stop();
+  });
+  bot.on("death", () => ((over = "died"), body.stop()));
+  await bot.waitForChunksToLoad().catch(() => {});
+
+  const situation = () => {
+    const feared = body.creatures(10).find((e) => brain.afraidOf(e.name));
+    return [
+      bot.health > 13 ? "healthy" : bot.health > 6 ? "hurt" : "nearly dead",
+      bot.food > 14 ? "full" : bot.food > 6 ? "hungry" : "starving",
+      body.dark() ? "night" : "day",
+      feared ? (feared.position.distanceTo(bot.entity.position) < 5 ? "danger close" : "danger near") : "alone",
+      body.under() ? "underwater" : body.sheltered() ? "walled in" : "in the open",
+    ].join(", ");
+  };
+  const sense = () => {
+    for (const [name, spots] of body.look()) if (brain.saw(name, [...spots.values()][0].y)) news++;
+    const near = {};
+    for (const e of body.creatures()) {
+      if (!(e.name in near) && !(e.name in brain.seen)) news += brain.saw(e.name, e.position.y) ? 1 : 0;
+      near[e.name] ??= e.position.distanceTo(bot.entity.position) / 3 + 1;
+    }
+    return near;
+  };
+  // Stops whatever it is doing when something it fears comes close.
+  let jumpy = "";
+  const watch = setInterval(() => {
+    if (!bot.isAlive || !bot.entity) return;
+    const close = body.creatures(8).find((e) => brain.afraidOf(e.name));
+    if (close && jumpy !== close.id) body.stop();
+    jumpy = close?.id ?? "";
+  }, 400);
+
+  let s = situation();
+  try {
+    while (!over && !quit()) {
+      const start = Date.now(), before = bot.health, food = brain.facts;
+      const snack = body.items().map((i) => i.name).filter((i) => food[`eat:${i}`]?.fed > 0).sort((a, b) => food[`eat:${b}`].fed - food[`eat:${a}`].fed)[0];
+      const threat = body.creatures(16)[0];
+      const choices = FEELINGS.filter((f) => f === "work" || f === "hide" || (f === "swim" && body.under()) || (f === "eat" && snack && bot.food < 20) || ((f === "fight" || f === "run") && threat));
+      const choice = brain.react(s, choices), mobsNear = sense();
+      let found = news;
+      news = 0;
+      achieved = [];
+      const now = {
+        inv: body.inv(), near: body.near(), mobs: mobsNear, food: bot.food, earned: new Set(life.earned), failed, tools: body.tools(), blocks: body.blockNames,
+        open: new Set([...body.spots.keys()].filter((b) => bot.registry.blocksByName[b]?.boundingBox === "empty")),
+        liquid: new Set(["water", "lava"]), // the crosshair goes straight through these
+      };
+      let step;
+      if (choice === "work") {
+        step = brain.decide(now, body.book);
+        if (step.look) step.height = brain.seen[step.look]?.y;
+      } else if (choice === "eat") step = { key: `eat:${snack}` };
+      else if (choice === "fight") step = { key: `hit:${threat.name}${brain.weapon(now) ? `|${brain.weapon(now)}` : ""}` };
+      if (step) {
+        const r = await body.act(step), again = step.goal && step.goal !== step.key ? ` (for ${step.goal})` : "";
+        const items = Object.keys(r.gains).filter((i) => !(i in brain.held));
+        if (bot.isAlive && !over) sense(); // going somewhere is judged by what came into view
+        const counts = r.reached && (!r.interrupted || over === "died"), looking = parse(step.key).verb === "go";
+        if (counts) found += brain.record(step.key, { ...r, achieved, died: over === "died", news: looking ? news : 0 });
+        if (!r.worked) {
+          if (!r.interrupted) for (const k of new Set([step.key, step.goal])) if (k) failed[k] = (failed[k] || 0) + 1;
+        } else if (step.goal && step.goal !== step.key) failed[step.goal] = Math.max(0, (failed[step.goal] || 0) - 0.1);
+        const firsts = achieved.filter((a) => brain.achieved[a] === life.number && !life.told?.includes(a));
+        life.told = [...(life.told || []), ...firsts];
+        life.score += Object.keys(r.gains).filter((i) => !life.items.includes(i)).length + 3 * achieved.length;
+        life.items = [...new Set([...life.items, ...Object.keys(r.gains)])];
+        life.seconds = (Date.now() - began) / 1000;
+        if (firsts.length || items.length) tell({ achieved: firsts, items });
+        log(`${step.key}${step.look ? ` ${step.look}` : ""}${again}: ${r.worked ? "ok" : r.problem || "nothing"}${Object.keys(r.gains).length ? `, got ${Object.entries(r.gains).map(([i, n]) => `${n} ${i}`).join(", ")}` : ""}`);
+      } else {
+        log(`${choice} (${s})`);
+        await body[choice]();
+      }
+      found += news;
+      news = 0;
+      life.seconds = (Date.now() - began) / 1000;
+      const dark = bot.isAlive ? body.dark() : wasDark;
+      if (wasDark && !dark && !over) {
+        life.nights++;
+        if (!brain.night) {
+          brain.night = life.number;
+          tell({ night: true });
+        }
+      }
+      wasDark = dark;
+      const next = over === "died" ? null : over ? s : situation();
+      brain.feel(s, choice, found + 2 * achieved.length - 0.3 * Math.max(0, before - bot.health) - 0.01 * ((Date.now() - start) / 1000) - (over === "died" ? 10 : 0), next);
+      s = next || s;
+      save();
+      await sleep(50);
+    }
+  } finally {
+    clearInterval(watch);
+  }
+  if (over === "died") {
+    await sleep(1000); // the server says what killed it
+    life.cause = causeOf(life.text || "", mobs);
+    if (life.cause) brain.hurtBy(life.cause, 0, true);
+  }
+  bot.quit();
+  return over === "died";
+}

@@ -1,0 +1,118 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+import registry from "prismarine-registry";
+import { Brain, notes, parse } from "../brain.mjs";
+import { recipeBook } from "../body.mjs";
+import { achievementIn, causeOf } from "../life.mjs";
+import { SERIES, spot, write } from "../milestones.mjs";
+import { VERSION, properties, tidy, worldName } from "../server.mjs";
+
+const book = recipeBook(registry(VERSION));
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "ghost-"));
+let seed = 1;
+const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const blocks = new Set(["oak_log", "oak_planks", "crafting_table", "dirt", "stone", "cobblestone"]);
+const state = (o = {}) => ({ inv: {}, near: {}, mobs: {}, y: 64, food: 20, earned: new Set(), failed: {}, tools: [], blocks, open: new Set(), ...o });
+
+/** A tiny pretend Minecraft: trees, dirt, and stone that only gives anything with a pickaxe. */
+function pretend(brain, steps, { earned = new Set() } = {}) {
+  const inv = {}, near = { oak_log: 3, dirt: 1, stone: 4 }, failed = {};
+  for (let i = 0; i < steps; i++) {
+    for (const b of Object.keys(near)) brain.saw(b, 60);
+    const tools = Object.keys(inv).filter((t) => /_(pickaxe|axe|shovel|sword|hoe)$/.test(t));
+    const step = brain.decide(state({ inv: { ...inv }, near: { ...near }, earned, failed, tools }), book, random), { verb, target, tool } = parse(step.key), gains = {}, achieved = [];
+    let worked = true;
+    const give = (i, n) => ((inv[i] = (inv[i] || 0) + n), (gains[i] = n));
+    const take = (i, n = 1) => ((inv[i] -= n), inv[i] > 0 || delete inv[i]);
+    if (verb === "break") {
+      if (target === "stone") {
+        if (tool.endsWith("pickaxe")) give("cobblestone", 1), achieved.push("story/mine_stone");
+      } else give(target, 1);
+    } else if (verb === "make") {
+      for (const [i, n] of Object.entries(step.recipe.needs)) assert.ok(inv[i] >= n, `${step.key} without ${i}`), take(i, n);
+      if (step.recipe.table) assert.ok(near.crafting_table);
+      give(target, step.recipe.count);
+    } else if (verb === "put") take(target), (near[target] = 1);
+    else worked = verb === "go";
+    for (const a of achieved) earned.add(a);
+    if (!worked) failed[step.key] = (failed[step.key] || 0) + 1;
+    brain.record(step.key, { secs: 2, gains, worked, achieved });
+    if (earned.size) return i + 1;
+  }
+  return Infinity;
+}
+
+test("it starts knowing nothing", () => {
+  const brain = new Brain();
+  assert.equal(brain.recipes(book).length, 0);
+  assert.ok(Object.values({ ...brain, lives: {} }).every((x) => !Object.keys(x).length));
+  const step = brain.decide(state({ near: { dirt: 1 } }), book, random);
+  assert.ok(["dirt", "around", "down", "up"].includes(parse(step.key).target));
+});
+
+test("recipes come from what it has held", () => {
+  const brain = new Brain({ held: { oak_log: 1 } });
+  assert.ok(brain.recipes(book).some((r) => r.item === "oak_planks"));
+  assert.ok(!brain.recipes(book).some((r) => r.item === "stick" || r.item === "wooden_pickaxe"));
+});
+
+test("it works out pickaxes by itself, and is much quicker the next life", () => {
+  const brain = new Brain(), first = pretend(brain, 3000);
+  assert.ok(first < 3000, "never got cobblestone");
+  const second = pretend(brain, 3000);
+  assert.ok(second < first / 2 && second < 40, `${first} steps, then ${second}`);
+  assert.match(notes(brain), /stone with a \w+ pickaxe: gives cobblestone/);
+});
+
+test("it learns to avoid what kills it", () => {
+  const brain = new Brain();
+  for (let i = 0; i < 12; i++) {
+    brain.feel("night", "work", -10, null);
+    brain.feel("night", "hide", 0, "day");
+  }
+  const picks = Array.from({ length: 200 }, () => brain.react("night", ["work", "hide"], random));
+  assert.ok(picks.filter((p) => p === "hide").length > 170);
+  brain.hurtBy("zombie", 3);
+  assert.ok(brain.afraidOf("zombie") && !brain.afraidOf("cow"));
+});
+
+test("its brain survives a restart", () => {
+  const file = path.join(tmp(), "brain.json"), brain = new Brain();
+  brain.record("break:dirt", { gains: { dirt: 1 } });
+  brain.save(file);
+  assert.deepEqual(Brain.load(file), brain);
+});
+
+test("reading what the server says", () => {
+  assert.equal(causeOf("GhostController was slain by Zombie Villager", ["zombie", "zombie_villager"]), "zombie_villager");
+  assert.equal(causeOf("GhostController hit the ground too hard", ["zombie"]), "fall");
+  const json = { translate: "chat.type.advancement.task", with: ["GhostController", { translate: "chat.square_brackets", with: [{ translate: "advancements.story.mine_stone.title" }] }] };
+  assert.equal(achievementIn(json, "GhostController"), "story/mine_stone");
+  assert.equal(achievementIn(json, "Dante"), undefined);
+});
+
+test("the server is hardcore, private and new each life", () => {
+  const p = properties(7, 25565);
+  for (const line of ["hardcore=true", "server-ip=127.0.0.1", "level-name=world-0007", "level-seed="]) assert.ok(p.split("\n").includes(line), line);
+  const dir = tmp();
+  for (let i = 1; i <= 8; i++) fs.mkdirSync(path.join(dir, worldName(i)));
+  tidy(dir, 8, [2]);
+  assert.deepEqual(fs.readdirSync(dir).sort(), [2, 5, 6, 7, 8].map(worldName));
+});
+
+test("milestones are reported once, in order", () => {
+  const life = (n, o = {}) => ({ number: n, seconds: 300, nights: 0, score: 0, text: "GhostController drowned", cause: "drowning", ...o }), brain = new Brain(), dir = tmp();
+  const death = spot([], life(1), { died: true });
+  assert.equal(death[0].type, "death");
+  assert.match(death[0].why, /^It drowned\. It had lasted 5 minutes\./);
+  assert.deepEqual(spot([life(1)], life(2), { died: true }), []);
+  assert.equal(spot([life(1)], life(2), { achieved: ["story/mine_diamond", "husbandry/tame"] })[0].big, "DIAMONDS!");
+  write(dir, death, life(1), brain);
+  const second = JSON.parse(fs.readFileSync(write(dir, spot([life(1)], life(2), { achieved: ["end/kill_dragon"] }), life(2), brain)));
+  assert.equal(second.season.number, 2);
+  assert.equal(second.series.final, true);
+  assert.deepEqual(fs.readdirSync(path.join(dir, SERIES)), ["season-01", "season-02"]);
+});
