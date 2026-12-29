@@ -32,4 +32,4 @@ ghostcontroller = ["assets/**/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."] # for chessbot, which is not part of the installed package
+pythonpath = ["."] # for chessbot and pokebot, which are not part of the installed package
