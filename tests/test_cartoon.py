@@ -10,7 +10,7 @@ from PIL import Image
 
 from ghostcontroller import cartoon, games, pipeline, report, sound
 from ghostcontroller.config import GhostError
-from ghostcontroller.script import MOODS, SCENES, Line
+from ghostcontroller.script import ITEMS, MONSTERS, MOODS, SCENES, Line
 from ghostcontroller.voice import Narrator
 
 FOOTBALL = games.get("football_gm")
@@ -35,6 +35,8 @@ def story(cfg, lines):
 def test_python_and_the_stage_know_the_same_scenes(stage):
     assert set(stage.page.evaluate("sceneNames")) == set(SCENES)
     assert set(stage.page.evaluate("moodNames")) == set(MOODS)
+    assert set(stage.page.evaluate("monsterNames")) == set(MONSTERS)
+    assert set(stage.page.evaluate("itemNames")) == set(ITEMS)
     assert {e for s in SCENES.values() for _, e in s.effects} <= set(sound.EFFECTS)
 
 

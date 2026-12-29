@@ -10,7 +10,7 @@ import pytest
 
 from ghostcontroller import cartoon, cli, games, pipeline, report
 from ghostcontroller.config import GhostError, load
-from ghostcontroller.script import SCENES, SPORTS, Line, fits
+from ghostcontroller.script import ITEMS, MONSTERS, SCENES, SPORTS, Line, fits
 from ghostcontroller.store import Store, Video
 from ghostcontroller.voice import Narrator
 
@@ -306,6 +306,9 @@ def test_every_scene_runs_in_every_sport_without_chrome(cfg, tmp_path):
             spec, _ = cartoon.plan(cartoon.Story("A", lines, thumb=lines[-1], sport=sport), [said] * len(lines))
             for x in spec["lines"]:
                 x["version"] = version
+                if sport == "minecraft" and version:
+                    x["monster"] = MONSTERS[(version * 3 + spec["lines"].index(x)) % len(MONSTERS)]
+                    x["items"] = list(ITEMS[(version * 6 + spec["lines"].index(x)) % len(ITEMS) :][:6])
             specs.append(spec)
     (tmp_path / "specs.json").write_text(json.dumps(specs))
     subprocess.run([node, str(ROOT / "tests" / "stage_check.mjs"), str(tmp_path / "stage.js"), str(tmp_path / "specs.json"), str(tmp_path / "out.json")], check=True, timeout=300)
@@ -330,3 +333,11 @@ def test_a_minecraft_report_waits_for_its_script(cfg, write, monkeypatch, capsys
     assert made == [3]
     assert list(store.videos) == ["minecraft/run/season-02/short"]  # a finished template Short leaves the queue
     assert "season-01 waits for a script" in capsys.readouterr().out
+
+
+def test_minecraft_lines_name_monsters_and_items(write):
+    line = {"scene": "tackle", "say": "I hit it with a hoe.", "monster": "drowned", "items": ["hoe"]}
+    said = write("minecraft", 1, {"text": "died"}, [line]).script[0]
+    assert (said.monster, said.items) == ("drowned", ["hoe"])
+    with pytest.raises(GhostError, match=r"(?s)monster should be.*items should be"):
+        write("minecraft", 2, {"text": "died"}, [{**line, "monster": "ghost", "items": ["sword"]}])

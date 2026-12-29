@@ -102,6 +102,8 @@ def plan(story: Story, speech: list[Speech]) -> tuple[dict, np.ndarray]:
             "moves": line.moves and {"fen": line.moves.fen, "play": line.moves.play, "black": line.moves.black, "mate": line.moves.mate, "at": line.moves.at},
             "rival": rival,
             "version": version,
+            "monster": line.monster,
+            "items": line.items or None,
         }
 
     for i, (line, said) in enumerate(zip(story.lines, speech, strict=True)):

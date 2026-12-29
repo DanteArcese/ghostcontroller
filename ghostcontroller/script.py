@@ -100,6 +100,14 @@ class Moves:
         return self.at[-1] + self.LANDS + (0.9 if self.mate else 0.4)
 
 
+# Only drawn in Minecraft: who a scene is about, and things to hold up.
+MONSTERS = ("zombie", "drowned", "skeleton", "creeper", "spider", "enderman", "bear", "cow", "guardian")
+DYES = ("red", "orange", "yellow", "blue", "purple", "gray", "pink", "magenta", "black", "white", "brown", "green")
+ITEMS = (
+    *("hoe", "stick", "beef", "mutton", "feather", "flower", "salmon", "boat", "helmet", "boots", "stew", "red_mushroom", "brown_mushroom", "seaweed", "arrow"),
+    *("dirt", "grass", "coarse_dirt", "sand", "gravel", "log", "stone", "gold", "copper", "iron", "obsidian", "chest", "lava"),
+    *(f"{c}_{kind}" for c in DYES for kind in ("dye", "carpet")),
+)
 MOODS = ("smile", "happy", "smug", "worried", "angry", "shocked", "sad", "bold")
 
 
@@ -116,6 +124,8 @@ class Line:
     options: list[tuple[str, bool]] = field(default_factory=list)
     moves: Moves | None = None
     rival: tuple[str, str] | None = None  # opponent colours from this line on
+    monster: str = ""
+    items: list[str] = field(default_factory=list)
 
     @property
     def spoken(self) -> str:

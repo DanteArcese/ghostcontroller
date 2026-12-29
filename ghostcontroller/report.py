@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from .config import GhostError
-from .script import MOODS, SCENES, Line, Moves
+from .script import ITEMS, MONSTERS, MOODS, SCENES, Line, Moves
 
 IMAGES = {".png", ".jpg", ".jpeg", ".webp"}
 CLIPS = {".mp4", ".mov", ".webm", ".mkv"}
@@ -204,6 +204,14 @@ def _line(raw, where: str, problems: list[str]) -> Line:
     if not (isinstance(options, list) and all(isinstance(o, dict) and isinstance(o.get("label"), str) for o in options)):
         problems.append(f"{where}each option needs a label")
         options = []
+    monster = raw.get("monster") or ""
+    if monster and monster not in MONSTERS:
+        problems.append(f"{where}monster should be one of: {', '.join(MONSTERS)}")
+        monster = ""
+    items = raw.get("items") or []
+    if not isinstance(items, list) or len(items) > 6 or any(i not in ITEMS for i in items):
+        problems.append(f"{where}items should be a list of up to 6 of: {', '.join(ITEMS)}")
+        items = []
     return Line(
         scene=scene,
         say=say.strip(),
@@ -214,6 +222,8 @@ def _line(raw, where: str, problems: list[str]) -> Line:
         options=[(o["label"], o.get("chosen") is True) for o in options],
         moves=_moves(raw.get("moves"), scene, where, problems),
         rival=_colors(raw.get("rival"), f"{where}rival", problems),
+        monster=monster,
+        items=items,
     )
 
 
