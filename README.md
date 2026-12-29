@@ -84,6 +84,36 @@ ghost upload
 
 From then on, `ghost run` does both steps: it makes anything new, then uploads and schedules it.
 
+### Upload every day without you
+
+A launch agent at `~/Library/LaunchAgents/com.ghostcontroller.upload.plist` runs this every day at 4:17 AM (just after Google's daily quota resets), or when the Mac next wakes:
+
+```sh
+ghost upload --shorts --limit 10 --no-browser
+```
+
+That's the next 10 Shorts in the queue, each given the next free time in `short_times`, after every Short already scheduled. Full videos are left for you to upload with `ghost upload`. `--no-browser` makes the run stop if the sign-in has expired instead of waiting for someone to sign in. Run `ghost auth` to fix that. Its output goes to `~/Library/Logs/ghostcontroller-upload.log`.
+
+```sh
+launchctl kickstart gui/$(id -u)/com.ghostcontroller.upload            # run it now
+launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.ghostcontroller.upload.plist  # turn it off
+```
+
+### Change publish times
+
+You can change a video's time in YouTube Studio. `ghost upload` reads every uploaded video's time from YouTube before it schedules anything new, so it works around your changes. `ghost sync` does just that reading, and updates `library/videos.json` to match.
+
+To move every scheduled video onto the times now in `ghost.toml`, for example after adding a slot to `short_times`:
+
+```sh
+ghost sync --reschedule --dry-run   # show the old and new time of each video
+ghost sync --reschedule             # change them on YouTube
+```
+
+Videos are kept in queue order, and full videos still come after their series' Shorts. Videos that are already public, private with no date, or due within 30 minutes are left alone. This also puts back into queue order any Shorts you reordered in Studio.
+
+The first `--reschedule` opens your browser to sign in again, because changing a video that's already up needs one more permission than uploading. Allow all three permissions.
+
 ## Good to know
 
 - **Nothing uploads twice.** `library/videos.json` records what's been posted. If an upload is interrupted, the next run checks the channel first. Keep that file.
