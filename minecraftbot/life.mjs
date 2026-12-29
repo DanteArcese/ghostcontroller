@@ -23,7 +23,7 @@ export function achievementIn(json, name) {
 export async function live({ brain, life, options, tell, save, log, quit }) {
   const body = new Body(options), { bot } = body;
   body.brain = brain;
-  const failed = {};
+  const failed = {}, bored = {};
   life.told ??= []; // firsts already reported
   let over = "", began = Date.now() - life.seconds * 1000, health = 20, achieved = [], wasDark = false, news = 0;
   await new Promise((ok, no) => {
@@ -97,7 +97,8 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
       const snack = body.items().map((i) => i.name).filter((i) => food[`eat:${i}`]?.fed > 0).sort((a, b) => food[`eat:${b}`].fed - food[`eat:${a}`].fed)[0];
       const threat = body.creatures(16)[0];
       const choices = FEELINGS.filter((f) => f === "work" || f === "hide" || (f === "swim" && body.under()) || (f === "free" && body.buried()) || (f === "eat" && snack && bot.food < 20) || ((f === "fight" || f === "run") && threat));
-      const choice = brain.react(s, choices), mobsNear = sense();
+      const choice = brain.react(s, choices, Math.random, bored), mobsNear = sense();
+      brain.tire(bored, choice);
       let found = news;
       news = 0;
       const now = {

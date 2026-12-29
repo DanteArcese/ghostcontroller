@@ -98,11 +98,20 @@ export class Brain {
   }
 
   // ---------- staying alive ----------
-  /** What to do about a situation: whatever has felt best in ones like it, or now and then something else. */
-  react(situation, options, random = Math.random) {
+  /**
+   * What to do about a situation: whatever has felt best in ones like it, or now and then something else.
+   * bored: { option: how tired it is of doing that }, which passes and isn't learned.
+   */
+  react(situation, options, random = Math.random, bored = {}) {
+    const feels = (o) => (known[o]?.v || 0) - (bored[o] || 0);
     const known = this.feelings[situation] || {}, calm = situation.includes("alone");
     if (random() < (calm ? 0.01 : 0.12)) return options[Math.floor(random() * options.length)];
-    return options.reduce((best, o) => ((known[o]?.v || 0) > (known[best]?.v || 0) ? o : best));
+    return options.reduce((best, o) => (feels(o) > feels(best) ? o : best));
+  }
+  /** Doing the same thing over and over gets dull. Working is always something different, so that doesn't. */
+  tire(bored, choice) {
+    for (const o in bored) bored[o] *= 0.9;
+    if (choice !== "work") bored[choice] = Math.min(1.5, (bored[choice] || 0) + 0.3);
   }
   /** How it went: a reward, and the situation it led to (null when that was death). */
   feel(situation, option, reward, next) {

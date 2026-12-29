@@ -77,6 +77,20 @@ test("it makes a tool again to try it on what gave nothing by hand", () => {
   assert.ok(n < 100, `took ${n} steps`);
 });
 
+test("it doesn't settle for hiding all day, but still hides from real danger", () => {
+  const brain = new Brain({ feelings: { day: { work: { n: 740, v: -0.482 }, hide: { n: 408, v: 0.145 } }, "danger close": { work: { n: 9, v: -7 }, hide: { n: 9, v: 0 } } } });
+  const works = (situation) => {
+    const bored = {};
+    return Array.from({ length: 100 }, () => {
+      const c = brain.react(situation, ["work", "hide"], () => 0.99, bored);
+      brain.tire(bored, c);
+      return c;
+    }).filter((c) => c === "work").length;
+  };
+  assert.ok(works("day") > 50, `worked ${works("day")} times`);
+  assert.equal(works("danger close"), 0);
+});
+
 test("it learns to avoid what kills it", () => {
   const brain = new Brain();
   for (let i = 0; i < 12; i++) {
