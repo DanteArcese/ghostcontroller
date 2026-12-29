@@ -362,6 +362,8 @@ Chess Shorts take place on a giant board, where the ghosts wear the tops of ches
 
 `game` is `minecraft`. The bot in [minecraftbot/](../minecraftbot/) writes these reports by itself, into `inbox/ghost-minecraft/`. Each report is one milestone, such as the first night survived, and `season.number` counts them. `season.label` is the life it happened in.
 
+The bot doesn't write a `script`, and `ghost make` skips a Minecraft report until it has one. Write it from what the bot did in that life, which is in `minecraftbot/data/log.txt`.
+
 | Field | Needed | Meaning |
 |---|---|---|
 | `result.text` | yes | The milestone in a few words, such as `found diamonds`. Used in the title. |

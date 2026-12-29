@@ -181,7 +181,7 @@ def make(cfg: Config, store: Store, seasons: list[Season], *, force: bool = Fals
     _hold(store, seasons)
     for s in good:
         if games.get(s.game).needs_script and not s.script:
-            print(f"{s.key} ({games.get(s.game).outcome(s)}) waits for a script.", flush=True)
+            print(f"{s.key} waits for a script, so its Short was not made.", flush=True)
             continue
         _retitle(cfg, store, s)
         if _needed(store, f"{s.key}/short", _print(cfg, [s]), force, problems):

@@ -158,7 +158,7 @@ def test_chess_waits_for_a_script(write, cfg, monkeypatch, capsys):
     told = write("chess", 3, result={"text": "upset"}, script=[{"scene": "talk", "say": "Hi."}])
     assert pipeline.make(cfg, store, [plain, told]) == []
     assert made == [3]
-    assert "season-02 (first win) waits for a script" in capsys.readouterr().out
+    assert "season-02 waits for a script" in capsys.readouterr().out
     # Neither the plain Short nor one whose report is gone may be uploaded; what is on YouTube is kept.
     assert {k.split("/")[2] for k in store.videos} == {"season-01", "season-03"}
 
@@ -316,3 +316,17 @@ def test_every_scene_runs_in_every_sport_without_chrome(cfg, tmp_path):
     for f in frames:
         if SCENES[f["scene"]].sports and f["scene"] not in ("catch", "drop", "kick"):
             assert any(abs(x) <= 1 and abs(y) <= 1 for x, y in f["seen"]), f
+
+
+def test_a_minecraft_report_waits_for_its_script(cfg, write, monkeypatch, capsys):
+    made = []
+    monkeypatch.setattr(pipeline, "_short", lambda cfg, store, voice, s: made.append(s.number))
+    store = Store(cfg.library)
+    for n, status in ((1, "ready"), (2, "uploaded")):
+        store.put(Video(f"minecraft/run/season-{n:02d}/short", "short", "Old", "d", ["t"], "1.mp4", "1.jpg", "f", status=status))
+    result, script = {"text": "found iron"}, [{"scene": "talk", "say": "I found iron."}]
+    seasons = [write("minecraft", 1, result), write("minecraft", 2, result), write("minecraft", 3, result, script)]
+    pipeline.make(cfg, store, seasons, force=True)
+    assert made == [3]
+    assert list(store.videos) == ["minecraft/run/season-02/short"]  # a finished template Short leaves the queue
+    assert "season-01 waits for a script" in capsys.readouterr().out
