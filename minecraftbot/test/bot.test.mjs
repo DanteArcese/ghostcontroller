@@ -6,7 +6,7 @@ import test from "node:test";
 import registry from "prismarine-registry";
 import { Brain, notes, parse, tiresome } from "../brain.mjs";
 import { recipeBook, wander } from "../body.mjs";
-import { achievementIn, causeOf } from "../life.mjs";
+import { achievementIn, causeOf, during, within } from "../life.mjs";
 import { SERIES, spot, write } from "../milestones.mjs";
 import { NAME, VERSION, playerId, properties, rename, tidy, worldName } from "../server.mjs";
 
@@ -212,4 +212,17 @@ test("milestones are reported once, in order", () => {
   assert.equal(second.season.number, 2);
   assert.equal(second.series.final, true);
   assert.deepEqual(fs.readdirSync(path.join(dir, SERIES)), ["season-01", "season-02"]);
+});
+
+test("a move that never finishes doesn't freeze the bot", async () => {
+  const stuck = new Promise(() => {}), alive = new Promise(() => {});
+  assert.equal(await within(0.02, stuck, alive), false); // took too long
+  assert.equal(await within(5, stuck, Promise.resolve()), true); // it died
+  assert.equal(await within(5, Promise.reject(new Error("oops")), alive), true);
+});
+
+test("an achievement earned on the way isn't credited to the action", () => {
+  const when = { a: 100, b: 300 };
+  assert.deepEqual(during(["a", "b"], when, 200), ["b"]);
+  assert.deepEqual(during(["a", "b"], when, null), []); // never got there
 });

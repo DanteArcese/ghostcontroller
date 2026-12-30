@@ -3,6 +3,15 @@ import { FEELINGS, parse, tiresome } from "./brain.mjs";
 import { Body } from "./body.mjs";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+/** Waits for a move to finish, but not for ever: a dig that is cut off by dying never says it's done. */
+export async function within(seconds, move, end) {
+  let timer;
+  const done = await Promise.race([move.then(() => true, () => true), end.then(() => true), new Promise((r) => (timer = setTimeout(r, seconds * 1000, false)))]);
+  clearTimeout(timer);
+  return done;
+}
+/** The achievements that came once it was really doing the action. One that came on the way there says nothing about it. */
+export const during = (achieved, when, since) => achieved.filter((a) => since && when[a] >= since);
 // Damage that doesn't come from a mob, as the game names it.
 const CAUSES = { fall: /fell|hit the ground/, lava: /lava/, fire: /burn|flames|fire/, drowning: /drown/, hunger: /starved/, suffocation: /suffocated/, explosion: /blew up|blown up/, cold: /froze/, void: /fell out of the world/ };
 export function causeOf(text, mobs) {
@@ -25,6 +34,8 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
   body.brain = brain;
   const failed = {}, bored = {};
   life.told ??= []; // firsts already reported
+  let finish;
+  const end = new Promise((ok) => (finish = ok)), when = {};
   let over = "", began = Date.now() - life.seconds * 1000, health = 20, achieved = [], wasDark = false, news = 0;
   await new Promise((ok, no) => {
     bot.once("spawn", ok);
@@ -33,7 +44,7 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
     bot.once("kicked", (why) => no(new Error(`couldn't join: ${JSON.stringify(why)}`)));
   });
   bot.on("error", (e) => log(`connection trouble: ${e.message}`));
-  bot.on("end", () => ((over ||= "lost"), body.stop()));
+  bot.on("end", () => ((over ||= "lost"), body.stop(), finish()));
   body.ready();
   const mobs = bot.registry.entitiesArray.map((e) => e.name);
   bot.on("message", (m) => {
@@ -41,6 +52,7 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
     if (got && !life.earned.includes(got)) {
       life.earned.push(got);
       achieved.push(got);
+      when[got] = Date.now();
       log(`achievement: ${got}`);
     }
     const text = m.toString();
@@ -59,7 +71,7 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
     hitBy = null;
     if (lost >= 1) body.stop();
   });
-  bot.on("death", () => ((over = "died"), body.stop()));
+  bot.on("death", () => ((over = "died"), body.stop(), finish()));
   await bot.waitForChunksToLoad().catch(() => {});
 
   const situation = () => {
@@ -118,7 +130,10 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
         if (bot.isAlive && !over) sense(); // going somewhere is judged by what came into view
         // Being interrupted halfway says nothing about the action, unless something came of it.
         const counts = r.reached && (!r.interrupted || over === "died" || Object.keys(r.gains).length || achieved.length), looking = parse(step.key).verb === "go";
-        if (counts) found += brain.record(step.key, { ...r, gains: r.own, achieved, died: over === "died", news: (looking ? news : 0) + items.filter((i) => !(i in r.own)).length });
+        const mine = during(achieved, when, r.since), stray = achieved.filter((a) => !mine.includes(a) && !(a in brain.achieved)).length;
+        if (counts) found += brain.record(step.key, { ...r, gains: r.own, achieved: mine, died: over === "died", news: (looking ? news : 0) + stray + items.filter((i) => !(i in r.own)).length });
+        // It did what earned something once, and this time it earned nothing: a little less keen, or it would do it all day.
+        if (step.why === "again" && step.goal === step.key && r.worked && !mine.length) failed[step.goal] = (failed[step.goal] || 0) + 0.5;
         if (!r.worked) {
           if (!r.interrupted) for (const k of new Set([tiresome(step), step.goal])) if (k) failed[k] = (failed[k] || 0) + 1;
         } else if (step.goal && step.goal !== step.key) failed[step.goal] = Math.max(0, (failed[step.goal] || 0) - 0.1);
@@ -132,7 +147,10 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
         log(`${step.key}${step.look ? ` ${step.look}` : ""}${again}: ${r.worked ? "ok" : r.problem || "nothing"}${Object.keys(r.gains).length ? `, got ${Object.entries(r.gains).map(([i, n]) => `${n} ${i}`).join(", ")}` : ""}`);
       } else {
         log(`${choice} (${s})`);
-        await body[choice]();
+        if (!(await within(45, body[choice](), end))) {
+          log(`${choice}: took too long`);
+          body.stop();
+        }
       }
       found += news;
       news = 0;

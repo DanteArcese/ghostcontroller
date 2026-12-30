@@ -227,6 +227,15 @@ export class Body {
     throw new Error("nowhere to put it");
   }
 
+  /** Whether it has got as far as trying the action itself, and since when. */
+  get reached() {
+    return Boolean(this.trying);
+  }
+  set reached(yes) {
+    this.trying = yes;
+    if (yes) this.since ??= Date.now();
+  }
+
   // ---------- doing ----------
   /**
    * Does one action and says what came of it. `reached` is false when it never got as far as trying.
@@ -236,7 +245,7 @@ export class Body {
     const { bot } = this, { verb, target, tool } = parse(step.key), before = this.inv(), health = bot.health, food = bot.food, start = Date.now();
     this.stopped = false;
     this.reached = false;
-    this.atBlock = null;
+    this.atBlock = this.since = null;
     let worked = true, killed = false, problem = "", timer;
     const work = (async () => {
       if (verb === "go") await this.go(step);
@@ -299,7 +308,7 @@ export class Body {
     // What it dug out on the way to a block says nothing about that block.
     const own = {}, since = this.atBlock || before;
     for (const i in gains) if (after[i] > (since[i] || 0)) own[i] = Math.min(gains[i], after[i] - (since[i] || 0));
-    return { worked, killed, problem, interrupted, reached: this.reached || worked, secs: (Date.now() - start) / 1000, gains, own, fed: Math.max(0, bot.food - food), hurt: Math.max(0, health - bot.health) };
+    return { worked, killed, problem, interrupted, reached: this.reached || worked, secs: (Date.now() - start) / 1000, gains, own, since: this.since, fed: Math.max(0, bot.food - food), hurt: Math.max(0, health - bot.health) };
   }
   async break(name, tool) {
     const block = await this.reach(name);
