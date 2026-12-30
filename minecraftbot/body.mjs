@@ -473,7 +473,7 @@ export class Body {
     });
     const start = Math.random() * 2 * Math.PI;
     try {
-      for (let i = 0; i < 8 && moved() < 5 && !this.stopped && bot.isAlive; i++) {
+      for (let i = 0; i < 8 && moved() < 5 && !this.stopped && !this.breathless() && bot.isAlive; i++) {
         const a = start + (i * 3 * Math.PI) / 4, [dx, dz] = [Math.cos(a), Math.sin(a)];
         if (!safe(a)) continue;
         const push = async (ms) => {
@@ -545,6 +545,11 @@ export class Body {
       await this.surface(Date.now() + 14000);
       bot.clearControlStates();
       if (this.under() || !bot.isAlive) return;
+      // Catch its breath before going anywhere, or the next dip finds it with no air.
+      bot.setControlState("jump", true);
+      for (let i = 0; i < 24 && (bot.oxygenLevel ?? 20) < 15 && bot.isAlive; i++) await sleep(250);
+      bot.clearControlStates();
+      if (this.under()) return;
       const p = bot.entity.position, shore = [];
       for (const [name, list] of this.look())
         for (const at of list.values()) if (!WET.test(name) && at.y >= p.y - 1.5 && AIR.has(bot.blockAt(at.offset(0, 1, 0), false)?.name)) shore.push(at);
