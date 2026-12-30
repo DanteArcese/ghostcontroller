@@ -532,6 +532,60 @@ export class Body {
     }
     return moved();
   }
+  /** In a hole it can't jump out of, flooded or not, it cuts steps up the easiest side by hand. Returns how far up it got. */
+  async climb(seconds = 50) {
+    this.stopped = false;
+    const { bot } = this, from = bot.entity.position.y, until = Date.now() + seconds * 1000, at = (x, y, z) => bot.blockAt(new Vec3(x, y, z), false);
+    const solid = (b) => b?.boundingBox === "block", bad = (b) => !b || b.name === "lava" || (solid(b) && !b.diggable), going = () => !this.stopped && !this.breathless() && bot.isAlive && Date.now() < until;
+    let last = null;
+    try {
+      while (going()) {
+        for (let i = 0; i < 10 && !bot.entity.onGround && !bot.entity.isInWater; i++) await sleep(100); // land first
+        const p = bot.entity.position.floored();
+        let y = p.y;
+        while (WET.test(at(p.x, y + 1, p.z)?.name)) y++; // from the top of the water
+        if (y > p.y + 1) {
+          bot.setControlState("jump", true); // not up yet
+          await sleep(400);
+          continue;
+        }
+        bot.setControlState("jump", false);
+        const secs = (b) => {
+          const tool = this.items().find((i) => i.name === this.brain.toolFor(b.name, this.tools()));
+          return b.digTime(tool?.type ?? null, false, this.under(), !bot.entity.onGround) / 1000;
+        };
+        const ways = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dz]) => {
+          const [x, z] = [p.x + dx, p.z + dz], step = at(x, y, z), dig = [at(p.x, y + 2, p.z), at(x, y + 1, z), at(x, y + 2, z)].filter(solid);
+          const above = [at(p.x, y + 3, p.z), at(x, y + 3, z)]; // nothing that would pour or fall in on it
+          if (!solid(step) || dig.some(bad) || above.some((b) => bad(b) || WET.test(b.name) || FALLS.test(b.name))) return null;
+          return { dx, dz, dig, secs: dig.reduce((n, b) => n + secs(b), 0) + (last && last.dx === -dx && last.dz === -dz ? 3 : 0) };
+        }).filter((w) => w && w.secs < 60).sort((a, b) => a.secs - b.secs);
+        const [way] = ways;
+        if (!way) break;
+        if (!way.dig.length && last && !WET.test(at(p.x, p.y, p.z)?.name)) break; // it can walk from here
+        const hold = Boolean(bot.entity.isInWater);
+        for (const b of way.dig) {
+          if (!going()) return;
+          await this.hold(this.brain.toolFor(b.name, this.tools())).catch(() => {});
+          bot.setControlState("jump", hold); // stay at the surface
+          await Promise.race([bot.dig(b, true), sleep(Math.max(1000, until - Date.now()))]).catch(() => {});
+        }
+        const to = new Vec3(p.x + way.dx + 0.5, y + 1, p.z + way.dz + 0.5);
+        for (let i = 0; i < 12 && going() && !(bot.entity.position.y >= y + 0.9 && bot.entity.onGround && bot.entity.position.xzDistanceTo(to) < 0.45); i++) {
+          await bot.lookAt(to.offset(0, 1.6, 0), true);
+          bot.setControlState("forward", true);
+          bot.setControlState("jump", bot.entity.position.y < y + 0.9);
+          await sleep(bot.entity.position.xzDistanceTo(to) < 1 ? 100 : 200);
+        }
+        bot.clearControlStates();
+        await sleep(150);
+        last = way;
+      }
+    } finally {
+      if (bot.isAlive) bot.clearControlStates();
+    }
+    return bot.entity.position.y - from;
+  }
   /** Swim round whatever is overhead to where it can breathe. Shut in, it digs upwards. */
   async surface(until) {
     const { bot } = this, go = () => this.under() && bot.isAlive && Date.now() < until;
