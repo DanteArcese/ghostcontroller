@@ -382,10 +382,12 @@ export class Body {
       const count = Math.min(3, this.inv()[name] || 1);
       await oven.putInput(ids[name].id, null, count);
       await oven.putFuel(ids[fuel].id, null, Math.min(3, this.inv()[fuel] || 1));
-      for (let i = 0; i < 70 && !this.stopped; i++) {
+      for (let i = 0, lit = false, out = 0; i < 70 && !this.stopped; i++) {
         await sleep(500);
-        if (i > 5 && !oven.fuel) throw new Error("it won't light");
         if ((oven.outputItem()?.count || 0) >= count) break;
+        if (oven.fuel) [lit, out] = [true, 0];
+        else if (!lit && i > 5) throw new Error("it won't light");
+        else if (lit && ++out > 2) break; // burnt out: take what's done
       }
       if (oven.outputItem()) await oven.takeOutput();
       else throw new Error("nothing came out");

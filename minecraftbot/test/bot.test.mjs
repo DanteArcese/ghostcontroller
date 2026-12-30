@@ -178,6 +178,12 @@ test("an old brain forgets the cat that never hurt it", () => {
   assert.ok(!brain.afraidOf("cat") && brain.afraidOf("zombie"));
 });
 
+test("an old brain gives fuels that burnt out another chance", () => {
+  const f = (secs, worked) => ({ tries: 1, worked, secs, gains: {}, fed: 0, hurt: 0, deaths: 0, kills: 0, achieved: [] });
+  const brain = new Brain({ facts: { "cook:cobblestone|wooden_spear": f(10.5, 0), "cook:melon_slice|coal": f(3.5, 0), "cook:raw_iron|coal": f(30, 1) } });
+  assert.deepEqual(Object.keys(brain.facts), ["cook:melon_slice|coal", "cook:raw_iron|coal"]);
+});
+
 test("reading what the server says", () => {
   assert.equal(causeOf("GhostController was slain by Zombie Villager", ["zombie", "zombie_villager"]), "zombie_villager");
   assert.equal(causeOf("GhostController hit the ground too hard", ["zombie"]), "fall");
