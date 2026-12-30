@@ -74,6 +74,7 @@ export class Body {
     this.bot = mineflayer.createBot({ ...options, respawn: false, hideErrors: true });
     this.bot.loadPlugin(pathfinder);
     this.spots = new Map(); // what it has seen in this life: block name -> [positions]
+    this.gaveUp = new Map(); // spots it couldn't get to -> when to try them again
     this.heading = Math.random() * Math.PI * 2;
     this.stopped = false;
   }
@@ -144,7 +145,7 @@ export class Body {
     });
     if (still.length) this.spots.set(name, still);
     else this.spots.delete(name);
-    return still.reduce((best, p) => (!best || p.distanceTo(here) < best.distanceTo(here) ? p : best), null);
+    return still.filter((p) => !(this.gaveUp.get(`${p}`) > Date.now())).reduce((best, p) => (!best || p.distanceTo(here) < best.distanceTo(here) ? p : best), null);
   }
   near() {
     const out = {}, here = this.bot.entity.position;
@@ -201,14 +202,21 @@ export class Body {
     }
     this.check();
   }
+  /** Can't get there. Leave it alone for a few minutes, even if it's in plain sight, and use another or make one. */
+  giveUp() {
+    if (this.bound) this.gaveUp.set(`${this.bound}`, Date.now() + 180000);
+    this.bound = null;
+  }
   async reach(name) {
     const p = this.find(name);
     if (!p) throw new Error(`can't see ${name}`);
     if (this.bot.entity.position.offset(0, 1.6, 0).distanceTo(p.offset(0.5, 0.5, 0.5)) > 4) {
       try {
+        this.bound = p;
         await this.walk(new goals.GoalGetToBlock(p.x, p.y, p.z));
+        this.bound = null;
       } catch (e) {
-        if (!this.stopped) this.spots.set(name, (this.spots.get(name) || []).filter((q) => !q.equals(p))); // can't get there: forget it
+        if (!this.stopped) this.giveUp();
         throw e;
       }
     }
@@ -238,11 +246,22 @@ export class Body {
   }
   async place(name) {
     await this.hold(name);
-    const { bot } = this, here = bot.entity.position.floored();
-    for (const y of [-1, 0, -2])
-      for (const [x, z] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [2, 0], [0, 2], [-2, 0], [0, -2]]) {
+    const { bot } = this, here = bot.entity.position.floored(), sides = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    // Shut in, or standing among plants, it clears a space beside it first. Not where water or lava would come in.
+    const clears = (block) => block?.diggable && [[0, 1, 0], [0, 0, 0], ...sides.map(([x, z]) => [x, 0, z])].every((d) => {
+      const by = bot.blockAt(block.position.offset(...d));
+      return by && by.name !== "lava" && !WET.test(by.name) && !(d[1] && FALLS.test(by.name));
+    });
+    for (const [y, dig] of [[-1], [0], [-2], [-1, true], [0, true]])
+      for (const [x, z] of dig ? sides : [...sides, [1, 1], [-1, -1], [2, 0], [0, 2], [-2, 0], [0, -2]]) {
         const under = bot.blockAt(here.offset(x, y, z)), above = bot.blockAt(here.offset(x, y + 1, z));
-        if (under?.boundingBox !== "block" || !AIR.has(above?.name)) continue;
+        if (under?.boundingBox !== "block" || (dig ? !clears(above) : !AIR.has(above?.name))) continue;
+        if (dig) {
+          await this.hold(this.brain.toolFor(above.name, this.tools()));
+          await bot.dig(above, true);
+          this.check();
+          await this.hold(name);
+        }
         await bot.placeBlock(under, new Vec3(0, 1, 0));
         const now = bot.blockAt(above.position)?.name;
         if (now && !AIR.has(now)) this.spots.set(now, [above.position, ...(this.spots.get(now) || [])]);
@@ -269,7 +288,7 @@ export class Body {
     const { bot } = this, { verb, target, tool } = parse(step.key), before = this.inv(), health = bot.health, food = bot.food, start = Date.now();
     this.stopped = false;
     this.reached = false;
-    this.atBlock = this.since = null;
+    this.atBlock = this.since = this.bound = null;
     let worked = true, killed = false, problem = "", timer;
     const work = (async () => {
       if (verb === "go") await this.go(step);
@@ -323,6 +342,7 @@ export class Body {
     }
     clearTimeout(timer);
     const interrupted = this.stopped;
+    if (problem === "took too long") this.giveUp(); // still on its way there
     if (problem) this.stop();
     await Promise.race([work.catch(() => {}), sleep(1500)]); // let it let go before the next action starts
     if (bot.currentWindow && bot.isAlive) bot.closeWindow(bot.currentWindow);
