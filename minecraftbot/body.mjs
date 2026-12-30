@@ -4,6 +4,7 @@ import mineflayer from "mineflayer";
 import pathfinding from "mineflayer-pathfinder";
 import { Vec3 } from "vec3";
 import { LOOK, parse } from "./brain.mjs";
+import { digLikeAPlayer } from "./dig.mjs";
 
 const { pathfinder, Movements, goals } = pathfinding;
 const SIGHT = 28; // blocks
@@ -74,6 +75,7 @@ export class Body {
     this.bot = mineflayer.createBot({ ...options, respawn: false, hideErrors: true });
     this.bot.loadPlugin(pathfinder);
     this.spots = new Map(); // what it has seen in this life: block name -> [positions]
+    this.swam = [];
     this.gaveUp = new Map(); // spots it couldn't get to -> when to try them again
     this.heading = Math.random() * Math.PI * 2;
     this.stopped = false;
@@ -82,6 +84,7 @@ export class Body {
     const { bot } = this;
     // Against a wall, rounding puts it a hair inside the block, and the server keeps pushing it back ("moved wrongly").
     bot.physics.playerHalfWidth = 0.301;
+    digLikeAPlayer(bot);
     const moves = new Movements(bot);
     moves.allowParkour = false;
     bot.pathfinder.setMovements(moves);
@@ -166,6 +169,16 @@ export class Body {
   dark() {
     const t = this.bot.time.timeOfDay;
     return t > 13000 && t < 23000;
+  }
+  /** Is there rock overhead, more than a tree or a roof? */
+  underground() {
+    const p = this.bot.entity.position.floored();
+    let rock = 0;
+    for (let y = 2; y < 100 && rock < 4; y++) {
+      const b = this.bot.blockAt(p.offset(0, y, 0), false);
+      if (b?.boundingBox === "block" && !/leaves|log$/.test(b.name)) rock++;
+    }
+    return rock >= 4;
   }
   /** Walled in on every side? */
   sheltered() {
@@ -558,7 +571,7 @@ export class Body {
     return moved();
   }
   /** In a hole it can't jump out of, flooded or not, it cuts steps up the easiest side by hand. Returns how far up it got. */
-  async climb(seconds = 50) {
+  async climb(seconds = 170) {
     this.stopped = false;
     const { bot } = this, from = bot.entity.position.y, until = Date.now() + seconds * 1000, at = (x, y, z) => bot.blockAt(new Vec3(x, y, z), false);
     const solid = (b) => b?.boundingBox === "block", bad = (b) => !b || b.name === "lava" || (solid(b) && !b.diggable), going = () => !this.stopped && !this.breathless() && bot.isAlive && Date.now() < until;
@@ -587,7 +600,7 @@ export class Body {
         }).filter((w) => w && w.secs < 60).sort((a, b) => a.secs - b.secs);
         const [way] = ways;
         if (!way) break;
-        if (!way.dig.length && last && !WET.test(at(p.x, p.y, p.z)?.name)) break; // it can walk from here
+        if (!way.dig.length && last && !WET.test(at(p.x, p.y, p.z)?.name) && !this.underground()) break; // it can walk from here
         const hold = Boolean(bot.entity.isInWater);
         for (const b of way.dig) {
           if (!going()) return;
@@ -664,17 +677,38 @@ export class Body {
       const block = bot.blockAt(new Vec3(x, y, z), false);
       return !block || (block.name === "bubble_column" && !bubbles) ? "solid" : WET.test(block.name) ? "water" : block.boundingBox === "empty" ? "air" : "solid";
     };
-    const head = () => bot.entity.position.offset(0, 1.62, 0);
+    const head = () => bot.entity.position.offset(0, 1.62, 0), began = Date.now();
+    const plan = () => {
+      const h = head().floored(), at = [h.x, h.y, h.z];
+      return wayUp(at, what(false)) || wayUp(at, what(true));
+    };
+    const note = (doing) => this.swam.push(`${((Date.now() - began) / 1000).toFixed(1)}s ${head().toArray().map((n) => n.toFixed(1)).join(" ")} air ${bot.oxygenLevel ?? 20} ${doing}`);
+    let snags = 0;
+    this.swam = []; // for the log, if it doesn't make it
     while (go()) {
       if (await this.offMagma(until)) continue;
-      const h = head().floored(), at = [h.x, h.y, h.z], path = wayUp(at, what(false)) || wayUp(at, what(true));
+      const path = plan();
       if (!path) {
-        bot.setControlState("jump", true);
-        const roof = bot.blockAt(head().offset(0, 1, 0), false);
-        if (roof?.boundingBox === "block" && roof.diggable) await Promise.race([bot.dig(roof, true), sleep(until - Date.now())]).catch(() => {});
-        await sleep(300);
+        const roof = bot.blockAt(head().offset(0, 1, 0), false), floor = [0, 1, 2].some((d) => bot.blockAt(bot.entity.position.offset(0, -0.1 - d, 0), false)?.boundingBox === "block");
+        bot.setControlState("jump", !floor); // digging is five times quicker with its feet on the ground
+        if (floor) for (let i = 0; i < 15 && !bot.entity.onGround; i++) await sleep(100);
+        if (roof?.boundingBox === "block" && roof.diggable) {
+          note(`no way up, digging ${roof.name}`);
+          await this.hold(this.brain.toolFor(roof.name, this.tools())).catch(() => {});
+          let done = false;
+          const dig = bot.dig(roof, true).catch(() => {}).then(() => (done = true));
+          // The water can carry it somewhere better while it digs, and digging can take longer than it has.
+          while (!done && go() && !plan()) await sleep(200);
+          if (!done) bot.stopDigging();
+          await dig;
+        } else {
+          note(`no way up, under ${roof?.name}`);
+          await this.shove();
+        }
+        await sleep(100);
         continue;
       }
+      note(`way up ${path.length} steps to ${path.at(-1)?.join(" ")}`);
       for (const [x, y, z] of path) {
         const late = Date.now() + 1500;
         for (;;) {
@@ -686,10 +720,25 @@ export class Body {
           await sleep(50);
           if (Date.now() > late) break;
         }
+        if (Date.now() > late) snags++;
         if (!go() || Date.now() > late) break; // off course: look again
       }
       bot.setControlState("forward", false);
+      if (snags >= 2 && go()) {
+        note("caught on something");
+        await this.shove();
+        snags = 0;
+      }
     }
+  }
+  /** A push in any direction, to come loose. */
+  async shove() {
+    const { bot } = this;
+    await bot.look(Math.random() * 2 * Math.PI, 0, true);
+    bot.setControlState("forward", true);
+    bot.setControlState("jump", true);
+    await sleep(500);
+    bot.setControlState("forward", false);
   }
   /** Swim up for air, then make for the nearest land in sight. */
   async swim() {

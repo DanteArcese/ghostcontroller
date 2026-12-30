@@ -168,9 +168,9 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
         log(`${step.key}${step.look ? ` ${step.look}` : ""}${again}: ${r.worked ? "ok" : r.problem || "nothing"}${Object.keys(r.gains).length ? `, got ${Object.entries(r.gains).map(([i, n]) => `${n} ${i}`).join(", ")}` : ""}`);
         if (jams >= 4 && bot.isAlive && !over) {
           const was = body.whereabouts(), again = pushed && bot.entity.position.distanceTo(pushed) < 12, from = bot.entity.position.clone();
-          await within(again ? 55 : 40, again ? body.climb() : body.wriggle(), end);
+          await within(again ? 180 : 40, again ? body.climb() : body.wriggle(), end);
           log(`can't get away (${was}), so it ${again ? "cut steps" : "pushed off"} by hand and moved ${bot.entity.position.distanceTo(from).toFixed(1)} blocks`);
-          pushed = again ? null : from; // if pushing off isn't enough, next time it climbs
+          pushed = again && !body.underground() ? null : bot.entity.position.clone(); // if pushing off isn't enough, next time it climbs
           [jams, jammed] = [0, null];
         }
       } else {
@@ -179,6 +179,7 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
           log(`${choice}: took too long`);
           body.stop();
         }
+        if (choice === "swim" && (body.under() || !bot.isAlive)) for (const line of body.swam.slice(-12)) log(`  swim ${line}`);
         if (choice === "swim" && bot.isAlive) log(`swim: ${body.under() ? "still under" : "came up"}, air ${bot.oxygenLevel ?? 20} of 20, ${bot.entity.isInWater ? "in the water" : "on land"}`);
       }
       found += news;
