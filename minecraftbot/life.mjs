@@ -162,7 +162,8 @@ export async function live({ brain, life, options, tell, save, log, quit, frozen
         // It did what earned something once, and this time it earned nothing: a little less keen, or it would do it all day.
         if (step.why === "again" && step.goal === step.key && r.worked && !mine.length) failed[step.goal] = (failed[step.goal] || 0) + 0.5;
         if (!r.worked) {
-          if (!r.interrupted) for (const k of new Set([tiresome(step), step.goal])) if (k) failed[k] = (failed[k] || 0) + 1;
+          // Cut short counts half: something there may be hurting it, and it would go back to the same thing until it died.
+          for (const k of new Set([tiresome(step), step.goal])) if (k) failed[k] = (failed[k] || 0) + (r.interrupted ? 0.5 : 1);
         } else if (step.goal && step.goal !== step.key) failed[step.goal] = Math.max(0, (failed[step.goal] || 0) - 0.1);
         // Went looking and still can't see it: a little less keen each time, or it would look forever.
         if (step.look && bot.isAlive && !(step.look in body.near()) && !body.creatures().some((e) => e.name === step.look)) for (const k of [tiresome(step), step.goal]) failed[k] = (failed[k] || 0) + 0.25;
