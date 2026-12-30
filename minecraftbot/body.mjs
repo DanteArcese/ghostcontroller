@@ -369,8 +369,9 @@ export class Body {
     const [how] = this.bot.recipesFor(id, null, 1, table);
     if (!how) throw new Error("missing something");
     this.reached = true;
+    const had = this.inv()[name] || 0;
     await this.bot.craft(how, 1, table);
-    await sleep(200);
+    for (let i = 0; i < 10 && (this.inv()[name] || 0) <= had; i++) await sleep(150); // it can take a moment to show up
   }
   async cook(name, fuel) {
     const oven = await this.bot.openFurnace(await this.reach("furnace")), ids = this.bot.registry.itemsByName;
@@ -456,12 +457,21 @@ export class Body {
     if (look) this.look();
   }
   /** Get away from whatever is closest. */
-  async run() {
+  /** Away from what it fears, or else from whatever is nearest. Being hit or seeing another one doesn't stop it. */
+  async run(seconds = 6) {
     this.stopped = false;
-    const [mob] = this.creatures(16);
-    if (!mob) return;
-    const p = this.bot.entity.position, a = Math.atan2(p.z - mob.position.z, p.x - mob.position.x);
-    await this.walk(new goals.GoalNearXZ(p.x + Math.cos(a) * 18, p.z + Math.sin(a) * 18, 3), 6).catch(() => {});
+    this.fleeing = true;
+    const { bot } = this, until = Date.now() + seconds * 1000, threat = () => this.creatures(16).find((e) => this.brain.afraidOf(e.name)) || this.creatures(16)[0];
+    try {
+      for (let turn = 0, mob; (mob = threat()) && !this.stopped && !this.breathless() && bot.isAlive && until - Date.now() > 500; ) {
+        const p = bot.entity.position, was = p.clone(), a = Math.atan2(p.z - mob.position.z, p.x - mob.position.x) + turn;
+        await this.walk(new goals.GoalNearXZ(p.x + Math.cos(a) * 18, p.z + Math.sin(a) * 18, 3), (until - Date.now()) / 1000).catch(() => {});
+        if (bot.isAlive && bot.entity.position.distanceTo(was) < 3) turn = turn > 0 ? -turn : 1 - turn; // blocked that way: try to the side
+        await sleep(50);
+      }
+    } finally {
+      this.fleeing = false;
+    }
   }
   /** Is its head in the water? */
   under() {
