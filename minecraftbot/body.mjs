@@ -80,6 +80,8 @@ export class Body {
   }
   ready() {
     const { bot } = this;
+    // Against a wall, rounding puts it a hair inside the block, and the server keeps pushing it back ("moved wrongly").
+    bot.physics.playerHalfWidth = 0.301;
     const moves = new Movements(bot);
     moves.allowParkour = false;
     bot.pathfinder.setMovements(moves);
