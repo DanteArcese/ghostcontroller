@@ -388,7 +388,17 @@ export class Body {
     await this.gather();
   }
   async make(name, recipe) {
-    const table = recipe?.table ? await this.reach("crafting_table") : null, id = this.bot.registry.itemsByName[name].id;
+    const id = this.bot.registry.itemsByName[name].id, paving = this.moves.scafoldingBlocks;
+    let table = null;
+    if (recipe?.table) {
+      // It would pave its way to the table with the very cobblestone it's bringing.
+      this.moves.scafoldingBlocks = paving.filter((i) => !(this.bot.registry.items[i]?.name in recipe.needs));
+      try {
+        table = await this.reach("crafting_table");
+      } finally {
+        this.moves.scafoldingBlocks = paving;
+      }
+    }
     const [how] = this.bot.recipesFor(id, null, 1, table);
     if (!how) throw new Error("missing something");
     this.reached = true;
