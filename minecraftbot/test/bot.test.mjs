@@ -294,3 +294,13 @@ test("eating what it knows again and again doesn't make it expect less of new fo
   brain.record("eat:coal", { secs: 2.8, worked: false });
   assert.ok(brain.hunch("eat:beef") < hoped);
 });
+test("food that comes from a monster that keeps killing it is worth less", () => {
+  const f = (o) => ({ tries: 1, worked: 1, secs: 5, gains: {}, fed: 0, hurt: 0, deaths: 0, kills: 0, achieved: [], ...o });
+  const facts = { "hit:zombie|stone_sword": f({ tries: 6, kills: 5, gains: { rotten_flesh: 5 } }), "hit:zombie": f({ tries: 2 }), "eat:rotten_flesh": f({ fed: 4 }) };
+  const brain = new Brain({ facts });
+  assert.equal(brain.risk("hit:zombie|stone_sword"), 0);
+  brain.regret("hit:zombie");
+  brain.regret("hit:zombie");
+  assert.equal(brain.risk("hit:zombie|stone_sword"), 0.2);
+  assert.equal(brain.risk("eat:rotten_flesh"), 0);
+});

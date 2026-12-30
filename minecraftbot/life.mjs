@@ -34,6 +34,7 @@ export async function live({ brain, life, options, tell, save, log, quit, frozen
   const body = new Body(options), { bot } = body;
   body.brain = brain;
   const failed = {}, bored = {};
+  let fought = null; // the last thing it attacked
   let dips = 0, dipped = null; // swims in a row from the same spot
   let jams = 0, jammed = null, pushed = null; // walks in a row that went wrong, and where that began
   life.told ??= []; // firsts already reported
@@ -153,7 +154,9 @@ export async function live({ brain, life, options, tell, save, log, quit, frozen
       } else if (choice === "eat") step = { key: `eat:${snack}` };
       else if (choice === "fight") step = { key: `hit:${threat.name}${brain.weapon(now) ? `|${brain.weapon(now)}` : ""}` };
       if (step) {
-        const r = await body.act(step), again = step.goal && step.goal !== step.key ? ` (for ${step.goal})` : "";
+        const r = await body.act(step);
+        if (parse(step.key).verb === "hit") fought = { key: step.key, at: Date.now(), counted: over === "died" };
+        const again = step.goal && step.goal !== step.key ? ` (for ${step.goal})` : "";
         const items = Object.keys(r.gains).filter((i) => !(i in brain.held));
         if (bot.isAlive && !over) sense(); // going somewhere is judged by what came into view
         // Being interrupted halfway says nothing about the action, unless something came of it.
@@ -237,6 +240,7 @@ export async function live({ brain, life, options, tell, save, log, quit, frozen
     await sleep(1000); // the server says what killed it
     life.cause = causeOf(life.text || "", mobs);
     if (life.cause) brain.hurtBy(life.cause, 0, true);
+    if (fought && !fought.counted && parse(fought.key).target === life.cause && Date.now() - fought.at < 20000) brain.regret(fought.key);
   }
   bot.quit();
   return over === "died";
