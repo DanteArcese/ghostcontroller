@@ -654,17 +654,9 @@ int engine_net(Engine *e, const int16_t *numbers, int base) {
   memcpy(e->net->bias, numbers + INPUTS * CELLS, sizeof e->net->bias);
   memcpy(e->net->out, numbers + (INPUTS + 1) * CELLS, sizeof e->net->out);
   e->net->base = base;
+  memset(e->table, 0, sizeof e->table); // the net replaces the piece-and-square values. They still order captures
   memset(e->memory, 0, (e->mask + 1) * sizeof(Memory));
   return 1;
-}
-
-// With a net, the piece-and-square values only correct it, by what the bot's real games showed it gets wrong.
-void engine_correct(Engine *e, const float *w) {
-  for (int k = 0; k < 6; k++)
-    for (int s = 0; s < 64; s++) {
-      e->table[WHITE][k][s] = (int)lround((w[k] + w[6 + k * 64 + s]) * UNIT);
-      e->table[BLACK][k][s ^ 56] = -e->table[WHITE][k][s];
-    }
 }
 
 // Looks deeper and deeper until time runs out. `choices` must be legal moves, at least one.
@@ -727,19 +719,6 @@ int engine_value(Engine *e, const char *fen, const char *moves) {
   Board b;
   if (!read_game(e, &b, fen, moves)) return -INF;
   return b.turn == WHITE ? judge(e, &b) : -judge(e, &b);
-}
-
-// The net's score for white after each move of a game, before any corrections. Returns how many there were.
-int engine_values(Engine *e, const char *moves, int *out, int most) {
-  Board b, next;
-  int n = 0;
-  if (!e->net || !read_fen(e, &b, "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1")) return 0;
-  for (Move m; n < most && (m = read_move(e, &b, &moves)); n++) {
-    play(e, &b, &next, m);
-    b = next;
-    out[n] = b.turn == WHITE ? judge(e, &b) - b.value : -judge(e, &b) - b.value;
-  }
-  return n;
 }
 
 static long long count_lines(const Engine *e, const Board *b, int depth) {

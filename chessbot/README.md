@@ -19,7 +19,7 @@ An AI that starts out knowing only the rules of chess, plays rated blitz on Lich
 
 The bot learns in two ways, and both use only its own games:
 
-- **From real games.** After each one it looks back over its last 1,000 games and works out which pieces, on which squares, belonged to the side that won. Losses teach it too, because it sees what the winner had. This was its whole brain at first. Now it also works out where the net's judgment was wrong in the games played with that net, and adjusts for it. It does that cautiously, because the net has seen far more positions.
+- **From real games.** After each one it looks back over its last 1,000 games and works out which pieces, on which squares, belonged to the side that won. Losses teach it too, because it sees what the winner had. This was its whole brain at first. Now it is where practice starts from, so new lessons reach its play the next time it practices.
 - **From practice.** The first round of practice started from what 75 real games had taught it. It played itself thousands of times, and a blank network learned to predict what each position led to. The next round used that network, and so on for five rounds and about 93,000 games.
 
 It has no opening book, endgame tables or built-in piece values, nobody told it any strategy, and it uses no other chess engine. The [`chess`](https://python-chess.readthedocs.io) Python package supplies the rules, such as which moves are legal, and lichess-bot needs it anyway.

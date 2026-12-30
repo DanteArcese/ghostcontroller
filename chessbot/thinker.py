@@ -50,9 +50,7 @@ def _load(path: Path) -> ctypes.CDLL:
     lib.engine_free.argtypes, lib.engine_free.restype = [engine], None
     lib.engine_learn.argtypes, lib.engine_learn.restype = [engine, ctypes.POINTER(ctypes.c_float)], None
     lib.engine_net.argtypes, lib.engine_net.restype = [engine, ctypes.POINTER(ctypes.c_int16), number], number
-    lib.engine_correct.argtypes, lib.engine_correct.restype = [engine, ctypes.POINTER(ctypes.c_float)], None
     lib.engine_value.argtypes, lib.engine_value.restype = [engine, text, text], number
-    lib.engine_values.argtypes, lib.engine_values.restype = [engine, text, ctypes.POINTER(number), number], number
     lib.engine_count.argtypes, lib.engine_count.restype = [engine, text, number], ctypes.c_longlong
     lib.engine_choose.argtypes = [
         engine, text, text, text, ctypes.c_double, number, ctypes.c_uint,
@@ -91,10 +89,8 @@ class Thinker:
                 raise ValueError(f"{net} is not a net this version can read")
             numbers, base = np.frombuffer(raw[:-4], dtype="<i2"), int(np.frombuffer(raw[-4:], dtype="<i4")[0])
             self.version, self.net = 3, hashlib.sha256(raw).hexdigest()[:12]
-            fixes = np.ascontiguousarray(brain.fixes if brain.net == self.net else np.zeros(SIZE), dtype=np.float32)  # fixes for another net don't fit
             if not self.lib.engine_net(self.engine, numbers.ctypes.data_as(ctypes.POINTER(ctypes.c_int16)), base):
                 raise MemoryError("no room for the net")
-            self.lib.engine_correct(self.engine, fixes.ctypes.data_as(ctypes.POINTER(ctypes.c_float)))
 
     def __del__(self):
         if self.engine:
@@ -119,13 +115,6 @@ class Thinker:
     def value(self, board: chess.Board) -> float:
         """What the brain makes of a position, for white, without looking ahead."""
         return self.lib.engine_value(self.engine, *_game(board)) / UNIT
-
-    def values(self, moves: list[str]) -> np.ndarray:
-        """What the net alone makes of each position in a game, for white. `moves` start from the usual position."""
-        out = (ctypes.c_int * max(1, len(moves)))()
-        if self.lib.engine_values(self.engine, " ".join(moves).encode(), out, len(moves)) != len(moves):
-            raise ValueError("not a legal game")
-        return np.array(out[: len(moves)], dtype=np.float32) / UNIT
 
     def count(self, board: chess.Board, depth: int) -> int:
         return self.lib.engine_count(self.engine, board.fen(en_passant="fen").encode(), depth)

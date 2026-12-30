@@ -366,40 +366,19 @@ def test_v3_keeps_its_score_right_move_by_move(net):
             fresh = chess.Board(board.fen())
             assert bot.value(board) == pytest.approx(bot.value(fresh), abs=1e-6)
             assert bot.value(board) == pytest.approx(-bot.value(fresh.mirror()), abs=0.01)
-        moves = [m.uci() for m in board.move_stack]
-        assert len(bot.values(moves)) == len(moves)
-        assert bot.values(moves)[-1] == pytest.approx(bot.value(board), abs=1e-6)
 
 
 @needs_c
-def test_v3_adds_what_real_games_taught_it(net):
-    board, brain = chess.Board("4k3/8/8/8/8/8/8/Q3K3 w - - 0 1"), Brain.blank()
-    plain = thinker.Thinker(brain, megabytes=8, net=net)
-    assert plain.version == 3
-    brain.fixes[4] = 1.5  # queens are worth more than the net thought
-    brain.net = "another"
-    assert thinker.Thinker(brain, megabytes=8, net=net).value(board) == plain.value(board)
-    brain.net = plain.net
-    assert thinker.Thinker(brain, megabytes=8, net=net).value(board) == pytest.approx(plain.value(board) + 1.5, abs=0.01)
+def test_v3_judges_with_the_net_alone(net):
+    board = chess.Board("4k3/8/8/8/8/8/8/Q3K3 w - - 0 1")
+    scores = {thinker.Thinker(brain, megabytes=8, net=net).value(board) for brain in (Brain.blank(), noisy())}
+    assert len(scores) == 1
 
 
-def test_fixes_only_say_what_the_net_got_wrong(tmp_path):
-    moves = ["g1f3", "h7h5", "f3e5", "h8h6", "d2d4", "h6e6", "c1g5", "e6e5", "d4e5"]
-    alone = learn([(moves, 1.0)] * 5)
-    already_knows = learn([(moves, 1.0)] * 5, lambda m: np.full(len(m), 8.0))
-    assert np.abs(already_knows.weights).max() < np.abs(alone.weights).max() / 5
-    doubtful = learn([(moves, 1.0)] * 5, lambda m: np.zeros(len(m)), doubt=100)
-    assert np.abs(doubtful.weights).max() < np.abs(alone.weights).max() / 5
-    alone.fixes, alone.net = doubtful.weights, "abc"
-    alone.save(tmp_path / "brain.json")
-    again = Brain.load(tmp_path / "brain.json")
-    assert again.net == "abc" and np.allclose(again.fixes, alone.fixes, atol=1e-4)
-
-
-def test_a_brain_from_version_2_still_loads(tmp_path):
-    (tmp_path / "brain.json").write_text(json.dumps({"games": 3, "weights": [0.5] * SIZE}))
+def test_a_brain_saved_with_fixes_still_loads(tmp_path):
+    (tmp_path / "brain.json").write_text(json.dumps({"games": 3, "net": "abc", "weights": [0.5] * SIZE, "fixes": [0.1] * SIZE}))
     brain = Brain.load(tmp_path / "brain.json")
-    assert brain.games == 3 and not brain.fixes.any()
+    assert brain.games == 3 and (brain.weights == 0.5).all()
 
 
 @needs_c
