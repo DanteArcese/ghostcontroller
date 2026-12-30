@@ -80,6 +80,8 @@ export class Body {
   }
   ready() {
     const { bot } = this;
+    // Against a wall, rounding puts it a hair inside the block, and the server keeps pushing it back ("moved wrongly").
+    bot.physics.playerHalfWidth = 0.301;
     const moves = new Movements(bot);
     moves.allowParkour = false;
     bot.pathfinder.setMovements(moves);
@@ -382,10 +384,12 @@ export class Body {
       const count = Math.min(3, this.inv()[name] || 1);
       await oven.putInput(ids[name].id, null, count);
       await oven.putFuel(ids[fuel].id, null, Math.min(3, this.inv()[fuel] || 1));
-      for (let i = 0; i < 70 && !this.stopped; i++) {
+      for (let i = 0, lit = false, out = 0; i < 70 && !this.stopped; i++) {
         await sleep(500);
-        if (i > 5 && !oven.fuel) throw new Error("it won't light");
         if ((oven.outputItem()?.count || 0) >= count) break;
+        if (oven.fuel) [lit, out] = [true, 0];
+        else if (!lit && i > 5) throw new Error("it won't light");
+        else if (lit && ++out > 2) break; // burnt out: take what's done
       }
       if (oven.outputItem()) await oven.takeOutput();
       else throw new Error("nothing came out");
@@ -607,6 +611,51 @@ export class Body {
     }
     return bot.entity.position.y - from;
   }
+  /** Magma under water burns, and its bubbles pull down harder than it can swim up. Walk along the bottom to where they stop. */
+  async offMagma(until) {
+    const { bot } = this, feet = () => bot.entity.position.offset(0, 0.1, 0).floored(), at = (x, y, z) => bot.blockAt(new Vec3(x, y, z), false);
+    const pulls = (x, y, z) => {
+      let d = 0;
+      while (d < 12 && at(x, y - d, z)?.name === "bubble_column") d++;
+      return at(x, y - d, z)?.name === "magma_block";
+    };
+    const from = feet(), { y } = from, open = (x, z) => [0, 1].every((d) => at(x, y + d, z)?.boundingBox === "empty" && at(x, y + d, z).name !== "lava");
+    if (!pulls(from.x, y, from.z)) return false;
+    const came = new Map([[`${from.x},${from.z}`, null]]), queue = [[from.x, from.z]];
+    let out = null;
+    for (const [x, z] of queue) {
+      if (!pulls(x, y, z)) {
+        out = [x, z];
+        break;
+      }
+      for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const next = [x + dx, z + dz];
+        if (came.has(`${next}`) || queue.length > 400 || !open(...next)) continue;
+        came.set(`${next}`, [x, z]);
+        queue.push(next);
+      }
+    }
+    if (!out) {
+      // Magma all the way to the walls: dig out what it's standing on.
+      const floor = at(from.x, y - 1, from.z);
+      if (floor?.name !== "magma_block") return false;
+      await this.hold(this.brain.toolFor(floor.name, this.tools()) || this.brain.toolFor("stone", this.tools())).catch(() => {});
+      await Promise.race([bot.dig(floor, true), sleep(until - Date.now())]).catch(() => {});
+      return true;
+    }
+    const path = [];
+    for (let c = out; came.get(`${c}`); c = came.get(`${c}`)) path.unshift(c);
+    for (const [x, z] of path) {
+      const late = Date.now() + 1500, side = () => Math.hypot(x + 0.5 - bot.entity.position.x, z + 0.5 - bot.entity.position.z);
+      while (side() > 0.3 && Date.now() < Math.min(late, until) && bot.isAlive) {
+        await bot.lookAt(new Vec3(x + 0.5, bot.entity.position.y + 1.62, z + 0.5), true);
+        bot.setControlState("forward", true);
+        await sleep(50);
+      }
+    }
+    bot.setControlState("forward", false);
+    return true;
+  }
   /** Swim round whatever is overhead to where it can breathe. Shut in, it digs upwards. */
   async surface(until) {
     const { bot } = this, go = () => this.under() && bot.isAlive && Date.now() < until;
@@ -617,6 +666,7 @@ export class Body {
     };
     const head = () => bot.entity.position.offset(0, 1.62, 0);
     while (go()) {
+      if (await this.offMagma(until)) continue;
       const h = head().floored(), at = [h.x, h.y, h.z], path = wayUp(at, what(false)) || wayUp(at, what(true));
       if (!path) {
         bot.setControlState("jump", true);
