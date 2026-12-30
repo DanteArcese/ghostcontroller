@@ -5,7 +5,7 @@ import path from "node:path";
 import test from "node:test";
 import registry from "prismarine-registry";
 import { Brain, notes, parse, tiresome } from "../brain.mjs";
-import { recipeBook, wander } from "../body.mjs";
+import { recipeBook, wander, wayUp } from "../body.mjs";
 import { achievementIn, causeOf, during, within } from "../life.mjs";
 import { SERIES, spot, write } from "../milestones.mjs";
 import { NAME, VERSION, playerId, properties, rename, tidy, worldName } from "../server.mjs";
@@ -228,4 +228,14 @@ test("an achievement earned on the way isn't credited to the action", () => {
   const when = { a: 100, b: 300 };
   assert.deepEqual(during(["a", "b"], when, 200), ["b"]);
   assert.deepEqual(during(["a", "b"], when, null), []); // never got there
+});
+
+test("it swims round a ledge to get to air", () => {
+  // Water up to y 5 and air above it, with a stone ledge at y 3 that sticks out as far as x 2.
+  const what = (x, y) => (y < -3 ? "solid" : y === 3 && x <= 2 ? "solid" : y > 5 ? "air" : "water");
+  const path = wayUp([0, 0, 0], what);
+  assert.equal(what(...path.at(-1)), "air");
+  assert.ok(path.every(([x, y, z]) => what(x, y, z) !== "solid" && what(x, y - 1, z) !== "solid"));
+  assert.ok(path.some(([x]) => x > 2));
+  assert.equal(wayUp([0, 0, 0], (x, y, z) => (Math.abs(x) + Math.abs(z) < 3 && Math.abs(y) < 3 ? "water" : "solid")), null); // shut in
 });
