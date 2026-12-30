@@ -339,7 +339,14 @@ export class Body {
         await this.hold(target);
         this.reached = true;
         if (verb === "eat") {
-          await Promise.race([bot.consume(), sleep(2600)]);
+          const bite = Date.now();
+          let chewed;
+          try {
+            await Promise.race([bot.consume(), sleep(2600)]);
+          } finally {
+            chewed = Date.now() - bite;
+            this.reached = food < 20 && chewed > 1500; // on a full stomach, or cut short, it says nothing about the food
+          }
           await sleep(300);
           worked = bot.food > food || (this.inv()[target] || 0) < before[target];
         } else {

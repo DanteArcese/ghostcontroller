@@ -101,6 +101,13 @@ export class Server extends EventEmitter {
       this.child.once("error", no);
       this.child.once("exit", (code) => no(new Error(`The server stopped while starting (code ${code}). See ${path.join(this.folder, "logs/latest.log")}`)));
     });
+    // Minecraft can freeze for good while it adds a building to the map just after someone joins. Keeping one corner of
+    // the map loaded beforehand prevents it: 11 of 12 joins beside an igloo froze without this, and none of 12 with it.
+    await new Promise((ok) => {
+      const timer = setTimeout(ok, 15000);
+      this.once("kept", () => ok(clearTimeout(timer)));
+      this.say("forceload add 0 0");
+    });
   }
   /** Closes a server left behind by a crash. It would still hold the port and the world. */
   async clear() {
@@ -120,6 +127,7 @@ export class Server extends EventEmitter {
   }
   line(text) {
     if (/\]: Done \(/.test(text)) this.emit("ready");
+    if (/\]: (Marked chunk|No chunks were marked)/.test(text)) this.emit("kept");
     const joined = text.match(/\]: (\w{1,16}) joined the game$/)?.[1];
     if (joined && joined !== NAME) {
       // Someone came to watch: see through the bot's eyes, and stay out of its way.
@@ -132,6 +140,10 @@ export class Server extends EventEmitter {
   }
   say(command) {
     if (this.child?.stdin.writable) this.child.stdin.write(`${command}\n`);
+  }
+  /** For a server that has frozen and won't listen. */
+  kill() {
+    if (this.running) this.child.kill("SIGKILL");
   }
   async stop() {
     if (!this.child || this.child.exitCode !== null) return;

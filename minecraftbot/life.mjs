@@ -27,9 +27,10 @@ export function achievementIn(json, name) {
 /**
  * Plays until death or until `quit()` says to stop. Resolves to true if it died.
  * life: { number, seconds, nights, earned: [], text, cause, score }, kept up to date for saving.
+ * frozen(): called when the server has stopped answering.
  * tell(news): called with anything that is a first for the bot. save(): called after each action.
  */
-export async function live({ brain, life, options, tell, save, log, quit }) {
+export async function live({ brain, life, options, tell, save, log, quit, frozen }) {
   const body = new Body(options), { bot } = body;
   body.brain = brain;
   const failed = {}, bored = {};
@@ -118,6 +119,14 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
     if (gasping && !wasGasping) body.stop();
     wasGasping = gasping;
   }, 400);
+  // The server tells the time every second. When it goes quiet it has frozen, and nothing the bot does counts.
+  let quiet = 0;
+  bot.on("time", () => (quiet = 0));
+  const pulse = setInterval(() => {
+    if (++quiet !== 12 || over === "died") return;
+    log("the server froze, so it starts again from the last save");
+    frozen?.();
+  }, 5000);
 
   let s = situation(), f = foe();
   try {
@@ -208,6 +217,7 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
     }
   } finally {
     clearInterval(watch);
+    clearInterval(pulse);
   }
   if (over === "died") {
     await sleep(1000); // the server says what killed it

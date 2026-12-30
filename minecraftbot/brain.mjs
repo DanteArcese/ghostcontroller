@@ -41,6 +41,8 @@ export class Brain {
     if (this.fear.cat && !this.fear.cat.hurt) delete this.fear.cat; // older versions read "suffocated" as a cat
     // Older versions called a fuel that burnt out just as the item was done "it won't light". What really won't light takes 4 seconds.
     for (const [key, f] of Object.entries(this.facts)) if (parse(key).verb === "cook" && !f.worked && f.secs > 8) delete this.facts[key];
+    // A bite takes about two seconds. These were cut short, or it was full, so they never showed whether it's food.
+    for (const [key, f] of Object.entries(this.facts)) if (parse(key).verb === "eat" && !f.worked && f.secs < 1.9) delete this.facts[key];
     for (const [key, f] of Object.entries(this.facts)) if (parse(key).verb === "go") f.achieved = []; // older versions gave walking the credit
   }
   static load(path) {

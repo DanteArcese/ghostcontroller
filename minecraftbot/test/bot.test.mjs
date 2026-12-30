@@ -279,3 +279,8 @@ test("a block is only gone when the server says so, and floating makes a dig slo
   await cut;
   assert.equal(bot.targetDigBlock, null);
 });
+test("a bite that was cut short, or on a full stomach, doesn't count against the food", () => {
+  const f = (secs, worked = 0) => ({ tries: 1, worked, secs, gains: {}, achieved: [] });
+  const brain = new Brain({ facts: { "eat:beef": f(0.34), "eat:cod": f(1.36), "eat:stick": f(2.8), "eat:mutton": f(1.9, 1) } });
+  assert.deepEqual(Object.keys(brain.facts), ["eat:stick", "eat:mutton"]);
+});
