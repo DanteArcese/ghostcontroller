@@ -127,6 +127,11 @@ export class Brain {
     const { verb, target } = parse(key), a = this.guesses[verb] || { n: 0, s: 0 }, b = this.guesses[`${verb}:${family(target)}`] || { n: 0, s: 0 };
     return Math.min(1, (b.s + (2 * (a.s + 1)) / (a.n + 2)) / (b.n + 2));
   }
+  /** How keen it is to try a tool on a block that gave nothing by hand, or 0 if hands did fine or it never got through. */
+  hopeless(block) {
+    const f = this.facts[actionKey("break", block)];
+    return f?.worked && !Object.keys(f.gains).length ? Math.min(3, f.secs / 3) : 0;
+  }
   risk(key) {
     const f = this.facts[key];
     return f ? f.deaths / (f.tries + 2) : 0;
@@ -164,17 +169,25 @@ export class Brain {
     for (const b of Object.keys(now.near)) {
       if (!now.liquid?.has(b)) {
         fresh(actionKey("break", b), 2);
-        for (const t of now.tools) fresh(actionKey("break", b, t));
+        for (const t of now.tools) fresh(actionKey("break", b, t), 1, this.hopeless(b) || 1);
         fresh(actionKey("touch", b));
       }
       if (now.open.has(b)) fresh(actionKey("enter", b));
     }
     // What gave nothing by hand might with a tool, so a tool it knows how to make is worth making again.
-    // The longer it took by hand, the more likely that seems.
-    for (const [key, f] of Object.entries(this.facts)) {
-      const { verb, target, tool } = parse(key);
-      if (verb !== "break" || tool || !f.worked || Object.keys(f.gains).length) continue;
-      for (const t of now.kit || []) if (!now.tools.includes(t)) fresh(actionKey("break", target, t), 1, Math.min(3, f.secs / 3));
+    // The longer something took by hand, the more likely that seems, and one tool can be tried on all of them.
+    const hopeless = Object.keys(this.facts).filter((key) => key.startsWith("break:") && this.hopeless(parse(key).target)).map((key) => parse(key).target);
+    for (const t of now.kit || []) {
+      if (now.tools.includes(t)) continue;
+      const keys = [];
+      let none = 1; // the chance that it's no use on any of them
+      for (const b of new Set(hopeless)) {
+        const key = actionKey("break", b, t);
+        if (this.facts[key]) continue;
+        keys.push(key);
+        none *= 1 - Math.min(1, this.hunch(key) * this.hopeless(b));
+      }
+      for (const key of keys) consider(key, NEW * (1 - none), "new");
     }
     for (const r of new Set(world.recipes.map((r) => r.item))) fresh(actionKey("make", r));
     for (const i of held) {

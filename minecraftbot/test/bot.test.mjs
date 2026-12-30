@@ -77,8 +77,22 @@ test("it makes a tool again to try it on what gave nothing by hand", () => {
   assert.ok(n < 100, `took ${n} steps`);
 });
 
+test("a tool is worth more the more there is to try it on, even when new things have got rare", () => {
+  const known = (gains, secs = 2) => ({ tries: 2, worked: 2, secs, gains, fed: 0, hurt: 0, deaths: 0, kills: 0, achieved: [] });
+  const made = [...new Set(book.map((r) => r.item))].filter((i) => !i.startsWith("stone_"));
+  const facts = { "break:oak_log": known({ oak_log: 2 }), "put:crafting_table": known({}), ...Object.fromEntries(made.map((i) => [`make:${i}`, known({ [i]: 4 })])) };
+  const goal = (stones) => {
+    const guesses = { break: { n: 552, s: 52 }, go: { n: 1504, s: 50 }, "go:around": { n: 900, s: 45 }, "break:log": { n: 60, s: 3 }, "break:dirt": { n: 60, s: 1 } };
+    const all = { ...facts, "break:dirt": known({ dirt: 2 }), ...Object.fromEntries(stones.map((b) => [`break:${b}`, known({}, 8)])) };
+    const brain = new Brain({ held: Object.fromEntries(["oak_log", "dirt", "oak_planks", "stick", "crafting_table", "wooden_pickaxe"].map((i) => [i, 1])), seen: Object.fromEntries(stones.map((b) => [b, { n: 500, y: 40 }])), facts: all, guesses });
+    for (const verb of ["touch", "click", "eat", "put", "use"]) guesses[verb] = { n: 500, s: 5 };
+    return brain.decide(state({ near: { oak_log: 3 }, kit: ["wooden_pickaxe"] }), book, () => 0.5).goal;
+  };
+  assert.match(goal(["stone", "andesite", "tuff", "deepslate", "coal_ore", "iron_ore"]), /\|wooden_pickaxe$/);
+});
+
 test("it doesn't settle for hiding all day, but still hides from real danger", () => {
-  const brain = new Brain({ feelings: { day: { work: { n: 740, v: -0.482 }, hide: { n: 408, v: 0.145 } }, "danger close": { work: { n: 9, v: -7 }, hide: { n: 9, v: 0 } } } });
+  const brain = new Brain({ feelings: { day: { work: { n: 740, v: -0.482 }, hide: { n: 408, v: 0.145 } }, "starving, walled in": { work: { n: 5, v: -0.2 }, hide: { n: 660, v: -0.08 } }, "danger close": { work: { n: 9, v: -7 }, hide: { n: 9, v: 0 } } } });
   const works = (situation) => {
     const bored = {};
     return Array.from({ length: 100 }, () => {
@@ -87,7 +101,7 @@ test("it doesn't settle for hiding all day, but still hides from real danger", (
       return c;
     }).filter((c) => c === "work").length;
   };
-  assert.ok(works("day") > 50, `worked ${works("day")} times`);
+  for (const calm of ["day", "starving, walled in"]) assert.ok(works(calm) > 50, `worked ${works(calm)} times`);
   assert.equal(works("danger close"), 0);
 });
 

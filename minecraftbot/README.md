@@ -15,7 +15,7 @@ An AI that starts out knowing only which buttons there are, plays hardcore Minec
 
 It learns two things:
 
-- **What works.** For each thing it tries, such as breaking stone by hand, it remembers what it got, how long it took and whether it got hurt. When something leads somewhere new, it trusts similar things more. It plans backwards from what it wants: a pickaxe needs sticks, sticks need planks, planks need a tree.
+- **What works.** For each thing it tries, such as breaking stone by hand, it remembers what it got, how long it took and whether it got hurt. When something leads somewhere new, it trusts similar things more. When something gives nothing by hand, it wants to try a tool on it, even one it has to make again. It plans backwards from what it wants: a pickaxe needs sticks, sticks need planks, planks need a tree.
 - **How to stay alive.** For each kind of situation, such as "hurt, at night, danger close", it learns from how things turned out whether to keep working, eat, fight, run, hide, swim up or dig its head free. Doing the same thing over and over gets dull, so it can't settle for hiding all day.
 
 **What it isn't told:** what anything is for, which tool suits which block, what is food, what is dangerous, that night matters, or what order to do things in.
