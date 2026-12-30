@@ -359,7 +359,7 @@ export class Body {
       }
     })();
     try {
-      await Promise.race([work, new Promise((_, no) => (timer = setTimeout(() => no(new Error("took too long")), (BUSY[verb] || 30) * 1000)))]);
+      await Promise.race([work, new Promise((_, no) => (timer = setTimeout(() => no(new Error("took too long")), (step.recipe?.table ? 45 : BUSY[verb] || 30) * 1000)))]);
     } catch (e) {
       [worked, problem] = [false, e?.message || String(e)];
     }
@@ -461,7 +461,7 @@ export class Body {
   }
   async go({ key, look, height }) {
     this.reached = true;
-    const { bot } = this, p = bot.entity.position;
+    const { bot } = this, p = bot.entity.position.clone();
     const under = this.underground();
     if (!under || key === "go:down") this.rising = false;
     if (key === LOOK) {
@@ -488,7 +488,7 @@ export class Body {
       this.heading += 1 + Math.random() * 3; // blocked: try another way
       if (bot.entity.position.distanceTo(p) < 6) throw e;
     }
-    if (bot.entity.position.distanceTo(p) < 1.5) {
+    if (bot.entity.position.distanceTo(p) < 1.5 && !(under && bot.entity.position.y > p.y + 0.9)) { // a step up through rock is getting somewhere
       this.heading += 1 + Math.random() * 3;
       this.reached = false; // how long a walk that never happened took says nothing about walking
       await sleep(500);
