@@ -144,6 +144,69 @@ The first `ghost stats` opens your browser to sign in again, because reading Ana
 
 The Analytics API doesn't give the Shorts "Viewed vs. swiped away" number, so that one is only in each Short's Analytics in YouTube Studio.
 
+### Save the stats every day
+
+`ghost daily-stats` reads the same numbers as `ghost stats` and pushes them to a branch of the repo named `stats`, so anything that can read the repo can follow them without your sign-in. The branch shares no history with main, so the daily commits never show up in main's history or in pull requests. Only the stats files are committed there, straight into git: your checked-out branch and any work in progress are left alone, and nothing in `secrets/` is ever read into it. The repo is public, so anyone can see these numbers.
+
+Set it up once:
+
+```sh
+git pull
+ghost daily-stats --dry-run   # read the stats without a browser and show them, saving nothing
+ghost daily-stats             # save them: this makes the stats branch on GitHub
+ghost daily-stats --install   # do that every day at 10:00 AM
+```
+
+The second line has to push without asking for a password, because the daily run can't ask. If it can't push, `gh auth setup-git` usually fixes that.
+
+A launch agent at `~/Library/LaunchAgents/com.ghostcontroller.stats.plist` then runs it every day at 10:00 AM, or when the Mac next wakes if it was asleep then. A Mac that's shut down misses that day. Use `--install --at 9:30` for another time. Its output goes to `~/Library/Logs/ghostcontroller-stats.log`.
+
+```sh
+launchctl kickstart gui/$(id -u)/com.ghostcontroller.stats   # run it now
+tail ~/Library/Logs/ghostcontroller-stats.log                  # see how the last run went
+ghost daily-stats --remove                                     # turn it off
+```
+
+If you move the ghostcontroller folder or make a new `.venv`, run `ghost daily-stats --install` again.
+
+On the `stats` branch:
+
+- `status.json`: how the last run went. `ok` is false when it failed, with the reason in `error` (an expired sign-in says to run `ghost auth`). `ran_at` is when it ran, in UTC, and `day` is that day on the Mac.
+- `latest.json` and `latest.txt`: the numbers from the last run that worked. A failed run leaves them as they were.
+- `days/YYYY-MM-DD.json` and `.txt`: the numbers from each day. Running it twice in a day replaces that day's files.
+
+The `.txt` files hold what `ghost stats` prints. `ghost stats --json FILE` saves the same JSON as the `.json` files:
+
+```json
+{
+  "format": 1,
+  "channel": "Ghost Controller",
+  "made_at": "2027-01-10T15:00:00Z",
+  "analytics_through": "2027-01-10",
+  "videos": [
+    {
+      "video_id": "...",
+      "url": "https://youtu.be/...",
+      "title": "<the video's title>",
+      "kind": "short",
+      "series": "football_gm/chargers-insane",
+      "public_since": "2027-01-04T17:00:00Z",
+      "views": 1200,
+      "likes": 40,
+      "comments": 3,
+      "average_view_seconds": 31.4,
+      "average_view_percent": 87.2,
+      "engaged_views": 900
+    }
+  ],
+  "totals": {"videos": 1, "views": 1200, "likes": 40, "comments": 3},
+  "not_public_yet": 4,
+  "no_longer_on_channel": 0
+}
+```
+
+Videos are newest first. `kind` is `short` or `long`. `likes` is null when the channel hides a video's like count. The three watch numbers are null until the video is in Analytics, and `engaged_views` is null if Analytics stops giving it. `analytics_through` is the last day Analytics was asked about, in Pacific time, and is null when no video is on YouTube yet.
+
 ## Good to know
 
 - **Nothing uploads twice.** `library/videos.json` records what's been posted. If an upload is interrupted, the next run checks the channel first. Keep that file.
