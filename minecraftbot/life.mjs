@@ -37,12 +37,20 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
   let finish;
   const end = new Promise((ok) => (finish = ok)), when = {};
   let over = "", began = Date.now() - life.seconds * 1000, health = 20, achieved = [], wasDark = false, news = 0;
+  let gone = false; // it can have died just before the program stopped, and then it comes back dead
   await new Promise((ok, no) => {
-    bot.once("spawn", ok);
+    const timer = setTimeout(() => no(new Error("couldn't join: took too long")), 60000);
+    bot.once("spawn", () => ok(clearTimeout(timer)));
+    bot.once("death", () => ok(clearTimeout(timer), (gone = true)));
     bot.once("error", no);
     bot.once("end", (why) => no(new Error(`couldn't join: ${why}`)));
     bot.once("kicked", (why) => no(new Error(`couldn't join: ${JSON.stringify(why)}`)));
   });
+  if (gone) {
+    life.text ||= `${bot.username} died`; // the server said what killed it before this start
+    bot.quit();
+    return true;
+  }
   bot.on("error", (e) => log(`connection trouble: ${e.message}`));
   bot.on("end", () => ((over ||= "lost"), body.stop(), finish()));
   body.ready();
