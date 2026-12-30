@@ -260,7 +260,7 @@ def do_status(cfg: Config, store: Store) -> None:
 
 
 
-def do_stats(cfg: Config, store: Store, limit: int | None, since: date | None, browser: bool, today: date | None = None) -> None:
+def do_stats(cfg: Config, store: Store, limit: int | None, since: date | None, browser: bool, now: datetime | None = None) -> None:
     """Print how each public video is doing, newest first, as plain text to read or paste."""
     uploaded = [v for v in store.videos.values() if v.status == "uploaded" and v.video_id and not v.sample]
     if not uploaded:
@@ -269,7 +269,7 @@ def do_stats(cfg: Config, store: Store, limit: int | None, since: date | None, b
     yt, ya = youtube.connect_analytics(cfg, browser=browser)
     youtube.check_channel(yt, cfg.handle)
     found = youtube.fetch(yt, [v.video_id for v in uploaded], part="statistics,status,snippet")
-    now = datetime.now(timezone.utc)
+    now = now or datetime.now(timezone.utc)
     public, waiting, gone = [], 0, 0
     for v in uploaded:
         item = found.get(v.video_id)
@@ -285,7 +285,7 @@ def do_stats(cfg: Config, store: Store, limit: int | None, since: date | None, b
     public = public[:limit] if limit is not None else public
 
     pacific = ZoneInfo("America/Los_Angeles")  # Analytics counts days in Pacific time.
-    today = today or now.astimezone(pacific).date()
+    today = now.astimezone(pacific).date()
     watch = {}
     if public:
         start = min(when for when, _, _ in public).astimezone(pacific).date()

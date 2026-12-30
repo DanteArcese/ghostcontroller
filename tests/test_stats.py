@@ -10,7 +10,7 @@ from ghostcontroller.config import GhostError
 from ghostcontroller.store import Store, Video
 
 UTC = timezone.utc
-TODAY = date(2027, 1, 10)
+NOW = datetime(2027, 1, 10, 15, tzinfo=UTC)
 
 
 class Call:
@@ -95,7 +95,7 @@ def channel(cfg, monkeypatch):
 
 
 def test_stats_show_each_public_video_newest_first(cfg, channel, capsys):
-    cli.do_stats(cfg, channel.store, None, None, browser=False, today=TODAY)
+    cli.do_stats(cfg, channel.store, None, None, browser=False, now=NOW)
     out = capsys.readouterr().out
     assert out.index("Title 3") < out.index("Title 2") < out.index("Title 1")
     assert "Title 4" not in out and "Title 5" not in out and "Not sent" not in out
@@ -110,7 +110,7 @@ def test_stats_show_each_public_video_newest_first(cfg, channel, capsys):
 
 
 def test_stats_ask_analytics_for_the_whole_time_the_videos_were_public(cfg, channel):
-    cli.do_stats(cfg, channel.store, None, None, browser=False, today=TODAY)
+    cli.do_stats(cfg, channel.store, None, None, browser=False, now=NOW)
     (q,) = channel.ya.queries
     assert q["ids"] == "channel==MINE" and q["dimensions"] == "video"
     assert q["startDate"] == "2027-01-04" and q["endDate"] == "2027-01-10"
@@ -119,10 +119,10 @@ def test_stats_ask_analytics_for_the_whole_time_the_videos_were_public(cfg, chan
 
 
 def test_stats_limit_and_since(cfg, channel, capsys):
-    cli.do_stats(cfg, channel.store, 1, None, browser=False, today=TODAY)
+    cli.do_stats(cfg, channel.store, 1, None, browser=False, now=NOW)
     out = capsys.readouterr().out
     assert "Title 3" in out and "Title 2" not in out and "Total for 1 video:" in out
-    cli.do_stats(cfg, channel.store, None, date(2027, 1, 5), browser=False, today=TODAY)
+    cli.do_stats(cfg, channel.store, None, date(2027, 1, 5), browser=False, now=NOW)
     out = capsys.readouterr().out
     assert "Title 2" in out and "Title 1" not in out
 
@@ -136,14 +136,14 @@ def test_stats_with_nothing_uploaded(cfg, monkeypatch, capsys):
 def test_stats_before_any_video_is_public(cfg, channel, capsys):
     for v in ("v1", "v2", "v3"):
         channel.yt.remote[v]["status"]["privacyStatus"] = "private"
-    cli.do_stats(cfg, channel.store, None, None, browser=False, today=TODAY)
+    cli.do_stats(cfg, channel.store, None, None, browser=False, now=NOW)
     out = capsys.readouterr().out
     assert "No videos match." in out and "4 videos not public yet" in out and not channel.ya.queries
 
 
 def test_stats_go_on_without_engaged_views_if_analytics_refuses_them(cfg, channel, capsys):
     channel.ya.errors.append(http_error(400, "badRequest", "Unknown identifier (engagedViews) given in field parameters.metrics."))
-    cli.do_stats(cfg, channel.store, None, None, browser=False, today=TODAY)
+    cli.do_stats(cfg, channel.store, None, None, browser=False, now=NOW)
     assert channel.ya.queries[1]["metrics"] == "averageViewDuration,averageViewPercentage"
     out = capsys.readouterr().out
     assert "Average watched: 0:31 (87%)\n" in out and "engaged" not in out
@@ -153,7 +153,7 @@ def test_analytics_api_turned_off_says_how_to_fix_it(cfg, channel):
     message = "YouTube Analytics API has not been used in project 123 before or it is disabled."
     channel.ya.errors.append(http_error(403, "accessNotConfigured", message))
     with pytest.raises(GhostError, match="YouTube Analytics API is not turned on"):
-        cli.do_stats(cfg, channel.store, None, None, browser=False, today=TODAY)
+        cli.do_stats(cfg, channel.store, None, None, browser=False, now=NOW)
 
 
 def test_stats_ask_for_the_analytics_permission(cfg):
