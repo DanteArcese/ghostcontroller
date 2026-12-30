@@ -4,6 +4,7 @@ import mineflayer from "mineflayer";
 import pathfinding from "mineflayer-pathfinder";
 import { Vec3 } from "vec3";
 import { LOOK, parse } from "./brain.mjs";
+import { craftLikeAPlayer } from "./craft.mjs";
 import { digLikeAPlayer } from "./dig.mjs";
 
 const { pathfinder, Movements, goals } = pathfinding;
@@ -358,7 +359,7 @@ export class Body {
       }
     })();
     try {
-      await Promise.race([work, new Promise((_, no) => (timer = setTimeout(() => no(new Error("took too long")), (BUSY[verb] || 30) * 1000)))]);
+      await Promise.race([work, new Promise((_, no) => (timer = setTimeout(() => no(new Error("took too long")), (step.recipe?.table ? 45 : BUSY[verb] || 30) * 1000)))]);
     } catch (e) {
       [worked, problem] = [false, e?.message || String(e)];
     }
@@ -387,12 +388,22 @@ export class Body {
     await this.gather();
   }
   async make(name, recipe) {
-    const table = recipe?.table ? await this.reach("crafting_table") : null, id = this.bot.registry.itemsByName[name].id;
+    const id = this.bot.registry.itemsByName[name].id, paving = this.moves.scafoldingBlocks;
+    let table = null;
+    if (recipe?.table) {
+      // It would pave its way to the table with the very cobblestone it's bringing.
+      this.moves.scafoldingBlocks = paving.filter((i) => !(this.bot.registry.items[i]?.name in recipe.needs));
+      try {
+        table = await this.reach("crafting_table");
+      } finally {
+        this.moves.scafoldingBlocks = paving;
+      }
+    }
     const [how] = this.bot.recipesFor(id, null, 1, table);
     if (!how) throw new Error("missing something");
     this.reached = true;
     const had = this.inv()[name] || 0;
-    await this.bot.craft(how, 1, table);
+    await craftLikeAPlayer(this.bot, how, table);
     for (let i = 0; i < 10 && (this.inv()[name] || 0) <= had; i++) await sleep(150); // it can take a moment to show up
   }
   async cook(name, fuel) {
@@ -450,11 +461,14 @@ export class Body {
   }
   async go({ key, look, height }) {
     this.reached = true;
-    const { bot } = this, p = bot.entity.position;
+    const { bot } = this, p = bot.entity.position.clone();
+    const under = this.underground();
+    if (!under || key === "go:down") this.rising = false;
     if (key === LOOK) {
       const dy = (height ?? p.y) - p.y;
-      key = dy < -8 ? "go:down" : dy > 8 || (dy > 2 && this.underground()) ? "go:up" : "go:around"; // going round inside a mountain won't show it
-    }
+      if (under && dy > 2) this.rising = true; // going round inside a mountain won't show it
+      key = dy < -8 ? "go:down" : dy > 8 || (under && this.rising) ? "go:up" : "go:around";
+    } else if (key === "go:around" && this.rising) key = "go:up"; // or it walks back down the steps it cut
     if (key === "go:around") {
       const land = [], water = [];
       for (const [name, list] of this.look())
@@ -474,7 +488,7 @@ export class Body {
       this.heading += 1 + Math.random() * 3; // blocked: try another way
       if (bot.entity.position.distanceTo(p) < 6) throw e;
     }
-    if (bot.entity.position.distanceTo(p) < 1.5) {
+    if (bot.entity.position.distanceTo(p) < 1.5 && !(under && bot.entity.position.y > p.y + 0.9)) { // a step up through rock is getting somewhere
       this.heading += 1 + Math.random() * 3;
       this.reached = false; // how long a walk that never happened took says nothing about walking
       await sleep(500);
