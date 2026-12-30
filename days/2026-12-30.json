@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "channel": "Ghost Controller",
+  "made_at": "2026-12-30T16:02:17.695921Z",
+  "analytics_through": "2026-12-30",
+  "videos": [
+    {
+      "video_id": "qLtIUlHb-Ms",
+      "url": "https://youtu.be/qLtIUlHb-Ms",
+      "title": "AI Sold Its MVP, Then Had to Face Him in the Playoffs | Football GM Season 3",
+      "kind": "short",
+      "series": "football_gm/chargers-insane",
+      "public_since": "2026-12-29T23:00:26Z",
+      "views": 27,
+      "likes": 0,
+      "comments": 0,
+      "average_view_seconds": null,
+      "average_view_percent": null,
+      "engaged_views": null
+    },
+    {
+      "video_id": "zbletvUGCvk",
+      "url": "https://youtu.be/zbletvUGCvk",
+      "title": "AI Built a Perfect 17-0 Team, Then Traded the MVP | Football GM Season 2",
+      "kind": "short",
+      "series": "football_gm/chargers-insane",
+      "public_since": "2026-12-29T20:00:11Z",
+      "views": 551,
+      "likes": 2,
+      "comments": 0,
+      "average_view_seconds": null,
+      "average_view_percent": null,
+      "engaged_views": null
+    },
+    {
+      "video_id": "LrfAiirpWXs",
+      "url": "https://youtu.be/LrfAiirpWXs",
+      "title": "AI Went 12-2 and Still Missed the Playoffs | Football GM Season 1",
+      "kind": "short",
+      "series": "football_gm/chargers-insane",
+      "public_since": "2026-12-29T17:00:10Z",
+      "views": 355,
+      "likes": 0,
+      "comments": 0,
+      "average_view_seconds": null,
+      "average_view_percent": null,
+      "engaged_views": null
+    }
+  ],
+  "totals": {
+    "videos": 3,
+    "views": 933,
+    "likes": 2,
+    "comments": 0
+  },
+  "not_public_yet": 35,
+  "no_longer_on_channel": 0
+}
