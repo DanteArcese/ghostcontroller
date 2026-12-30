@@ -284,3 +284,13 @@ test("a bite that was cut short, or on a full stomach, doesn't count against the
   const brain = new Brain({ facts: { "eat:beef": f(0.34), "eat:cod": f(1.36), "eat:stick": f(2.8), "eat:mutton": f(1.9, 1) } });
   assert.deepEqual(Object.keys(brain.facts), ["eat:stick", "eat:mutton"]);
 });
+test("eating what it knows again and again doesn't make it expect less of new food", () => {
+  const f = (fed) => ({ tries: 1, worked: fed ? 1 : 0, secs: 2.8, gains: {}, fed, hurt: 0, deaths: 0, kills: 0, achieved: [] });
+  const brain = new Brain({ facts: { "eat:mutton": f(2), "eat:stick": f(0), "eat:leather": f(0) }, guesses: { eat: { n: 505, s: 13 }, "eat:beef": { n: 1, s: 0 } } });
+  assert.deepEqual(brain.guesses.eat, { n: 3, s: 1 });
+  const hoped = brain.hunch("eat:beef");
+  for (let i = 0; i < 50; i++) brain.record("eat:mutton", { secs: 1.9, fed: 2 });
+  assert.equal(brain.hunch("eat:beef"), hoped);
+  brain.record("eat:coal", { secs: 2.8, worked: false });
+  assert.ok(brain.hunch("eat:beef") < hoped);
+});

@@ -43,6 +43,16 @@ export class Brain {
     for (const [key, f] of Object.entries(this.facts)) if (parse(key).verb === "cook" && !f.worked && f.secs > 8) delete this.facts[key];
     // A bite takes about two seconds. These were cut short, or it was full, so they never showed whether it's food.
     for (const [key, f] of Object.entries(this.facts)) if (parse(key).verb === "eat" && !f.worked && f.secs < 1.9) delete this.facts[key];
+    // Every repeat of a known meal used to count as one more try that found nothing new, so it expected nothing of new food.
+    const eaten = Object.entries(this.facts).filter(([key]) => parse(key).verb === "eat");
+    if ((this.guesses.eat?.n || 0) > eaten.length) {
+      for (const name of Object.keys(this.guesses)) if (/^eat(:|$)/.test(name)) delete this.guesses[name];
+      for (const [key, f] of eaten) for (const name of ["eat", `eat:${family(parse(key).target)}`]) {
+        const g = (this.guesses[name] ??= { n: 0, s: 0 });
+        g.n++;
+        g.s += f.fed > 0 ? 1 : 0;
+      }
+    }
     for (const [key, f] of Object.entries(this.facts)) if (parse(key).verb === "go") f.achieved = []; // older versions gave walking the credit
   }
   static load(path) {
@@ -81,6 +91,7 @@ export class Brain {
       }
     }
     const { verb, target, tool } = parse(key);
+    if (verb === "eat" && f.tries > 1 && !news) return news; // a known meal says nothing about new ones
     const names = [verb, `${verb}:${family(target)}`];
     if (news >= 1 && tool) names.push(`make:${family(tool)}`); // the tool deserves some of the credit
     for (const name of names) {
