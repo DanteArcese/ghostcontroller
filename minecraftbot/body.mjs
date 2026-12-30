@@ -4,6 +4,7 @@ import mineflayer from "mineflayer";
 import pathfinding from "mineflayer-pathfinder";
 import { Vec3 } from "vec3";
 import { LOOK, parse } from "./brain.mjs";
+import { craftLikeAPlayer } from "./craft.mjs";
 import { digLikeAPlayer } from "./dig.mjs";
 
 const { pathfinder, Movements, goals } = pathfinding;
@@ -392,7 +393,7 @@ export class Body {
     if (!how) throw new Error("missing something");
     this.reached = true;
     const had = this.inv()[name] || 0;
-    await this.bot.craft(how, 1, table);
+    await craftLikeAPlayer(this.bot, how, table);
     for (let i = 0; i < 10 && (this.inv()[name] || 0) <= had; i++) await sleep(150); // it can take a moment to show up
   }
   async cook(name, fuel) {
@@ -451,10 +452,13 @@ export class Body {
   async go({ key, look, height }) {
     this.reached = true;
     const { bot } = this, p = bot.entity.position;
+    const under = this.underground();
+    if (!under || key === "go:down") this.rising = false;
     if (key === LOOK) {
       const dy = (height ?? p.y) - p.y;
-      key = dy < -8 ? "go:down" : dy > 8 || (dy > 2 && this.underground()) ? "go:up" : "go:around"; // going round inside a mountain won't show it
-    }
+      if (under && dy > 2) this.rising = true; // going round inside a mountain won't show it
+      key = dy < -8 ? "go:down" : dy > 8 || (under && this.rising) ? "go:up" : "go:around";
+    } else if (key === "go:around" && this.rising) key = "go:up"; // or it walks back down the steps it cut
     if (key === "go:around") {
       const land = [], water = [];
       for (const [name, list] of this.look())
