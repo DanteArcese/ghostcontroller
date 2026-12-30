@@ -16,7 +16,8 @@ SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.readonly",
 ]
-# Only `ghost sync --reschedule` asks for this: changing the publish time of a video already up.
+# Only commands that change what's already on the channel ask for this: `ghost sync --reschedule` (publish times),
+# `ghost playlists`, and `ghost upload` when [playlists] fill is on (making playlists and adding videos to them).
 EDIT_SCOPE = "https://www.googleapis.com/auth/youtube.force-ssl"
 # Only `ghost stats` asks for this: reading watch time and the other Analytics numbers.
 ANALYTICS_SCOPE = "https://www.googleapis.com/auth/yt-analytics.readonly"
@@ -40,7 +41,7 @@ def connect(cfg: Config, browser: bool = True, edit: bool = False):
     """
     from googleapiclient.discovery import build
 
-    creds = _sign_in(cfg, browser, [EDIT_SCOPE] if edit else [], "permission to change videos on the channel")
+    creds = _sign_in(cfg, browser, [EDIT_SCOPE] if edit else [], "permission to change videos and playlists on the channel")
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
@@ -124,7 +125,7 @@ def check_channel(yt, handle: str) -> str:
     return items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
 
 
-def body(video: Video, cfg: Config, publish_at: datetime | None) -> dict:
+def body(video: Video, cfg: Config, publish_at: datetime | None, description: str | None = None) -> dict:
     status = {
         # Always set: YouTube makes a video public when this is left out.
         "privacyStatus": "private",
@@ -137,7 +138,7 @@ def body(video: Video, cfg: Config, publish_at: datetime | None) -> dict:
     return {
         "snippet": {
             "title": video.title,
-            "description": video.description,
+            "description": video.description if description is None else description,
             "tags": video.tags,
             "categoryId": cfg.category_id,
         },
@@ -153,10 +154,13 @@ def upload(
     uploads_playlist: str,
     choose_time: Callable[[], datetime | None],
     sleep=time.sleep,
+    description: Callable[[], str | None] = lambda: None,
 ) -> bool:
     """Upload one video, saving progress so that nothing is ever uploaded twice. True once YouTube has it.
 
     False when an earlier upload of it stopped so recently that YouTube can't say yet whether it got the whole file.
+    description gives the text to post in place of the video's own, such as with its playlist's link; None keeps its own.
+    It's asked only when the video is really sent.
     """
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
@@ -179,7 +183,7 @@ def upload(
 
     path = store.library / video.file
     media = MediaFileUpload(str(path), mimetype="video/mp4", chunksize=CHUNK, resumable=True)
-    request = yt.videos().insert(part="snippet,status", body=body(video, cfg, publish_at), media_body=media)
+    request = yt.videos().insert(part="snippet,status", body=body(video, cfg, publish_at, description()), media_body=media)
     response, failures = None, 0
     while response is None:
         try:
@@ -339,6 +343,23 @@ def set_publish_time(yt, cfg: Config, item: dict, when: datetime) -> None:
     except HttpError as e:
         raise GhostError(explain(e)) from None
     item["status"]["publishAt"] = status["publishAt"]
+
+
+# Snippet fields to send back when changing a description. YouTube removes any that are left out.
+KEEP_SNIPPET = ("title", "description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage")
+
+
+def set_description(yt, item: dict, description: str) -> None:
+    """Change the description of a video already on the channel. item is what videos.list said, with snippet."""
+    from googleapiclient.errors import HttpError
+
+    snippet = {k: item["snippet"][k] for k in KEEP_SNIPPET if k in item["snippet"]}
+    snippet["description"] = description
+    try:
+        yt.videos().update(part="snippet", body={"id": item["id"], "snippet": snippet}).execute()
+    except HttpError as e:
+        raise GhostError(explain(e)) from None
+    item["snippet"]["description"] = description
 
 
 def resume(yt, store: Store, video: Video, uploads_playlist: str, save: bool = True) -> str:

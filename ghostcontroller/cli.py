@@ -10,7 +10,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import config, daily_stats, pipeline, report, youtube
+from . import config, daily_stats, pipeline, playlists, report, youtube
 from .config import Config, GhostError
 from .schedule import LEAD, next_free
 from .store import Store, Video
@@ -29,6 +29,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     sync.add_argument("--dry-run", action="store_true", help="show what would change, changing nothing")
     sync.add_argument("--no-browser", action="store_true", help="stop instead of opening a browser if the sign-in has expired")
+    lists = sub.add_parser("playlists", help="make each series' playlist and add every uploaded video missing from it")
+    lists.add_argument("--series", metavar="GAME/SERIES", help='only this series, such as "football_gm/chargers-insane"')
+    lists.add_argument("--add-links", action="store_true", help="also add the playlist's link to full videos already on YouTube")
+    lists.add_argument("--dry-run", action="store_true", help="show what would change, changing nothing")
+    lists.add_argument("--no-browser", action="store_true", help="stop instead of opening a browser if the sign-in has expired")
+    links = sub.add_parser("short-links", help="list the Shorts to link to their series' full video in YouTube Studio")
+    links.add_argument("--series", metavar="GAME/SERIES", help='only this series, such as "football_gm/chargers-insane"')
     sub.add_parser("auth", help="sign in to YouTube and check the channel")
     sub.add_parser("status", help="list every video")
     stats = sub.add_parser("stats", help="show views, likes and how much of each public video people watched")
@@ -63,6 +70,10 @@ def main(argv: list[str] | None = None) -> int:
             do_upload(cfg, store, args.private, args.limit, args.dry_run, args.shorts, not args.no_browser)
         if args.command == "sync":
             do_sync(cfg, store, args.reschedule, args.dry_run, not args.no_browser)
+        if args.command == "playlists":
+            do_playlists(cfg, store, args.series, args.add_links, args.dry_run, not args.no_browser)
+        if args.command == "short-links":
+            code = do_short_links(cfg, store, args.series)
         if args.command == "auth":
             youtube.check_channel(youtube.connect(cfg), cfg.handle)
             print(f"Signed in to {cfg.handle}. You're ready to upload.")
@@ -146,19 +157,159 @@ def do_upload(
             if when:
                 taken[v.kind][v.key] = when
             print(f"{v.title}\n  {_when(cfg, when)}")
+        if waiting and cfg.fill_playlists:
+            print("Each is then added to its series' playlist (see [playlists] in ghost.toml).")
         return
 
-    yt = youtube.connect(cfg, browser=browser)
+    yt, fill = _connect_for_upload(cfg, browser, cfg.fill_playlists and bool(waiting))
     playlist = youtube.check_channel(yt, cfg.handle)
+    lists = playlists.Playlists(yt, cfg, store) if fill else None
     # Pick up times changed in Studio, so new videos are placed around them, and put back in line
     # any video whose copy on YouTube will never finish.
     pull(yt, cfg, store, save=True)
     waiting, _ = to_do()
     for v in waiting:
         print(f"Uploading {v.title}")
-        if youtube.upload(yt, store, cfg, v, playlist, lambda v=v: None if private else _slot(cfg, v, _taken(store))):
+        if youtube.upload(
+            yt,
+            store,
+            cfg,
+            v,
+            playlist,
+            lambda v=v: None if private else _slot(cfg, v, _taken(store)),
+            description=lambda v=v: _linked_description(lists, v),
+        ):
             print(f"  {v.url}  {_when(cfg, datetime.fromisoformat(v.publish_at) if v.publish_at else None)}")
+            if lists:
+                _add_to_playlist(cfg, store, lists, v)
+            if v.kind == "long":
+                path = playlists.write_short_links(cfg, store, playlists.series_of(v), _series_videos(cfg, store, v))
+                if path:
+                    print(f"  Once it's public, link each Short of the series to it in Studio: the list is in {path}")
     youtube.set_thumbnails(yt, store, to_do()[1])
+
+
+def _connect_for_upload(cfg: Config, browser: bool, fill: bool):
+    """Sign in for ghost upload. Returns the client and whether videos can be added to playlists.
+
+    A run nobody is watching that hasn't been given the playlist permission yet still uploads, leaving playlists
+    for ghost playlists, rather than stop.
+    """
+    if fill and not browser:
+        try:
+            return youtube.connect(cfg, browser=False, edit=True), True
+        except GhostError:
+            yt = youtube.connect(cfg, browser=False)
+            print("Not adding videos to playlists: the saved sign-in can't change playlists yet. Run ghost playlists once to allow it.")
+            return yt, False
+    return youtube.connect(cfg, browser=browser, edit=fill), fill
+
+
+def _series_videos(cfg: Config, store: Store, video: Video) -> list[Video]:
+    """Every video of this video's series, in posting order."""
+    name = playlists.series_of(video)
+    return queue(cfg, [v for v in store.videos.values() if playlists.series_of(v) == name and not v.sample])
+
+
+def _linked_description(lists, video: Video) -> str | None:
+    """A full video's description with its series' playlist link, making the playlist if needed. None: keep its own.
+
+    Shorts keep their own: YouTube doesn't make links in a Short's description clickable.
+    """
+    from googleapiclient.errors import HttpError
+
+    if not lists or video.kind != "long":
+        return None
+    try:
+        pid = lists.playlist(playlists.series_of(video))
+    except (GhostError, HttpError) as e:
+        print(f"  Its description won't link the series' playlist: {e}")
+        return None
+    return playlists.with_link(video.description, pid) if pid else None
+
+
+def _add_to_playlist(cfg: Config, store: Store, lists, video: Video) -> None:
+    from googleapiclient.errors import HttpError
+
+    on_youtube = [v for v in _series_videos(cfg, store, video) if v.status == "uploaded" and v.video_id]
+    try:
+        lists.fill(playlists.series_of(video), on_youtube, only={video.video_id})
+    except (GhostError, HttpError) as e:
+        print(f"  Not added to its playlist: {e} Run ghost playlists to try again.")
+
+
+def do_playlists(cfg: Config, store: Store, series: str | None, add_links: bool, dry_run: bool, browser: bool) -> None:
+    """Make each series' playlist if needed and add every uploaded video missing from it, in posting order."""
+    on_youtube = [v for v in store.videos.values() if v.status == "uploaded" and v.video_id and not v.sample]
+    if series:
+        on_youtube = [v for v in on_youtube if playlists.series_of(v) == series]
+    if not on_youtube:
+        print(f"No videos of {series} are on YouTube yet." if series else "No videos are on YouTube yet.")
+        return
+    # A dry run only reads, which the upload sign-in allows already.
+    yt = youtube.connect(cfg, browser=browser, edit=not dry_run)
+    youtube.check_channel(yt, cfg.handle)
+    found = youtube.fetch(yt, [v.video_id for v in on_youtube], "status,snippet")
+    gone = [v for v in on_youtube if v.video_id not in found]
+    for v in gone:
+        print(f"{v.title}\n  is no longer on the channel ({v.url}), so it's left out.")
+    ordered = queue(cfg, [v for v in on_youtube if v.video_id in found])
+    lists = playlists.Playlists(yt, cfg, store, dry_run=dry_run)
+    added = linked = 0
+    for name in dict.fromkeys(playlists.series_of(v) for v in ordered):
+        group = [v for v in ordered if playlists.series_of(v) == name]
+        print(f'{playlists.title(cfg, name)}: {len(group)} video{"s" if len(group) != 1 else ""} on YouTube')
+        n = lists.fill(name, group)
+        if not n:
+            print("  every one is already in the playlist")
+        added += n
+        if add_links:
+            linked += _add_links(yt, lists, name, group, found, dry_run)
+    would = "would be " if dry_run else ""
+    print(f"{added} video{'s' if added != 1 else ''} {would}added to playlists.")
+    if add_links:
+        print(f"{linked} full video description{'s' if linked != 1 else ''} {would}changed.")
+
+
+def _add_links(yt, lists, series: str, group: list[Video], found: dict[str, dict], dry_run: bool) -> int:
+    """Add the playlist's link to the description of the series' full video on YouTube. Returns how many changed."""
+    changed = 0
+    for v in [v for v in group if v.kind == "long"]:
+        item = found[v.video_id]
+        old = item["snippet"].get("description", "")
+        pid = lists.ids.get(series)
+        if pid is None:
+            # Only in a dry run, for a playlist not made yet.
+            print(f"  would add the new playlist's link to the description of {v.title}")
+            changed += 1
+            continue
+        new = playlists.with_link(old, pid)
+        if new == old:
+            if playlists.url(pid) not in old:
+                print(f"  {v.title}: the description is too long to add the playlist's link.")
+            continue
+        print(f"  {'would add' if dry_run else 'adding'} the playlist's link to the description of {v.title}")
+        if not dry_run:
+            youtube.set_description(yt, item, new)
+        changed += 1
+    return changed
+
+
+def do_short_links(cfg: Config, store: Store, series: str | None) -> int:
+    """Print, and save, the list of Shorts to link to each series' full video in Studio."""
+    names = dict.fromkeys(playlists.series_of(v) for v in queue(cfg, list(store.videos.values())) if not v.sample)
+    names = [n for n in names if series is None or n == series]
+    texts = []
+    for name in names:
+        group = [v for v in queue(cfg, list(store.videos.values())) if playlists.series_of(v) == name and not v.sample]
+        path = playlists.write_short_links(cfg, store, name, group)
+        if path:
+            texts.append(f"{path.read_text(encoding='utf-8')}Saved to {path}")
+    if not texts:
+        print(f"The full video of {series} isn't on YouTube yet." if series else "No series has its full video on YouTube yet.")
+        return 0
+    print("\n\n".join(texts))
+    return 0
 
 
 def do_sync(cfg: Config, store: Store, reschedule: bool, dry_run: bool, browser: bool) -> None:
