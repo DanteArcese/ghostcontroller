@@ -132,6 +132,9 @@ test("it doesn't settle for hiding all day, but still hides from real danger", (
   };
   for (const calm of ["day", "starving, walled in"]) assert.ok(works(calm) > 50, `worked ${works(calm)} times`);
   assert.equal(works("danger close"), 0);
+  const bored = {};
+  brain.tire(bored, "swim");
+  assert.deepEqual(bored, {}); // it never tires of coming up for air
 });
 
 test("it learns to avoid what kills it", () => {

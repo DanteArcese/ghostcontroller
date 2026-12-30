@@ -112,10 +112,10 @@ export class Brain {
     if (random() < (calm ? 0.01 : 0.12)) return options[Math.floor(random() * options.length)];
     return options.reduce((best, o) => (feels(o) > feels(best) ? o : best));
   }
-  /** Doing the same thing over and over gets dull. Working is always something different, so that doesn't. */
+  /** Doing the same thing over and over gets dull. Working is always something different, and nobody tires of coming up for air. */
   tire(bored, choice) {
     for (const o in bored) bored[o] *= 0.9;
-    if (choice !== "work") bored[choice] = Math.min(1.5, (bored[choice] || 0) + 0.3);
+    if (!["work", "swim", "free"].includes(choice)) bored[choice] = Math.min(1.5, (bored[choice] || 0) + 0.3);
   }
   /** How it went: a reward, and the situation it led to (null when that was death). */
   feel(situation, option, reward, next) {
@@ -191,7 +191,7 @@ export class Brain {
       if (now.open.has(b)) fresh(actionKey("enter", b));
     }
     // What gave nothing by hand might with a tool, so a tool is worth having, even making again, for all it can be tried on.
-    const hopeless = Object.keys(this.facts).filter((key) => key.startsWith("break:") && !key.includes("|")).map((key) => parse(key).target).filter((b) => this.hopeless(b));
+    const hopeless = Object.keys(this.facts).filter((key) => key.startsWith("break:") && !key.includes("|")).map((key) => parse(key).target).filter((b) => this.hopeless(b) && !now.liquid?.has(b));
     for (const t of new Set([...now.tools, ...(now.kit || [])])) {
       const { left, chance } = this.promise(t, hopeless);
       for (const b of left) consider(actionKey("break", b, t), NEW * chance, "new");
