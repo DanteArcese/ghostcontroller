@@ -33,7 +33,7 @@ Each upgrade comes from something the bot's own games showed was going wrong. Wh
 | 1 | 1 to 40 | The first one. It settled around 1500, with 10 wins, 3 draws and 27 losses. |
 | 2 | 41 to the switch | Follows captures to the end before judging a position, spends less time on unlikely moves, and is written in C, so it sees about 50 times as many positions. It won all 71 test games against version 1, with the same brain. |
 | 3 | 81 to the switch | Judges positions with a neural network it taught itself, instead of 390 numbers. Version 2 kept thinking it was better in games it was slowly losing. Version 3 won 112 of 114 test games against version 2, with the same thinking time. |
-| 4 | After that | A network twice the size, much more practice, and several processor cores thinking at once. It also challenges stronger bots more often. On one core, with the same thinking time, it won 112, drew 8 and lost 14 test games against version 3. With four cores against one, version 4 won 52, drew 19 and lost 9 against itself. |
+| 4 | After that | A network twice the size, much more practice, and several processor cores thinking at once. On one core, with the same thinking time, it won 112, drew 8 and lost 14 test games against version 3. With four cores against one, version 4 won 52, drew 19 and lost 9 against itself. |
 
 Each game in `data/games.jsonl` says which version played it.
 
