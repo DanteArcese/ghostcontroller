@@ -16,11 +16,19 @@ SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.readonly",
 ]
+# Only `ghost sync --reschedule` asks for this: changing the publish time of a video already up.
+EDIT_SCOPE = "https://www.googleapis.com/auth/youtube.force-ssl"
+# Status fields to send back when changing a publish time. YouTube resets any that are left out.
+KEEP_STATUS = ("privacyStatus", "embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids", "containsSyntheticMedia")
 CHUNK = 8 * 1024 * 1024
 
 
-def connect(cfg: Config):
-    """Sign in (opening a browser the first time) and return the YouTube client."""
+def connect(cfg: Config, browser: bool = True, edit: bool = False):
+    """Sign in (opening a browser the first time) and return the YouTube client.
+
+    With browser=False, a missing or expired sign-in stops with an error instead, for runs nobody is watching.
+    With edit=True, the sign-in must also allow changing videos already on the channel.
+    """
     from google.auth.exceptions import RefreshError
     from google.auth.transport.requests import Request
     from google.oauth2.credentials import Credentials
@@ -28,21 +36,30 @@ def connect(cfg: Config):
     from googleapiclient.discovery import build
 
     check_client_file(cfg.client_secret)
-    creds = None
+    needed = SCOPES + ([EDIT_SCOPE] if edit else [])
+    creds, had = None, []
     if cfg.token.exists():
         try:
-            creds = Credentials.from_authorized_user_file(str(cfg.token), SCOPES)
+            # The permissions this sign-in was given, so that signing in again never drops one.
+            creds = Credentials.from_authorized_user_file(str(cfg.token))
+            had = list(creds.scopes or [])
         except ValueError:
             creds = None
+    if creds and not creds.has_scopes(needed):
+        if browser:
+            print("This needs permission to change videos on the channel, so you need to sign in again.")
+        creds = None
     if creds and not creds.valid and creds.refresh_token:
         try:
             creds.refresh(Request())
         except RefreshError:
             print("The saved YouTube sign-in has expired, so you need to sign in again.")
             creds = None
+    if (not creds or not creds.valid) and not browser:
+        raise GhostError("The YouTube sign-in is missing or has expired. Run: ghost auth")
     if not creds or not creds.valid:
         print("Opening your browser to sign in to YouTube. Pick the channel's account.")
-        flow = InstalledAppFlow.from_client_secrets_file(str(cfg.client_secret), SCOPES)
+        flow = InstalledAppFlow.from_client_secrets_file(str(cfg.client_secret), sorted({*needed, *had}))
         creds = flow.run_local_server(port=0)
     _write_private(cfg.token, creds.to_json())
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
@@ -186,6 +203,37 @@ def set_thumbnail(yt, store: Store, video: Video, wait: float = 600, sleep=time.
     video.thumbnail_set = True
     store.put(video)
     return True
+
+
+def fetch(yt, video_ids: list[str]) -> dict[str, dict]:
+    """Status and snippet of each video still on the channel, by id."""
+    out = {}
+    for i in range(0, len(video_ids), 50):
+        batch = video_ids[i : i + 50]
+        items = yt.videos().list(part="status,snippet", id=",".join(batch)).execute().get("items", [])
+        out.update({item["id"]: item for item in items})
+    return out
+
+
+def published_at(item: dict) -> datetime | None:
+    """When a video goes (or went) public, or None if it is private or unlisted with no date."""
+    status = item.get("status", {})
+    when = status.get("publishAt") or (item.get("snippet", {}).get("publishedAt") if status.get("privacyStatus") == "public" else "")
+    return datetime.fromisoformat(when).astimezone(timezone.utc) if when else None
+
+
+def set_publish_time(yt, cfg: Config, item: dict, when: datetime) -> None:
+    """Change when a scheduled video goes public."""
+    from googleapiclient.errors import HttpError
+
+    status = {k: item["status"][k] for k in KEEP_STATUS if k in item["status"]}
+    status.setdefault("selfDeclaredMadeForKids", cfg.made_for_kids)
+    status["publishAt"] = when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    try:
+        yt.videos().update(part="status", body={"id": item["id"], "status": status}).execute()
+    except HttpError as e:
+        raise GhostError(explain(e)) from None
+    item["status"]["publishAt"] = status["publishAt"]
 
 
 def _find_recent(yt, playlist: str, title: str) -> str:

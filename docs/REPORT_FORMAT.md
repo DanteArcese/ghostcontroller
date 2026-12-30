@@ -115,7 +115,10 @@ What makes a good one:
 | `mood` | no | `smile`, `happy`, `smug`, `worried`, `angry`, `shocked`, `sad`, `bold`. |
 | `score`, `note` | no | For `scoreboard`: up to 3 names with points, and a line under them such as the time left or `Final`. |
 | `options` | no | For `think`: up to 4 choices, with `"chosen": true` on one. |
+| `moves` | for `moves` | The position and what is played from it: `{"fen": "...", "play": ["h6h8"], "black": true, "mate": true}`. `black` means we have the black pieces, and `mate` that the last move is checkmate. |
 | `rival` | no | The opponent's two colours, from this line on. Set it whenever a line names an opponent. If their main colour is close to ours, put their second colour first. |
+| `monster` | no | Minecraft only: who the scene is about. One of `zombie`, `drowned`, `skeleton`, `creeper`, `spider`, `enderman`, `bear`, `cow`, `guardian`. It shows in `rival`, `rivals`, `tackle`, `run`, `herd`, `hideout`, `injury` and `lose`. |
+| `items` | no | Minecraft only: up to 6 things to hold up, such as `["beef", "purple_dye"]`. `mine` and `practice` hit the first one, `lava` covers the ground, and `sun` makes it day. The names are in `ITEMS` in `ghostcontroller/script.py`. |
 
 | Scene | What it shows |
 |---|---|
@@ -167,6 +170,7 @@ Scenes for some sports only:
 | `save` | hockey | Our goalie snatches a rival shot out of the air. |
 | `capture` | chess | Our knight jumps onto a rival piece and knocks it off the board. `mood: sad` makes them take ours. |
 | `checkmate` | chess | The rival king is trapped and falls over. `mood: sad` makes it our king. |
+| `moves` | chess | Real moves from the game, played out on the board from our side. Set `moves`. |
 | `promote` | chess | Our pawn reaches the last row and turns into a queen. `mood: sad` makes it a rival pawn. |
 | `clock` | chess | The rival runs out of time on a giant chess clock. `mood: sad` makes it us. |
 | `handshake` | chess | Both players shake hands over the board. For a draw. |
@@ -338,16 +342,29 @@ The record is shown as wins, losses, ties, then overtime losses, leaving out any
 |---|---|---|
 | `result.text` | yes | The milestone in a few words, such as `first win`. Used in the title. |
 | `result.big` | no | One or two words for the thumbnail, such as `FIRST WIN`. |
+| `result.ending` | no | The last line of a Short without a `script`: `say`, `scene` and `mood`, as in a script line. `kind` says what it is about. Without it, the Short ends by repeating `result.text`. |
+
+The bot ends each report on something true about that milestone, such as the piece that took the most, a winning streak or the next rating mark, and picks a kind it hasn't used lately. It only writes a `lesson` when the order of the pieces has changed since the last one.
 
 Event types: `first_game`, `win`, `draw`, `upset`, `rating`, `count` (a round number of games) and `lesson` (what the bot has worked out so far). `data` holds the facts and the link to the game on Lichess, and `game.pgn`, next to the report, holds the moves.
 
-The bot leaves out `script`. Add one before the video is uploaded to get a funnier Short. Name other bots, but call people who play it "a human player".
+The bot leaves out `script`, because it can't write a story. **`ghost make` skips a chess report until it has one**, and says which are waiting. Write each script from the bot's own games in `chessbot/data/games.jsonl`, and give it a `title` ending in `| AI Learns Chess Part N`. Thin milestones can be told together in one report; then renumber the ones after it, so there are no gaps.
+
+Show the real board at the moments that decide the game. This prints the `moves` for a script line, here from white's 51st move to white's 52nd (`b` is black):
+
+```
+python -m chessbot.board inbox/ghost-chess/season-04/game.pgn 51w 52w
+```
+
+Name other bots, but call people who play it "a human player".
 
 Chess Shorts take place on a giant board, where the ghosts wear the tops of chess pieces as hats. Only use `checkmate` and `clock` when a game really ended that way; `data.ending` says how it did.
 
 ## Minecraft
 
 `game` is `minecraft`. The bot in [minecraftbot/](../minecraftbot/) writes these reports by itself, into `inbox/ghost-minecraft/`. Each report is one milestone, such as the first night survived, and `season.number` counts them. `season.label` is the life it happened in.
+
+The bot doesn't write a `script`, and `ghost make` skips a Minecraft report until it has one. Write it from what the bot did in that life, which is in `minecraftbot/data/log.txt`.
 
 | Field | Needed | Meaning |
 |---|---|---|

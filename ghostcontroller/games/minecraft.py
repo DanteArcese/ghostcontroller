@@ -11,6 +11,7 @@ class Minecraft(Game):
     name = "Minecraft"
     link = "https://www.minecraft.net"
     sport = "minecraft"
+    needs_script = True  # the bot's own reports only say what happened, so they all sound the same
     tags = ["ai plays minecraft", "ai learns minecraft", "minecraft", "minecraft hardcore", "minecraft bot", "ai plays games"]
     event_tags = {
         "death": "DEAD",

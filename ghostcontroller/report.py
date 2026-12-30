@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from .config import GhostError
-from .script import MOODS, SCENES, Line
+from .script import ITEMS, MONSTERS, MOODS, SCENES, Line, Moves
 
 IMAGES = {".png", ".jpg", ".jpeg", ".webp"}
 CLIPS = {".mp4", ".mov", ".webm", ".mkv"}
@@ -204,6 +204,14 @@ def _line(raw, where: str, problems: list[str]) -> Line:
     if not (isinstance(options, list) and all(isinstance(o, dict) and isinstance(o.get("label"), str) for o in options)):
         problems.append(f"{where}each option needs a label")
         options = []
+    monster = raw.get("monster") or ""
+    if monster and monster not in MONSTERS:
+        problems.append(f"{where}monster should be one of: {', '.join(MONSTERS)}")
+        monster = ""
+    items = raw.get("items") or []
+    if not isinstance(items, list) or len(items) > 6 or any(i not in ITEMS for i in items):
+        problems.append(f"{where}items should be a list of up to 6 of: {', '.join(ITEMS)}")
+        items = []
     return Line(
         scene=scene,
         say=say.strip(),
@@ -212,8 +220,25 @@ def _line(raw, where: str, problems: list[str]) -> Line:
         score=[(s[0], s[1]) for s in score] if score else None,
         note=str(raw.get("note") or ""),
         options=[(o["label"], o.get("chosen") is True) for o in options],
+        moves=_moves(raw.get("moves"), scene, where, problems),
         rival=_colors(raw.get("rival"), f"{where}rival", problems),
+        monster=monster,
+        items=items,
     )
+
+
+FEN = re.compile(r"([pnbrqkPNBRQK1-8]{1,8}/){7}[pnbrqkPNBRQK1-8]{1,8} [wb]( .*)?")
+
+
+def _moves(raw, scene: str, where: str, problems: list[str]) -> Moves | None:
+    if scene != "moves" and raw is None:
+        return None
+    play = raw.get("play") if isinstance(raw, dict) else None
+    ok = scene == "moves" and isinstance(play, list) and play and all(isinstance(m, str) and re.fullmatch(r"([a-h][1-8]){2}[qrbn]?", m) for m in play)
+    if not ok or not isinstance(raw.get("fen"), str) or not FEN.fullmatch(raw["fen"]):
+        problems.append(f'{where}scene moves needs moves, like {{"fen": "<the position>", "play": ["e2e4"]}}, and no other scene can have them')
+        return None
+    return Moves(raw["fen"], tuple(play), raw.get("black") is True, raw.get("mate") is True)
 
 
 def _media(event: dict, folder: Path, where: str, problems: list[str]) -> Media | None:

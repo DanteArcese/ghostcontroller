@@ -870,8 +870,6 @@ Next time: baseball. I'll try not to trade the same man three times.
 
 Every score, trade, award, rating and record comes from the 66 season reports in inbox/wizards/ and series.json.
 
-The season reports for seasons 61 to 66 have labels one year too early (2021, 2021, 2022 to 2026, where 2022 to 2027 is right). This script uses the right years, and its `seasons` cards stop before season 61 so the wrong labels never show.
-
 | Claim | Source |
 |---|---|
 | The real 1961-62 Packers went 18-62 | [Wikipedia](https://en.wikipedia.org/wiki/1961%E2%80%9362_Chicago_Packers_season) |

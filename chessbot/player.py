@@ -21,6 +21,7 @@ logger = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "chessbot" / "data"
 REPORTS = ROOT / "inbox"
+FIX_DOUBT = 1000  # the net has seen millions of positions, so it takes a lot of real ones to overrule it
 TOO_SHORT = 20  # half-moves. Nothing to learn when someone leaves right after the start
 
 
@@ -48,7 +49,7 @@ class GhostController(MinimalEngine):
             move = self.searcher.choose(board, seconds=seconds, moves=moves)
         except RuntimeError:
             # A slower move is better than losing the game on time.
-            logger.exception("Version 2 found no move, so version 1 is finishing this game")
+            logger.exception("The bot found no move, so version 1 is finishing this game")
             self.searcher = Searcher(self.brain)
             move = self.searcher.choose(board, seconds=seconds, moves=moves)
         logger.info(f"{board.san(move)}: looked {self.searcher.depth} half-moves ahead, {self.searcher.nodes} positions")
@@ -57,13 +58,13 @@ class GhostController(MinimalEngine):
     def send_game_result(self, game, board: chess.Board) -> None:
         super().send_game_result(game, board)
         try:
-            remember(game, board, self.brain, self.searcher.version)
+            remember(game, board, self.brain, self.searcher)
         except Exception:
             # The game is already over. A problem here must not stop the next one.
             logger.exception("Could not learn from this game")
 
 
-def remember(game, board: chess.Board, brain: Brain, version: int) -> None:
+def remember(game, board: chess.Board, brain: Brain, searcher) -> None:
     """Save the finished game, learn from it, then report any milestone."""
     result = {"1-0": 1.0, "0-1": 0.0, "1/2-1/2": 0.5}.get(game.result())
     if result is None or len(board.move_stack) < 2 or game.variant_name != "Standard":
@@ -89,14 +90,20 @@ def remember(game, board: chess.Board, brain: Brain, version: int) -> None:
         opponent_provisional=bool(game.opponent.provisional),
         moves=[m.uci() for m in board.move_stack],
         learned_from=brain.games,
-        version=version,
+        version=searcher.version,
+        net=searcher.net,
     )
     diary.add(record)
 
-    new = learn([(g.moves, g.white_result) for g in [*before, record] if len(g.moves) >= TOO_SHORT])
+    games = [(g.moves, g.white_result) for g in [*before, record] if len(g.moves) >= TOO_SHORT]
+    new = learn(games)
+    if searcher.net:
+        # Only games played with this net show where it goes wrong.
+        own = [(g.moves, g.white_result) for g in [*before, record] if g.net == searcher.net and len(g.moves) >= TOO_SHORT]
+        new.fixes, new.net = learn(own, searcher.values, FIX_DOUBT).weights, searcher.net
     new.save(DATA / "brain.json")
     logger.info(f"Learned from {new.games} games. Piece values: {new.piece_values()}")
 
-    path = milestones.write(REPORTS, milestones.spot(before, record), record, new, game.username)
+    path = milestones.write(REPORTS, milestones.spot(before, record), record, new, game.username, before)
     if path:
         logger.info(f"Milestone! Wrote {path}")

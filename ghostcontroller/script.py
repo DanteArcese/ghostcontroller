@@ -39,6 +39,7 @@ SCENES = {
     "save": Set("Our goalie snatches a rival shot out of the air.", 0.12, 1.4, ((0.6, "thud"),), sports=HOCKEY),
     "capture": Set("Our knight jumps onto a rival piece and knocks it off the board. `mood: sad` makes them take ours.", 0.15, 1.4, ((0.05, "swish"), (0.6, "thud")), sports=CHESS),
     "checkmate": Set("The rival king is trapped and falls over. `mood: sad` makes it our king.", 0.18, 1.9, ((0.45, "ding"), (1.25, "thud")), 0.25, CHESS),
+    "moves": Set("Real moves from the game, played out on the board. Set `moves`.", 0.12, 1.6, sports=CHESS),
     "promote": Set("Our pawn reaches the last row and turns into a queen. `mood: sad` makes it a rival pawn.", 0.14, 1.8, ((0.95, "fanfare"),), sports=CHESS),
     "clock": Set("The rival runs out of time on a giant chess clock. `mood: sad` makes it us.", 0.08, 1.7, ((0.2, "tick"), (0.4, "tick"), (0.6, "tick"), (0.8, "tick"), (1.0, "ding")), sports=CHESS),
     "handshake": Set("Both players shake hands over the board. For a draw.", 0.08, 1.4, sports=CHESS),
@@ -79,6 +80,34 @@ def fits(scene: str, sport: str) -> bool:
     return not SCENES[scene].sports or sport in SCENES[scene].sports
 
 
+@dataclass(frozen=True)
+class Moves:
+    """Moves to act out on the chessboard."""
+
+    fen: str  # the position before them
+    play: tuple[str, ...]  # like "e2e4"
+    black: bool = False  # whether we have the black pieces, and so see the board from that side
+    mate: bool = False  # the last move is checkmate
+
+    FIRST, EACH, LANDS = 0.4, 0.8, 0.45  # seconds before the first move, between moves, and until a piece lands
+
+    @property
+    def at(self) -> list[float]:
+        return [self.FIRST + i * self.EACH for i in range(len(self.play))]
+
+    @property
+    def seconds(self) -> float:
+        return self.at[-1] + self.LANDS + (0.9 if self.mate else 0.4)
+
+
+# Only drawn in Minecraft: who a scene is about, and things to hold up.
+MONSTERS = ("zombie", "drowned", "skeleton", "creeper", "spider", "enderman", "bear", "cow", "guardian")
+DYES = ("red", "orange", "yellow", "blue", "purple", "gray", "pink", "magenta", "black", "white", "brown", "green")
+ITEMS = (
+    *("hoe", "stick", "beef", "mutton", "feather", "flower", "salmon", "boat", "helmet", "boots", "stew", "red_mushroom", "brown_mushroom", "seaweed", "arrow"),
+    *("dirt", "grass", "coarse_dirt", "sand", "gravel", "log", "stone", "gold", "copper", "iron", "obsidian", "chest", "lava", "sun"),
+    *(f"{c}_{kind}" for c in DYES for kind in ("dye", "carpet")),
+)
 MOODS = ("smile", "happy", "smug", "worried", "angry", "shocked", "sad", "bold")
 
 
@@ -93,7 +122,10 @@ class Line:
     score: list[tuple[str, int]] | None = None
     note: str = ""
     options: list[tuple[str, bool]] = field(default_factory=list)
+    moves: Moves | None = None
     rival: tuple[str, str] | None = None  # opponent colours from this line on
+    monster: str = ""
+    items: list[str] = field(default_factory=list)
 
     @property
     def spoken(self) -> str:

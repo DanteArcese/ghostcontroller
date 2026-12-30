@@ -178,7 +178,11 @@ def make(cfg: Config, store: Store, seasons: list[Season], *, force: bool = Fals
     voice = Narrator(cfg)
     problems, good = check(seasons)
 
+    _hold(store, seasons)
     for s in good:
+        if games.get(s.game).needs_script and not s.script:
+            print(f"{s.key} waits for a script, so its Short was not made.", flush=True)
+            continue
         _retitle(cfg, store, s)
         if _needed(store, f"{s.key}/short", _print(cfg, [s]), force, problems):
             try:
@@ -215,6 +219,24 @@ def make(cfg: Config, store: Store, seasons: list[Season], *, force: bool = Fals
             # Made by an older version, straight from the reports. Without this it would still be uploaded.
             store.drop(old.key)
     return problems
+
+
+def _hold(store: Store, seasons: list[Season]) -> None:
+    """Forget Shorts that were made without the script their game needs, or whose milestone is now part of another.
+
+    Without this, they would still be uploaded.
+    """
+    waiting = {g.key for g in games.all_games() if g.needs_script}
+    seasons = [s for s in seasons if s.game in waiting]
+    plain = {f"{s.key}/short" for s in seasons if not s.script}
+    # Only some of a series may have been read, so a report counts as gone only when its file is.
+    series = {s.key.rsplit("/", 1)[0]: s.path.parent.parent for s in seasons if s.path.parent.name == s.key.rsplit("/", 1)[1]}
+    for v in list(store.videos.values()):
+        if v.kind != "short" or v.status != "ready":
+            continue
+        name, season, _ = v.key.rsplit("/", 2)
+        if v.key in plain or (name in series and not (series[name] / season / "season.json").is_file()):
+            store.drop(v.key)
 
 
 def find_film(cfg: Config, series_id: str, seasons: list[Season]) -> film.Film | None:

@@ -1,5 +1,6 @@
 """The chess bot: it plays legal chess, starts knowing nothing, learns, and reports what happened."""
 
+import io
 import json
 import random
 import shutil
@@ -9,13 +10,14 @@ from dataclasses import asdict, replace
 import numpy as np
 import pytest
 
-chess = pytest.importorskip("chess")
+chess = pytest.importorskip("chess.pgn") and pytest.importorskip("chess")
 
-from chessbot import milestones, thinker
+from chessbot import board, closings, milestones, thinker
 from chessbot.brain import SIZE, Brain, learn
 from chessbot.diary import Diary, Record
 from chessbot.search import WON, Searcher
 from ghostcontroller import games, report
+from ghostcontroller.script import MOODS, fits
 
 FOOLS_MATE = ["f2f3", "e7e5", "g2g4", "d8h4"]
 
@@ -158,6 +160,63 @@ def test_a_rating_never_passes_a_mark_on_the_way_down():
     assert "2500" not in json.dumps([m.headline for m in milestones.spot(falling[:1], falling[1])])
 
 
+def test_shorts_end_on_something_true_and_different_each_time(tmp_path):
+    lost = [game(str(i)) for i in range(9)]
+    mate = game("m", result=1.0, moves=FOOLS_MATE)  # black mates with the queen on h4
+    said = {c.kind: c.say for c in closings.options(lost, mate)}
+    assert said["last_move"] == "The final blow came from a *queen*, on h4."
+    assert said["record"] == "The record so far: *1 win* and 9 losses."
+    assert "last_move" not in {c.kind for c in closings.options(lost, mate, about_game=False)}
+
+    wins = [replace(mate, id=str(i), opponent=f"bot{i}") for i in range(4)]
+    for i, g in enumerate(wins):
+        moments = [milestones.Moment("win", "Win", "", "win", "WIN", 9, "happy")]
+        milestones.write(tmp_path, moments, g, Brain.blank(), before=[*lost, *wins[:i]])
+    seasons = [report.load(p) for p in sorted(tmp_path.rglob("season.json"))]
+    module = games.get("chess")
+    assert all(module.problems(s) == [] for s in seasons)
+    endings = [module.ending(s) for s in seasons]
+    assert len({e.say for e in endings}) == len(wins) and all(e.label == "WIN" for e in endings)
+    assert module.problems(replace(seasons[0], result={"text": "win", "ending": {"scene": "goal", "say": "Hi"}}))
+
+
+def test_moves_are_cut_out_of_a_game_for_the_board():
+    pgn = chess.pgn.read_game(io.StringIO(milestones._pgn(game(result=1.0), "GhostController")))
+    end = board.cut(pgn, "2w", "2b")
+    assert end["play"] == ["g2g4", "d8h4"] and end["black"] and end["mate"]
+    assert end["fen"].split()[:2] == ["rnbqkbnr/pppp1ppp/8/4p3/8/5P2/PPPPP1PP/RNBQKBNR", "w"]
+    first = board.cut(pgn, "1w", "1b")
+    assert first["fen"] == chess.STARTING_FEN and "mate" not in first
+    with pytest.raises(ValueError):
+        board.cut(pgn, "3w", "3w")
+
+
+def test_every_kind_of_ending_has_a_scene_that_fits_chess():
+    # Taking with the same knight three times, which makes it the star.
+    moves = "b1c3 h7h6 c3d5 h6h5 d5e7 h5h4 e7c8 h4h3 c8a7 h3g2".split()
+    for result in (1.0, 0.0):
+        for c in closings.options([game("a")], game("b", white=True, result=result, moves=moves, ending="resign")):
+            assert fits(c.scene, "chess") and c.mood in MOODS
+    star = {c.kind: c for c in closings.options([], game("b", white=True, result=1.0, moves=moves, ending="resign"))}["star"]
+    assert star.say == "The star of the game was a *knight*. It took 3 pieces." and star.scene == "capture"
+
+
+def test_the_piece_order_is_only_told_when_it_changes():
+    class Told:
+        games = 5
+
+        def __init__(self, **values):
+            self.piece_values = lambda: {"pawn": 1.0, "knight": 2.0, "bishop": 3.0, "rook": 4.0, "queen": 5.0, **values}
+
+    order = ["queen", "rook", "bishop", "knight", "pawn"]
+    assert "favorite" in milestones.lesson(Told())["headline"]
+    assert milestones.lesson(Told(), order) is None
+    assert milestones.lesson(Told(knight=3.05), order) is None  # too close to call
+    changed = milestones.lesson(Told(pawn=4.5), order)
+    assert changed["headline"] == "It changed its mind about the pawn"
+    assert "queen, pawn, rook, bishop, then knight" in changed["why"]
+
+
 def test_a_report_can_be_read_by_the_video_pipeline(tmp_path):
     g = game(result=1.0, opponent="RealPerson", opponent_bot=False)
     brain = learn([(FOOLS_MATE, 0.0)])
@@ -281,3 +340,80 @@ def test_games_from_before_versions_are_version_1(tmp_path):
     old = {k: v for k, v in asdict(game()).items() if k != "version"}
     (tmp_path / "games.jsonl").write_text(json.dumps(old) + "\n")
     assert Diary(tmp_path / "games.jsonl").read()[0].version == 1
+
+
+# ---- Version 3: a net that learned from practice
+
+
+@pytest.fixture
+def net(tmp_path):
+    """A net with random numbers, about as big as real ones."""
+    rng = np.random.default_rng(4)
+    numbers = rng.integers(-60, 60, size=(thinker.NET_BYTES - 4) // 2).astype("<i2")
+    path = tmp_path / "test.net"
+    path.write_bytes(numbers.tobytes() + np.array([500], dtype="<i4").tobytes())
+    return path
+
+
+@needs_c
+def test_v3_keeps_its_score_right_move_by_move(net):
+    rng = random.Random(6)
+    bot = thinker.Thinker(noisy(), megabytes=8, net=net)
+    for _ in range(10):
+        board = chess.Board()
+        while not board.is_game_over():
+            board.push(rng.choice(list(board.legal_moves)))
+            fresh = chess.Board(board.fen())
+            assert bot.value(board) == pytest.approx(bot.value(fresh), abs=1e-6)
+            assert bot.value(board) == pytest.approx(-bot.value(fresh.mirror()), abs=0.01)
+        moves = [m.uci() for m in board.move_stack]
+        assert len(bot.values(moves)) == len(moves)
+        assert bot.values(moves)[-1] == pytest.approx(bot.value(board), abs=1e-6)
+
+
+@needs_c
+def test_v3_adds_what_real_games_taught_it(net):
+    board, brain = chess.Board("4k3/8/8/8/8/8/8/Q3K3 w - - 0 1"), Brain.blank()
+    plain = thinker.Thinker(brain, megabytes=8, net=net)
+    assert plain.version == 3
+    brain.fixes[4] = 1.5  # queens are worth more than the net thought
+    brain.net = "another"
+    assert thinker.Thinker(brain, megabytes=8, net=net).value(board) == plain.value(board)
+    brain.net = plain.net
+    assert thinker.Thinker(brain, megabytes=8, net=net).value(board) == pytest.approx(plain.value(board) + 1.5, abs=0.01)
+
+
+def test_fixes_only_say_what_the_net_got_wrong(tmp_path):
+    moves = ["g1f3", "h7h5", "f3e5", "h8h6", "d2d4", "h6e6", "c1g5", "e6e5", "d4e5"]
+    alone = learn([(moves, 1.0)] * 5)
+    already_knows = learn([(moves, 1.0)] * 5, lambda m: np.full(len(m), 8.0))
+    assert np.abs(already_knows.weights).max() < np.abs(alone.weights).max() / 5
+    doubtful = learn([(moves, 1.0)] * 5, lambda m: np.zeros(len(m)), doubt=100)
+    assert np.abs(doubtful.weights).max() < np.abs(alone.weights).max() / 5
+    alone.fixes, alone.net = doubtful.weights, "abc"
+    alone.save(tmp_path / "brain.json")
+    again = Brain.load(tmp_path / "brain.json")
+    assert again.net == "abc" and np.allclose(again.fixes, alone.fixes, atol=1e-4)
+
+
+def test_a_brain_from_version_2_still_loads(tmp_path):
+    (tmp_path / "brain.json").write_text(json.dumps({"games": 3, "weights": [0.5] * SIZE}))
+    brain = Brain.load(tmp_path / "brain.json")
+    assert brain.games == 3 and not brain.fixes.any()
+
+
+@needs_c
+def test_the_real_net_can_be_read_and_likes_having_more_pieces():
+    bot = thinker.thinker(Brain.blank())
+    assert bot.version == 3
+    assert bot.value(chess.Board("rnb1kbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1")) > 1
+
+
+@needs_c
+def test_practice_makes_a_net(tmp_path):
+    from chessbot.practice import practice
+
+    brain = Brain.blank()
+    brain.weights[:5] = [0.5, 1, 1.5, 2, 3.5]
+    practice(brain, tmp_path / "new.net", rounds=2, seconds=2, threads=2, epochs=1)
+    assert thinker.Thinker(brain, megabytes=8, net=tmp_path / "new.net").choose(chess.Board(), max_depth=3)

@@ -60,7 +60,7 @@ def rival_colors(ours: tuple[str, str]) -> tuple[str, str]:
 
 def line_seconds(line: Line, speech: Speech) -> float:
     s = SCENES[line.scene]
-    return max(speech.seconds + GAP + s.beat, s.shortest)
+    return max(speech.seconds + GAP + s.beat, s.shortest, line.moves.seconds if line.moves else 0)
 
 
 def _words(line: Line, start: float, seconds: float) -> list[dict]:
@@ -99,8 +99,11 @@ def plan(story: Story, speech: list[Speech]) -> tuple[dict, np.ndarray]:
             "score": line.score,
             "note": line.note.upper(),
             "options": [{"label": text, "chosen": chosen} for text, chosen in line.options[:4]],
+            "moves": line.moves and {"fen": line.moves.fen, "play": line.moves.play, "black": line.moves.black, "mate": line.moves.mate, "at": line.moves.at},
             "rival": rival,
             "version": version,
+            "monster": line.monster,
+            "items": line.items or None,
         }
 
     for i, (line, said) in enumerate(zip(story.lines, speech, strict=True)):
@@ -122,6 +125,10 @@ def plan(story: Story, speech: list[Speech]) -> tuple[dict, np.ndarray]:
         if line.label:
             effects.append((start + min(0.35, seconds * 0.25), "pop"))
         effects += [(start + at, name) for at, name in scene.effects]
+        if line.moves:
+            effects += [(start + at + line.moves.LANDS - 0.05, "thud") for at in line.moves.at]
+            if line.moves.mate:
+                effects.append((start + line.moves.at[-1] + line.moves.LANDS + 0.45, "thud"))
         crowd.append((start, seconds, scene.crowd))
         voices.append((start, said.path))
         start += seconds

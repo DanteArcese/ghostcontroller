@@ -10,7 +10,7 @@ import pytest
 
 from ghostcontroller import cartoon, cli, games, pipeline, report
 from ghostcontroller.config import GhostError, load
-from ghostcontroller.script import SCENES, SPORTS, Line, fits
+from ghostcontroller.script import ITEMS, MONSTERS, SCENES, SPORTS, Line, fits
 from ghostcontroller.store import Store, Video
 from ghostcontroller.voice import Narrator
 
@@ -95,7 +95,7 @@ def test_scenes_from_another_sport_are_refused(write, write_season):
 def test_sport_scenes_are_marked_and_defaults_fit():
     for name, s in SCENES.items():
         assert set(s.sports) <= set(SPORTS), name
-    assert {n for n, s in SCENES.items() if s.sports} == {"catch", "drop", "kick", "dunk", "shot", "block", "homer", "strikeout", "goal", "save", "capture", "checkmate", "promote", "clock", "handshake", "mine", "craft", "hideout", "portal", "dragon", "respawn"}
+    assert {n for n, s in SCENES.items() if s.sports} == {"catch", "drop", "kick", "dunk", "shot", "block", "homer", "strikeout", "goal", "save", "capture", "checkmate", "promote", "clock", "handshake", "moves", "mine", "craft", "hideout", "portal", "dragon", "respawn"}
     for key, sport in NEW.items():
         g = games.get(key)
         for scene in [*g.scenes.values(), g.win_scene, g.loss_scene]:
@@ -127,6 +127,40 @@ def test_chess_acts_out_how_the_game_was_won(write, cfg):
     story, _ = pipeline.short_story(Narrator(cfg), chess, s, 55)
     assert story.sport == "chess" and all(fits(x.scene, "chess") for x in story.lines)
     assert all(fits(x, "chess") for x in chess.scenes.values())
+
+
+MATE = {"fen": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2", "play": ["d8h4"], "black": True, "mate": True}
+
+
+def test_chess_shorts_can_play_real_moves(write, cfg):
+    s = write("chess", result={"text": "win"}, script=[{"scene": "moves", "say": "Mate.", "moves": MATE}])
+    moves = s.script[0].moves
+    story, speech = pipeline.short_story(Narrator(cfg), games.get("chess"), s, 55)
+    assert cartoon.line_seconds(story.lines[0], speech[0]) >= moves.seconds
+    drawn = cartoon.plan(story, speech)[0]["lines"][0]["moves"]
+    assert drawn["fen"] == MATE["fen"] and drawn["mate"] and len(drawn["at"]) == 1
+    for bad in ({"scene": "moves", "say": "Mate."}, {"scene": "moves", "say": "Mate.", "moves": {**MATE, "play": ["Qh4"]}}, {"scene": "talk", "say": "Mate.", "moves": MATE}):
+        with pytest.raises(GhostError, match="moves"):
+            write("chess", result={"text": "win"}, script=[bad])
+
+
+def test_chess_waits_for_a_script(write, cfg, monkeypatch, capsys):
+    made = []
+    monkeypatch.setattr(pipeline, "_short", lambda cfg, store, voice, s: made.append(s.number))
+    store = Store(cfg.library)
+
+    def video(n, status):
+        store.put(Video(f"chess/run/season-{n:02d}/short", "short", "T", "D", [], "a", "b", "old", status=status))
+
+    for n, status in ((1, "uploaded"), (2, "ready"), (3, "ready"), (9, "ready")):
+        video(n, status)
+    plain = write("chess", 2, result={"text": "first win"})
+    told = write("chess", 3, result={"text": "upset"}, script=[{"scene": "talk", "say": "Hi."}])
+    assert pipeline.make(cfg, store, [plain, told]) == []
+    assert made == [3]
+    assert "season-02 waits for a script" in capsys.readouterr().out
+    # Neither the plain Short nor one whose report is gone may be uploaded; what is on YouTube is kept.
+    assert {k.split("/")[2] for k in store.videos} == {"season-01", "season-03"}
 
 
 def test_minecraft_acts_out_its_milestones(write, cfg):
@@ -272,6 +306,9 @@ def test_every_scene_runs_in_every_sport_without_chrome(cfg, tmp_path):
             spec, _ = cartoon.plan(cartoon.Story("A", lines, thumb=lines[-1], sport=sport), [said] * len(lines))
             for x in spec["lines"]:
                 x["version"] = version
+                if sport == "minecraft" and version:
+                    x["monster"] = MONSTERS[(version * 3 + spec["lines"].index(x)) % len(MONSTERS)]
+                    x["items"] = list(ITEMS[(version * 6 + spec["lines"].index(x)) % len(ITEMS) :][:6])
             specs.append(spec)
     (tmp_path / "specs.json").write_text(json.dumps(specs))
     subprocess.run([node, str(ROOT / "tests" / "stage_check.mjs"), str(tmp_path / "stage.js"), str(tmp_path / "specs.json"), str(tmp_path / "out.json")], check=True, timeout=300)
@@ -282,3 +319,39 @@ def test_every_scene_runs_in_every_sport_without_chrome(cfg, tmp_path):
     for f in frames:
         if SCENES[f["scene"]].sports and f["scene"] not in ("catch", "drop", "kick"):
             assert any(abs(x) <= 1 and abs(y) <= 1 for x, y in f["seen"]), f
+
+
+def test_a_minecraft_report_waits_for_its_script(cfg, write, monkeypatch, capsys):
+    made = []
+    monkeypatch.setattr(pipeline, "_short", lambda cfg, store, voice, s: made.append(s.number))
+    store = Store(cfg.library)
+    for n, status in ((1, "ready"), (2, "uploaded")):
+        store.put(Video(f"minecraft/run/season-{n:02d}/short", "short", "Old", "d", ["t"], "1.mp4", "1.jpg", "f", status=status))
+    result, script = {"text": "found iron"}, [{"scene": "talk", "say": "I found iron."}]
+    seasons = [write("minecraft", 1, result), write("minecraft", 2, result), write("minecraft", 3, result, script)]
+    pipeline.make(cfg, store, seasons, force=True)
+    assert made == [3]
+    assert list(store.videos) == ["minecraft/run/season-02/short"]  # a finished template Short leaves the queue
+    assert "season-01 waits for a script" in capsys.readouterr().out
+
+
+def test_minecraft_lines_name_monsters_and_items(write):
+    line = {"scene": "tackle", "say": "I hit it with a hoe.", "monster": "drowned", "items": ["hoe"]}
+    said = write("minecraft", 1, {"text": "died"}, [line]).script[0]
+    assert (said.monster, said.items) == ("drowned", ["hoe"])
+    with pytest.raises(GhostError, match=r"(?s)monster should be.*items should be"):
+        write("minecraft", 2, {"text": "died"}, [{**line, "monster": "ghost", "items": ["sword"]}])
+
+
+@pytest.mark.parametrize("game", ["chess", "minecraft"])
+def test_making_one_short_keeps_the_others(game, write, cfg, monkeypatch):
+    monkeypatch.setattr(pipeline, "_short", lambda *a: None)
+    script = [{"scene": "talk", "say": "Hi."}]
+    seasons = [write(game, n, {"text": "first win"}, script) for n in (1, 2, 3)]
+    store = Store(cfg.library)
+    for n in (1, 2, 3, 9):
+        store.put(Video(f"{game}/run/season-{n:02d}/short", "short", "T", "D", [], "a", "b", "old"))
+    seasons[2].path.write_text("{ half written")  # can't be read right now, but it isn't gone
+    pipeline.make(cfg, store, [seasons[0]])
+    # Season 9 has no report any more, so its Short may not be uploaded.
+    assert {k.split("/")[2] for k in store.videos} == {"season-01", "season-02", "season-03"}

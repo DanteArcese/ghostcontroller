@@ -34,8 +34,9 @@ class Call:
 
 class FakeYouTube:
     def __init__(self, handle="@ghostcontroller", insert=None, recent=(), processing="succeeded"):
-        self.handle, self.insert_result, self.recent, self.processing = handle, insert or {"id": "vid1"}, recent, processing
-        self.inserted, self.thumbs = [], []
+        self.handle, self.insert_result, self.recent, self.processing = handle, insert, recent, processing
+        self.inserted, self.thumbs, self.updated = [], [], []
+        self.remote = {}  # video id -> status, for videos on the "channel"
 
     def channels(self):
         item = {"snippet": {"customUrl": self.handle, "title": "x"}, "contentDetails": {"relatedPlaylists": {"uploads": "UU"}}}
@@ -44,11 +45,24 @@ class FakeYouTube:
     def videos(self):
         def insert(**k):
             self.inserted.append(k["body"])
-            return Call(self.insert_result)
+            if self.insert_result is not None:
+                return Call(self.insert_result)
+            vid = f"vid{len(self.inserted)}"
+            self.remote[vid] = dict(k["body"]["status"])
+            return Call({"id": vid})
 
-        return SimpleNamespace(
-            insert=insert, list=lambda **k: Call({"items": [{"processingDetails": {"processingStatus": self.processing}}]})
-        )
+        def list_(**k):
+            if k["part"] == "processingDetails":
+                return Call({"items": [{"processingDetails": {"processingStatus": self.processing}}]})
+            ids = k["id"].split(",")
+            return Call({"items": [{"id": i, "status": dict(self.remote[i]), "snippet": {}} for i in ids if i in self.remote]})
+
+        def update(**k):
+            self.updated.append(k["body"])
+            self.remote[k["body"]["id"]] = dict(k["body"]["status"])
+            return Call({})
+
+        return SimpleNamespace(insert=insert, list=list_, update=update)
 
     def thumbnails(self):
         return SimpleNamespace(set=lambda **k: (self.thumbs.append(k["videoId"]), Call({}))[1])
@@ -80,7 +94,7 @@ def send(yt, store, cfg, key="k1", when=None):
 
 def test_scheduled_uploads_take_the_next_free_slots(cfg, store, monkeypatch):
     yt = FakeYouTube()
-    monkeypatch.setattr(youtube, "connect", lambda c: yt)
+    monkeypatch.setattr(youtube, "connect", lambda c, browser=True, edit=False: yt)
     cli.do_upload(cfg, store, private=False, limit=None, dry_run=False)
     assert [b["status"]["privacyStatus"] for b in yt.inserted] == ["private", "private"]
     times = [b["status"]["publishAt"] for b in yt.inserted]
@@ -115,7 +129,7 @@ def test_full_video_goes_out_after_every_short_of_its_series(cfg, monkeypatch, c
     assert planned["a/s1"] < planned["a/s2"] < planned["a/long"]
     assert planned["b/s1"] < planned["b/long"]
 
-    monkeypatch.setattr(youtube, "connect", lambda c: FakeYouTube())
+    monkeypatch.setattr(youtube, "connect", lambda c, browser=True, edit=False: FakeYouTube())
     # A few at a time: the full video still knows about Shorts scheduled earlier.
     for _ in range(5):
         cli.do_upload(cfg, store, private=False, limit=1, dry_run=False)
@@ -229,3 +243,119 @@ def test_requests_are_valid_for_the_real_google_client(cfg, store):
     sent = json.loads(sent)
     assert method == "POST" and "uploadType=resumable" in uri and "part=snippet%2Cstatus" in uri
     assert sent["status"]["publishAt"] == "2027-01-02T17:00:00Z" and sent["status"]["privacyStatus"] == "private"
+
+
+def test_shorts_only_leaves_full_videos_waiting(cfg, store, monkeypatch):
+    (cfg.library / "3.mp4").write_bytes(b"video")
+    (cfg.library / "3.jpg").write_bytes(b"thumb")
+    store.put(Video("k3", "long", "Full", "d", ["t"], "3.mp4", "3.jpg", "f"))
+    yt = FakeYouTube()
+    monkeypatch.setattr(youtube, "connect", lambda c, browser=True, edit=False: yt)
+    cli.do_upload(cfg, store, private=False, limit=10, dry_run=False, shorts_only=True)
+    assert [b["snippet"]["title"] for b in yt.inserted] == ["Title 1", "Title 2"]
+    assert store.videos["k3"].status == "ready"
+
+
+def test_no_browser_stops_instead_of_signing_in(cfg, monkeypatch):
+    cfg.client_secret.parent.mkdir(parents=True, exist_ok=True)
+    cfg.client_secret.write_text(json.dumps({"installed": {}}))
+    with pytest.raises(GhostError, match="ghost auth"):
+        youtube.connect(cfg, browser=False)
+
+
+def test_new_shorts_never_jump_ahead_of_scheduled_ones(cfg, store, monkeypatch):
+    # k1 is already out late in the day; adding an earlier daily slot must not put k2 before it.
+    store.videos["k1"].status, store.videos["k1"].publish_at = "uploaded", "2030-01-01T23:00:00+00:00"
+    store.put(store.videos["k1"])
+    cfg.short_times = ["09:00", "18:00"]
+    yt = FakeYouTube()
+    monkeypatch.setattr(youtube, "connect", lambda c, browser=True, edit=False: yt)
+    cli.do_upload(cfg, store, private=False, limit=None, dry_run=False)
+    assert yt.inserted[0]["status"]["publishAt"] > "2030-01-01T23:00:00Z"
+
+
+def upload_two(cfg, store, monkeypatch, times=("12:00",)):
+    cfg.short_times = list(times)
+    yt = FakeYouTube()
+    monkeypatch.setattr(youtube, "connect", lambda c, browser=True, edit=False: yt)
+    cli.do_upload(cfg, store, private=False, limit=None, dry_run=False)
+    return yt
+
+
+def test_sync_reads_times_changed_in_studio(cfg, store, monkeypatch):
+    yt = upload_two(cfg, store, monkeypatch)
+    yt.remote["vid1"]["publishAt"] = "2031-05-01T16:00:00Z"
+    del yt.remote["vid2"]["publishAt"]  # taken off the schedule in Studio
+    cli.do_sync(cfg, store, reschedule=False, dry_run=True, browser=True)
+    assert Store(cfg.library).videos["k2"].publish_at  # a dry run saves nothing
+    cli.do_sync(cfg, store, reschedule=False, dry_run=False, browser=True)
+    saved = Store(cfg.library).videos
+    assert saved["k1"].publish_at == "2031-05-01T16:00:00+00:00" and saved["k2"].publish_at == ""
+
+
+def test_upload_places_new_videos_after_times_changed_in_studio(cfg, store, monkeypatch):
+    yt = upload_two(cfg, store, monkeypatch)
+    yt.remote["vid2"]["publishAt"] = "2031-05-01T16:00:00Z"
+    (cfg.library / "3.mp4").write_bytes(b"video")
+    (cfg.library / "3.jpg").write_bytes(b"thumb")
+    store.put(Video("k3", "short", "Title 3", "d", ["t"], "3.mp4", "3.jpg", "f"))
+    cli.do_upload(cfg, store, private=False, limit=None, dry_run=False)
+    assert yt.inserted[-1]["status"]["publishAt"] > "2031-05-01T16:00:00Z"
+
+
+def test_reschedule_moves_scheduled_videos_onto_the_new_times(cfg, store, monkeypatch):
+    yt = upload_two(cfg, store, monkeypatch, times=("12:00",))
+    first, second = (datetime.fromisoformat(yt.remote[i]["publishAt"]) for i in ("vid1", "vid2"))
+    cfg.short_times = ["12:00", "13:00"]
+    cli.do_sync(cfg, store, reschedule=True, dry_run=True, browser=True)
+    assert not yt.updated
+    cli.do_sync(cfg, store, reschedule=True, dry_run=False, browser=True)
+    moved = datetime.fromisoformat(Store(cfg.library).videos["k2"].publish_at)
+    assert moved < second and moved > first
+    # Only k2 changed, and everything else about its status was sent back as it was.
+    assert [b["id"] for b in yt.updated] == ["vid2"]
+    sent = yt.updated[0]["status"]
+    assert sent["privacyStatus"] == "private" and sent["selfDeclaredMadeForKids"] is False
+    assert sent["containsSyntheticMedia"] is False and datetime.fromisoformat(sent["publishAt"]) == moved
+    cli.do_sync(cfg, store, reschedule=True, dry_run=False, browser=True)
+    assert len(yt.updated) == 1
+
+
+def test_reschedule_leaves_public_and_unscheduled_videos_alone(cfg, store, monkeypatch):
+    yt = upload_two(cfg, store, monkeypatch, times=("12:00",))
+    yt.remote["vid1"]["privacyStatus"] = "public"
+    del yt.remote["vid2"]["publishAt"]
+    cfg.short_times = ["09:00", "12:00", "13:00"]
+    cli.do_sync(cfg, store, reschedule=True, dry_run=False, browser=True)
+    assert not yt.updated
+
+
+def test_reschedule_asks_for_permission_to_change_videos(cfg, monkeypatch):
+    cfg.client_secret.parent.mkdir(parents=True, exist_ok=True)
+    cfg.client_secret.write_text(json.dumps({"installed": {}}))
+    token = {"token": "t", "refresh_token": "r", "client_id": "c", "client_secret": "s", "scopes": youtube.SCOPES,
+             "expiry": "2999-01-01T00:00:00Z"}
+    cfg.token.write_text(json.dumps(token))
+    youtube.connect(cfg, browser=False)  # enough for uploading
+    with pytest.raises(GhostError, match="ghost auth"):
+        youtube.connect(cfg, browser=False, edit=True)
+
+
+def test_sync_requests_are_valid_for_the_real_google_client(cfg):
+    from googleapiclient.discovery import build
+    from googleapiclient.http import HttpMockSequence
+
+    status = {"privacyStatus": "private", "publishAt": "2027-01-02T17:00:00Z", "uploadStatus": "processed",
+              "selfDeclaredMadeForKids": False, "madeForKids": False, "embeddable": True}
+    http = HttpMockSequence(
+        [({"status": "200"}, json.dumps({"items": [{"id": "a", "status": status, "snippet": {}}]})), ({"status": "200"}, "{}")]
+    )
+    yt = build("youtube", "v3", http=http, static_discovery=True)
+    found = youtube.fetch(yt, ["a", "b"])
+    assert youtube.published_at(found["a"]) == datetime(2027, 1, 2, 17, tzinfo=UTC) and "b" not in found
+    youtube.set_publish_time(yt, cfg, found["a"], datetime(2027, 1, 3, 20, tzinfo=UTC))
+    uri, method, sent, _ = http.request_sequence[1]
+    assert "id=a%2Cb" in http.request_sequence[0][0] and method == "PUT" and "part=status" in uri
+    sent = json.loads(sent)
+    assert sent == {"id": "a", "status": {"privacyStatus": "private", "embeddable": True, "selfDeclaredMadeForKids": False,
+                                          "publishAt": "2027-01-03T20:00:00Z"}}
