@@ -148,7 +148,7 @@ export class Body {
 
   // ---------- moving ----------
   stop() {
-    if (this.freeing && this.bot.isAlive) return; // being hurt is no reason to stop digging itself out
+    if (this.freeing && this.bot.isAlive) return; // being hurt is no reason to stop digging itself out or coming up for air
     this.stopped = true;
     try {
       this.bot.pathfinder.setGoal(null);
@@ -227,6 +227,15 @@ export class Body {
     throw new Error("nowhere to put it");
   }
 
+  /** Whether it has got as far as trying the action itself, and since when. */
+  get reached() {
+    return Boolean(this.trying);
+  }
+  set reached(yes) {
+    this.trying = yes;
+    if (yes) this.since ??= Date.now();
+  }
+
   // ---------- doing ----------
   /**
    * Does one action and says what came of it. `reached` is false when it never got as far as trying.
@@ -236,7 +245,7 @@ export class Body {
     const { bot } = this, { verb, target, tool } = parse(step.key), before = this.inv(), health = bot.health, food = bot.food, start = Date.now();
     this.stopped = false;
     this.reached = false;
-    this.atBlock = null;
+    this.atBlock = this.since = null;
     let worked = true, killed = false, problem = "", timer;
     const work = (async () => {
       if (verb === "go") await this.go(step);
@@ -299,7 +308,7 @@ export class Body {
     // What it dug out on the way to a block says nothing about that block.
     const own = {}, since = this.atBlock || before;
     for (const i in gains) if (after[i] > (since[i] || 0)) own[i] = Math.min(gains[i], after[i] - (since[i] || 0));
-    return { worked, killed, problem, interrupted, reached: this.reached || worked, secs: (Date.now() - start) / 1000, gains, own, fed: Math.max(0, bot.food - food), hurt: Math.max(0, health - bot.health) };
+    return { worked, killed, problem, interrupted, reached: this.reached || worked, secs: (Date.now() - start) / 1000, gains, own, since: this.since, fed: Math.max(0, bot.food - food), hurt: Math.max(0, health - bot.health) };
   }
   async break(name, tool) {
     const block = await this.reach(name);
@@ -414,12 +423,24 @@ export class Body {
   under() {
     return Boolean(this.bot.blockAt(this.bot.entity.position.offset(0, 1.62, 0), false)?.name.match(WET));
   }
-  /** Hold the jump button, which goes up in water. */
+  /** Swim up for air, then make for the nearest land in sight. */
   async swim() {
     this.stopped = false;
-    this.bot.setControlState("jump", true);
-    for (let i = 0; i < 8 && !this.stopped && this.bot.isAlive; i++) await sleep(500);
-    this.bot.clearControlStates();
+    const { bot } = this;
+    this.freeing = true; // running out of air hurts every second, and that's no reason to stop going up
+    try {
+      bot.setControlState("jump", true);
+      for (let i = 0; i < 24 && this.under() && bot.isAlive; i++) await sleep(500);
+    } finally {
+      bot.clearControlStates();
+      this.freeing = false;
+    }
+    if (this.under() || !bot.isAlive) return;
+    const p = bot.entity.position, shore = [];
+    for (const [name, list] of this.look())
+      for (const at of list.values()) if (!WET.test(name) && at.y >= p.y - 1.5 && AIR.has(bot.blockAt(at.offset(0, 1, 0), false)?.name)) shore.push(at);
+    const [land] = shore.sort((a, c) => a.distanceTo(p) - c.distanceTo(p));
+    if (land) await this.walk(new goals.GoalNear(land.x, land.y + 1, land.z, 1), 12).catch(() => {});
   }
   /** Is its head inside a solid block? */
   buried() {
