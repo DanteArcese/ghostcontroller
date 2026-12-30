@@ -1,7 +1,7 @@
 import json
 import stat
 import subprocess
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -37,6 +37,8 @@ class FakeYouTube:
         self.handle, self.insert_result, self.recent, self.processing = handle, insert, recent, processing
         self.inserted, self.thumbs, self.updated = [], [], []
         self.remote = {}  # video id -> status, for videos on the "channel"
+        self.extra = {}  # video id -> other parts of it, like processingDetails, fileDetails or snippet
+        self.listed = []  # the parts each videos.list asked for
 
     def channels(self):
         item = {"snippet": {"customUrl": self.handle, "title": "x"}, "contentDetails": {"relatedPlaylists": {"uploads": "UU"}}}
@@ -52,10 +54,15 @@ class FakeYouTube:
             return Call({"id": vid})
 
         def list_(**k):
-            if k["part"] == "processingDetails":
-                return Call({"items": [{"processingDetails": {"processingStatus": self.processing}}]})
+            self.listed.append(k["part"])
             ids = k["id"].split(",")
-            return Call({"items": [{"id": i, "status": dict(self.remote[i]), "snippet": {}} for i in ids if i in self.remote]})
+            items = []
+            for i in ids:
+                if i in self.remote:
+                    item = {"id": i, "status": dict(self.remote[i]), "snippet": {},
+                            "processingDetails": {"processingStatus": self.processing}}
+                    items.append(item | self.extra.get(i, {}))
+            return Call({"items": items})
 
         def update(**k):
             self.updated.append(k["body"])
@@ -153,8 +160,112 @@ def test_wrong_channel_is_refused():
 def test_interrupted_upload_is_found_not_repeated(cfg, store):
     store.videos["k1"].status = "uploading"
     yt = FakeYouTube(recent=[("Title 1", "old")])
+    yt.remote["old"] = {"privacyStatus": "private", "uploadStatus": "processed"}
     send(yt, store, cfg)
     assert not yt.inserted and store.videos["k1"].video_id == "old"
+
+
+def hours_ago(n):
+    return (datetime.now(UTC) - timedelta(hours=n)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def stuck(yt, vid, made=2, **status):
+    """A copy left on the channel by an upload that stopped partway: YouTube got too little of the file to process it."""
+    yt.remote[vid] = {"privacyStatus": "private", "uploadStatus": "uploaded", **status}
+    yt.extra[vid] = {"snippet": {"publishedAt": hours_ago(made)}, "processingDetails": {"processingStatus": "processing"}}
+
+
+def test_a_copy_left_by_a_stopped_upload_is_not_taken_as_finished(cfg, store, capsys):
+    store.videos["k1"].status, store.videos["k1"].publish_at = "uploading", "2031-05-01T16:00:00+00:00"
+    yt = FakeYouTube(recent=[("Title 1", "dead")])
+    stuck(yt, "dead")
+    send(yt, store, cfg)
+    v = Store(cfg.library).videos["k1"]
+    assert len(yt.inserted) == 1 and v.status == "uploaded" and v.video_id == "vid1"
+    assert "https://youtu.be/dead" in capsys.readouterr().out  # named, so it can be deleted in Studio
+    assert yt.listed == [youtube.CHECK_PARTS]
+
+
+def test_a_copy_youtube_got_all_of_is_kept_while_it_processes(cfg, store):
+    store.videos["k1"].status = "uploading"
+    yt = FakeYouTube(recent=[("Title 1", "whole")])
+    stuck(yt, "whole")
+    yt.extra["whole"]["fileDetails"] = {"fileSize": str(len(b"video"))}
+    send(yt, store, cfg)
+    assert not yt.inserted and store.videos["k1"].video_id == "whole"
+
+
+def test_a_stop_just_now_waits_rather_than_guess(cfg, store, monkeypatch):
+    store.videos["k1"].status = "uploading"
+    store.put(store.videos["k1"])
+    yt = FakeYouTube(recent=[("Title 1", "new")])
+    stuck(yt, "new", made=0.1)
+    monkeypatch.setattr(youtube, "connect", lambda c, browser=True, edit=False: yt)
+    cli.do_upload(cfg, store, private=False, limit=None, dry_run=False)
+    assert [b["snippet"]["title"] for b in yt.inserted] == ["Title 2"]  # k1 neither sent again nor taken
+    assert Store(cfg.library).videos["k1"].status == "uploading" and yt.thumbs == ["vid1"]
+
+
+@pytest.mark.parametrize(
+    "status, details, state",
+    [
+        ({"uploadStatus": "failed", "failureReason": "uploadAborted"}, {}, "redo"),
+        ({"uploadStatus": "deleted"}, {}, "redo"),
+        ({"uploadStatus": "uploaded"}, {"processingStatus": "failed", "processingFailureReason": "uploadFailed"}, "redo"),
+        ({"uploadStatus": "uploaded"}, {"processingStatus": "terminated"}, "redo"),
+        ({"uploadStatus": "rejected", "rejectionReason": "duplicate"}, {}, "refused"),
+        ({"uploadStatus": "failed", "failureReason": "codec"}, {}, "refused"),
+        ({"uploadStatus": "uploaded"}, {"processingStatus": "failed", "processingFailureReason": "transcodeFailed"}, "refused"),
+        ({"uploadStatus": "processed"}, {"processingStatus": "succeeded"}, "done"),
+        ({"uploadStatus": "uploaded"}, {"processingStatus": "succeeded"}, "done"),
+    ],
+)
+def test_what_youtube_says_about_a_copy(status, details, state):
+    assert youtube.received({"status": status, "processingDetails": details}, 5) == state
+
+
+def test_a_refused_copy_is_kept_not_sent_again(cfg, store, capsys):
+    store.videos["k1"].status = "uploading"
+    yt = FakeYouTube(recent=[("Title 1", "no")])
+    yt.remote["no"] = {"privacyStatus": "private", "uploadStatus": "rejected", "rejectionReason": "duplicate"}
+    send(yt, store, cfg)
+    assert not yt.inserted and store.videos["k1"].video_id == "no" and "duplicate" in capsys.readouterr().out
+
+
+def test_sync_puts_back_in_line_a_video_taken_from_a_copy_that_never_finished(cfg, store, monkeypatch):
+    yt = upload_two(cfg, store, monkeypatch)
+    # Taken as uploaded by an older ghost, from a copy left by an upload that stopped.
+    stuck(yt, "dead")
+    k2 = store.videos["k2"]
+    k2.video_id, k2.publish_at, k2.thumbnail_set = "dead", "2031-05-01T16:00:00+00:00", True
+    store.put(k2)
+    cli.do_sync(cfg, store, reschedule=False, dry_run=True, browser=True)
+    assert Store(cfg.library).videos["k2"].video_id == "dead"  # a dry run saves nothing
+    cli.do_sync(cfg, store, reschedule=False, dry_run=False, browser=True)
+    saved = Store(cfg.library).videos["k2"]
+    assert (saved.status, saved.video_id, saved.publish_at, saved.thumbnail_set) == ("ready", "", "", False)
+    cli.do_upload(cfg, store, private=False, limit=None, dry_run=False)
+    again = Store(cfg.library).videos["k2"]
+    assert len(yt.inserted) == 3 and again.video_id == "vid3" and again.thumbnail_set
+    assert again.publish_at > Store(cfg.library).videos["k1"].publish_at
+
+
+def test_one_stuck_short_holds_up_no_other_thumbnail(cfg, store):
+    (cfg.library / "3.mp4").write_bytes(b"video")
+    (cfg.library / "3.jpg").write_bytes(b"thumb")
+    store.put(Video("k3", "long", "Full", "d", ["t"], "3.mp4", "3.jpg", "f"))
+    yt = FakeYouTube()
+    stuck(yt, "dead")
+    stuck(yt, "slow", made=0.1)
+    yt.remote["ok"] = {"privacyStatus": "private", "uploadStatus": "processed"}
+    for key, vid in [("k1", "dead"), ("k2", "slow"), ("k3", "full")]:
+        store.videos[key].status, store.videos[key].video_id = "uploaded", vid
+    naps = []
+    done = youtube.set_thumbnails(yt, store, list(store.videos.values()), wait=30, sleep=naps.append)
+    assert [v.key for v in done] == ["k3"] and yt.thumbs == ["full"]  # the dead one is skipped at once
+    assert sum(naps) == 30 and not store.videos["k2"].thumbnail_set
+    yt.extra["slow"]["processingDetails"]["processingStatus"] = "succeeded"
+    assert youtube.set_thumbnail(yt, store, store.videos["k2"]) and yt.thumbs == ["full", "slow"]
 
 
 def test_dropped_connection_is_retried(cfg, store):
@@ -177,6 +288,8 @@ def test_sample_videos_cannot_be_uploaded(cfg, store):
 
 def test_thumbnail_waits_for_processing(cfg, store):
     yt = FakeYouTube(processing="processing")
+    yt.remote["v"] = {"privacyStatus": "private", "uploadStatus": "uploaded"}
+    yt.extra["v"] = {"fileDetails": {"fileSize": "5"}}
     store.videos["k1"].video_id = "v"
     assert not youtube.set_thumbnail(yt, store, store.videos["k1"], wait=30, sleep=lambda s: None)
     assert not yt.thumbs
@@ -230,7 +343,7 @@ def test_requests_are_valid_for_the_real_google_client(cfg, store):
             ({"status": "200"}, '{"items": []}'),
             ({"status": "200", "location": "https://upload.example/1"}, ""),
             ({"status": "200"}, '{"id": "real1"}'),
-            ({"status": "200"}, '{"items": [{"processingDetails": {"processingStatus": "succeeded"}}]}'),
+            ({"status": "200"}, '{"items": [{"id": "real1", "processingDetails": {"processingStatus": "succeeded"}}]}'),
             ({"status": "200"}, "{}"),
         ]
     )
@@ -355,7 +468,7 @@ def test_reschedule_takes_in_an_interrupted_upload_youtube_has(cfg, store, monke
     yt = upload_two(cfg, store, monkeypatch)
     second = datetime.fromisoformat(yt.remote["vid2"]["publishAt"])
     interrupted(cfg, store)
-    yt.remote["vid9"] = {"privacyStatus": "private", "publishAt": "2031-05-01T16:00:00Z"}
+    yt.remote["vid9"] = {"privacyStatus": "private", "publishAt": "2031-05-01T16:00:00Z", "uploadStatus": "processed"}
     yt.recent = [("Title 3", "vid9")]
     cli.do_sync(cfg, store, reschedule=True, dry_run=False, browser=True)
     assert [b["id"] for b in yt.updated] == ["vid9"]  # moved up behind k2; k1 and k2 stay put
@@ -374,15 +487,27 @@ def test_upload_ignores_the_time_of_an_upload_that_stopped_partway(cfg, store, m
     assert len(times) == 2 and all(t < "2031" for t in times)
 
 
-def test_a_video_gone_from_the_channel_frees_its_time(cfg, store, monkeypatch):
+def test_a_video_deleted_before_going_public_is_uploaded_again_in_its_time(cfg, store, monkeypatch):
     yt = upload_two(cfg, store, monkeypatch)
-    second = yt.remote.pop("vid2")["publishAt"]
+    second = yt.remote.pop("vid2")["publishAt"]  # deleted in Studio, such as a copy that never finished
     (cfg.library / "3.mp4").write_bytes(b"video")
     (cfg.library / "3.jpg").write_bytes(b"thumb")
     store.put(Video("k3", "short", "Title 3", "d", ["t"], "3.mp4", "3.jpg", "f"))
     cli.do_upload(cfg, store, private=False, limit=None, dry_run=False)
-    assert yt.inserted[-1]["status"]["publishAt"] == second
-    assert Store(cfg.library).videos["k2"].publish_at == ""
+    assert [b["snippet"]["title"] for b in yt.inserted[2:]] == ["Title 2", "Title 3"]
+    assert yt.inserted[2]["status"]["publishAt"] == second
+    assert Store(cfg.library).videos["k2"].video_id == "vid3"
+
+
+def test_a_video_gone_after_going_public_is_not_uploaded_again(cfg, store, monkeypatch, capsys):
+    yt = upload_two(cfg, store, monkeypatch)
+    yt.remote.pop("vid2")
+    store.videos["k2"].publish_at = "2020-01-01T17:00:00+00:00"
+    store.put(store.videos["k2"])
+    cli.do_sync(cfg, store, reschedule=False, dry_run=False, browser=True)
+    saved = Store(cfg.library).videos["k2"]
+    assert saved.status == "uploaded" and saved.video_id == "vid2" and saved.publish_at == ""
+    assert "won't be uploaded again" in capsys.readouterr().out
 
 
 def test_reschedule_asks_for_permission_to_change_videos(cfg, monkeypatch):
@@ -414,3 +539,8 @@ def test_sync_requests_are_valid_for_the_real_google_client(cfg):
     sent = json.loads(sent)
     assert sent == {"id": "a", "status": {"privacyStatus": "private", "embeddable": True, "selfDeclaredMadeForKids": False,
                                           "publishAt": "2027-01-03T20:00:00Z"}}
+
+
+def test_a_full_video_gets_longer_to_process_before_it_counts_as_stuck():
+    item = {"status": {"uploadStatus": "uploaded"}, "snippet": {"publishedAt": hours_ago(3)}}
+    assert youtube.received(item, 5, "short") == "redo" and youtube.received(item, 5, "long") == "waiting"

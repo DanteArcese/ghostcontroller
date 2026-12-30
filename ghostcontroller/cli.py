@@ -127,10 +127,13 @@ def do_upload(
     shorts_only: bool = False,
     browser: bool = True,
 ) -> None:
-    waiting = queue(cfg, [v for v in store.videos.values() if v.status != "uploaded" and not v.sample])
-    waiting = [v for v in waiting if v.kind == "short"] if shorts_only else waiting
-    waiting = waiting[:limit] if limit is not None else waiting
-    thumbs = [v for v in store.videos.values() if v.status == "uploaded" and not v.thumbnail_set]
+    def to_do():
+        waiting = queue(cfg, [v for v in store.videos.values() if v.status != "uploaded" and not v.sample])
+        waiting = [v for v in waiting if v.kind == "short"] if shorts_only else waiting
+        waiting = waiting[:limit] if limit is not None else waiting
+        return waiting, [v for v in store.videos.values() if v.status == "uploaded" and not v.thumbnail_set]
+
+    waiting, thumbs = to_do()
     if not waiting and not (thumbs and not dry_run):
         print("Nothing to upload.")
         return
@@ -146,16 +149,15 @@ def do_upload(
 
     yt = youtube.connect(cfg, browser=browser)
     playlist = youtube.check_channel(yt, cfg.handle)
-    # Pick up times changed in Studio, so new videos are placed around them.
+    # Pick up times changed in Studio, so new videos are placed around them, and put back in line
+    # any video whose copy on YouTube will never finish.
     pull(yt, cfg, store, save=True)
+    waiting, _ = to_do()
     for v in waiting:
         print(f"Uploading {v.title}")
-        youtube.upload(yt, store, cfg, v, playlist, lambda v=v: None if private else _slot(cfg, v, _taken(store)))
-        print(f"  {v.url}  {_when(cfg, datetime.fromisoformat(v.publish_at) if v.publish_at else None)}")
-    for v in [*thumbs, *waiting]:
-        if not v.thumbnail_set:
-            print(f"Setting the thumbnail for {v.title}")
-            youtube.set_thumbnail(yt, store, v)
+        if youtube.upload(yt, store, cfg, v, playlist, lambda v=v: None if private else _slot(cfg, v, _taken(store))):
+            print(f"  {v.url}  {_when(cfg, datetime.fromisoformat(v.publish_at) if v.publish_at else None)}")
+    youtube.set_thumbnails(yt, store, to_do()[1])
 
 
 def do_sync(cfg: Config, store: Store, reschedule: bool, dry_run: bool, browser: bool) -> None:
@@ -167,8 +169,14 @@ def do_sync(cfg: Config, store: Store, reschedule: bool, dry_run: bool, browser:
         store.videos = {k: dataclasses.replace(v) for k, v in store.videos.items()}
     # An upload stopped partway may be on YouTube after all, holding its time; or not, holding nothing.
     for v in [v for v in store.videos.values() if v.status == "uploading"]:
-        if youtube.resume(yt, store, v, playlist, save=not dry_run):
-            print(f"{v.title}\n  is on YouTube from an upload that stopped partway: {v.url}")
+        print(f"{v.title}\n  its last upload stopped partway.")
+        state = youtube.resume(yt, store, v, playlist, save=not dry_run)
+        if state == "done":
+            print(f"  YouTube got all of it after all: {v.url}")
+        elif state == "waiting":
+            print("  YouTube is still taking in the file. Run ghost sync again later.")
+        else:
+            print("  It will be uploaded again on the next ghost upload.")
     found = pull(yt, cfg, store, save=not dry_run)
     if not reschedule:
         print("Publish times match YouTube." if not dry_run else "That's what syncing would change.")
@@ -209,15 +217,30 @@ def do_sync(cfg: Config, store: Store, reschedule: bool, dry_run: bool, browser:
 def pull(yt, cfg: Config, store: Store, save: bool) -> dict[str, dict]:
     """Copy each uploaded video's publish time from YouTube into videos.json. Returns what YouTube said, by id."""
     uploaded = [v for v in store.videos.values() if v.status == "uploaded" and v.video_id]
-    found = youtube.fetch(yt, [v.video_id for v in uploaded])
+    found = youtube.fetch(yt, [v.video_id for v in uploaded], youtube.CHECK_PARTS)
+    now = datetime.now(timezone.utc)
     for v in uploaded:
-        if v.video_id not in found:
-            print(f"{v.title}\n  is no longer on the channel ({v.url}). It won't be uploaded again; remove it from videos.json to re-upload.")
-            # It won't go public, so its time is free for another video.
-            if v.publish_at:
-                v.publish_at = ""
-                if save:
-                    store.put(v)
+        item = found.get(v.video_id)
+        state = youtube.received(item, youtube.file_size(store, v), v.kind) if item else "gone"
+        if state == "redo":
+            print(f"{v.title}\n  never finished uploading: {v.url} will never go public. Delete it in YouTube Studio.")
+            print("  This video will be uploaded again on the next ghost upload.")
+            _requeue(store, v, save)
+            continue
+        if state == "refused":
+            print(f"{v.title}\n  was turned down by YouTube ({youtube.why_refused(item)}): {v.url}. It won't be sent again.")
+        if state == "gone":
+            if not v.publish_at or datetime.fromisoformat(v.publish_at) > now:
+                # Deleted before anyone saw it, such as a copy that never finished: send it again.
+                print(f"{v.title}\n  is no longer on the channel ({v.url}) and never went public. It will be uploaded again.")
+                _requeue(store, v, save)
+            else:
+                print(f"{v.title}\n  is no longer on the channel ({v.url}). It won't be uploaded again; remove it from videos.json to re-upload.")
+                # It won't go public again, so its time is free for another video.
+                if v.publish_at:
+                    v.publish_at = ""
+                    if save:
+                        store.put(v)
             continue
         when = youtube.published_at(found[v.video_id])
         old = datetime.fromisoformat(v.publish_at) if v.publish_at else None
@@ -227,6 +250,13 @@ def pull(yt, cfg: Config, store: Store, save: bool) -> dict[str, dict]:
             if save:
                 store.put(v)
     return found
+
+
+def _requeue(store: Store, v: Video, save: bool) -> None:
+    """Forget a video's copy on YouTube, so the next ghost upload sends it again in its usual turn."""
+    v.status, v.video_id, v.publish_at, v.thumbnail_set = "ready", "", "", False
+    if save:
+        store.put(v)
 
 
 def queue(cfg: Config, videos: list) -> list:
