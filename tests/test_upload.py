@@ -129,7 +129,8 @@ def test_full_video_goes_out_after_every_short_of_its_series(cfg, monkeypatch, c
     assert planned["a/s1"] < planned["a/s2"] < planned["a/long"]
     assert planned["b/s1"] < planned["b/long"]
 
-    monkeypatch.setattr(youtube, "connect", lambda c, browser=True, edit=False: FakeYouTube())
+    yt = FakeYouTube()
+    monkeypatch.setattr(youtube, "connect", lambda c, browser=True, edit=False: yt)
     # A few at a time: the full video still knows about Shorts scheduled earlier.
     for _ in range(5):
         cli.do_upload(cfg, store, private=False, limit=1, dry_run=False)
@@ -328,6 +329,60 @@ def test_reschedule_leaves_public_and_unscheduled_videos_alone(cfg, store, monke
     cfg.short_times = ["09:00", "12:00", "13:00"]
     cli.do_sync(cfg, store, reschedule=True, dry_run=False, browser=True)
     assert not yt.updated
+
+
+def interrupted(cfg, store, when="2031-05-01T16:00:00+00:00"):
+    """A third Short whose upload was stopped partway, after its time was picked."""
+    (cfg.library / "3.mp4").write_bytes(b"video")
+    (cfg.library / "3.jpg").write_bytes(b"thumb")
+    v = Video("k3", "short", "Title 3", "d", ["t"], "3.mp4", "3.jpg", "f", status="uploading", publish_at=when)
+    store.put(v)
+    return v
+
+
+def test_reschedule_ignores_the_time_of_an_upload_that_stopped_partway(cfg, store, monkeypatch):
+    yt = upload_two(cfg, store, monkeypatch)
+    interrupted(cfg, store)
+    cli.do_sync(cfg, store, reschedule=True, dry_run=True, browser=True)
+    assert not yt.updated and Store(cfg.library).videos["k3"].publish_at  # a dry run saves nothing
+    cli.do_sync(cfg, store, reschedule=True, dry_run=False, browser=True)
+    assert not yt.updated  # nothing pushed after the stale time
+    saved = Store(cfg.library).videos["k3"]
+    assert saved.status == "uploading" and saved.publish_at == ""
+
+
+def test_reschedule_takes_in_an_interrupted_upload_youtube_has(cfg, store, monkeypatch):
+    yt = upload_two(cfg, store, monkeypatch)
+    second = datetime.fromisoformat(yt.remote["vid2"]["publishAt"])
+    interrupted(cfg, store)
+    yt.remote["vid9"] = {"privacyStatus": "private", "publishAt": "2031-05-01T16:00:00Z"}
+    yt.recent = [("Title 3", "vid9")]
+    cli.do_sync(cfg, store, reschedule=True, dry_run=False, browser=True)
+    assert [b["id"] for b in yt.updated] == ["vid9"]  # moved up behind k2; k1 and k2 stay put
+    saved = Store(cfg.library).videos["k3"]
+    assert saved.status == "uploaded" and saved.video_id == "vid9"
+    assert second < datetime.fromisoformat(saved.publish_at) < datetime(2031, 1, 1, tzinfo=UTC)
+
+
+def test_upload_ignores_the_time_of_an_upload_that_stopped_partway(cfg, store, monkeypatch):
+    store.videos["k2"].status, store.videos["k2"].publish_at = "uploading", "2031-05-01T16:00:00+00:00"
+    store.put(store.videos["k2"])
+    yt = FakeYouTube()
+    monkeypatch.setattr(youtube, "connect", lambda c, browser=True, edit=False: yt)
+    cli.do_upload(cfg, store, private=False, limit=None, dry_run=False)
+    times = [b["status"]["publishAt"] for b in yt.inserted]
+    assert len(times) == 2 and all(t < "2031" for t in times)
+
+
+def test_a_video_gone_from_the_channel_frees_its_time(cfg, store, monkeypatch):
+    yt = upload_two(cfg, store, monkeypatch)
+    second = yt.remote.pop("vid2")["publishAt"]
+    (cfg.library / "3.mp4").write_bytes(b"video")
+    (cfg.library / "3.jpg").write_bytes(b"thumb")
+    store.put(Video("k3", "short", "Title 3", "d", ["t"], "3.mp4", "3.jpg", "f"))
+    cli.do_upload(cfg, store, private=False, limit=None, dry_run=False)
+    assert yt.inserted[-1]["status"]["publishAt"] == second
+    assert Store(cfg.library).videos["k2"].publish_at == ""
 
 
 def test_reschedule_asks_for_permission_to_change_videos(cfg, monkeypatch):

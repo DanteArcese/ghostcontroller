@@ -155,15 +155,9 @@ def upload(
 
     if video.sample:
         raise GhostError(f"{video.key} was made from sample data and can't be uploaded.")
-    if video.status == "uploading":
-        # The last run stopped partway. Look for the video before sending it again.
-        found = _find_recent(yt, uploads_playlist, video.title)
-        if found:
-            video.video_id, video.status = found, "uploaded"
-            store.put(video)
-            print(f"  already on YouTube from an earlier run: {video.url}")
-            return
-        video.publish_at = ""
+    if video.status == "uploading" and resume(yt, store, video, uploads_playlist):
+        print(f"  already on YouTube from an earlier run: {video.url}")
+        return
 
     publish_at = choose_time()
     video.status = "uploading"
@@ -255,6 +249,22 @@ def set_publish_time(yt, cfg: Config, item: dict, when: datetime) -> None:
     except HttpError as e:
         raise GhostError(explain(e)) from None
     item["status"]["publishAt"] = status["publishAt"]
+
+
+def resume(yt, store: Store, video: Video, uploads_playlist: str, save: bool = True) -> bool:
+    """Settle a video whose last upload stopped partway. True if YouTube has it after all.
+
+    If YouTube has it, it's marked uploaded, and its publish time is read from YouTube with the rest.
+    If not, the time picked for that upload is cleared, since it's held by nothing on YouTube.
+    """
+    found = _find_recent(yt, uploads_playlist, video.title)
+    if found:
+        video.video_id, video.status = found, "uploaded"
+    else:
+        video.publish_at = ""
+    if save:
+        store.put(video)
+    return bool(found)
 
 
 def _find_recent(yt, playlist: str, title: str) -> str:

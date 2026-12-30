@@ -160,11 +160,15 @@ def do_upload(
 
 def do_sync(cfg: Config, store: Store, reschedule: bool, dry_run: bool, browser: bool) -> None:
     yt = youtube.connect(cfg, browser=browser, edit=reschedule and not dry_run)
-    youtube.check_channel(yt, cfg.handle)
+    playlist = youtube.check_channel(yt, cfg.handle)
     if dry_run:
         # Work on copies, so nothing in this run's records changes either.
         store = copy.copy(store)
         store.videos = {k: dataclasses.replace(v) for k, v in store.videos.items()}
+    # An upload stopped partway may be on YouTube after all, holding its time; or not, holding nothing.
+    for v in [v for v in store.videos.values() if v.status == "uploading"]:
+        if youtube.resume(yt, store, v, playlist, save=not dry_run):
+            print(f"{v.title}\n  is on YouTube from an upload that stopped partway: {v.url}")
     found = pull(yt, cfg, store, save=not dry_run)
     if not reschedule:
         print("Publish times match YouTube." if not dry_run else "That's what syncing would change.")
@@ -209,6 +213,11 @@ def pull(yt, cfg: Config, store: Store, save: bool) -> dict[str, dict]:
     for v in uploaded:
         if v.video_id not in found:
             print(f"{v.title}\n  is no longer on the channel ({v.url}). It won't be uploaded again; remove it from videos.json to re-upload.")
+            # It won't go public, so its time is free for another video.
+            if v.publish_at:
+                v.publish_at = ""
+                if save:
+                    store.put(v)
             continue
         when = youtube.published_at(found[v.video_id])
         old = datetime.fromisoformat(v.publish_at) if v.publish_at else None
@@ -234,10 +243,14 @@ def _series(key: str) -> str:
 
 
 def _taken(store: Store) -> dict[str, dict[str, datetime]]:
-    """Publish times in use: kind -> video key -> time."""
+    """Publish times in use on YouTube: kind -> video key -> time.
+
+    Only uploaded videos hold a time. One picked for an upload that never finished holds nothing,
+    and counting it would push every Short after it.
+    """
     out = {"short": {}, "long": {}}
     for v in store.videos.values():
-        if v.publish_at:
+        if v.status == "uploaded" and v.publish_at:
             out[v.kind][v.key] = datetime.fromisoformat(v.publish_at)
     return out
 
