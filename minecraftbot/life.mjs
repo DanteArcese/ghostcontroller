@@ -109,7 +109,7 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
     const close = body.creatures(8).find((e) => brain.afraidOf(e.name));
     if (close && jumpy !== close.id) body.stop();
     jumpy = close?.id ?? "";
-    // Seeing its air run low makes it stop and think too. What to do about it is still up to what it has learned.
+    // Seeing its air run low makes it stop too.
     const gasping = body.breathless();
     if (gasping && !wasGasping) body.stop();
     wasGasping = gasping;
@@ -122,7 +122,8 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
       const snack = body.items().map((i) => i.name).filter((i) => food[`eat:${i}`]?.fed > 0).sort((a, b) => food[`eat:${b}`].fed - food[`eat:${a}`].fed)[0];
       const threat = body.creatures(16)[0];
       const choices = FEELINGS.filter((f) => f === "work" || (f === "hide" && !bot.entity.isInWater) || (f === "swim" && body.under()) || (f === "free" && body.buried()) || (f === "eat" && snack && bot.food < 20) || ((f === "fight" || f === "run") && threat));
-      const choice = brain.react(s, choices, Math.random, bored), mobsNear = sense();
+      // Coming up for air is a reflex. It took too many lives to learn, and it unlearned it in calm water.
+      const choice = body.breathless() ? "swim" : brain.react(s, choices, Math.random, bored), mobsNear = sense();
       brain.tire(bored, choice);
       let found = news;
       news = 0;
@@ -154,8 +155,8 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
         if (step.look && bot.isAlive && !(step.look in body.near()) && !body.creatures().some((e) => e.name === step.look)) for (const k of [tiresome(step), step.goal]) failed[k] = (failed[k] || 0) + 0.25;
         for (const i of items) brain.held[i] ??= life.number;
         const here = bot.entity.position;
-        if (jammed && here.distanceTo(jammed) > 8) [jams, jammed] = [0, null];
-        if (/stuck|got nowhere|No path|decide path/.test(r.problem || "")) jams++, (jammed ??= here.clone());
+        if (jammed && here.distanceTo(jammed) > 12) [jams, jammed] = [0, null];
+        if (/stuck|got nowhere|No path|decide path|too far|took too long/.test(r.problem || "")) jams++, (jammed ??= here.clone());
         life.score += Object.keys(r.gains).filter((i) => !life.items.includes(i)).length + 3 * achieved.length;
         life.items = [...new Set([...life.items, ...Object.keys(r.gains)])];
         life.seconds = (Date.now() - began) / 1000;
