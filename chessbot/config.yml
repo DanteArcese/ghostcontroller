@@ -46,6 +46,7 @@ matchmaking:
   challenge_initial_time: [180]
   challenge_increment: [2]
   opponent_rating_difference: 400
+  rating_preference: "high" # stronger bots more often: it learns its level sooner
   challenge_mode: "rated"
   challenge_filter: "fine"
   # Lichess allows 200 challenges a day, and turned-down ones count. These bots turned it down or never answered

@@ -1,14 +1,15 @@
 // How the bot thinks: try moves, try the replies, and keep the line that ends best.
 //
-// This is version 2 of search.py, in C so that it sees far more positions in the same time.
-// Like version 1 it knows the rules and nothing else. Every value comes from the brain, which is
-// learned from the bot's own games. What is new is how it searches, and none of that is chess
-// advice: it follows captures to the end before judging a position, and it spends less time on
-// moves that look unlikely to matter.
+// This took over from search.py in version 2, in C so that it sees far more positions in the same
+// time. Like version 1 it knows the rules and nothing else. Every value comes from the brain or the
+// net, which are learned from the bot's own games. None of how it searches is chess advice: it
+// follows captures to the end before judging a position, and it spends less time on moves that look
+// unlikely to matter. Several threads can search at once, sharing what they find in one memory.
 //
 // setup.sh and start.sh compile this file. thinker.py calls it.
 
 #include <math.h>
+#include <pthread.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -23,7 +24,10 @@ enum { WHITE, BLACK };
 enum { EXACT = 1, AT_LEAST, AT_MOST };
 
 #define UNIT 1000 // the brain's 1.0
-#define CELLS 128 // in the brain's hidden layer, for each side
+#ifndef CELLS
+#define CELLS 256 // in the brain's hidden layer, for each side
+#endif
+#define STAGES 8 // the cells are weighed differently as pieces come off the board
 #define INPUTS 768 // mine or theirs, 6 kinds of piece, 64 squares
 #define FULL 255 // a cell that is fully on
 #define FINE 64 // steps in the outgoing weights
@@ -34,6 +38,11 @@ enum { EXACT = 1, AT_LEAST, AT_MOST };
 #define MAX_PLY 128
 #define MAX_MOVES 256
 #define MAX_GAME 2048
+#define MAX_THREADS 32
+
+// For what several threads share
+#define READ(x) __atomic_load_n(&(x), __ATOMIC_RELAXED)
+#define WRITE(x, y) __atomic_store_n(&(x), (y), __ATOMIC_RELAXED)
 
 #define BIT(s) (1ULL << (s))
 #define FIRST(b) __builtin_ctzll(b)
@@ -53,8 +62,8 @@ typedef struct {
 
 // The net: which cells each piece on each square switches on, and what each cell is worth to the side to move.
 typedef struct {
-  int16_t in[INPUTS][CELLS], bias[CELLS], out[2 * CELLS];
-  int32_t base;
+  int16_t in[INPUTS][CELLS], bias[CELLS], out[STAGES][2 * CELLS];
+  int32_t base[STAGES];
 } Net;
 
 typedef struct {
@@ -62,14 +71,19 @@ typedef struct {
 } Changes;
 
 typedef struct {
-  U64 key;
   int32_t score;
   Move move;
   int8_t depth;
   uint8_t kind;
+} Fact;
+
+// One remembered position. Several threads read and write these without waiting for each other, so the
+// lock is the key mixed with the fact: a pair that was half overwritten doesn't match and is ignored.
+typedef struct {
+  U64 lock, fact;
 } Memory;
 
-typedef struct {
+typedef struct Engine {
   int table[2][6][64]; // what a piece on a square adds to white's chances
   int worth[7]; // average worth of each piece, for ordering captures
   int margin;
@@ -81,8 +95,12 @@ typedef struct {
   int history[2][64][64];
   double end;
   long long nodes, limit; // positions looked at, and how many are allowed (0 for any)
-  int stop;
+  int stop; // the helpers read their boss's
   Net *net; // NULL for version 2's brain
+  int evals[MAX_PLY]; // what the brain made of each position on the way here
+  struct Engine *helpers[MAX_THREADS]; // they look at the same position and share the memory
+  int helping; // how many there are
+  struct Engine *boss; // for a helper: it stops when its boss does
 } Engine;
 
 // ---- The rules: how pieces move -------------------------------------------------------------
@@ -127,7 +145,7 @@ static void prepare(void) {
   for (int i = 0; i < 16; i++) KEY_CASTLE[i] = random64();
   KEY_TURN = random64();
   for (int d = 1; d < 64; d++)
-    for (int n = 1; n < 64; n++) REDUCE[d][n] = (int)(0.5 + log(d) * log(n) / 2.0);
+    for (int n = 1; n < 64; n++) REDUCE[d][n] = (int)(0.5 + log(d) * log(n) / 2);
   READY = 1;
 }
 
@@ -234,17 +252,20 @@ static void fill_cells(const Net *net, Board *b) {
 static int judge(const Engine *e, const Board *b) {
   int value = b->turn == WHITE ? b->value : -b->value;
   if (!e->net) return value;
-  int32_t sum = 0;
+  int stage = (COUNT(b->side[0] | b->side[1]) - 1) / 4;
+  int64_t sum = 0;
   for (int v = 0; v < 2; v++) {
-    const int16_t *cells = b->cells[v ? !b->turn : b->turn], *out = e->net->out + v * CELLS;
-    int32_t part = 0;
-    for (int c = 0; c < CELLS; c++) {
-      int16_t on = cells[c] < 0 ? 0 : cells[c] > FULL ? FULL : cells[c];
-      part += (int16_t)(on * out[c]) * on; // on * out fits: 255 * 127 < 32768
+    const int16_t *cells = b->cells[v ? !b->turn : b->turn], *out = e->net->out[stage] + v * CELLS;
+    for (int half = 0; half < CELLS; half += 128) { // in parts that can't overflow
+      int32_t part = 0;
+      for (int c = half; c < half + 128; c++) {
+        int16_t on = cells[c] < 0 ? 0 : cells[c] > FULL ? FULL : cells[c];
+        part += (int16_t)(on * out[c]) * on; // on * out fits: 255 * 127 < 32768
+      }
+      sum += part;
     }
-    sum += part;
   }
-  return value + (int)((int64_t)(sum / FULL + e->net->base) * (UNIT * STRETCH) / (FULL * FINE));
+  return value + (int)((sum / FULL + e->net->base[stage]) * (UNIT * STRETCH) / (FULL * FINE));
 }
 
 static inline int is_en_passant(const Board *b, Move m) { return b->at[FROM(m)] == PAWN && TO(m) == b->ep; }
@@ -380,8 +401,9 @@ static double seconds_now(void) {
 }
 
 static int out_of_time(Engine *e) {
-  if ((++e->nodes & 1023) == 0 && seconds_now() > e->end) e->stop = 1;
-  if (e->limit && e->nodes >= e->limit) e->stop = 1;
+  if ((++e->nodes & 1023) == 0 && seconds_now() > e->end) WRITE(e->stop, 1);
+  if (e->limit && e->nodes >= e->limit) WRITE(e->stop, 1);
+  if (e->boss && (e->nodes & 63) == 0 && READ(e->boss->stop)) e->stop = 1;
   return e->stop;
 }
 
@@ -507,19 +529,24 @@ static int search(Engine *e, const Board *b, int depth, int alpha, int beta, int
   if (alpha >= beta) return alpha;
 
   int wide = beta - alpha > 1, stand = judge(e, b);
-  Memory *known = &e->memory[b->key & e->mask];
+  e->evals[ply] = check ? -INF : stand;
+  int better = !check && ply >= 2 && stand > e->evals[ply - 2]; // things are going the right way
+  Memory *place = &e->memory[b->key & e->mask];
+  Fact known = {0};
+  U64 lock = READ(place->lock), raw = READ(place->fact);
   Move first = 0;
-  if (known->key == b->key) {
-    first = known->move;
-    int score = known->score;
+  if ((lock ^ raw) == b->key) {
+    memcpy(&known, &raw, sizeof known);
+    first = known.move;
+    int score = known.score;
     if (score > WON) score -= ply; // mates are remembered as a distance from this position
     if (score < -WON) score += ply;
-    if (!wide && known->depth >= depth && (known->kind == EXACT || (known->kind == AT_LEAST ? score >= beta : score <= alpha))) return score;
+    if (!wide && known.kind && known.depth >= depth && (known.kind == EXACT || (known.kind == AT_LEAST ? score >= beta : score <= alpha))) return score;
   }
 
   if (!wide && !check && abs(beta) < WON) {
     // So far ahead that a short look is enough.
-    if (depth <= 6 && stand - e->margin * depth >= beta) return stand;
+    if (depth <= 6 && stand - e->margin * (depth - better) >= beta) return stand;
     // If it is still winning after giving the other side a free move, a real move will do at least as well.
     U64 others = b->side[b->turn] ^ b->piece[b->turn][PAWN] ^ b->piece[b->turn][KING];
     if (may_pass && depth >= 3 && stand >= beta && others) {
@@ -543,7 +570,9 @@ static int search(Engine *e, const Board *b, int depth, int alpha, int beta, int
     best_first(c, i, n);
     Move m = c[i].move;
     int quiet = is_quiet(b, m);
-    if (!wide && !check && quiet && best > -WON && depth <= 4 && quiets > 3 + 2 * depth * depth) continue;
+    if (!wide && !check && quiet && best > -WON && depth <= 4 && quiets > (3 + 2 * depth * depth) / (better ? 1 : 2)) continue;
+    // So far behind that a quiet move won't be enough.
+    if (!wide && !check && quiet && best > -WON && depth <= 6 && stand + e->margin * 3 / 2 * (depth + 1) <= alpha) continue;
     Board next;
     if (!play(e, b, &next, m)) continue;
     e->past[e->now++] = next.key;
@@ -581,7 +610,10 @@ static int search(Engine *e, const Board *b, int depth, int alpha, int beta, int
   }
   if (!played) return check ? ply - MATE : 0;
   int kept = best > WON ? best + ply : best < -WON ? best - ply : best;
-  *known = (Memory){b->key, kept, best <= low && first ? first : best_move, (int8_t)(depth > 127 ? 127 : depth), best >= beta ? AT_LEAST : best > low ? EXACT : AT_MOST};
+  known = (Fact){kept, best <= low && first ? first : best_move, (int8_t)(depth > 127 ? 127 : depth), best >= beta ? AT_LEAST : best > low ? EXACT : AT_MOST};
+  memcpy(&raw, &known, sizeof raw);
+  WRITE(place->fact, raw);
+  WRITE(place->lock, b->key ^ raw);
   return best;
 }
 
@@ -623,6 +655,7 @@ Engine *engine_new(int megabytes) {
 }
 
 void engine_free(Engine *e) {
+  for (int i = 0; e && i < e->helping; i++) free(e->helpers[i]);
   if (e) free(e->memory), free(e->net);
   free(e);
 }
@@ -648,30 +681,39 @@ void engine_learn(Engine *e, const float *w) {
 }
 
 // Fills in the net from thinker.py's numbers, in the order of the struct.
-int engine_net(Engine *e, const int16_t *numbers, int base) {
+int engine_net(Engine *e, const int16_t *numbers, const int32_t *base) {
   if (!e->net && !(e->net = malloc(sizeof(Net)))) return 0;
   memcpy(e->net->in, numbers, sizeof e->net->in);
   memcpy(e->net->bias, numbers + INPUTS * CELLS, sizeof e->net->bias);
   memcpy(e->net->out, numbers + (INPUTS + 1) * CELLS, sizeof e->net->out);
-  e->net->base = base;
+  memcpy(e->net->base, base, sizeof e->net->base);
   memset(e->table, 0, sizeof e->table); // the net replaces the piece-and-square values. They still order captures
   memset(e->memory, 0, (e->mask + 1) * sizeof(Memory));
   return 1;
 }
 
+// Thinks on this many processor cores at once.
+int engine_threads(Engine *e, int threads) {
+  while (e->helping < threads - 1 && e->helping < MAX_THREADS) {
+    if (!(e->helpers[e->helping] = calloc(1, sizeof *e))) return 0;
+    e->helpers[e->helping++]->boss = e;
+  }
+  return 1;
+}
+
 // Looks deeper and deeper until time runs out. `choices` must be legal moves, at least one.
-static Move think(Engine *e, const Board *b, Move *choices, int n, double seconds, int max_depth, int *score, int *depth) {
+static Move think(Engine *e, const Board *b, Move *choices, int n, double seconds, int first, int max_depth, int *score, int *depth) {
   double start = seconds_now();
   Move best = choices[0];
   *score = *depth = 0;
-  e->nodes = e->stop = 0;
+  e->nodes = 0;
   e->end = start + seconds;
   memset(e->killers, 0, sizeof e->killers);
   for (int c = 0; c < 2; c++)
     for (int i = 0; i < 4096; i++) e->history[c][i / 64][i % 64] /= 8;
   if (max_depth > 100) max_depth = 100;
-  for (int d = 1; d <= max_depth; d++) {
-    int width = d >= 5 ? e->margin / 2 : INF, low = d >= 5 ? *score - width : -INF, high = d >= 5 ? *score + width : INF, result;
+  for (int d = first; d <= max_depth; d++) {
+    int width = d >= 5 && *depth ? e->margin / 2 : INF, low = d >= 5 && *depth ? *score - width : -INF, high = d >= 5 && *depth ? *score + width : INF, result;
     for (;;) { // expect about the same score as last time, and look again if it's a surprise
       result = look(e, b, choices, n, d, low, high, &best);
       if (e->stop || (result > low && result < high)) break;
@@ -684,6 +726,42 @@ static Move think(Engine *e, const Board *b, Move *choices, int n, double second
     if (abs(result) > WON && MATE - abs(result) <= d) break; // nothing left to find
     if (seconds_now() - start > seconds * 0.6) break; // no time to finish another look
   }
+  return best;
+}
+
+typedef struct {
+  Engine *e;
+  const Board *b;
+  Move choices[MAX_MOVES];
+  int n, first;
+} Job;
+
+static void *help(void *arg) {
+  Job *job = arg;
+  int score, depth;
+  think(job->e, job->b, job->choices, job->n, 1e9, job->first, 100, &score, &depth);
+  return NULL;
+}
+
+// Has the helpers look at the same position. What they find is in the shared memory, which lets the boss see further.
+static Move think_together(Engine *e, const Board *b, Move *choices, int n, double seconds, int max_depth, int *score, int *depth) {
+  pthread_t ids[MAX_THREADS];
+  Job jobs[MAX_THREADS];
+  int started = 0;
+  e->stop = 0;
+  for (; started < e->helping; started++) {
+    Engine *h = e->helpers[started];
+    memcpy(h->table, e->table, sizeof h->table);
+    memcpy(h->worth, e->worth, sizeof h->worth);
+    memcpy(h->past, e->past, e->now * sizeof *h->past);
+    h->margin = e->margin, h->memory = e->memory, h->mask = e->mask, h->net = e->net, h->now = e->now, h->stop = 0;
+    jobs[started] = (Job){.e = h, .b = b, .n = n, .first = 1 + started % 2};
+    memcpy(jobs[started].choices, choices, n * sizeof *choices);
+    if (pthread_create(&ids[started], NULL, help, &jobs[started])) break;
+  }
+  Move best = think(e, b, choices, n, seconds, 1, max_depth, score, depth);
+  WRITE(e->stop, 1);
+  for (int i = 0; i < started; i++) pthread_join(ids[i], NULL), e->nodes += e->helpers[i]->nodes;
   return best;
 }
 
@@ -708,11 +786,13 @@ int engine_choose(Engine *e, const char *fen, const char *moves, const char *onl
   best = choices[0];
   *score = *depth = 0;
   e->nodes = 0;
-  if (n > 1) best = think(e, &b, choices, n, seconds - (seconds_now() - start), max_depth, score, depth);
+  if (n > 1) best = think_together(e, &b, choices, n, seconds - (seconds_now() - start), max_depth, score, depth);
   *nodes = e->nodes;
   write_move(best, move);
   return 1;
 }
+
+void engine_limit(Engine *e, long long nodes) { e->limit = nodes; }
 
 // For the tests: the brain's score for white, and the number of lines of legal play `depth` moves long.
 int engine_value(Engine *e, const char *fen, const char *moves) {

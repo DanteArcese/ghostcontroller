@@ -1,8 +1,10 @@
 // Practice: the bot plays itself, then learns from those games. practice.py runs this.
 //
-//   practice play  BRAIN NET OUT SECONDS THREADS NODES SEED     (NET is - for none)
+//   practice play  BRAIN NET OUT SECONDS THREADS NODES SEED STARTS     (NET is - for none)
 //   practice learn OUT EPOCHS SHARE THREADS SEED FILE...
 //
+// STARTS has the moves of the bot's real games, one game a line. Half of the practice games start a few moves
+// into one of those, so that it practices what it really meets. The other half start with random moves.
 // It starts from the brain the bot built from its real games, and every position comes from its own play.
 
 #include "think.c"
@@ -37,11 +39,14 @@ static Sample pack(const Board *b, int score) {
 typedef struct {
   float weights[390];
   int16_t *net;
-  int base, nodes;
+  int32_t base[STAGES];
+  int nodes;
   double seconds;
   U64 seed;
   FILE *out;
   pthread_mutex_t *lock;
+  char **starts;
+  int start_count;
   long long games, kept, decided;
 } Player;
 
@@ -59,6 +64,16 @@ static void *play_games(void *arg) {
     memset(e->memory, 0, (e->mask + 1) * sizeof(Memory));
     memset(e->history, 0, sizeof e->history);
     int random = 6 + next_random(&p->seed) % 5, n = 0, winner = -1;
+    if (p->start_count && next_random(&p->seed) % 2) {
+      const char *line = p->starts[next_random(&p->seed) % p->start_count];
+      int follow = 2 + next_random(&p->seed) % 20;
+      for (Move m; follow-- && (m = read_move(e, &b, &line));) {
+        play(e, &b, &next, m);
+        b = next;
+        e->past[e->now++] = b.key;
+      }
+      random = 1 + next_random(&p->seed) % 2;
+    }
     for (int ply = 0; ply < 500; ply++) {
       Move moves[MAX_MOVES], m;
       int count = legal_moves(e, &b, moves), check = in_check(&b), score = 0, depth;
@@ -71,7 +86,8 @@ static void *play_games(void *arg) {
         m = moves[next_random(&p->seed) % count];
       } else {
         e->limit = p->nodes;
-        m = think(e, &b, moves, count, 1e9, 60, &score, &depth);
+        e->stop = 0;
+        m = think(e, &b, moves, count, 1e9, 1, 60, &score, &depth);
         if (ply == random && abs(score) > 2500) { // a lopsided start teaches little
           n = -1;
           break;
@@ -100,7 +116,8 @@ static void *play_games(void *arg) {
 
 // ---- Learning -------------------------------------------------------------------------------
 
-#define NUMBERS ((INPUTS + 3) * CELLS + 1)
+#define WHOLE ((INPUTS + 1 + 2 * STAGES) * CELLS) // the numbers kept in 16 bits
+#define NUMBERS (WHOLE + STAGES)
 #define BATCH 16384
 
 typedef struct {
@@ -125,7 +142,9 @@ static void *study(void *arg) {
       int q = FIRST(p), k = s->kinds[n / 2] >> (n % 2 * 4) & 15;
       for (int v = 0; v < 2; v++) inputs[v][n] = input_for(v ? !s->turn : s->turn, k >> 3, k & 7, q) * CELLS;
     }
-    float cells[2][CELLS], value = out[2 * CELLS];
+    int stage = (n - 1) / 4;
+    const float *weigh = out + stage * 2 * CELLS;
+    float *g_weigh = g_out + stage * 2 * CELLS, cells[2][CELLS], value = t->w[WHOLE + stage];
     for (int v = 0; v < 2; v++) {
       memcpy(cells[v], bias, sizeof cells[v]);
       for (int j = 0; j < n; j++)
@@ -134,7 +153,7 @@ static void *study(void *arg) {
       for (int c = 0; c < CELLS; c++) {
         float on = cells[v][c] < 0 ? 0 : cells[v][c] > 1 ? 1 : cells[v][c];
         cells[v][c] = on;
-        part += on * on * out[v * CELLS + c];
+        part += on * on * weigh[v * CELLS + c];
       }
       value += part;
     }
@@ -142,13 +161,13 @@ static void *study(void *arg) {
     float goal = t->share * s->result / 2 + (1 - t->share) * thought, miss = guess - goal;
     t->loss += miss * miss;
     miss *= STRETCH;
-    g_out[2 * CELLS] += miss;
+    t->grad[WHOLE + stage] += miss;
     for (int v = 0; v < 2; v++) {
       float back[CELLS];
       for (int c = 0; c < CELLS; c++) {
         float on = cells[v][c];
-        g_out[v * CELLS + c] += miss * on * on;
-        back[c] = on > 0 && on < 1 ? miss * 2 * on * out[v * CELLS + c] : 0;
+        g_weigh[v * CELLS + c] += miss * on * on;
+        back[c] = on > 0 && on < 1 ? miss * 2 * on * weigh[v * CELLS + c] : 0;
         g_bias[c] += back[c];
       }
       for (int j = 0; j < n; j++)
@@ -160,7 +179,11 @@ static void *study(void *arg) {
 
 static float *start_blank(U64 seed) { // tiny random numbers, so the cells can grow apart. It knows nothing
   float *w = calloc(NUMBERS, sizeof(float));
-  for (int i = 0; i < NUMBERS - 1; i++) w[i] = ((next_random(&seed) >> 40) / 16777216.0f - 0.5f) * 0.1f;
+  for (int i = 0; i < (INPUTS + 1) * CELLS; i++) w[i] = ((next_random(&seed) >> 40) / 16777216.0f - 0.5f) * 0.1f;
+  for (int i = 0; i < 2 * CELLS; i++) { // the same for every stage
+    float x = ((next_random(&seed) >> 40) / 16777216.0f - 0.5f) * 0.1f;
+    for (int s = 0; s < STAGES; s++) w[(INPUTS + 1 + 2 * s) * CELLS + i] = x;
+  }
   return w;
 }
 
@@ -221,7 +244,7 @@ static int learn(int argc, char **argv) {
         v[i] = 0.999f * v[i] + 0.001f * g * g;
         w[i] -= rate * m[i] * fix_m / (sqrtf(v[i] * fix_v) + 1e-8f);
         float most = i >= (INPUTS + 1) * CELLS ? 1.98f : 3.0f;
-        if (i < NUMBERS - 1) w[i] = w[i] > most ? most : w[i] < -most ? -most : w[i];
+        if (i < WHOLE) w[i] = w[i] > most ? most : w[i] < -most ? -most : w[i];
       }
     }
     printf("%s %d: %.5f\n", checking ? "kept aside" : "round", epoch + 1, sqrt(loss / (checking ? held : batches * BATCH)));
@@ -229,29 +252,39 @@ static int learn(int argc, char **argv) {
   }
   FILE *f = fopen(out, "wb");
   if (!f) return perror(out), 1;
-  for (int i = 0; i < NUMBERS - 1; i++) {
+  for (int i = 0; i < WHOLE; i++) {
     int16_t x = lrintf(w[i] * (i >= (INPUTS + 1) * CELLS ? FINE : FULL));
     fwrite(&x, 2, 1, f);
   }
-  int32_t base = lrintf(w[NUMBERS - 1] * FULL * FINE);
-  fwrite(&base, 4, 1, f);
+  for (int s = 0; s < STAGES; s++) {
+    int32_t base = lrintf(w[WHOLE + s] * FULL * FINE);
+    fwrite(&base, 4, 1, f);
+  }
   return fclose(f);
 }
 
 int main(int argc, char **argv) {
   if (argc > 7 && !strcmp(argv[1], "learn")) return learn(argc, argv);
-  if (argc != 9 || strcmp(argv[1], "play")) return fprintf(stderr, "see the top of practice.c\n"), 1;
+  if (argc != 10 || strcmp(argv[1], "play")) return fprintf(stderr, "see the top of practice.c\n"), 1;
   prepare();
   Player p = {.seconds = atof(argv[5]), .nodes = atoi(argv[7])}, crew[64];
   FILE *f = fopen(argv[2], "rb");
   if (!f || fread(p.weights, 4, 390, f) != 390) return fprintf(stderr, "can't read %s\n", argv[2]), 1;
   fclose(f);
   if (strcmp(argv[3], "-")) {
-    p.net = malloc((NUMBERS - 1) * 2);
+    p.net = malloc(WHOLE * 2);
     f = fopen(argv[3], "rb");
-    if (!f || fread(p.net, 2, NUMBERS - 1, f) != NUMBERS - 1 || fread(&p.base, 4, 1, f) != 1) return fprintf(stderr, "can't read %s\n", argv[3]), 1;
+    if (!f || fread(p.net, 2, WHOLE, f) != WHOLE || fread(p.base, 4, STAGES, f) != STAGES) return fprintf(stderr, "can't read %s\n", argv[3]), 1;
     fclose(f);
   }
+  if (!(f = fopen(argv[9], "r"))) return perror(argv[9]), 1;
+  char *line = NULL;
+  size_t room = 0;
+  while (getline(&line, &room, f) > 0) {
+    p.starts = realloc(p.starts, (p.start_count + 1) * sizeof *p.starts);
+    p.starts[p.start_count++] = strdup(line);
+  }
+  fclose(f);
   pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
   pthread_t ids[64];
   int threads = atoi(argv[6]);
