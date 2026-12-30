@@ -22,7 +22,7 @@ It learns two things:
 
 **What it does get:**
 
-- The controls. Walking somewhere, digging a hole to hide in and so on are single moves to it, and [mineflayer-pathfinder](https://github.com/PrismarineJS/mineflayer-pathfinder) picks its footing, which includes not walking into lava or off cliffs. When it wanders, it prefers dry land in sight to open water.
+- The controls. Walking somewhere, digging a hole to hide in and so on are single moves to it, and [mineflayer-pathfinder](https://github.com/PrismarineJS/mineflayer-pathfinder) picks its footing, which includes not walking into lava or off cliffs. When it wanders, it prefers dry land in sight to open water. When its air runs low, it comes up by reflex, and when walking keeps failing, it pushes off by hand.
 - What a player sees on screen: health, hunger, the names of things, and blocks in its line of sight. It can't see through walls.
 - The recipe book, but only recipes whose ingredients it has held.
 - A wish to find new things, and to earn the game's own achievements again in later lives.

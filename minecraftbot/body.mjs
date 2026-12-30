@@ -275,7 +275,7 @@ export class Body {
       if (verb === "go") await this.go(step);
       else if (verb === "make") await this.make(target, step.recipe);
       else if (verb === "cook") await this.cook(target, tool);
-      else if (verb === "hit") killed = await this.hit(target, tool);
+      else if (verb === "hit") worked = killed = await this.hit(target, tool); // giving up on something that is still alive is no success
       else if (verb === "break") await this.break(target, tool);
       else if (verb === "put") (this.reached = true), await this.place(target);
       else if (verb === "touch" || verb === "use") {
@@ -451,6 +451,57 @@ export class Body {
   breathless() {
     return this.under() && (this.bot.oxygenLevel ?? 20) < 10;
   }
+  /** Where it is, for working out afterwards what it was stuck on. */
+  whereabouts() {
+    const { bot } = this, p = bot.entity.position, at = (dy) => bot.blockAt(p.offset(0, dy, 0), false)?.name;
+    return `at ${p.x.toFixed(1)} ${p.y.toFixed(1)} ${p.z.toFixed(1)}, ${bot.entity.isInWater ? "in water, " : ""}${bot.entity.onGround ? "" : "off the ground, "}feet in ${at(0.1)}, on ${at(-0.5)}, head in ${at(1.62)}`;
+  }
+  /** Path finding keeps failing, so push off by hand: forward and jumping, one way after another, digging if that does nothing. */
+  async wriggle() {
+    this.stopped = false;
+    const { bot } = this, from = bot.entity.position.clone(), moved = () => bot.entity.position.distanceTo(from);
+    const block = (x, y, z) => bot.blockAt(new Vec3(x, y, z), false);
+    // Not off a cliff, and not into lava.
+    const safe = (a) => [1, 2, 3, 4, 5, 6].every((d) => {
+      const p = bot.entity.position, x = p.x + Math.cos(a) * d, z = p.z + Math.sin(a) * d;
+      for (let dy = 1; dy >= -4; dy--) {
+        const here = block(x, p.y + dy, z);
+        if (here?.name === "lava" || here?.name === "fire" || here?.name === "magma_block") return false;
+        if (dy < 1 && here && (WET.test(here.name) || here.boundingBox === "block")) return true;
+      }
+      return false;
+    });
+    const start = Math.random() * 2 * Math.PI;
+    try {
+      for (let i = 0; i < 8 && moved() < 5 && !this.stopped && !this.breathless() && bot.isAlive; i++) {
+        const a = start + (i * 3 * Math.PI) / 4, [dx, dz] = [Math.cos(a), Math.sin(a)];
+        if (!safe(a)) continue;
+        const push = async (ms) => {
+          const p = bot.entity.position;
+          await bot.look(Math.atan2(-dx, -dz), 0, true);
+          bot.setControlState("forward", true);
+          bot.setControlState("jump", true);
+          const was = p.clone();
+          await sleep(ms);
+          bot.clearControlStates();
+          return bot.entity.position.distanceTo(was);
+        };
+        if ((await push(1500)) > 1.5) {
+          if (moved() < 5 && !this.stopped && safe(a)) await push(1200);
+          continue;
+        }
+        for (const dy of [1, 0]) {
+          const p = bot.entity.position, wall = bot.blockAt(p.offset(dx * 0.8, dy + 0.1, dz * 0.8), false);
+          if (this.stopped || wall?.boundingBox !== "block" || !wall.diggable) continue;
+          await this.hold(this.brain.toolFor(wall.name, this.tools()));
+          await Promise.race([bot.dig(wall, true), sleep(5000)]).catch(() => {});
+        }
+      }
+    } finally {
+      if (bot.isAlive) bot.clearControlStates();
+    }
+    return moved();
+  }
   /** Swim round whatever is overhead to where it can breathe. Shut in, it digs upwards. */
   async surface(until) {
     const { bot } = this, go = () => this.under() && bot.isAlive && Date.now() < until;
@@ -494,6 +545,11 @@ export class Body {
       await this.surface(Date.now() + 14000);
       bot.clearControlStates();
       if (this.under() || !bot.isAlive) return;
+      // Catch its breath before going anywhere, or the next dip finds it with no air.
+      bot.setControlState("jump", true);
+      for (let i = 0; i < 24 && (bot.oxygenLevel ?? 20) < 15 && bot.isAlive; i++) await sleep(250);
+      bot.clearControlStates();
+      if (this.under()) return;
       const p = bot.entity.position, shore = [];
       for (const [name, list] of this.look())
         for (const at of list.values()) if (!WET.test(name) && at.y >= p.y - 1.5 && AIR.has(bot.blockAt(at.offset(0, 1, 0), false)?.name)) shore.push(at);
