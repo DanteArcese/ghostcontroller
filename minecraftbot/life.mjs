@@ -179,6 +179,7 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
           log(`${choice}: took too long`);
           body.stop();
         }
+        if (choice === "swim" && (body.under() || !bot.isAlive)) for (const line of body.swam.slice(-12)) log(`  swim ${line}`);
         if (choice === "swim" && bot.isAlive) log(`swim: ${body.under() ? "still under" : "came up"}, air ${bot.oxygenLevel ?? 20} of 20, ${bot.entity.isInWater ? "in the water" : "on land"}`);
       }
       found += news;

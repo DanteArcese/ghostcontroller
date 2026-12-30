@@ -74,6 +74,7 @@ export class Body {
     this.bot = mineflayer.createBot({ ...options, respawn: false, hideErrors: true });
     this.bot.loadPlugin(pathfinder);
     this.spots = new Map(); // what it has seen in this life: block name -> [positions]
+    this.swam = [];
     this.gaveUp = new Map(); // spots it couldn't get to -> when to try them again
     this.heading = Math.random() * Math.PI * 2;
     this.stopped = false;
@@ -664,17 +665,37 @@ export class Body {
       const block = bot.blockAt(new Vec3(x, y, z), false);
       return !block || (block.name === "bubble_column" && !bubbles) ? "solid" : WET.test(block.name) ? "water" : block.boundingBox === "empty" ? "air" : "solid";
     };
-    const head = () => bot.entity.position.offset(0, 1.62, 0);
+    const head = () => bot.entity.position.offset(0, 1.62, 0), began = Date.now();
+    const plan = () => {
+      const h = head().floored(), at = [h.x, h.y, h.z];
+      return wayUp(at, what(false)) || wayUp(at, what(true));
+    };
+    const note = (doing) => this.swam.push(`${((Date.now() - began) / 1000).toFixed(1)}s ${head().toArray().map((n) => n.toFixed(1)).join(" ")} air ${bot.oxygenLevel ?? 20} ${doing}`);
+    let snags = 0;
+    this.swam = []; // for the log, if it doesn't make it
     while (go()) {
       if (await this.offMagma(until)) continue;
-      const h = head().floored(), at = [h.x, h.y, h.z], path = wayUp(at, what(false)) || wayUp(at, what(true));
+      const path = plan();
       if (!path) {
         bot.setControlState("jump", true);
         const roof = bot.blockAt(head().offset(0, 1, 0), false);
-        if (roof?.boundingBox === "block" && roof.diggable) await Promise.race([bot.dig(roof, true), sleep(until - Date.now())]).catch(() => {});
-        await sleep(300);
+        if (roof?.boundingBox === "block" && roof.diggable) {
+          note(`no way up, digging ${roof.name}`);
+          await this.hold(this.brain.toolFor(roof.name, this.tools())).catch(() => {});
+          let done = false;
+          const dig = bot.dig(roof, true).catch(() => {}).then(() => (done = true));
+          // The water can carry it somewhere better while it digs, and digging can take longer than it has.
+          while (!done && go() && !plan()) await sleep(200);
+          if (!done) bot.stopDigging();
+          await dig;
+        } else {
+          note(`no way up, under ${roof?.name}`);
+          await this.shove();
+        }
+        await sleep(100);
         continue;
       }
+      note(`way up ${path.length} steps to ${path.at(-1)?.join(" ")}`);
       for (const [x, y, z] of path) {
         const late = Date.now() + 1500;
         for (;;) {
@@ -686,10 +707,25 @@ export class Body {
           await sleep(50);
           if (Date.now() > late) break;
         }
+        if (Date.now() > late) snags++;
         if (!go() || Date.now() > late) break; // off course: look again
       }
       bot.setControlState("forward", false);
+      if (snags >= 2 && go()) {
+        note("caught on something");
+        await this.shove();
+        snags = 0;
+      }
     }
+  }
+  /** A push in any direction, to come loose. */
+  async shove() {
+    const { bot } = this;
+    await bot.look(Math.random() * 2 * Math.PI, 0, true);
+    bot.setControlState("forward", true);
+    bot.setControlState("jump", true);
+    await sleep(500);
+    bot.setControlState("forward", false);
   }
   /** Swim up for air, then make for the nearest land in sight. */
   async swim() {
