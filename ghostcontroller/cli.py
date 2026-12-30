@@ -4,6 +4,7 @@ import argparse
 import copy
 import dataclasses
 import json
+import re
 import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -260,12 +261,19 @@ def _requeue(store: Store, v: Video, save: bool) -> None:
 
 
 def queue(cfg: Config, videos: list) -> list:
-    """Videos in posting order: series by [series] order in ghost.toml, then the order they were made.
+    """Videos in posting order: series by [series] order in ghost.toml, then by season number.
 
-    A series' full video always comes after its Shorts.
+    A Short can be remade after later ones, so the order they were made is not the order of the story.
+    Series not listed there post in the order they were made. A series' full video always comes after its Shorts.
     """
     rank = {name: i for i, name in enumerate(cfg.series_order)}
-    return sorted(videos, key=lambda v: (rank.get(_series(v.key), len(rank)), v.kind == "long"))
+
+    def place(v):
+        listed = _series(v.key) in rank
+        season = re.search(r"/season-(\d+)/", v.key)
+        return rank.get(_series(v.key), len(rank)), v.kind == "long", int(season[1]) if listed and season else 0
+
+    return sorted(videos, key=place)
 
 
 def _series(key: str) -> str:

@@ -219,6 +219,14 @@ def test_posting_order_follows_the_series_order(cfg):
     assert [v.key for v in cli.queue(cfg, [video(k) for k in made])] == made
 
 
+def test_a_series_posts_by_season_number_even_if_one_was_made_first(cfg):
+    cfg.series_order = ["minecraft/ghost-minecraft"]
+    video = lambda n: Video(key=f"minecraft/ghost-minecraft/season-{n}/short", kind="short", title="", description="", tags=[], file="", thumbnail="", fingerprint="")
+    assert [v.key.split("-")[-1] for v in cli.queue(cfg, [video(n) for n in ("09", "100", "01", "12", "11")])] == [
+        "01/short", "09/short", "11/short", "12/short", "100/short",
+    ]
+
+
 def test_dry_run_lists_series_in_order(cfg, capsys):
     cfg.series_order = ["football_gm/chargers-insane", "basketball_gm/wizards"]
     store = Store(cfg.library)
