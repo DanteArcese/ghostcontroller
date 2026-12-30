@@ -34,9 +34,11 @@ export class Brain {
     this.seen = {}; // every block and mob it has ever seen -> { n, y }
     this.fear = {}; // cause -> { hurt, deaths }
     this.feelings = {}; // situation -> { option: { n, v } }
+    this.foes = {}; // "Creeper close" -> the same, whatever its own state
     this.achieved = {}; // advancement -> life it first got it
     this.lives = 0;
     Object.assign(this, data);
+    if (this.fear.cat && !this.fear.cat.hurt) delete this.fear.cat; // older versions read "suffocated" as a cat
     for (const [key, f] of Object.entries(this.facts)) if (parse(key).verb === "go") f.achieved = []; // older versions gave walking the credit
   }
   static load(path) {
@@ -104,10 +106,13 @@ export class Brain {
   // ---------- staying alive ----------
   /**
    * What to do about a situation: whatever has felt best in ones like it, or now and then something else.
+   * foe: the monster it fears that is nearest, and whether it's close or near.
    * bored: { option: how tired it is of doing that }, which passes and isn't learned.
    */
-  react(situation, options, random = Math.random, bored = {}) {
-    const feels = (o) => (known[o]?.v || 0) - (bored[o] || 0);
+  react(situation, options, random = Math.random, bored = {}, foe = "") {
+    // The more often it has met this monster, the more it goes by that.
+    const met = this.foes[foe] || {}, trust = (o) => (met[o] ? (0.8 * met[o].n) / (met[o].n + 2) : 0);
+    const feels = (o) => (1 - trust(o)) * (known[o]?.v || 0) + trust(o) * (met[o]?.v || 0) - (bored[o] || 0);
     const known = this.feelings[situation] || {}, calm = situation.includes("alone");
     if (random() < (calm ? 0.01 : 0.12)) return options[Math.floor(random() * options.length)];
     return options.reduce((best, o) => (feels(o) > feels(best) ? o : best));
@@ -118,11 +123,13 @@ export class Brain {
     if (!["work", "swim", "free"].includes(choice)) bored[choice] = Math.min(1.5, (bored[choice] || 0) + 0.3);
   }
   /** How it went: a reward, and the situation it led to (null when that was death). */
-  feel(situation, option, reward, next) {
-    const e = ((this.feelings[situation] ??= {})[option] ??= { n: 0, v: 0 });
+  feel(situation, option, reward, next, foe = "") {
     const after = next ? Math.max(0, ...Object.values(this.feelings[next] || {}).map((o) => o.v)) : 0;
-    e.n++;
-    e.v += Math.max(LEARN, 1 / e.n) * (reward + AHEAD * after - e.v);
+    for (const [book, key] of [[this.feelings, situation], ...(foe ? [[this.foes, foe]] : [])]) {
+      const e = ((book[key] ??= {})[option] ??= { n: 0, v: 0 });
+      e.n++;
+      e.v += Math.max(LEARN, 1 / e.n) * (reward + AHEAD * after - e.v);
+    }
   }
 
   // ---------- deciding ----------

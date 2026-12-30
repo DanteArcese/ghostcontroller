@@ -16,13 +16,13 @@ An AI that starts out knowing only which buttons there are, plays hardcore Minec
 It learns two things:
 
 - **What works.** For each thing it tries, such as breaking stone by hand, it remembers what it got, how long it took and whether it got hurt. When something leads somewhere new, it trusts similar things more. When something gives nothing by hand, it wants to try a tool on it, even one it has to make again. It plans backwards from what it wants: a pickaxe needs sticks, sticks need planks, planks need a tree.
-- **How to stay alive.** For each kind of situation, such as "hurt, at night, danger close", it learns from how things turned out whether to keep working, eat, fight, run, hide, swim up or dig its head free. Doing the same thing over and over gets dull, so it can't settle for hiding all day.
+- **How to stay alive.** For each kind of situation, such as "hurt, at night, danger close", it learns from how things turned out whether to keep working, eat, fight, run, hide, swim up or dig its head free. It also learns how that went with each monster it fears. Doing the same thing over and over gets dull, so it can't settle for hiding all day.
 
 **What it isn't told:** what anything is for, which tool suits which block, what is food, what is dangerous, that night matters, or what order to do things in.
 
 **What it does get:**
 
-- The controls. Walking somewhere, digging a hole to hide in and so on are single moves to it, and [mineflayer-pathfinder](https://github.com/PrismarineJS/mineflayer-pathfinder) picks its footing, which includes not walking into lava or off cliffs. When it wanders, it prefers dry land in sight to open water. When its air runs low, it comes up by reflex, and when walking keeps failing, it pushes off by hand.
+- The controls. Walking somewhere, digging a hole to hide in and so on are single moves to it, and [mineflayer-pathfinder](https://github.com/PrismarineJS/mineflayer-pathfinder) picks its footing, which includes not walking into lava or off cliffs. When it wanders, it prefers dry land in sight to open water. When its air runs low, it comes up by reflex, and when walking keeps failing, it pushes off by hand or cuts steps out of the hole it is in.
 - What a player sees on screen: health, hunger, the names of things, and blocks in its line of sight. It can't see through walls.
 - The recipe book, but only recipes whose ingredients it has held.
 - A wish to find new things, and to earn the game's own achievements again in later lives.

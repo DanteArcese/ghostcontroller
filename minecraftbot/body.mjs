@@ -369,8 +369,9 @@ export class Body {
     const [how] = this.bot.recipesFor(id, null, 1, table);
     if (!how) throw new Error("missing something");
     this.reached = true;
+    const had = this.inv()[name] || 0;
     await this.bot.craft(how, 1, table);
-    await sleep(200);
+    for (let i = 0; i < 10 && (this.inv()[name] || 0) <= had; i++) await sleep(150); // it can take a moment to show up
   }
   async cook(name, fuel) {
     const oven = await this.bot.openFurnace(await this.reach("furnace")), ids = this.bot.registry.itemsByName;
@@ -401,6 +402,7 @@ export class Body {
     let hits = 0, dead = false;
     const died = (e) => e === mob && (dead = true);
     bot.on("entityDead", died);
+    this.fighting = name;
     try {
       while (!dead && Date.now() < end) {
         this.check();
@@ -416,6 +418,7 @@ export class Body {
       }
     } finally {
       bot.off("entityDead", died);
+      this.fighting = null;
     }
     if (dead || (hits && !bot.entities[mob.id])) await this.gather();
     if (!hits) throw new Error("couldn't get close");
@@ -456,12 +459,40 @@ export class Body {
     if (look) this.look();
   }
   /** Get away from whatever is closest. */
-  async run() {
+  /** What it runs from: what it fears, or else whatever is nearest. */
+  chaser() {
+    const all = this.creatures(16);
+    return all.find((e) => this.brain.afraidOf(e.name)) || all[0];
+  }
+  gap() {
+    return this.chaser()?.position.distanceTo(this.bot.entity.position) ?? Infinity;
+  }
+  /** Hit while running: is it no further away than when it set off, so that running isn't helping? */
+  caught() {
+    return Date.now() - this.fleeing.since > 1000 && this.gap() < this.fleeing.gap + 2;
+  }
+  /** Whether being hurt should make it stop and think again. */
+  shaken(lost) {
+    if (this.fleeing) return this.caught();
+    // In a fight it takes a few hits. It thinks again when it's in a worse state than before, not at each one.
+    const now = this.bot.health, state = (h) => (h > 13 ? 2 : h > 6 ? 1 : 0);
+    return !this.fighting || state(now) < state(now + lost) || now <= 3;
+  }
+  /** Being hit doesn't stop it while it's getting away, and nor does seeing another monster. */
+  async run(seconds = 6) {
     this.stopped = false;
-    const [mob] = this.creatures(16);
-    if (!mob) return;
-    const p = this.bot.entity.position, a = Math.atan2(p.z - mob.position.z, p.x - mob.position.x);
-    await this.walk(new goals.GoalNearXZ(p.x + Math.cos(a) * 18, p.z + Math.sin(a) * 18, 3), 6).catch(() => {});
+    this.fleeing = { since: Date.now(), gap: this.gap() };
+    const { bot } = this, until = Date.now() + seconds * 1000;
+    try {
+      for (let turn = 0, mob; (mob = this.chaser()) && !this.stopped && !this.breathless() && bot.isAlive && until - Date.now() > 500; ) {
+        const p = bot.entity.position, was = p.clone(), a = Math.atan2(p.z - mob.position.z, p.x - mob.position.x) + turn;
+        await this.walk(new goals.GoalNearXZ(p.x + Math.cos(a) * 18, p.z + Math.sin(a) * 18, 3), (until - Date.now()) / 1000).catch(() => {});
+        if (bot.isAlive && bot.entity.position.distanceTo(was) < 3) turn = turn > 0 ? -turn : 1 - turn; // blocked that way: try to the side
+        await sleep(50);
+      }
+    } finally {
+      this.fleeing = null;
+    }
   }
   /** Is its head in the water? */
   under() {
@@ -521,6 +552,60 @@ export class Body {
       if (bot.isAlive) bot.clearControlStates();
     }
     return moved();
+  }
+  /** In a hole it can't jump out of, flooded or not, it cuts steps up the easiest side by hand. Returns how far up it got. */
+  async climb(seconds = 50) {
+    this.stopped = false;
+    const { bot } = this, from = bot.entity.position.y, until = Date.now() + seconds * 1000, at = (x, y, z) => bot.blockAt(new Vec3(x, y, z), false);
+    const solid = (b) => b?.boundingBox === "block", bad = (b) => !b || b.name === "lava" || (solid(b) && !b.diggable), going = () => !this.stopped && !this.breathless() && bot.isAlive && Date.now() < until;
+    let last = null;
+    try {
+      while (going()) {
+        for (let i = 0; i < 10 && !bot.entity.onGround && !bot.entity.isInWater; i++) await sleep(100); // land first
+        const p = bot.entity.position.floored();
+        let y = p.y;
+        while (WET.test(at(p.x, y + 1, p.z)?.name)) y++; // from the top of the water
+        if (y > p.y + 1) {
+          bot.setControlState("jump", true); // not up yet
+          await sleep(400);
+          continue;
+        }
+        bot.setControlState("jump", false);
+        const secs = (b) => {
+          const tool = this.items().find((i) => i.name === this.brain.toolFor(b.name, this.tools()));
+          return b.digTime(tool?.type ?? null, false, this.under(), !bot.entity.onGround) / 1000;
+        };
+        const ways = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dz]) => {
+          const [x, z] = [p.x + dx, p.z + dz], step = at(x, y, z), dig = [at(p.x, y + 2, p.z), at(x, y + 1, z), at(x, y + 2, z)].filter(solid);
+          const above = [at(p.x, y + 3, p.z), at(x, y + 3, z)]; // nothing that would pour or fall in on it
+          if (!solid(step) || dig.some(bad) || above.some((b) => bad(b) || WET.test(b.name) || FALLS.test(b.name))) return null;
+          return { dx, dz, dig, secs: dig.reduce((n, b) => n + secs(b), 0) + (last && last.dx === -dx && last.dz === -dz ? 3 : 0) };
+        }).filter((w) => w && w.secs < 60).sort((a, b) => a.secs - b.secs);
+        const [way] = ways;
+        if (!way) break;
+        if (!way.dig.length && last && !WET.test(at(p.x, p.y, p.z)?.name)) break; // it can walk from here
+        const hold = Boolean(bot.entity.isInWater);
+        for (const b of way.dig) {
+          if (!going()) return;
+          await this.hold(this.brain.toolFor(b.name, this.tools())).catch(() => {});
+          bot.setControlState("jump", hold); // stay at the surface
+          await Promise.race([bot.dig(b, true), sleep(Math.max(1000, until - Date.now()))]).catch(() => {});
+        }
+        const to = new Vec3(p.x + way.dx + 0.5, y + 1, p.z + way.dz + 0.5);
+        for (let i = 0; i < 12 && going() && !(bot.entity.position.y >= y + 0.9 && bot.entity.onGround && bot.entity.position.xzDistanceTo(to) < 0.45); i++) {
+          await bot.lookAt(to.offset(0, 1.6, 0), true);
+          bot.setControlState("forward", true);
+          bot.setControlState("jump", bot.entity.position.y < y + 0.9);
+          await sleep(bot.entity.position.xzDistanceTo(to) < 1 ? 100 : 200);
+        }
+        bot.clearControlStates();
+        await sleep(150);
+        last = way;
+      }
+    } finally {
+      if (bot.isAlive) bot.clearControlStates();
+    }
+    return bot.entity.position.y - from;
   }
   /** Swim round whatever is overhead to where it can breathe. Shut in, it digs upwards. */
   async surface(until) {

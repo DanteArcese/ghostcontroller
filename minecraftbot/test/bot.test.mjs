@@ -149,6 +149,15 @@ test("it learns to avoid what kills it", () => {
   assert.ok(brain.afraidOf("zombie") && !brain.afraidOf("cow"));
 });
 
+test("it learns what works against each monster, whatever state it is in", () => {
+  const brain = new Brain({ feelings: { "healthy, danger close": { hide: { n: 40, v: 0.3 }, run: { n: 40, v: 0.1 } } } });
+  for (let i = 0; i < 3; i++) brain.feel("hurt, danger close", "hide", -10, null, "Creeper close"), brain.feel("hurt, danger close", "run", 0, null, "Creeper close");
+  const pick = (foe) => brain.react("healthy, danger close", ["hide", "run"], () => 0.99, {}, foe);
+  assert.equal(pick("Creeper close"), "run");
+  assert.equal(pick("Zombie close"), "hide");
+  assert.deepEqual(new Brain(JSON.parse(JSON.stringify(brain))).foes, brain.foes);
+});
+
 test("hunger makes it try eating things, then remember what filled it", () => {
   const brain = new Brain();
   for (let i = 0; i < 60; i++) brain.record(`${["eat", "click", "go"][i % 3]}:thing_${i}`, { worked: false });
@@ -162,6 +171,11 @@ test("its brain survives a restart", () => {
   brain.record("break:dirt", { gains: { dirt: 1 } });
   brain.save(file);
   assert.deepEqual(Brain.load(file), brain);
+});
+
+test("an old brain forgets the cat that never hurt it", () => {
+  const brain = new Brain({ fear: { cat: { hurt: 0, times: 0, deaths: 8 }, zombie: { hurt: 9, times: 3, deaths: 1 } } });
+  assert.ok(!brain.afraidOf("cat") && brain.afraidOf("zombie"));
 });
 
 test("reading what the server says", () => {

@@ -33,7 +33,7 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
   const body = new Body(options), { bot } = body;
   body.brain = brain;
   const failed = {}, bored = {};
-  let jams = 0, jammed = null; // walks in a row that went wrong, and where that began
+  let jams = 0, jammed = null, pushed = null; // walks in a row that went wrong, and where that began
   life.told ??= []; // firsts already reported
   let finish;
   const end = new Promise((ok) => (finish = ok)), when = {};
@@ -75,10 +75,10 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
     const lost = health - bot.health;
     health = bot.health;
     if (lost <= 0) return;
-    const close = body.creatures(4)[0]?.name;
+    const close = body.creatures(4)[0]?.name, hunger = !hitBy && bot.food === 0 && lost <= 1;
     brain.hurtBy(hitBy || (close && brain.afraidOf(close) ? close : "surroundings"), Math.round(lost * 10) / 10);
     hitBy = null;
-    if (lost >= 1) body.stop();
+    if (lost >= 1 && !hunger && body.shaken(lost)) body.stop(); // starving, it would never get to finish anything
   });
   bot.on("death", () => ((over = "died"), body.stop(), finish()));
   await bot.waitForChunksToLoad().catch(() => {});
@@ -92,6 +92,10 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
       feared ? (feared.position.distanceTo(bot.entity.position) < 5 ? "danger close" : "danger near") : "alone",
       body.buried() ? "buried" : body.under() ? (body.breathless() ? "out of breath" : "underwater") : body.sheltered() ? "walled in" : "in the open",
     ].join(", ");
+  };
+  const foe = () => {
+    const e = body.creatures(10).find((e) => brain.afraidOf(e.name));
+    return e ? `${e.name} ${e.position.distanceTo(bot.entity.position) < 5 ? "close" : "near"}` : "";
   };
   const sense = () => {
     for (const [name, spots] of body.look()) if (brain.saw(name, [...spots.values()][0].y)) news++;
@@ -107,7 +111,7 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
   const watch = setInterval(() => {
     if (!bot.isAlive || !bot.entity) return;
     const close = body.creatures(8).find((e) => brain.afraidOf(e.name));
-    if (close && jumpy !== close.id) body.stop();
+    if (close && jumpy !== close.id && !body.fleeing && body.fighting !== close.name) body.stop();
     jumpy = close?.id ?? "";
     // Seeing its air run low makes it stop too.
     const gasping = body.breathless();
@@ -115,7 +119,7 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
     wasGasping = gasping;
   }, 400);
 
-  let s = situation();
+  let s = situation(), f = foe();
   try {
     while (!over && !quit()) {
       const start = Date.now(), before = bot.health, food = brain.facts;
@@ -123,7 +127,7 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
       const threat = body.creatures(16)[0];
       const choices = FEELINGS.filter((f) => f === "work" || (f === "hide" && !bot.entity.isInWater) || (f === "swim" && body.under()) || (f === "free" && body.buried()) || (f === "eat" && snack && bot.food < 20) || ((f === "fight" || f === "run") && threat));
       // Coming up for air is a reflex. It took too many lives to learn, and it unlearned it in calm water.
-      const choice = body.breathless() ? "swim" : brain.react(s, choices, Math.random, bored), mobsNear = sense();
+      const choice = body.breathless() ? "swim" : brain.react(s, choices, Math.random, bored, f), mobsNear = sense();
       brain.tire(bored, choice);
       let found = news;
       news = 0;
@@ -163,13 +167,14 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
         if (items.length) tell({ items });
         log(`${step.key}${step.look ? ` ${step.look}` : ""}${again}: ${r.worked ? "ok" : r.problem || "nothing"}${Object.keys(r.gains).length ? `, got ${Object.entries(r.gains).map(([i, n]) => `${n} ${i}`).join(", ")}` : ""}`);
         if (jams >= 4 && bot.isAlive && !over) {
-          const was = body.whereabouts();
-          await within(40, body.wriggle(), end);
-          log(`can't get away (${was}), so it pushed off by hand and moved ${bot.entity.position.distanceTo(jammed).toFixed(1)} blocks`);
+          const was = body.whereabouts(), again = pushed && bot.entity.position.distanceTo(pushed) < 12, from = bot.entity.position.clone();
+          await within(again ? 55 : 40, again ? body.climb() : body.wriggle(), end);
+          log(`can't get away (${was}), so it ${again ? "cut steps" : "pushed off"} by hand and moved ${bot.entity.position.distanceTo(from).toFixed(1)} blocks`);
+          pushed = again ? null : from; // if pushing off isn't enough, next time it climbs
           [jams, jammed] = [0, null];
         }
       } else {
-        log(`${choice} (${s})`);
+        log(`${choice} (${s}${f ? `, ${f}` : ""})`);
         if (!(await within(45, body[choice](), end))) {
           log(`${choice}: took too long`);
           body.stop();
@@ -194,8 +199,9 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
       }
       wasDark = dark;
       const next = over === "died" ? null : over ? s : situation();
-      brain.feel(s, choice, found + 2 * got.length - 0.3 * Math.max(0, before - bot.health) - 0.01 * ((Date.now() - start) / 1000) - (over === "died" ? 10 : 0), next);
+      brain.feel(s, choice, found + 2 * got.length - 0.3 * Math.max(0, before - bot.health) - 0.01 * ((Date.now() - start) / 1000) - (over === "died" ? 10 : 0), next, f);
       s = next || s;
+      f = over ? "" : foe();
       save();
       await sleep(50);
     }
