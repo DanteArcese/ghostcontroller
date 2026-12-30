@@ -85,7 +85,7 @@ export class Body {
     // Against a wall, rounding puts it a hair inside the block, and the server keeps pushing it back ("moved wrongly").
     bot.physics.playerHalfWidth = 0.301;
     digLikeAPlayer(bot);
-    const moves = new Movements(bot);
+    const moves = (this.moves = new Movements(bot));
     moves.allowParkour = false;
     bot.pathfinder.setMovements(moves);
     bot.pathfinder.thinkTimeout = 4000;
@@ -339,7 +339,14 @@ export class Body {
         await this.hold(target);
         this.reached = true;
         if (verb === "eat") {
-          await Promise.race([bot.consume(), sleep(2600)]);
+          const bite = Date.now();
+          let chewed;
+          try {
+            await Promise.race([bot.consume(), sleep(2600)]);
+          } finally {
+            chewed = Date.now() - bite;
+            this.reached = food < 20 && chewed > 1500; // on a full stomach, or cut short, it says nothing about the food
+          }
           await sleep(300);
           worked = bot.food > food || (this.inv()[target] || 0) < before[target];
         } else {
@@ -446,7 +453,7 @@ export class Body {
     const { bot } = this, p = bot.entity.position;
     if (key === LOOK) {
       const dy = (height ?? p.y) - p.y;
-      key = dy < -8 ? "go:down" : dy > 8 ? "go:up" : "go:around";
+      key = dy < -8 ? "go:down" : dy > 8 || (dy > 2 && this.underground()) ? "go:up" : "go:around"; // going round inside a mountain won't show it
     }
     if (key === "go:around") {
       const land = [], water = [];
@@ -461,6 +468,7 @@ export class Body {
     const far = key === "go:around" ? 36 : 9, [x, z] = [p.x + Math.cos(this.heading) * far, p.z + Math.sin(this.heading) * far];
     try {
       if (key === "go:around") await this.walk(new goals.GoalNearXZ(x, z, 4), 35);
+      else if (key === "go:up" && this.underground()) await this.climb(38), this.check(); // there's no path through rock, only steps to cut
       else await this.walk(new goals.GoalNear(x, p.y + (key === "go:down" ? -8 : 8), z, 3), 35);
     } catch (e) {
       this.heading += 1 + Math.random() * 3; // blocked: try another way
@@ -575,9 +583,9 @@ export class Body {
     this.stopped = false;
     const { bot } = this, from = bot.entity.position.y, until = Date.now() + seconds * 1000, at = (x, y, z) => bot.blockAt(new Vec3(x, y, z), false);
     const solid = (b) => b?.boundingBox === "block", bad = (b) => !b || b.name === "lava" || (solid(b) && !b.diggable), going = () => !this.stopped && !this.breathless() && bot.isAlive && Date.now() < until;
-    let last = null;
+    let last = null, slips = 0;
     try {
-      while (going()) {
+      while (going() && slips < 3) {
         for (let i = 0; i < 10 && !bot.entity.onGround && !bot.entity.isInWater; i++) await sleep(100); // land first
         const p = bot.entity.position.floored();
         let y = p.y;
@@ -616,6 +624,12 @@ export class Body {
           await sleep(bot.entity.position.xzDistanceTo(to) < 1 ? 100 : 200);
         }
         bot.clearControlStates();
+        if (bot.entity.position.y < y + 0.5) {
+          slips++; // pressed right against the wall it can't get up: step back
+          bot.setControlState("back", true);
+          await sleep(200);
+          bot.clearControlStates();
+        } else slips = 0;
         await sleep(150);
         last = way;
       }
@@ -758,8 +772,10 @@ export class Body {
       for (const [name, list] of this.look())
         for (const at of list.values()) if (!WET.test(name) && at.y >= p.y - 1.5 && AIR.has(bot.blockAt(at.offset(0, 1, 0), false)?.name)) shore.push(at);
       const [land] = shore.sort((a, c) => a.distanceTo(p) - c.distanceTo(p));
+      this.moves.canDig = false; // digging through a bank or ice while it floats, it sinks again
       if (land) await this.walk(new goals.GoalNear(land.x, land.y + 1, land.z, 1), 8).catch(() => {});
     } finally {
+      this.moves.canDig = true;
       bot.clearControlStates();
       this.freeing = false;
     }
