@@ -16,9 +16,13 @@ LINK_LINE = "Every season of this run, in order: {url}"
 STUDIO = "https://studio.youtube.com/video/{id}/edit"
 # 409s YouTube sometimes gives an insert that should work, such as the first video added to a new playlist.
 # Seen as alreadyExists on a playlist that was still empty: not a real duplicate, and gone on a retry.
-TRY_AGAIN = ("alreadyExists", "conflict", "SERVICE_UNAVAILABLE", "backendError")
+TRY_AGAIN = ("alreadyExists", "conflict", "SERVICE_UNAVAILABLE", "backendError", "rateLimitExceeded")
 # Waits between tries, in seconds.
 WAITS = (2, 4, 8, 16)
+
+
+class QuotaUsedUp(GhostError):
+    """Today's YouTube quota ran out. Nothing more can be done until it resets at midnight Pacific time."""
 
 
 def url(playlist_id: str) -> str:
@@ -96,6 +100,8 @@ class Playlists:
     def __init__(self, yt, cfg: Config, store: Store, dry_run: bool = False, sleep=time.sleep):
         self.yt, self.cfg, self.dry_run, self.sleep = yt, cfg, dry_run, sleep
         self.failed: list[Video] = []  # videos that couldn't be added this run
+        self.added = 0  # videos added (or that would be, in a dry run) this run
+        self.quota_gone = False  # set once YouTube says today's quota is used up; nothing more is tried
         self.saved = Saved(store.library)
         self.ids: dict[str, str | None] = {}
         self.items: dict[str, list[str]] = {}  # playlist id -> video ids, in playlist order
@@ -131,7 +137,10 @@ class Playlists:
         ordered is every uploaded video of the series in posting order (Shorts by season, then the full video).
         With only, just those video ids are added; the rest only help place them.
         A video that can't be added is named and skipped, so one refusal stops no other; they're kept in failed.
+        When today's quota runs out, QuotaUsedUp stops it, and later calls do nothing.
         """
+        if self.quota_gone:
+            return 0
         pid = self.playlist(series)
         current = self._items(pid) if pid else []
         wanted = [v.video_id for v in ordered if v.video_id]
@@ -139,12 +148,16 @@ class Playlists:
         for i, v in enumerate(ordered):
             if not v.video_id or v.video_id in current or (only is not None and v.video_id not in only):
                 continue
+            if any(f.video_id == v.video_id for f in self.failed):
+                continue  # refused once this run already; the next run tries again
             position = _place(current, wanted, i)
             if self.dry_run:
                 print(f'  would add {v.title} to "{title(self.cfg, series)}"')
             else:
                 try:
                     new = self._add(pid, v.video_id, position)
+                except QuotaUsedUp:
+                    raise
                 except GhostError as e:
                     print(f"  {v.title} was not added: {e}")
                     self.failed.append(v)
@@ -158,10 +171,11 @@ class Playlists:
             if v.video_id not in current:
                 current.insert(position, v.video_id)
             added += 1
+            self.added += 1
         return added
 
     def _exists(self, playlist_id: str) -> bool:
-        items = self.yt.playlists().list(part="id", id=playlist_id, maxResults=1).execute().get("items", [])
+        items = self._run(self.yt.playlists().list(part="id", id=playlist_id, maxResults=1)).get("items", [])
         return bool(items)
 
     def _by_title(self) -> dict[str, str]:
@@ -169,7 +183,7 @@ class Playlists:
         if self._mine is None:
             self._mine, token = {}, None
             while True:
-                page = self.yt.playlists().list(part="snippet", mine=True, maxResults=50, pageToken=token).execute()
+                page = self._run(self.yt.playlists().list(part="snippet", mine=True, maxResults=50, pageToken=token))
                 for item in page.get("items", []):
                     self._mine.setdefault(item["snippet"]["title"], item["id"])
                 token = page.get("nextPageToken")
@@ -178,15 +192,8 @@ class Playlists:
         return self._mine
 
     def _make(self, name: str, description: str) -> str:
-        from googleapiclient.errors import HttpError
-
-        from .youtube import explain
-
         body = {"snippet": {"title": name[:150], "description": description}, "status": {"privacyStatus": self.cfg.playlist_privacy}}
-        try:
-            made = self.yt.playlists().insert(part="snippet,status", body=body).execute()
-        except HttpError as e:
-            raise GhostError(f'Could not make the playlist "{name}". {explain(e)}') from None
+        made = self._run(self.yt.playlists().insert(part="snippet,status", body=body), f'Could not make the playlist "{name}".')
         self._by_title()[name] = made["id"]
         self.items[made["id"]] = []
         return made["id"]
@@ -195,11 +202,7 @@ class Playlists:
         if playlist_id not in self.items:
             out, token = [], None
             while True:
-                page = (
-                    self.yt.playlistItems()
-                    .list(part="snippet", playlistId=playlist_id, maxResults=50, pageToken=token)
-                    .execute()
-                )
+                page = self._run(self.yt.playlistItems().list(part="snippet", playlistId=playlist_id, maxResults=50, pageToken=token))
                 items = sorted(page.get("items", []), key=lambda i: i["snippet"].get("position", 0))
                 out += [i["snippet"]["resourceId"]["videoId"] for i in items]
                 token = page.get("nextPageToken")
@@ -221,7 +224,7 @@ class Playlists:
         snippet = {"playlistId": playlist_id, "resourceId": {"kind": "youtube#video", "videoId": video_id}, "position": position}
         for wait in (*WAITS, None):
             try:
-                self.yt.playlistItems().insert(part="snippet", body={"snippet": snippet}).execute()
+                self._run(self.yt.playlistItems().insert(part="snippet", body={"snippet": snippet}), raw=True)
                 return True
             except HttpError as e:
                 reason = _reason(e)[0]
@@ -242,6 +245,23 @@ class Playlists:
                     ) from None
                 self.sleep(wait)
         return True
+
+    def _run(self, request, what: str = "", raw: bool = False) -> dict:
+        """Send one request. Running out of quota raises QuotaUsedUp; any other refusal a GhostError, or with raw
+        the HttpError itself, for the caller to read."""
+        from googleapiclient.errors import HttpError
+
+        from .youtube import _reason, explain
+
+        try:
+            return request.execute()
+        except HttpError as e:
+            if _reason(e)[0] in ("quotaExceeded", "dailyLimitExceeded"):
+                self.quota_gone = True
+                raise QuotaUsedUp(explain(e)) from None
+            if raw:
+                raise
+            raise GhostError(f"{what} {explain(e)}".strip()) from None
 
     def _there_after_all(self, playlist_id: str, video_id: str) -> bool:
         """Read the playlist again, so the next video is placed by what's really there. True if this video is in it."""
