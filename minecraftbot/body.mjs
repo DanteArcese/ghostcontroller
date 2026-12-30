@@ -607,7 +607,11 @@ export class Body {
           return { dx, dz, dig, secs: dig.reduce((n, b) => n + secs(b), 0) + (last && last.dx === -dx && last.dz === -dz ? 3 : 0) };
         }).filter((w) => w && w.secs < 60).sort((a, b) => a.secs - b.secs);
         const [way] = ways;
-        if (!way) break;
+        if (!way) {
+          slips++; // nowhere to cut from here: try from a little further along
+          await this.shove();
+          continue;
+        }
         if (!way.dig.length && last && !WET.test(at(p.x, p.y, p.z)?.name) && !this.underground()) break; // it can walk from here
         const hold = Boolean(bot.entity.isInWater);
         for (const b of way.dig) {
@@ -807,16 +811,35 @@ export class Body {
     const { bot } = this;
     if (!this.sheltered()) {
       try {
-        for (let i = 0; i < 3 && !this.stopped; i++) {
+        const lid = () => this.items().find((i) => bot.registry.blocksByName[i.name]?.boundingBox === "block" && !FALLS.test(i.name));
+        // Under rock it walls itself in where it stands. Digging down would undo its way up.
+        const stay = this.underground() && bot.entity.onGround && lid();
+        if (stay) {
+          const at = bot.entity.position.floored(), solid = (v) => bot.blockAt(v, false)?.boundingBox === "block";
+          for (const [x, z] of [[1, 0], [-1, 0], [0, 1], [0, -1]])
+            for (const y of [0, 1]) {
+              const gap = at.offset(x, y, z), below = gap.offset(0, -1, 0);
+              if (this.stopped || solid(gap) || !solid(below) || !lid()) continue;
+              await this.hold(lid().name);
+              await bot.placeBlock(bot.blockAt(below), new Vec3(0, 1, 0)).catch(() => {});
+            }
+          // A roof needs something beside it to hang from.
+          const beside = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([x, z]) => at.offset(x, 2, z)), wall = beside.find((v) => solid(v.offset(0, -1, 0)));
+          if (!solid(at.offset(0, 2, 0)) && !beside.some(solid) && wall && lid()) {
+            await this.hold(lid().name);
+            await bot.placeBlock(bot.blockAt(wall.offset(0, -1, 0)), new Vec3(0, 1, 0)).catch(() => {});
+          }
+        }
+        for (let i = 0; i < 3 && !stay && !this.stopped; i++) {
           const under = bot.blockAt(bot.entity.position.offset(0, -0.5, 0)), below = under && bot.blockAt(under.position.offset(0, -1, 0));
           if (!under || under.boundingBox !== "block" || below?.boundingBox !== "block") break;
           await this.hold(this.brain.toolFor(under.name, this.tools()));
           await bot.dig(under, true);
           await sleep(350);
         }
-        const p = bot.entity.position.floored(), lid = this.items().find((i) => this.bot.registry.blocksByName[i.name]?.boundingBox === "block" && !FALLS.test(i.name));
-        if (lid) {
-          await this.hold(lid.name);
+        const p = bot.entity.position.floored();
+        if (lid() && bot.blockAt(p.offset(0, 2, 0), false)?.boundingBox !== "block") {
+          await this.hold(lid().name);
           for (const [x, z] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
             const side = bot.blockAt(p.offset(x, 2, z));
             if (side?.boundingBox !== "block") continue;
