@@ -20,7 +20,7 @@ An AI that starts out knowing only the rules of chess, plays rated blitz on Lich
 The bot learns in two ways, and both use only its own games:
 
 - **From real games.** After each one it looks back over its last 1,000 games and works out which pieces, on which squares, belonged to the side that won. Losses teach it too, because it sees what the winner had. This was its whole brain at first. Now it is where practice starts from, so new lessons reach its play the next time it practices.
-- **From practice.** The first round of practice started from what 75 real games had taught it. It played itself thousands of times, and a blank network learned to predict what each position led to. The next round used that network, and so on for five rounds and about 93,000 games.
+- **From practice.** The first round of practice started from what 75 real games had taught it. It played itself thousands of times, and a blank network learned to predict what each position led to. The next round used that network, and so on for five rounds and about 93,000 games. Version 4 carried on from there with a bigger network and about 147,000 more games, half of them starting from positions in its real games.
 
 It has no opening book, endgame tables or built-in piece values, nobody told it any strategy, and it uses no other chess engine. The [`chess`](https://python-chess.readthedocs.io) Python package supplies the rules, such as which moves are legal, and lichess-bot needs it anyway.
 
@@ -32,11 +32,12 @@ Each upgrade comes from something the bot's own games showed was going wrong. Wh
 |---|---|---|
 | 1 | 1 to 40 | The first one. It settled around 1500, with 10 wins, 3 draws and 27 losses. |
 | 2 | 41 to the switch | Follows captures to the end before judging a position, spends less time on unlikely moves, and is written in C, so it sees about 50 times as many positions. It won all 71 test games against version 1, with the same brain. |
-| 3 | After that | Judges positions with a neural network it taught itself, instead of 390 numbers. Version 2 kept thinking it was better in games it was slowly losing. Version 3 won 112 of 114 test games against version 2, with the same thinking time. |
+| 3 | 81 to the switch | Judges positions with a neural network it taught itself, instead of 390 numbers. Version 2 kept thinking it was better in games it was slowly losing. Version 3 won 112 of 114 test games against version 2, with the same thinking time. |
+| 4 | After that | A network twice the size, much more practice, and several processor cores thinking at once. On one core, with the same thinking time, it won 112, drew 8 and lost 14 test games against version 3. With four cores against one, version 4 won 52, drew 19 and lost 9 against itself. |
 
 Each game in `data/games.jsonl` says which version played it.
 
-**Left for later versions:** more practice, which was still helping when it stopped, a bigger network, and thinking on several processor cores at once.
+**Left for later versions:** more practice, which was still helping a little when it stopped, now with version 4's own games to start from.
 
 ## Setup on the Mac
 

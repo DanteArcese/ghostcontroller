@@ -349,9 +349,9 @@ def test_games_from_before_versions_are_version_1(tmp_path):
 def net(tmp_path):
     """A net with random numbers, about as big as real ones."""
     rng = np.random.default_rng(4)
-    numbers = rng.integers(-60, 60, size=(thinker.NET_BYTES - 4) // 2).astype("<i2")
+    numbers = rng.integers(-60, 60, size=thinker.WHOLE // 2).astype("<i2")
     path = tmp_path / "test.net"
-    path.write_bytes(numbers.tobytes() + np.array([500], dtype="<i4").tobytes())
+    path.write_bytes(numbers.tobytes() + rng.integers(-900, 900, size=thinker.STAGES).astype("<i4").tobytes())
     return path
 
 
@@ -384,7 +384,7 @@ def test_a_brain_saved_with_fixes_still_loads(tmp_path):
 @needs_c
 def test_the_real_net_can_be_read_and_likes_having_more_pieces():
     bot = thinker.thinker(Brain.blank())
-    assert bot.version == 3
+    assert bot.version == 4
     assert bot.value(chess.Board("rnb1kbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1")) > 1
 
 
@@ -394,5 +394,19 @@ def test_practice_makes_a_net(tmp_path):
 
     brain = Brain.blank()
     brain.weights[:5] = [0.5, 1, 1.5, 2, 3.5]
-    practice(brain, tmp_path / "new.net", rounds=2, seconds=2, threads=2, epochs=1)
+    practice(brain, [FOOLS_MATE, ["e2e4", "e7e5", "g1f3"]], tmp_path / "new.net", rounds=2, seconds=2, threads=2, epochs=1)
     assert thinker.Thinker(brain, megabytes=8, net=tmp_path / "new.net").choose(chess.Board(), max_depth=3)
+
+
+@needs_c
+def test_v4_thinks_with_helpers(net):
+    board = chess.Board("6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1")
+    bot = thinker.Thinker(noisy(), megabytes=8, net=net, threads=4)
+    assert bot.choose(board, seconds=2) == chess.Move.from_uci("a1a8")
+    board = chess.Board(KIWIPETE)
+    for _ in range(20):
+        start = time.monotonic()
+        board.push(bot.choose(board, seconds=0.1))  # raises if the move isn't legal
+        assert time.monotonic() - start < 0.4
+        if board.is_game_over():
+            break

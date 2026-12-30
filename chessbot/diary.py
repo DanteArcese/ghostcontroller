@@ -24,7 +24,7 @@ class Record:
     opponent_provisional: bool
     moves: list[str] = field(default_factory=list)  # UCI
     learned_from: int = 0  # how many games the bot had learned from when it played this one
-    version: int = 1  # of how the bot thinks: 1 is search.py, 2 is think.c, 3 adds practice.net
+    version: int = 1  # of how the bot thinks: 1 is search.py, 2 is think.c, 3 adds practice.net, 4 a bigger one and helpers
     net: str = ""  # which net it used
 
     @property
