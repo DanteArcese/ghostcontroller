@@ -4,6 +4,7 @@ import mineflayer from "mineflayer";
 import pathfinding from "mineflayer-pathfinder";
 import { Vec3 } from "vec3";
 import { LOOK, parse } from "./brain.mjs";
+import { digLikeAPlayer } from "./dig.mjs";
 
 const { pathfinder, Movements, goals } = pathfinding;
 const SIGHT = 28; // blocks
@@ -83,6 +84,7 @@ export class Body {
     const { bot } = this;
     // Against a wall, rounding puts it a hair inside the block, and the server keeps pushing it back ("moved wrongly").
     bot.physics.playerHalfWidth = 0.301;
+    digLikeAPlayer(bot);
     const moves = new Movements(bot);
     moves.allowParkour = false;
     bot.pathfinder.setMovements(moves);
@@ -167,6 +169,16 @@ export class Body {
   dark() {
     const t = this.bot.time.timeOfDay;
     return t > 13000 && t < 23000;
+  }
+  /** Is there rock overhead, more than a tree or a roof? */
+  underground() {
+    const p = this.bot.entity.position.floored();
+    let rock = 0;
+    for (let y = 2; y < 100 && rock < 4; y++) {
+      const b = this.bot.blockAt(p.offset(0, y, 0), false);
+      if (b?.boundingBox === "block" && !/leaves|log$/.test(b.name)) rock++;
+    }
+    return rock >= 4;
   }
   /** Walled in on every side? */
   sheltered() {
@@ -559,7 +571,7 @@ export class Body {
     return moved();
   }
   /** In a hole it can't jump out of, flooded or not, it cuts steps up the easiest side by hand. Returns how far up it got. */
-  async climb(seconds = 50) {
+  async climb(seconds = 170) {
     this.stopped = false;
     const { bot } = this, from = bot.entity.position.y, until = Date.now() + seconds * 1000, at = (x, y, z) => bot.blockAt(new Vec3(x, y, z), false);
     const solid = (b) => b?.boundingBox === "block", bad = (b) => !b || b.name === "lava" || (solid(b) && !b.diggable), going = () => !this.stopped && !this.breathless() && bot.isAlive && Date.now() < until;
@@ -588,7 +600,7 @@ export class Body {
         }).filter((w) => w && w.secs < 60).sort((a, b) => a.secs - b.secs);
         const [way] = ways;
         if (!way) break;
-        if (!way.dig.length && last && !WET.test(at(p.x, p.y, p.z)?.name)) break; // it can walk from here
+        if (!way.dig.length && last && !WET.test(at(p.x, p.y, p.z)?.name) && !this.underground()) break; // it can walk from here
         const hold = Boolean(bot.entity.isInWater);
         for (const b of way.dig) {
           if (!going()) return;
@@ -677,8 +689,9 @@ export class Body {
       if (await this.offMagma(until)) continue;
       const path = plan();
       if (!path) {
-        bot.setControlState("jump", true);
-        const roof = bot.blockAt(head().offset(0, 1, 0), false);
+        const roof = bot.blockAt(head().offset(0, 1, 0), false), floor = [0, 1, 2].some((d) => bot.blockAt(bot.entity.position.offset(0, -0.1 - d, 0), false)?.boundingBox === "block");
+        bot.setControlState("jump", !floor); // digging is five times quicker with its feet on the ground
+        if (floor) for (let i = 0; i < 15 && !bot.entity.onGround; i++) await sleep(100);
         if (roof?.boundingBox === "block" && roof.diggable) {
           note(`no way up, digging ${roof.name}`);
           await this.hold(this.brain.toolFor(roof.name, this.tools())).catch(() => {});

@@ -259,3 +259,23 @@ test("it swims round a ledge to get to air", () => {
   assert.ok(path.some(([x]) => x > 2));
   assert.equal(wayUp([0, 0, 0], (x, y, z) => (Math.abs(x) + Math.abs(z) < 3 && Math.abs(y) < 3 ? "water" : "solid")), null); // shut in
 });
+
+test("a block is only gone when the server says so, and floating makes a dig slower", async () => {
+  const { digLikeAPlayer } = await import("../dig.mjs"), { EventEmitter } = await import("node:events"), sent = [];
+  let needs = 60, server = () => {};
+  const block = { type: 1, position: { offset: () => ({}), toString: () => "(0, 0, 0)" } };
+  const bot = Object.assign(new EventEmitter(), { digTime: () => needs, lookAt: async () => {}, swingArm() {}, _nextSequence: () => 1, _client: { write: (_, p) => (sent.push(p.status), p.status === 2 && server()) } });
+  digLikeAPlayer(bot, { tick: 5, patience: 40 });
+  await assert.rejects(bot.dig(block), /still there/);
+  server = () => setTimeout(() => bot.emit("blockUpdate:(0, 0, 0)", block, { type: 0 }), 5);
+  await bot.dig(block);
+  assert.deepEqual(sent, [0, 2, 0, 2]);
+  const start = performance.now();
+  setTimeout(() => (needs = 300), 30); // it starts to float halfway
+  await bot.dig(block);
+  assert.ok(performance.now() - start > 120);
+  const cut = assert.rejects(bot.dig(block), /aborted/);
+  setTimeout(() => bot.stopDigging(), 15);
+  await cut;
+  assert.equal(bot.targetDigBlock, null);
+});
