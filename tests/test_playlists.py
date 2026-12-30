@@ -1,4 +1,5 @@
 import json
+import sys
 from types import SimpleNamespace
 
 import pytest
@@ -19,6 +20,8 @@ class ListTube(FakeYouTube):
         super().__init__(**k)
         self.lists, self.adds, self.snippets, self.made = {}, [], [], 0
         self.manual = True  # False: the playlist sorts itself, so YouTube refuses a position
+        # Inserts to answer with an error first: (reason, whether the insert went through anyway).
+        self.hiccups = []
 
     def playlists(self):
         def list_(**k):
@@ -49,8 +52,15 @@ class ListTube(FakeYouTube):
             items = self.lists[s["playlistId"]]["items"]
             if "position" in s and not self.manual:
                 raise http_error(400, "manualSortRequired")
-            items.insert(s.get("position", len(items)), s["resourceId"]["videoId"])
-            self.adds.append(s["resourceId"]["videoId"])
+            vid = s["resourceId"]["videoId"]
+            if self.hiccups:
+                reason, went_through = self.hiccups.pop(0)
+                if went_through:
+                    items.insert(s.get("position", len(items)), vid)
+                    self.adds.append(vid)
+                raise http_error(409, reason)
+            items.insert(s.get("position", len(items)), vid)
+            self.adds.append(vid)
             return Call({})
 
         return SimpleNamespace(list=list_, insert=insert)
@@ -71,6 +81,11 @@ class ListTube(FakeYouTube):
         """Titles of a playlist's videos, in playlist order."""
         by_id = {vid: b["snippet"]["title"] for vid, b in zip((f"vid{n}" for n in range(1, 99)), self.inserted, strict=False)}
         return [by_id.get(i, i) for i in self.lists[pid]["items"]]
+
+
+@pytest.fixture(autouse=True)
+def no_waiting(monkeypatch):
+    monkeypatch.setattr(playlists, "WAITS", (0, 0, 0, 0))
 
 
 @pytest.fixture
@@ -376,3 +391,64 @@ def test_playlist_requests_are_valid_for_the_real_google_client(lcfg):
     }
     assert seq[4][1] == "PUT" and "part=snippet" in seq[4][0]
     assert json.loads(seq[4][2]) == {"id": "a", "snippet": {"title": "T", "description": "new", "tags": ["t"], "categoryId": "20"}}
+
+
+def backfill(lcfg, store, yt, n=3):
+    series(lcfg, store, shorts=range(1, n + 1), long=False)
+    uploaded(lcfg, store, yt, [(f"{SERIES}/season-{i:02d}/short", f"s{i}") for i in range(1, n + 1)])
+
+
+def test_a_new_playlist_refusing_its_first_video_as_already_there_is_tried_again(lcfg, monkeypatch, capsys):
+    # What YouTube said on the first add to a brand-new playlist: alreadyExists, with the playlist still empty.
+    store = Store(lcfg.library)
+    yt = ListTube()
+    backfill(lcfg, store, yt)
+    yt.hiccups = [("alreadyExists", False), ("alreadyExists", False)]
+    plug(monkeypatch, yt)
+    cli.do_playlists(lcfg, store, None, add_links=False, dry_run=False, browser=True)
+    assert list(yt.lists) == ["PL1"] and yt.lists["PL1"]["items"] == ["s1", "s2", "s3"]
+    assert "3 videos added to playlists." in capsys.readouterr().out
+
+
+def test_an_add_that_went_through_despite_the_error_is_not_added_twice(lcfg, monkeypatch, capsys):
+    store = Store(lcfg.library)
+    yt = ListTube()
+    backfill(lcfg, store, yt)
+    yt.hiccups = [("alreadyExists", True), ("videoAlreadyInPlaylist", True)]
+    plug(monkeypatch, yt)
+    cli.do_playlists(lcfg, store, None, add_links=False, dry_run=False, browser=True)
+    assert yt.lists["PL1"]["items"] == ["s1", "s2", "s3"]
+    out = capsys.readouterr().out
+    assert out.count("already there:") == 2 and "1 video added to playlists." in out
+
+
+def test_a_video_youtube_keeps_refusing_is_skipped_and_a_rerun_adds_it_to_the_same_playlist(lcfg, monkeypatch, capsys):
+    store = Store(lcfg.library)
+    yt = ListTube()
+    backfill(lcfg, store, yt)
+    yt.hiccups = [("alreadyExists", False)] * 5
+    plug(monkeypatch, yt)
+    cli.do_playlists(lcfg, store, None, add_links=False, dry_run=False, browser=True)
+    assert yt.lists["PL1"]["items"] == ["s2", "s3"]
+    out = capsys.readouterr().out
+    assert "Season 1 was not added" in out and "1 video couldn't be added" in out
+    cli.do_playlists(lcfg, store, None, add_links=False, dry_run=False, browser=True)
+    assert list(yt.lists) == ["PL1"] and yt.lists["PL1"]["items"] == ["s1", "s2", "s3"]
+
+
+def test_another_refusal_is_not_tried_again(lcfg, monkeypatch, capsys):
+    store = Store(lcfg.library)
+    yt = ListTube()
+    backfill(lcfg, store, yt, n=2)
+    yt.hiccups = [("playlistOperationUnsupported", False)]
+    plug(monkeypatch, yt)
+    monkeypatch.setattr(playlists, "TRY_AGAIN", ())
+    real = http_error
+
+    def refuse(status, reason):
+        return real(403 if reason == "playlistOperationUnsupported" else status, reason)
+
+    monkeypatch.setattr(sys.modules[__name__], "http_error", refuse)
+    cli.do_playlists(lcfg, store, None, add_links=False, dry_run=False, browser=True)
+    assert yt.lists["PL1"]["items"] == ["s2"] and not yt.hiccups
+    assert "Season 1 was not added" in capsys.readouterr().out
