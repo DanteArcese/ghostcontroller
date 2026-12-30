@@ -9,7 +9,7 @@ const { pathfinder, Movements, goals } = pathfinding;
 const SIGHT = 28; // blocks
 const AIR = new Set(["air", "cave_air", "void_air"]);
 const FALLS = /sand$|gravel$|concrete_powder$|anvil$/; // no good as a roof
-const WET = /water|kelp|seagrass/;
+const WET = /water|kelp|seagrass|bubble_column/;
 const BUSY = { go: 40, make: 20, cook: 45 }; // seconds before it gives up; 30 for the rest
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -43,6 +43,30 @@ export function wander(from, heading, land, water) {
   if (dry(0) >= 0) return heading;
   const best = [0.8, -0.8, 1.6, -1.6, 2.4, -2.4, Math.PI].reduce((a, b) => (dry(b) > dry(a) ? b : a));
   return dry(best) > 0 ? heading + best : heading;
+}
+
+/**
+ * The shortest swim to somewhere it can breathe: the spots its head goes through, or null if it's shut in.
+ * what(x, y, z): "water", "air" or "solid". Its body, a block below its head, has to fit too.
+ */
+export function wayUp([x, y, z], what, reach = 14) {
+  const from = new Map([[`${x},${y},${z}`, null]]), queue = [[x, y, z]];
+  while (queue.length) {
+    const at = queue.shift();
+    if (what(...at) === "air") {
+      const path = [];
+      for (let p = at; p; p = from.get(p.join())) path.unshift(p);
+      return path.slice(1);
+    }
+    for (const [dx, dy, dz] of [[0, 1, 0], [1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1], [0, -1, 0]]) {
+      const next = [at[0] + dx, at[1] + dy, at[2] + dz], key = next.join();
+      if (from.has(key) || Math.abs(next[0] - x) + Math.abs(next[2] - z) > reach || Math.abs(next[1] - y) > 24) continue;
+      if (what(...next) === "solid" || what(next[0], next[1] - 1, next[2]) === "solid") continue;
+      from.set(key, at);
+      queue.push(next);
+    }
+  }
+  return null;
 }
 
 export class Body {
@@ -423,24 +447,62 @@ export class Body {
   under() {
     return Boolean(this.bot.blockAt(this.bot.entity.position.offset(0, 1.62, 0), false)?.name.match(WET));
   }
+  /** Is its head under with less than half its air left? A player sees that as bubbles. */
+  breathless() {
+    return this.under() && (this.bot.oxygenLevel ?? 20) < 10;
+  }
+  /** Swim round whatever is overhead to where it can breathe. Shut in, it digs upwards. */
+  async surface(until) {
+    const { bot } = this, go = () => this.under() && bot.isAlive && Date.now() < until;
+    // Bubble columns can drag it down, so it only goes through one when there's no other way.
+    const what = (bubbles) => (x, y, z) => {
+      const block = bot.blockAt(new Vec3(x, y, z), false);
+      return !block || (block.name === "bubble_column" && !bubbles) ? "solid" : WET.test(block.name) ? "water" : block.boundingBox === "empty" ? "air" : "solid";
+    };
+    const head = () => bot.entity.position.offset(0, 1.62, 0);
+    while (go()) {
+      const h = head().floored(), at = [h.x, h.y, h.z], path = wayUp(at, what(false)) || wayUp(at, what(true));
+      if (!path) {
+        bot.setControlState("jump", true);
+        const roof = bot.blockAt(head().offset(0, 1, 0), false);
+        if (roof?.boundingBox === "block" && roof.diggable) await Promise.race([bot.dig(roof, true), sleep(until - Date.now())]).catch(() => {});
+        await sleep(300);
+        continue;
+      }
+      for (const [x, y, z] of path) {
+        const late = Date.now() + 1500;
+        for (;;) {
+          const p = head(), side = Math.hypot(x + 0.5 - p.x, z + 0.5 - p.z);
+          if (!go() || (side < 0.18 && p.y >= y && p.y < y + 1.2)) break;
+          if (side > 0.1) await bot.lookAt(new Vec3(x + 0.5, p.y, z + 0.5), true);
+          bot.setControlState("forward", side > 0.1);
+          bot.setControlState("jump", p.y < y + 0.3);
+          await sleep(50);
+          if (Date.now() > late) break;
+        }
+        if (!go() || Date.now() > late) break; // off course: look again
+      }
+      bot.setControlState("forward", false);
+    }
+  }
   /** Swim up for air, then make for the nearest land in sight. */
   async swim() {
     this.stopped = false;
     const { bot } = this;
-    this.freeing = true; // running out of air hurts every second, and that's no reason to stop going up
+    this.freeing = true; // running out of air hurts every second, and that's no reason to give up
     try {
-      bot.setControlState("jump", true);
-      for (let i = 0; i < 24 && this.under() && bot.isAlive; i++) await sleep(500);
+      await this.surface(Date.now() + 14000);
+      bot.clearControlStates();
+      if (this.under() || !bot.isAlive) return;
+      const p = bot.entity.position, shore = [];
+      for (const [name, list] of this.look())
+        for (const at of list.values()) if (!WET.test(name) && at.y >= p.y - 1.5 && AIR.has(bot.blockAt(at.offset(0, 1, 0), false)?.name)) shore.push(at);
+      const [land] = shore.sort((a, c) => a.distanceTo(p) - c.distanceTo(p));
+      if (land) await this.walk(new goals.GoalNear(land.x, land.y + 1, land.z, 1), 8).catch(() => {});
     } finally {
       bot.clearControlStates();
       this.freeing = false;
     }
-    if (this.under() || !bot.isAlive) return;
-    const p = bot.entity.position, shore = [];
-    for (const [name, list] of this.look())
-      for (const at of list.values()) if (!WET.test(name) && at.y >= p.y - 1.5 && AIR.has(bot.blockAt(at.offset(0, 1, 0), false)?.name)) shore.push(at);
-    const [land] = shore.sort((a, c) => a.distanceTo(p) - c.distanceTo(p));
-    if (land) await this.walk(new goals.GoalNear(land.x, land.y + 1, land.z, 1), 12).catch(() => {});
   }
   /** Is its head inside a solid block? */
   buried() {

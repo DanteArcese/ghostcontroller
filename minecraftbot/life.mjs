@@ -37,12 +37,20 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
   let finish;
   const end = new Promise((ok) => (finish = ok)), when = {};
   let over = "", began = Date.now() - life.seconds * 1000, health = 20, achieved = [], wasDark = false, news = 0;
+  let gone = false; // it can have died just before the program stopped, and then it comes back dead
   await new Promise((ok, no) => {
-    bot.once("spawn", ok);
+    const timer = setTimeout(() => no(new Error("couldn't join: took too long")), 60000);
+    bot.once("spawn", () => ok(clearTimeout(timer)));
+    bot.once("death", () => ok(clearTimeout(timer), (gone = true)));
     bot.once("error", no);
     bot.once("end", (why) => no(new Error(`couldn't join: ${why}`)));
     bot.once("kicked", (why) => no(new Error(`couldn't join: ${JSON.stringify(why)}`)));
   });
+  if (gone) {
+    life.text ||= `${bot.username} died`; // the server said what killed it before this start
+    bot.quit();
+    return true;
+  }
   bot.on("error", (e) => log(`connection trouble: ${e.message}`));
   bot.on("end", () => ((over ||= "lost"), body.stop(), finish()));
   body.ready();
@@ -81,7 +89,7 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
       bot.food > 14 ? "full" : bot.food > 6 ? "hungry" : "starving",
       body.dark() ? "night" : "day",
       feared ? (feared.position.distanceTo(bot.entity.position) < 5 ? "danger close" : "danger near") : "alone",
-      body.buried() ? "buried" : body.under() ? "underwater" : body.sheltered() ? "walled in" : "in the open",
+      body.buried() ? "buried" : body.under() ? (body.breathless() ? "out of breath" : "underwater") : body.sheltered() ? "walled in" : "in the open",
     ].join(", ");
   };
   const sense = () => {
@@ -94,12 +102,16 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
     return near;
   };
   // Stops whatever it is doing when something it fears comes close.
-  let jumpy = "";
+  let jumpy = "", wasGasping = false;
   const watch = setInterval(() => {
     if (!bot.isAlive || !bot.entity) return;
     const close = body.creatures(8).find((e) => brain.afraidOf(e.name));
     if (close && jumpy !== close.id) body.stop();
     jumpy = close?.id ?? "";
+    // Seeing its air run low makes it stop and think too. What to do about it is still up to what it has learned.
+    const gasping = body.breathless();
+    if (gasping && !wasGasping) body.stop();
+    wasGasping = gasping;
   }, 400);
 
   let s = situation();
@@ -108,7 +120,7 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
       const start = Date.now(), before = bot.health, food = brain.facts;
       const snack = body.items().map((i) => i.name).filter((i) => food[`eat:${i}`]?.fed > 0).sort((a, b) => food[`eat:${b}`].fed - food[`eat:${a}`].fed)[0];
       const threat = body.creatures(16)[0];
-      const choices = FEELINGS.filter((f) => f === "work" || (f === "hide" && !body.under()) || (f === "swim" && body.under()) || (f === "free" && body.buried()) || (f === "eat" && snack && bot.food < 20) || ((f === "fight" || f === "run") && threat));
+      const choices = FEELINGS.filter((f) => f === "work" || (f === "hide" && !bot.entity.isInWater) || (f === "swim" && body.under()) || (f === "free" && body.buried()) || (f === "eat" && snack && bot.food < 20) || ((f === "fight" || f === "run") && threat));
       const choice = brain.react(s, choices, Math.random, bored), mobsNear = sense();
       brain.tire(bored, choice);
       let found = news;
