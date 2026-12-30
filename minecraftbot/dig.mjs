@@ -5,6 +5,8 @@ export function digLikeAPlayer(bot, { tick = 50, patience = 1500 } = {}) {
   const say = (status, block) => bot._client.write("block_dig", { status, location: block.position, face: 1, sequence: status === 1 ? 0 : bot._nextSequence() });
   bot.dig = async (block, forceLook = true) => {
     if (!block) throw new Error("nothing to dig");
+    const now = bot.blockAt?.(block.position, false);
+    if (now && now.type !== block.type) return; // gone already
     if (bot.digTime(block) === Infinity) throw new Error("it won't budge");
     await bot.lookAt(block.position.offset(0.5, 0.5, 0.5), forceLook === "ignore" ? false : forceLook);
     if (bot.targetDigBlock) bot.stopDigging();
