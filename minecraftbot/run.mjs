@@ -76,6 +76,7 @@ for (let played = 0; played < most && !quitting && !won; ) {
   tell({ died: true });
   log(`life ${life.number} ended after ${Math.round(life.seconds)} seconds: ${life.text || "died"}`);
   delete life.told;
+  delete life.rising;
   fs.appendFileSync(file("lives.jsonl"), JSON.stringify(life) + "\n");
   past.push(life);
   life = null;

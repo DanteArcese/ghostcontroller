@@ -174,7 +174,7 @@ export class Body {
   /** Is there rock overhead, more than a tree or a roof? */
   underground() {
     const p = this.bot.entity.position.floored();
-    const least = this.rising ? 1 : 4; // on its way up it goes on to daylight, not to just below it
+    const least = this.rising != null ? 1 : 4; // on its way up it goes on to daylight, not to just below it
     let rock = 0;
     for (let y = 2; y < 100 && rock < least; y++) {
       const b = this.bot.blockAt(p.offset(0, y, 0), false);
@@ -464,12 +464,14 @@ export class Body {
     this.reached = true;
     const { bot } = this, p = bot.entity.position.clone();
     const under = this.underground();
-    if (!under || key === "go:down") this.rising = false;
+    if (!under || key === "go:down") this.rising = null;
     if (key === LOOK) {
-      const dy = (height ?? p.y) - p.y;
-      if (under && dy > 2) this.rising = true; // going round inside a mountain won't show it
-      key = dy < -8 ? "go:down" : dy > 8 || (under && this.rising) ? "go:up" : "go:around";
-    } else if (key === "go:around" && this.rising) key = "go:up"; // or it walks back down the steps it cut
+      // On its way out it measures from where it began to climb. A mountain's top is above where most things usually are.
+      const dy = (height ?? p.y) - (this.rising ?? p.y);
+      if (under && dy > 2) this.rising ??= p.y; // going round inside a mountain won't show it
+      if (dy < -8) [key, this.rising] = ["go:down", null];
+      else key = dy > 8 || this.rising != null ? "go:up" : "go:around";
+    } else if (key === "go:around" && this.rising != null) key = "go:up"; // or it walks back down the steps it cut
     if (key === "go:around") {
       const land = [], water = [];
       for (const [name, list] of this.look())

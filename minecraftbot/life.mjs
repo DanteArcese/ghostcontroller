@@ -33,6 +33,7 @@ export function achievementIn(json, name) {
 export async function live({ brain, life, options, tell, save, log, quit, frozen }) {
   const body = new Body(options), { bot } = body;
   body.brain = brain;
+  body.rising = life.rising ?? null; // it may have been on its way out of a mountain
   const failed = {}, bored = {};
   let fought = null; // the last thing it attacked
   let dips = 0, dipped = null; // swims in a row from the same spot
@@ -216,6 +217,7 @@ export async function live({ brain, life, options, tell, save, log, quit, frozen
       life.told.push(...first);
       if (first.length) tell({ achieved: first });
       life.seconds = (Date.now() - began) / 1000;
+      life.rising = body.rising;
       const dark = bot.isAlive ? body.dark() : wasDark;
       if (wasDark && !dark && !over) {
         life.nights++;
