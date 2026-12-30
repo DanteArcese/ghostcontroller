@@ -236,6 +236,7 @@ export class Body {
     const { bot } = this, { verb, target, tool } = parse(step.key), before = this.inv(), health = bot.health, food = bot.food, start = Date.now();
     this.stopped = false;
     this.reached = false;
+    this.atBlock = null;
     let worked = true, killed = false, problem = "", timer;
     const work = (async () => {
       if (verb === "go") await this.go(step);
@@ -295,12 +296,16 @@ export class Body {
     const after = this.inv(), gains = {};
     for (const [i, n] of Object.entries(after)) if (n > (before[i] || 0)) gains[i] = n - (before[i] || 0);
     if (verb === "make" && !gains[target]) worked = false;
-    return { worked, killed, problem, interrupted, reached: this.reached || worked, secs: (Date.now() - start) / 1000, gains, fed: Math.max(0, bot.food - food), hurt: Math.max(0, health - bot.health) };
+    // What it dug out on the way to a block says nothing about that block.
+    const own = {}, since = this.atBlock || before;
+    for (const i in gains) if (after[i] > (since[i] || 0)) own[i] = Math.min(gains[i], after[i] - (since[i] || 0));
+    return { worked, killed, problem, interrupted, reached: this.reached || worked, secs: (Date.now() - start) / 1000, gains, own, fed: Math.max(0, bot.food - food), hurt: Math.max(0, health - bot.health) };
   }
   async break(name, tool) {
     const block = await this.reach(name);
     await this.hold(tool);
     this.reached = true;
+    this.atBlock = this.inv();
     if (!block.diggable) throw new Error("it won't budge");
     await this.bot.dig(block, true);
     this.check();
