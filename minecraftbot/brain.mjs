@@ -114,6 +114,10 @@ export class Brain {
     f.times += amount ? 1 : 0;
     f.deaths += died ? 1 : 0;
   }
+  /** Killed by what it had just attacked: attacking it is what went wrong, even if it was running by then. */
+  regret(key) {
+    if (this.facts[key]) this.facts[key].deaths++;
+  }
   afraidOf(mob) {
     return (this.fear[mob]?.times || 0) + (this.fear[mob]?.deaths || 0) > 0;
   }
@@ -171,8 +175,10 @@ export class Brain {
     return { left, chance: 1 - none };
   }
   risk(key) {
-    const f = this.facts[key];
-    return f ? f.deaths / (f.tries + 2) : 0;
+    const { verb, target } = parse(key);
+    // Whatever it held, it was the same monster.
+    const all = verb === "hit" ? Object.entries(this.facts).filter(([k]) => parse(k).verb === "hit" && parse(k).target === target).map(([, f]) => f) : [this.facts[key]].filter(Boolean);
+    return all.length ? all.reduce((n, f) => n + f.deaths, 0) / (all.reduce((n, f) => n + f.tries, 0) + 2) : 0;
   }
   /** The recipes the game would show it: those whose ingredients it has held. */
   recipes(book) {
@@ -190,7 +196,7 @@ export class Brain {
       const step = world.first(key);
       if (!step) return;
       const tired = 0.5 ** ((now.failed[key] || 0) + (step.key === key ? 0 : now.failed[tiresome(step)] || 0));
-      const score = (value * tired * (1 - this.risk(key)) ** 3 * (0.85 + 0.3 * random())) / (world.secs(key) + PATIENCE);
+      const score = (value * tired * (1 - Math.max(this.risk(key), this.risk(step.key))) ** 3 * (0.85 + 0.3 * random())) / (world.secs(key) + PATIENCE);
       if (score > (best?.score || 0)) best = { goal: key, score, why, ...step };
     };
     const fresh = (key, times = 1, keen = 1) => {
