@@ -45,7 +45,10 @@ matchmaking:
   challenge_timeout: 5 # minutes between games. Lichess allows 100 games a day against bots
   challenge_initial_time: [180]
   challenge_increment: [2]
-  opponent_rating_difference: 400
+  # Beating a bot rated 200 below earned under 2 points a game, and one rated 100 to 300 above about 6. Raise the
+  # minimum as the bot climbs: keep it 50 to 100 below the bot's own rating.
+  opponent_min_rating: 1900
+  opponent_max_rating: 2400
   challenge_mode: "rated"
   challenge_filter: "fine"
   # Lichess allows 200 challenges a day, and turned-down ones count. These bots turned it down or never answered
@@ -55,7 +58,9 @@ matchmaking:
     - "ArsBot"
     - "BleedTheKing"
     - "Boris-Trapsky"
+    - "bot_adario"
     - "Brotula"
+    - "catriever"
     - "ChessChildren"
     - "chessdirbek"
     - "ChronicGambler"
@@ -63,13 +68,19 @@ matchmaking:
     - "DarkOnWeakBot"
     - "elexunix_chess_bot"
     - "Elmichess"
+    - "EscacsGBA_1"
     - "fathzer-jchess"
+    - "FetaCompli"
+    - "Humaia-Strong"
     - "Hustler_1MB"
+    - "Hustler_5MB"
     - "Imacg3-400mhz"
     - "IntermediatePlay2026"
     - "JJUGLE"
+    - "KingBobIV"
     - "kybot"
     - "lamprook"
+    - "LeElaGuess"
     - "LeelaRogue"
     - "LentusChess"
     - "littlePatricia"
@@ -80,6 +91,7 @@ matchmaking:
     - "maia3-79m_2000"
     - "maia3-79m_2400"
     - "maia3-79m_2600"
+    - "Martuni"
     - "mate-in-thirty"
     - "matmoi"
     - "melsh_bot"
@@ -93,9 +105,13 @@ matchmaking:
     - "Ryu-Ishigori"
     - "SpringerBot"
     - "StoatBot"
+    - "Stronggoliath"
     - "the_chessmaster_3000"
+    - "thunfisch-bot"
+    - "UniMark"
     - "vanibot"
     - "Virutor"
+    - "Voigtsbach"
 
 greeting:
   hello: "Hi {opponent}! I'm an AI that started out knowing only the rules of chess. I learn from every game. Good luck!"
