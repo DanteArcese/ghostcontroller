@@ -21,7 +21,6 @@ logger = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "chessbot" / "data"
 REPORTS = ROOT / "inbox"
-FIX_DOUBT = 1000  # the net has seen millions of positions, so it takes a lot of real ones to overrule it
 TOO_SHORT = 20  # half-moves. Nothing to learn when someone leaves right after the start
 
 
@@ -97,10 +96,6 @@ def remember(game, board: chess.Board, brain: Brain, searcher) -> None:
 
     games = [(g.moves, g.white_result) for g in [*before, record] if len(g.moves) >= TOO_SHORT]
     new = learn(games)
-    if searcher.net:
-        # Only games played with this net show where it goes wrong.
-        own = [(g.moves, g.white_result) for g in [*before, record] if g.net == searcher.net and len(g.moves) >= TOO_SHORT]
-        new.fixes, new.net = learn(own, searcher.values, FIX_DOUBT).weights, searcher.net
     new.save(DATA / "brain.json")
     logger.info(f"Learned from {new.games} games. Piece values: {new.piece_values()}")
 

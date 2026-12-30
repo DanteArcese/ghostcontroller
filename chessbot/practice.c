@@ -49,10 +49,7 @@ static void *play_games(void *arg) {
   Player *p = arg;
   Engine *e = engine_new(8);
   engine_learn(e, p->weights);
-  if (p->net) {
-    engine_net(e, p->net, p->base);
-    memset(e->table, 0, sizeof e->table);
-  }
+  if (p->net) engine_net(e, p->net, p->base);
   double end = seconds_now() + p->seconds;
   Sample game[600];
   while (seconds_now() < end) {
