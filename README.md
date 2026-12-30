@@ -210,9 +210,10 @@ Videos are newest first. `kind` is `short` or `long`. `likes` is null when the c
 ## Good to know
 
 - **Nothing uploads twice.** `library/videos.json` records what's been posted. If an upload is interrupted, the next run checks the channel first. Keep that file.
+- **A stopped upload is sent again.** Stopping `ghost upload` partway can leave a copy on the channel that sits pending in Studio and never goes public. `ghost upload` and `ghost sync` spot it (YouTube still hasn't got the whole file an hour later, or 12 hours for a full video), name it so you can delete it in Studio, and put the video back in line. A scheduled video deleted in Studio before it went public is uploaded again too; one deleted after it went public isn't.
 - **Uploaded videos aren't remade** if a report changes later. Videos not yet uploaded are.
 - **Full videos come last.** A series' full video gets the first `long_times` slot after the last of its Shorts, whichever was made first.
-- **Shorts thumbnails** can only be set once YouTube finishes processing. If that takes over 10 minutes, the next `ghost upload` sets it.
+- **Shorts thumbnails** can only be set once YouTube finishes processing. Shorts still processing wait together, so one slow Short holds up no other thumbnail. If that takes over 10 minutes, the next `ghost upload` sets it. `ghost upload --limit 0` sets missing thumbnails without uploading anything.
 - **Funnier Shorts** come from the `script` in each season report. Without one, a Short just tells the biggest events.
 - **Full videos** are made from a script in [films/](films/), named after the series, such as `films/chargers-insane.md`. [docs/FILMS.md](docs/FILMS.md) explains how to write or change one. A finished series gets no full video until its script is there.
 - **Voice:** change `voice` in `ghost.toml`. Videos not yet uploaded are remade with the new voice.

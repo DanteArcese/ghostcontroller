@@ -4,7 +4,7 @@ import json
 import os
 import time
 from collections.abc import Callable
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from .config import Config, GhostError
@@ -25,6 +25,11 @@ WATCH_METRICS = ("engagedViews", "averageViewDuration", "averageViewPercentage")
 # Status fields to send back when changing a publish time. YouTube resets any that are left out.
 KEEP_STATUS = ("privacyStatus", "embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids", "containsSyntheticMedia")
 CHUNK = 8 * 1024 * 1024
+# Read to tell whether YouTube really has a video's whole file. videos.list costs the same with more parts.
+CHECK_PARTS = "status,snippet,processingDetails,fileDetails"
+# A copy YouTube still hasn't taken in this long after it was made never will be: the upload that sent it has stopped.
+# A full video can take hours to process, so it gets longer before a copy of it counts as stuck.
+STUCK = {"short": timedelta(hours=1), "long": timedelta(hours=12)}
 
 
 def connect(cfg: Config, browser: bool = True, edit: bool = False):
@@ -148,16 +153,24 @@ def upload(
     uploads_playlist: str,
     choose_time: Callable[[], datetime | None],
     sleep=time.sleep,
-) -> None:
-    """Upload one video, saving progress so that nothing is ever uploaded twice."""
+) -> bool:
+    """Upload one video, saving progress so that nothing is ever uploaded twice. True once YouTube has it.
+
+    False when an earlier upload of it stopped so recently that YouTube can't say yet whether it got the whole file.
+    """
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
 
     if video.sample:
         raise GhostError(f"{video.key} was made from sample data and can't be uploaded.")
-    if video.status == "uploading" and resume(yt, store, video, uploads_playlist):
-        print(f"  already on YouTube from an earlier run: {video.url}")
-        return
+    if video.status == "uploading":
+        state = resume(yt, store, video, uploads_playlist)
+        if state == "done":
+            print(f"  already on YouTube from an earlier run: {video.url}")
+            return True
+        if state == "waiting":
+            print("  YouTube is still taking in the file from an upload that stopped. Run ghost upload again later.")
+            return False
 
     publish_at = choose_time()
     video.status = "uploading"
@@ -187,28 +200,62 @@ def upload(
             sleep(2**failures)
     video.video_id, video.status = response["id"], "uploaded"
     store.put(video)
+    return True
 
 
 def set_thumbnail(yt, store: Store, video: Video, wait: float = 600, sleep=time.sleep) -> bool:
-    """Set the thumbnail. False if YouTube isn't ready yet; the next upload run tries again."""
+    """Set one video's thumbnail. False if it wasn't set; the next upload run tries again."""
+    return bool(set_thumbnails(yt, store, [video], wait, sleep))
+
+
+def set_thumbnails(yt, store: Store, videos: list[Video], wait: float = 600, sleep=time.sleep) -> list[Video]:
+    """Set each video's thumbnail and return the ones set. The next upload run tries the rest again.
+
+    YouTube may ignore a Short's thumbnail if it arrives before processing ends, so Shorts still processing
+    wait, all at once: one slow or stuck video holds up no other. A copy YouTube will never finish is skipped.
+    """
+    done, left, waited = [], list(videos), 0.0
+    while left:
+        shorts = [v.video_id for v in left if v.kind == "short"]
+        found = fetch(yt, shorts, CHECK_PARTS) if shorts else {}
+        later = []
+        for v in left:
+            if v.kind == "short":
+                item = found.get(v.video_id)
+                if not item:
+                    print(f"  {v.url} is no longer on the channel; skipping its thumbnail.")
+                    continue
+                state = received(item, file_size(store, v), v.kind)
+                if state == "redo":
+                    print(f"  {v.title}\n  {v.url} never finished uploading; skipping its thumbnail. Run ghost sync.")
+                    continue
+                if state == "refused":
+                    print(f"  {v.title}\n  {v.url} was turned down by YouTube ({why_refused(item)}); skipping its thumbnail.")
+                    continue
+                if item.get("processingDetails", {}).get("processingStatus") == "processing":
+                    later.append(v)
+                    continue
+            print(f"Setting the thumbnail for {v.title}", flush=True)
+            if _send_thumbnail(yt, store, v):
+                done.append(v)
+        left = later
+        if left and waited >= wait:
+            for v in left:
+                print(f"  {v.title} is still processing on YouTube. Its thumbnail will be set on the next ghost upload.")
+            break
+        if left:
+            if not waited:
+                many = "s" if len(left) != 1 else ""
+                print(f"Waiting for YouTube to finish processing {len(left)} Short{many} to set the thumbnail{many} ...", flush=True)
+            sleep(15)
+            waited += 15
+    return done
+
+
+def _send_thumbnail(yt, store: Store, video: Video) -> bool:
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
 
-    # YouTube may ignore a Short's thumbnail if it arrives before processing ends.
-    waited = 0.0
-    while video.kind == "short":
-        items = yt.videos().list(part="processingDetails", id=video.video_id).execute().get("items", [])
-        if not items:
-            print(f"  {video.url} is no longer on the channel; skipping its thumbnail.")
-            return False
-        state = items[0].get("processingDetails", {}).get("processingStatus")
-        if state != "processing":
-            break
-        if waited >= wait:
-            print("  YouTube is still processing it. The thumbnail will be set on the next ghost upload.")
-            return False
-        sleep(15)
-        waited += 15
     try:
         image = MediaFileUpload(str(store.library / video.thumbnail), mimetype="image/jpeg")
         yt.thumbnails().set(videoId=video.video_id, media_body=image).execute()
@@ -218,6 +265,49 @@ def set_thumbnail(yt, store: Store, video: Video, wait: float = 600, sleep=time.
     video.thumbnail_set = True
     store.put(video)
     return True
+
+
+def file_size(store: Store, video: Video) -> int:
+    """Size of the video's file here, or 0 if it's gone."""
+    path = store.library / video.file
+    return path.stat().st_size if path.is_file() else 0
+
+
+def received(item: dict, size: int, kind: str = "short", now: datetime | None = None) -> str:
+    """Whether YouTube has all of a video, from what videos.list says with CHECK_PARTS.
+
+    "done": YouTube has the whole file.
+    "redo": it never will. Stopping an upload partway leaves a copy on the channel with part of the file
+        or none; YouTube can't process it, so it sits pending in Studio and never goes public.
+    "refused": YouTube turned the file itself down, so sending it again would not help.
+    "waiting": too soon to tell.
+    """
+    status = item.get("status", {})
+    details = item.get("processingDetails", {})
+    upload, processing = status.get("uploadStatus"), details.get("processingStatus")
+    if upload == "rejected" or (upload == "failed" and status.get("failureReason", "uploadAborted") != "uploadAborted"):
+        return "refused"
+    if processing == "failed" and details.get("processingFailureReason", "uploadFailed") != "uploadFailed":
+        return "refused"
+    if upload in ("failed", "deleted") or processing in ("failed", "terminated"):
+        return "redo"
+    if upload == "processed" or processing == "succeeded":
+        return "done"
+    got = item.get("fileDetails", {}).get("fileSize")
+    if size and got is not None and int(got) >= size:
+        return "done"
+    made = item.get("snippet", {}).get("publishedAt")
+    now = now or datetime.now(timezone.utc)
+    if made and now - datetime.fromisoformat(made) > STUCK[kind]:
+        return "redo"
+    return "waiting"
+
+
+def why_refused(item: dict) -> str:
+    status = item.get("status", {})
+    return status.get("rejectionReason") or status.get("failureReason") or item.get("processingDetails", {}).get(
+        "processingFailureReason", "no reason given"
+    )
 
 
 def fetch(yt, video_ids: list[str], part: str = "status,snippet") -> dict[str, dict]:
@@ -251,25 +341,39 @@ def set_publish_time(yt, cfg: Config, item: dict, when: datetime) -> None:
     item["status"]["publishAt"] = status["publishAt"]
 
 
-def resume(yt, store: Store, video: Video, uploads_playlist: str, save: bool = True) -> bool:
-    """Settle a video whose last upload stopped partway. True if YouTube has it after all.
+def resume(yt, store: Store, video: Video, uploads_playlist: str, save: bool = True) -> str:
+    """Settle a video whose last upload stopped partway.
 
-    If YouTube has it, it's marked uploaded, and its publish time is read from YouTube with the rest.
-    If not, the time picked for that upload is cleared, since it's held by nothing on YouTube.
+    Returns "done" if YouTube got the whole file after all: it's marked uploaded, and its publish time is
+    read from YouTube with the rest. "waiting" if it stopped too recently to tell; nothing changes.
+    "redo" if it must be uploaded again: the time picked for that upload is cleared, since it's held by
+    nothing that will go public, and any copy it left on the channel is named so it can be deleted in Studio.
     """
-    found = _find_recent(yt, uploads_playlist, video.title)
-    if found:
-        video.video_id, video.status = found, "uploaded"
+    ids = _find_recent(yt, uploads_playlist, video.title)
+    found = fetch(yt, ids, CHECK_PARTS) if ids else {}
+    size = file_size(store, video)
+    states = {i: received(found[i], size, video.kind) for i in ids if i in found}
+    keep = next((i for i, s in states.items() if s == "done"), "") or next((i for i, s in states.items() if s == "refused"), "")
+    if not keep and "waiting" in states.values():
+        return "waiting"
+    if keep:
+        video.video_id, video.status = keep, "uploaded"
+        if states[keep] == "refused":
+            print(f"  YouTube turned it down ({why_refused(found[keep])}): {video.url}. It won't be sent again.")
     else:
         video.publish_at = ""
+        for i in states:
+            print(f"  An upload that stopped partway left a copy that will never finish: https://youtu.be/{i}")
+            print("  Delete it in YouTube Studio. This video will be uploaded again.")
     if save:
         store.put(video)
-    return bool(found)
+    return "done" if keep else "redo"
 
 
-def _find_recent(yt, playlist: str, title: str) -> str:
+def _find_recent(yt, playlist: str, title: str) -> list[str]:
+    """Ids of the channel's most recent uploads with this title, newest first."""
     items = yt.playlistItems().list(part="snippet", playlistId=playlist, maxResults=50).execute().get("items", [])
-    return next((i["snippet"]["resourceId"]["videoId"] for i in items if i["snippet"]["title"] == title), "")
+    return [i["snippet"]["resourceId"]["videoId"] for i in items if i["snippet"]["title"] == title]
 
 
 def watch_numbers(ya, video_ids: list[str], start: date, end: date) -> dict[str, dict]:
