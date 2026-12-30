@@ -33,6 +33,7 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
   const body = new Body(options), { bot } = body;
   body.brain = brain;
   const failed = {}, bored = {};
+  let jams = 0, jammed = null; // walks in a row that went wrong, and where that began
   life.told ??= []; // firsts already reported
   let finish;
   const end = new Promise((ok) => (finish = ok)), when = {};
@@ -152,17 +153,27 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
         // Went looking and still can't see it: a little less keen each time, or it would look forever.
         if (step.look && bot.isAlive && !(step.look in body.near()) && !body.creatures().some((e) => e.name === step.look)) for (const k of [tiresome(step), step.goal]) failed[k] = (failed[k] || 0) + 0.25;
         for (const i of items) brain.held[i] ??= life.number;
+        const here = bot.entity.position;
+        if (jammed && here.distanceTo(jammed) > 8) [jams, jammed] = [0, null];
+        if (/stuck|got nowhere|No path|decide path/.test(r.problem || "")) jams++, (jammed ??= here.clone());
         life.score += Object.keys(r.gains).filter((i) => !life.items.includes(i)).length + 3 * achieved.length;
         life.items = [...new Set([...life.items, ...Object.keys(r.gains)])];
         life.seconds = (Date.now() - began) / 1000;
         if (items.length) tell({ items });
         log(`${step.key}${step.look ? ` ${step.look}` : ""}${again}: ${r.worked ? "ok" : r.problem || "nothing"}${Object.keys(r.gains).length ? `, got ${Object.entries(r.gains).map(([i, n]) => `${n} ${i}`).join(", ")}` : ""}`);
+        if (jams >= 4 && bot.isAlive && !over) {
+          const was = body.whereabouts();
+          await within(40, body.wriggle(), end);
+          log(`can't get away (${was}), so it pushed off by hand and moved ${bot.entity.position.distanceTo(jammed).toFixed(1)} blocks`);
+          [jams, jammed] = [0, null];
+        }
       } else {
         log(`${choice} (${s})`);
         if (!(await within(45, body[choice](), end))) {
           log(`${choice}: took too long`);
           body.stop();
         }
+        if (choice === "swim" && bot.isAlive) log(`swim: ${body.under() ? "still under" : "came up"}, air ${bot.oxygenLevel ?? 20} of 20, ${bot.entity.isInWater ? "in the water" : "on land"}`);
       }
       found += news;
       news = 0;
