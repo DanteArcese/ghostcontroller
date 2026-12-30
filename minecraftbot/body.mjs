@@ -174,12 +174,13 @@ export class Body {
   /** Is there rock overhead, more than a tree or a roof? */
   underground() {
     const p = this.bot.entity.position.floored();
+    const least = this.rising ? 1 : 4; // on its way up it goes on to daylight, not to just below it
     let rock = 0;
-    for (let y = 2; y < 100 && rock < 4; y++) {
+    for (let y = 2; y < 100 && rock < least; y++) {
       const b = this.bot.blockAt(p.offset(0, y, 0), false);
       if (b?.boundingBox === "block" && !/leaves|log$/.test(b.name)) rock++;
     }
-    return rock >= 4;
+    return rock >= least;
   }
   /** Walled in on every side? */
   sheltered() {
