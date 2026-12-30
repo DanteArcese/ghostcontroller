@@ -34,6 +34,7 @@ export async function live({ brain, life, options, tell, save, log, quit, frozen
   const body = new Body(options), { bot } = body;
   body.brain = brain;
   const failed = {}, bored = {};
+  let dips = 0, dipped = null; // swims in a row from the same spot
   let jams = 0, jammed = null, pushed = null; // walks in a row that went wrong, and where that began
   life.told ??= []; // firsts already reported
   let finish;
@@ -191,6 +192,18 @@ export async function live({ brain, life, options, tell, save, log, quit, frozen
         }
         if (choice === "swim" && (body.under() || !bot.isAlive)) for (const line of body.swam.slice(-12)) log(`  swim ${line}`);
         if (choice === "swim" && bot.isAlive) log(`swim: ${body.under() ? "still under" : "came up"}, air ${bot.oxygenLevel ?? 20} of 20, ${bot.entity.isInWater ? "in the water" : "on land"}`);
+        if (choice === "swim" && bot.isAlive) {
+          // Up for a breath and back down in the same hole: it can't get over the edge, so it cuts steps.
+          const here = bot.entity.position.clone();
+          dips = !bot.entity.isInWater ? 0 : dipped && here.distanceTo(dipped) < 2.5 ? dips + 1 : 1;
+          dipped = here;
+          if (dips >= 2 && !over) {
+            await within(40, body.climb(38), end);
+            body.stop();
+            log(`it kept sinking back into the same hole, so it cut steps by hand and moved ${bot.entity.position.distanceTo(here).toFixed(1)} blocks`);
+            dips = 0;
+          }
+        }
       }
       found += news;
       news = 0;
