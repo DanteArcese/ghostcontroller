@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import registry from "prismarine-registry";
-import { Brain, notes, parse } from "../brain.mjs";
+import { Brain, notes, parse, tiresome } from "../brain.mjs";
 import { recipeBook, wander } from "../body.mjs";
 import { achievementIn, causeOf } from "../life.mjs";
 import { SERIES, spot, write } from "../milestones.mjs";
@@ -99,6 +99,25 @@ test("a tool that did nothing for one hard block is less promising for the rest"
   const brain = new Brain({ facts: { "break:stone": f({}), "break:tuff": f({}), "break:stone|wooden_hoe": f({}), "break:stone|wooden_pickaxe": f({ cobblestone: 1 }) } });
   const chance = (t) => brain.promise(t, ["stone", "tuff"]).chance;
   assert.ok(chance("wooden_pickaxe") > chance("wooden_hoe"));
+});
+
+test("walking never gets the credit for an achievement, not even in an old brain", () => {
+  const brain = new Brain();
+  brain.record("go:look", { achieved: ["story/mine_stone"] });
+  assert.deepEqual(brain.facts["go:look"].achieved, []);
+  assert.ok("story/mine_stone" in brain.achieved);
+  brain.facts["go:look"].achieved = ["story/mine_stone"];
+  const old = new Brain(JSON.parse(JSON.stringify(brain)));
+  assert.notEqual(old.decide(state({ near: { oak_log: 3 } }), book, () => 0.5).goal, "go:look");
+});
+
+test("it tires of looking for one thing, whatever it wanted it for", () => {
+  const known = (gains) => ({ tries: 2, worked: 2, secs: 2, gains, fed: 0, hurt: 0, deaths: 0, kills: 0, achieved: [] });
+  const brain = new Brain({ guesses: { go: { n: 1500, s: 50 } }, held: { oak_log: 1 }, seen: { oak_log: { n: 500, y: 64 } }, facts: { "break:oak_log": { ...known({ oak_log: 1 }), achieved: ["story/wood"] } } });
+  const step = brain.decide(state(), book, () => 0.5);
+  assert.equal(step.look, "oak_log");
+  assert.notEqual(brain.decide(state({ failed: { [tiresome(step)]: 9 } }), book, () => 0.5).look, "oak_log");
+  assert.equal(brain.decide(state({ failed: { "go:look birch_log": 9 } }), book, () => 0.5).look, "oak_log");
 });
 
 test("it doesn't settle for hiding all day, but still hides from real danger", () => {
