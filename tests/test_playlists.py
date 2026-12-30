@@ -13,6 +13,16 @@ SERIES = "football_gm/run"
 DESCRIPTION = "The season.\n\nAn AI plays Football GM.\n\nGhost Controller @GhostController\n#AI #gaming"
 
 
+class Refused:
+    """A request YouTube turns down when it's sent, as the real client does."""
+
+    def __init__(self, error):
+        self.error = error
+
+    def execute(self):
+        raise self.error
+
+
 class ListTube(FakeYouTube):
     """FakeYouTube with playlists: id -> {"title", "privacy", "items": [video ids, in order]}."""
 
@@ -20,8 +30,10 @@ class ListTube(FakeYouTube):
         super().__init__(**k)
         self.lists, self.adds, self.snippets, self.made = {}, [], [], 0
         self.manual = True  # False: the playlist sorts itself, so YouTube refuses a position
-        # Inserts to answer with an error first: (reason, whether the insert went through anyway).
+        # Inserts to answer with an error first: (reason, whether the insert went through anyway[, HTTP status]).
         self.hiccups = []
+        self.log = []  # what changed on the "channel", in order: ("video" | "thumbnail" | "playlist", id)
+        self.tries = 0  # playlistItems.insert calls, refused ones included
 
     def playlists(self):
         def list_(**k):
@@ -53,14 +65,16 @@ class ListTube(FakeYouTube):
             if "position" in s and not self.manual:
                 raise http_error(400, "manualSortRequired")
             vid = s["resourceId"]["videoId"]
+            self.tries += 1
             if self.hiccups:
-                reason, went_through = self.hiccups.pop(0)
+                reason, went_through, *status = self.hiccups.pop(0)
                 if went_through:
                     items.insert(s.get("position", len(items)), vid)
                     self.adds.append(vid)
-                raise http_error(409, reason)
+                return Refused(http_error(status[0] if status else 409, reason))
             items.insert(s.get("position", len(items)), vid)
             self.adds.append(vid)
+            self.log.append(("playlist", vid))
             return Call({})
 
         return SimpleNamespace(list=list_, insert=insert)
@@ -75,7 +89,21 @@ class ListTube(FakeYouTube):
             self.extra.setdefault(k["body"]["id"], {})["snippet"] = dict(k["body"]["snippet"])
             return Call({})
 
-        return SimpleNamespace(insert=v.insert, list=v.list, update=update)
+        def insert(**k):
+            call = v.insert(**k)
+            self.log.append(("video", f"vid{len(self.inserted)}"))
+            return call
+
+        return SimpleNamespace(insert=insert, list=v.list, update=update)
+
+    def thumbnails(self):
+        t = super().thumbnails()
+
+        def set_(**k):
+            self.log.append(("thumbnail", k["videoId"]))
+            return t.set(**k)
+
+        return SimpleNamespace(set=set_)
 
     def titles(self, pid):
         """Titles of a playlist's videos, in playlist order."""
@@ -180,7 +208,8 @@ def test_a_playlist_deleted_in_studio_is_made_again(lcfg, monkeypatch, capsys):
     del yt.lists["PL1"]
     series(lcfg, store, shorts=(2,), long=False)
     cli.do_upload(lcfg, store, private=False, limit=None, dry_run=False)
-    assert yt.lists["PL2"]["items"] == ["vid2"] and "no longer on the channel" in capsys.readouterr().out
+    # The new playlist gets Season 1 back too, in its place.
+    assert yt.lists["PL2"]["items"] == ["vid1", "vid2"] and "no longer on the channel" in capsys.readouterr().out
 
 
 def test_upload_asks_for_no_new_permission_with_playlists_off(cfg, monkeypatch):
@@ -220,7 +249,9 @@ def test_a_playlist_failure_never_stops_an_upload(lcfg, monkeypatch, capsys):
     monkeypatch.setattr(ListTube, "playlistItems", lambda self: SimpleNamespace(list=lambda **k: Call({"items": []}), insert=refuse))
     cli.do_upload(lcfg, store, private=False, limit=None, dry_run=False)
     assert all(v.status == "uploaded" for v in Store(lcfg.library).videos.values())
-    assert capsys.readouterr().out.count("Run ghost playlists to try again") == 2
+    out = capsys.readouterr().out
+    # Each is tried once: filling in playlists after the uploads doesn't ask again.
+    assert out.count("The next ghost upload tries again") == 2 and out.count("was not added") == 2
 
 
 def uploaded(cfg, store, yt, keys_ids):
@@ -452,3 +483,108 @@ def test_another_refusal_is_not_tried_again(lcfg, monkeypatch, capsys):
     cli.do_playlists(lcfg, store, None, add_links=False, dry_run=False, browser=True)
     assert yt.lists["PL1"]["items"] == ["s2"] and not yt.hiccups
     assert "Season 1 was not added" in capsys.readouterr().out
+
+
+QUOTA = ("quotaExceeded", False, 403)
+
+
+def daily_run(lcfg, store, yt, monkeypatch):
+    plug(monkeypatch, yt)
+    cli.do_upload(lcfg, store, private=False, limit=10, dry_run=False, shorts_only=True, browser=False)
+
+
+def test_the_daily_upload_fills_in_playlists_after_its_uploads_and_thumbnails(lcfg, monkeypatch, capsys):
+    store = Store(lcfg.library)
+    yt = ListTube()
+    backfill(lcfg, store, yt, n=2)  # up before playlists existed
+    for v in store.videos.values():
+        v.thumbnail_set = True
+    add(lcfg, store, f"{SERIES}/season-03/short", title="Season 3")
+    daily_run(lcfg, store, yt, monkeypatch)
+    assert yt.lists["PL1"]["items"] == ["s1", "s2", "vid1"]
+    assert yt.log == [("video", "vid1"), ("playlist", "vid1"), ("thumbnail", "vid1"), ("playlist", "s1"), ("playlist", "s2")]
+    assert "Added 2 videos already on YouTube to their playlists." in capsys.readouterr().out
+    daily_run(lcfg, store, yt, monkeypatch)
+    assert len(yt.adds) == 3 and "Nothing to upload." in capsys.readouterr().out
+
+
+def test_a_day_with_nothing_to_upload_still_fills_in_playlists(lcfg, monkeypatch, capsys):
+    store = Store(lcfg.library)
+    yt = ListTube()
+    backfill(lcfg, store, yt, n=2)
+    for v in store.videos.values():
+        v.thumbnail_set = True
+    daily_run(lcfg, store, yt, monkeypatch)
+    assert yt.lists["PL1"]["items"] == ["s1", "s2"] and "Nothing to upload." in capsys.readouterr().out
+
+
+def test_when_the_quota_runs_out_the_daily_upload_stops_filling_and_the_next_one_goes_on(lcfg, monkeypatch, capsys):
+    store = Store(lcfg.library)
+    yt = ListTube()
+    backfill(lcfg, store, yt, n=4)
+    for v in store.videos.values():
+        v.thumbnail_set = True
+    calls = {"n": 0}
+    real = ListTube.playlistItems
+
+    def quota_after_one(self):
+        items = real(self)
+
+        def insert(**k):
+            calls["n"] += 1
+            if calls["n"] == 2:
+                return Refused(http_error(403, "quotaExceeded"))
+            return items.insert(**k)
+
+        return SimpleNamespace(list=items.list, insert=insert)
+
+    monkeypatch.setattr(ListTube, "playlistItems", quota_after_one)
+    daily_run(lcfg, store, yt, monkeypatch)
+    out = capsys.readouterr().out
+    # One went in, then the quota ran out: nothing more was tried.
+    assert yt.lists["PL1"]["items"] == ["s1"] and calls["n"] == 2
+    assert "quota ran out, so the rest of the playlists are filled on the next ghost upload" in out
+    daily_run(lcfg, store, yt, monkeypatch)
+    assert list(yt.lists) == ["PL1"] and yt.lists["PL1"]["items"] == ["s1", "s2", "s3", "s4"]
+
+
+def test_the_quota_running_out_never_stops_an_upload(lcfg, monkeypatch, capsys):
+    store = Store(lcfg.library)
+    series(lcfg, store, shorts=(1, 2, 3), long=False)
+    yt = ListTube()
+    yt.hiccups = [QUOTA]
+    plug(monkeypatch, yt)
+    cli.do_upload(lcfg, store, private=False, limit=None, dry_run=False)
+    assert len(yt.inserted) == 3 and yt.tries == 1 and not yt.lists["PL1"]["items"]
+    out = capsys.readouterr().out
+    assert out.count("today's YouTube quota ran out") == 1 and "filled on the next ghost upload" in out
+    cli.do_upload(lcfg, store, private=False, limit=None, dry_run=False)
+    assert yt.lists["PL1"]["items"] == ["vid1", "vid2", "vid3"]
+
+
+def test_ghost_playlists_stops_cleanly_when_the_quota_runs_out(lcfg, monkeypatch, capsys):
+    store = Store(lcfg.library)
+    yt = ListTube()
+    backfill(lcfg, store, yt, n=3)
+    plug(monkeypatch, yt)
+    cli.do_playlists(lcfg, store, None, add_links=False, dry_run=True, browser=True)
+    capsys.readouterr()
+    real = ListTube.playlistItems
+    calls = {"n": 0}
+
+    def quota_after_one(self):
+        items = real(self)
+
+        def insert(**k):
+            calls["n"] += 1
+            if calls["n"] == 2:
+                return Refused(http_error(403, "quotaExceeded"))
+            return items.insert(**k)
+
+        return SimpleNamespace(list=items.list, insert=insert)
+
+    monkeypatch.setattr(ListTube, "playlistItems", quota_after_one)
+    cli.do_playlists(lcfg, store, None, add_links=False, dry_run=False, browser=True)
+    out = capsys.readouterr().out
+    assert yt.lists["PL1"]["items"] == ["s1"] and calls["n"] == 2
+    assert "1 video added to playlists." in out and "quota ran out, so the rest wait" in out

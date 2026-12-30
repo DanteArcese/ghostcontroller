@@ -92,7 +92,7 @@ A launch agent at `~/Library/LaunchAgents/com.ghostcontroller.upload.plist` runs
 ghost upload --shorts --limit 10 --no-browser
 ```
 
-That's the next 10 Shorts in the queue, each given the next free time in `short_times`, after every Short already scheduled. Full videos are left for you to upload with `ghost upload`. `--no-browser` makes the run stop if the sign-in has expired instead of waiting for someone to sign in. Run `ghost auth` to fix that. Its output goes to `~/Library/Logs/ghostcontroller-upload.log`.
+That's the next 10 Shorts in the queue, each given the next free time in `short_times`, after every Short already scheduled. Full videos are left for you to upload with `ghost upload`. After the uploads and thumbnails, it adds any video already on YouTube that's missing from its series' playlist (see [Series playlists](#series-playlists)). `--no-browser` makes the run stop if the sign-in has expired instead of waiting for someone to sign in. Run `ghost auth` to fix that. Its output goes to `~/Library/Logs/ghostcontroller-upload.log`.
 
 ```sh
 launchctl kickstart gui/$(id -u)/com.ghostcontroller.upload            # run it now
@@ -120,7 +120,7 @@ Each series gets its own YouTube playlist, so someone who likes one Short can wa
 
 The playlists' names are under `[playlists.titles]` in `ghost.toml`. Change one before its playlist is made: ghost finds a playlist by that name and never renames one. Playlists are public from the start, so the link in a full video's description works the moment that video goes public. Private and scheduled videos in a public playlist stay hidden from viewers until they go public. Set `privacy` to `"unlisted"` or `"private"` to change that, or `fill = false` to turn playlists off. Which playlist belongs to which series is kept in `library/playlists.json`; if it's lost, ghost finds the playlists by name again.
 
-For videos uploaded before playlists, or ones an upload couldn't add, run:
+Every `ghost upload`, the daily one included, also fills in what's missing: after its own uploads and thumbnails, so they get the day's quota first, it adds any video already on YouTube that isn't in its series' playlist yet. When the quota runs out partway, it stops there and the next run carries on. To do that now instead, run:
 
 ```sh
 ghost playlists --dry-run   # show which playlists would be made and which videos added
@@ -134,9 +134,9 @@ ghost playlists --add-links --dry-run
 ghost playlists --add-links
 ```
 
-Videos already in a playlist stay where they are, and anything you added to one by hand stays too. YouTube sometimes refuses an add for a moment, often the first one into a new playlist, so ghost waits and tries again. A video it still can't add is named and skipped, and running `ghost playlists` again adds it to the same playlist. Each playlist change costs 50 of the 10,000 daily quota units, so adding 40 videos uses about 2,000.
+Videos already in a playlist stay where they are, and anything you added to one by hand stays too. YouTube sometimes refuses an add for a moment, often the first one into a new playlist, so ghost waits and tries again. A video it still can't add is named and skipped, and running `ghost playlists` again adds it to the same playlist. Each playlist change costs 50 of the 10,000 daily quota units, so adding 40 videos uses about 2,000. When the quota runs out, ghost stops adding and says so; it resets at midnight Pacific time.
 
-The first `ghost playlists` (or `ghost upload` with videos waiting) opens your browser to sign in again, because making playlists needs the same permission as `ghost sync --reschedule`: "See, edit, and permanently delete your YouTube videos, ratings, comments and captions". Allow all of them. If the daily upload runs before you've done that, it still uploads but leaves the playlists for `ghost playlists`.
+The first `ghost playlists` (or `ghost upload`) opens your browser to sign in again, because making playlists needs the same permission as `ghost sync --reschedule`: "See, edit, and permanently delete your YouTube videos, ratings, comments and captions". Allow all of them. If the daily upload runs before you've done that, it still uploads but leaves the playlists for `ghost playlists`.
 
 ### Link Shorts to the full video
 

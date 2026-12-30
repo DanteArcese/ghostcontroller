@@ -146,7 +146,8 @@ def do_upload(
         return waiting, [v for v in store.videos.values() if v.status == "uploaded" and not v.thumbnail_set]
 
     waiting, thumbs = to_do()
-    if not waiting and not (thumbs and not dry_run):
+    # With playlists on, a run with nothing to upload still fills in playlists.
+    if not waiting and not (thumbs and not dry_run) and not (cfg.fill_playlists and not dry_run):
         print("Nothing to upload.")
         return
 
@@ -157,17 +158,23 @@ def do_upload(
             if when:
                 taken[v.kind][v.key] = when
             print(f"{v.title}\n  {_when(cfg, when)}")
-        if waiting and cfg.fill_playlists:
-            print("Each is then added to its series' playlist (see [playlists] in ghost.toml).")
+        if not waiting:
+            print("Nothing to upload.")
+        if cfg.fill_playlists:
+            print("Each is added to its series' playlist, and then any video already up that's missing from one is added.")
         return
 
-    yt, fill = _connect_for_upload(cfg, browser, cfg.fill_playlists and bool(waiting))
+    yt, fill = _connect_for_upload(cfg, browser, cfg.fill_playlists)
     playlist = youtube.check_channel(yt, cfg.handle)
     lists = playlists.Playlists(yt, cfg, store) if fill else None
     # Pick up times changed in Studio, so new videos are placed around them, and put back in line
     # any video whose copy on YouTube will never finish.
-    pull(yt, cfg, store, save=True)
+    checked = {v.video_id for v in store.videos.values() if v.status == "uploaded" and v.video_id}
+    found = pull(yt, cfg, store, save=True)
+    gone = checked - set(found)
     waiting, _ = to_do()
+    if not waiting:
+        print("Nothing to upload.")
     for v in waiting:
         print(f"Uploading {v.title}")
         if youtube.upload(
@@ -187,6 +194,30 @@ def do_upload(
                 if path:
                     print(f"  Once it's public, link each Short of the series to it in Studio: the list is in {path}")
     youtube.set_thumbnails(yt, store, to_do()[1])
+    if lists:
+        # Last, so the uploads and thumbnails get today's quota first.
+        _fill_missing(cfg, store, lists, gone)
+
+
+def _fill_missing(cfg: Config, store: Store, lists, gone: set[str]) -> None:
+    """Add videos already up, but missing from their series' playlist, until today's quota runs out.
+
+    gone holds the ids of videos this run found are no longer on the channel. What's left when the quota
+    runs out is added on the next run.
+    """
+    on_youtube = queue(
+        cfg, [v for v in store.videos.values() if v.status == "uploaded" and v.video_id and v.video_id not in gone and not v.sample]
+    )
+    added = 0
+    for name in dict.fromkeys(playlists.series_of(v) for v in on_youtube):
+        try:
+            added += lists.fill(name, [v for v in on_youtube if playlists.series_of(v) == name])
+        except playlists.QuotaUsedUp:
+            break
+    if added:
+        print(f"Added {added} video{'s' if added != 1 else ''} already on YouTube to {'their' if added != 1 else 'its'} playlist{'s' if added != 1 else ''}.")
+    if lists.quota_gone:
+        print("Today's YouTube quota ran out, so the rest of the playlists are filled on the next ghost upload.")
 
 
 def _connect_for_upload(cfg: Config, browser: bool, fill: bool):
@@ -232,14 +263,19 @@ def _add_to_playlist(cfg: Config, store: Store, lists, video: Video) -> None:
     from googleapiclient.errors import HttpError
 
     on_youtube = [v for v in _series_videos(cfg, store, video) if v.status == "uploaded" and v.video_id]
+    if lists.quota_gone:
+        return
     before = len(lists.failed)
     try:
         lists.fill(playlists.series_of(video), on_youtube, only={video.video_id})
+    except playlists.QuotaUsedUp:
+        print("  Not added to its playlist yet: today's YouTube quota ran out. The next ghost upload adds it.")
+        return
     except (GhostError, HttpError) as e:
-        print(f"  Not added to its playlist: {e} Run ghost playlists to try again.")
+        print(f"  Not added to its playlist: {e} The next ghost upload tries again.")
         return
     if len(lists.failed) > before:
-        print("  Run ghost playlists to try again.")
+        print("  The next ghost upload tries again.")
 
 
 def do_playlists(cfg: Config, store: Store, series: str | None, add_links: bool, dry_run: bool, browser: bool) -> None:
@@ -259,21 +295,27 @@ def do_playlists(cfg: Config, store: Store, series: str | None, add_links: bool,
         print(f"{v.title}\n  is no longer on the channel ({v.url}), so it's left out.")
     ordered = queue(cfg, [v for v in on_youtube if v.video_id in found])
     lists = playlists.Playlists(yt, cfg, store, dry_run=dry_run)
-    added = linked = 0
+    linked = 0
     for name in dict.fromkeys(playlists.series_of(v) for v in ordered):
         group = [v for v in ordered if playlists.series_of(v) == name]
         print(f'{playlists.title(cfg, name)}: {len(group)} video{"s" if len(group) != 1 else ""} on YouTube')
         failed = len(lists.failed)
-        n = lists.fill(name, group)
+        try:
+            n = lists.fill(name, group)
+            if add_links:
+                linked += _add_links(yt, lists, name, group, found, dry_run)
+        except playlists.QuotaUsedUp:
+            break
         if not n and len(lists.failed) == failed:
             print("  every one is already in the playlist")
-        added += n
-        if add_links:
-            linked += _add_links(yt, lists, name, group, found, dry_run)
+    added = lists.added
     would = "would be " if dry_run else ""
     print(f"{added} video{'s' if added != 1 else ''} {would}added to playlists.")
     if add_links:
         print(f"{linked} full video description{'s' if linked != 1 else ''} {would}changed.")
+    if lists.quota_gone:
+        print("Today's YouTube quota ran out, so the rest wait. The next ghost upload adds them, or run ghost playlists again "
+              "after midnight Pacific time.")
     if lists.failed:
         n = len(lists.failed)
         print(f"{n} video{'s' if n != 1 else ''} couldn't be added (named above). Run ghost playlists again to add them.")
