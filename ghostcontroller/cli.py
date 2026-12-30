@@ -3,12 +3,13 @@
 import argparse
 import copy
 import dataclasses
+import json
 import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import config, pipeline, report, youtube
+from . import config, daily_stats, pipeline, report, youtube
 from .config import Config, GhostError
 from .schedule import LEAD, next_free
 from .store import Store, Video
@@ -33,6 +34,12 @@ def main(argv: list[str] | None = None) -> int:
     stats.add_argument("--limit", type=int, metavar="N", help="show only the N videos that went public most recently")
     stats.add_argument("--since", type=date.fromisoformat, metavar="YYYY-MM-DD", help="show only videos that went public on or after this day")
     stats.add_argument("--no-browser", action="store_true", help="stop instead of opening a browser if the sign-in has expired")
+    stats.add_argument("--json", type=Path, metavar="FILE", help="also save the numbers to FILE as JSON, for a program to read")
+    daily = sub.add_parser("daily-stats", help="save today's stats to the stats branch on GitHub; the daily launch agent runs this")
+    daily.add_argument("--dry-run", action="store_true", help="read the stats and show them, saving nothing")
+    daily.add_argument("--install", action="store_true", help="set up the launch agent that runs this every day")
+    daily.add_argument("--at", default=daily_stats.DEFAULT_TIME, metavar="HH:MM", help="with --install: the time it runs each day (default: %(default)s)")
+    daily.add_argument("--remove", action="store_true", help="turn the launch agent off and delete it")
     check = sub.add_parser("check", help="check season reports without making anything")
     check.add_argument("--folder", type=Path, help="read reports from this folder instead of the ones in ghost.toml")
     for c in (make, run):
@@ -61,7 +68,14 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "status":
             do_status(cfg, store)
         if args.command == "stats":
-            do_stats(cfg, store, args.limit, args.since, not args.no_browser)
+            do_stats(cfg, store, args.limit, args.since, not args.no_browser, json_file=args.json)
+        if args.command == "daily-stats":
+            if args.install:
+                daily_stats.install(args.config, args.at)
+            elif args.remove:
+                daily_stats.remove()
+            else:
+                code = daily_stats.run(cfg, store, dry_run=args.dry_run)
         if args.command == "check":
             code = do_check(cfg, args.folder)
         return code
@@ -260,12 +274,25 @@ def do_status(cfg: Config, store: Store) -> None:
 
 
 
-def do_stats(cfg: Config, store: Store, limit: int | None, since: date | None, browser: bool, now: datetime | None = None) -> None:
-    """Print how each public video is doing, newest first, as plain text to read or paste."""
+@dataclasses.dataclass
+class Stats:
+    """What ghost stats found. public holds (went public, video, YouTube's item) for each video shown, newest first."""
+
+    made_at: datetime
+    today: date  # the last day Analytics was asked about, in Pacific time
+    public: list
+    watch: dict[str, dict]
+    waiting: int = 0  # uploaded but not public yet
+    gone: int = 0  # uploaded but no longer on the channel
+
+
+def gather_stats(
+    cfg: Config, store: Store, limit: int | None, since: date | None, browser: bool, now: datetime | None = None
+) -> Stats | None:
+    """Read how each public video is doing. None when nothing is on YouTube yet."""
     uploaded = [v for v in store.videos.values() if v.status == "uploaded" and v.video_id and not v.sample]
     if not uploaded:
-        print("No videos are on YouTube yet.")
-        return
+        return None
     yt, ya = youtube.connect_analytics(cfg, browser=browser)
     youtube.check_channel(yt, cfg.handle)
     found = youtube.fetch(yt, [v.video_id for v in uploaded], part="statistics,status,snippet")
@@ -290,14 +317,82 @@ def do_stats(cfg: Config, store: Store, limit: int | None, since: date | None, b
     if public:
         start = min(when for when, _, _ in public).astimezone(pacific).date()
         watch = youtube.watch_numbers(ya, [v.video_id for _, v, _ in public], start, today)
-    print(stats_text(cfg, public, watch, today))
+    return Stats(now, today, public, watch, waiting, gone)
+
+
+def do_stats(
+    cfg: Config,
+    store: Store,
+    limit: int | None,
+    since: date | None,
+    browser: bool,
+    now: datetime | None = None,
+    json_file: Path | None = None,
+) -> None:
+    """Print how each public video is doing, newest first, as plain text to read or paste."""
+    stats = gather_stats(cfg, store, limit, since, browser, now)
+    if json_file:
+        json_file.write_text(json.dumps(stats_data(cfg, stats, now), indent=2) + "\n", encoding="utf-8")
+    print(full_stats_text(cfg, stats))
+
+
+def full_stats_text(cfg: Config, stats: Stats | None) -> str:
+    """The report ghost stats prints, with the note on videos not shown."""
+    if stats is None:
+        return "No videos are on YouTube yet."
+    text = stats_text(cfg, stats.public, stats.watch, stats.today)
     notes = []
-    if waiting:
-        notes.append(f"{waiting} video{'s' if waiting != 1 else ''} not public yet")
-    if gone:
-        notes.append(f"{gone} no longer on the channel")
+    if stats.waiting:
+        notes.append(f"{stats.waiting} video{'s' if stats.waiting != 1 else ''} not public yet")
+    if stats.gone:
+        notes.append(f"{stats.gone} no longer on the channel")
     if notes:
-        print(f"\nNot shown: {', '.join(notes)}.")
+        text += f"\n\nNot shown: {', '.join(notes)}."
+    return text
+
+
+def stats_data(cfg: Config, stats: Stats | None, now: datetime | None = None) -> dict:
+    """The same numbers as the report, for a program to read. The format is in the README."""
+    made_at = stats.made_at if stats else (now or datetime.now(timezone.utc))
+    videos = []
+    for when, v, item in stats.public if stats else []:
+        counts = item.get("statistics", {})
+        w = stats.watch.get(v.video_id) or {}
+        videos.append(
+            {
+                "video_id": v.video_id,
+                "url": v.url,
+                "title": v.title,
+                "kind": v.kind,
+                "series": "/".join(v.key.split("/")[:2]),
+                "public_since": _utc(when),
+                "views": int(counts.get("viewCount", 0)),
+                "likes": int(counts["likeCount"]) if "likeCount" in counts else None,  # None when hidden
+                "comments": int(counts.get("commentCount", 0)),
+                "average_view_seconds": float(w["averageViewDuration"]) if "averageViewDuration" in w else None,
+                "average_view_percent": float(w["averageViewPercentage"]) if "averageViewPercentage" in w else None,
+                "engaged_views": int(w["engagedViews"]) if "engagedViews" in w else None,
+            }
+        )
+    return {
+        "format": 1,
+        "channel": cfg.channel_name,
+        "made_at": _utc(made_at),
+        "analytics_through": stats.today.isoformat() if stats else None,
+        "videos": videos,
+        "totals": {
+            "videos": len(videos),
+            "views": sum(x["views"] for x in videos),
+            "likes": sum(x["likes"] or 0 for x in videos),
+            "comments": sum(x["comments"] for x in videos),
+        },
+        "not_public_yet": stats.waiting if stats else 0,
+        "no_longer_on_channel": stats.gone if stats else 0,
+    }
+
+
+def _utc(when: datetime) -> str:
+    return when.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
 def stats_text(cfg: Config, public: list, watch: dict[str, dict], today: date) -> str:
