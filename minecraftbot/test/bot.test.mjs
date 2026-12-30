@@ -173,6 +173,11 @@ test("its brain survives a restart", () => {
   assert.deepEqual(Brain.load(file), brain);
 });
 
+test("an old brain forgets the cat that never hurt it", () => {
+  const brain = new Brain({ fear: { cat: { hurt: 0, times: 0, deaths: 8 }, zombie: { hurt: 9, times: 3, deaths: 1 } } });
+  assert.ok(!brain.afraidOf("cat") && brain.afraidOf("zombie"));
+});
+
 test("reading what the server says", () => {
   assert.equal(causeOf("GhostController was slain by Zombie Villager", ["zombie", "zombie_villager"]), "zombie_villager");
   assert.equal(causeOf("GhostController hit the ground too hard", ["zombie"]), "fall");

@@ -78,7 +78,7 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
     const close = body.creatures(4)[0]?.name, hunger = !hitBy && bot.food === 0 && lost <= 1;
     brain.hurtBy(hitBy || (close && brain.afraidOf(close) ? close : "surroundings"), Math.round(lost * 10) / 10);
     hitBy = null;
-    if (lost >= 1 && !hunger && !body.fleeing) body.stop(); // starving, it would never get to finish anything
+    if (lost >= 1 && !hunger && body.shaken(lost)) body.stop(); // starving, it would never get to finish anything
   });
   bot.on("death", () => ((over = "died"), body.stop(), finish()));
   await bot.waitForChunksToLoad().catch(() => {});
@@ -111,7 +111,7 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
   const watch = setInterval(() => {
     if (!bot.isAlive || !bot.entity) return;
     const close = body.creatures(8).find((e) => brain.afraidOf(e.name));
-    if (close && jumpy !== close.id && !body.fleeing) body.stop();
+    if (close && jumpy !== close.id && !body.fleeing && body.fighting !== close.name) body.stop();
     jumpy = close?.id ?? "";
     // Seeing its air run low makes it stop too.
     const gasping = body.breathless();

@@ -402,6 +402,7 @@ export class Body {
     let hits = 0, dead = false;
     const died = (e) => e === mob && (dead = true);
     bot.on("entityDead", died);
+    this.fighting = name;
     try {
       while (!dead && Date.now() < end) {
         this.check();
@@ -417,6 +418,7 @@ export class Body {
       }
     } finally {
       bot.off("entityDead", died);
+      this.fighting = null;
     }
     if (dead || (hits && !bot.entities[mob.id])) await this.gather();
     if (!hits) throw new Error("couldn't get close");
@@ -457,20 +459,39 @@ export class Body {
     if (look) this.look();
   }
   /** Get away from whatever is closest. */
-  /** Away from what it fears, or else from whatever is nearest. Being hit or seeing another one doesn't stop it. */
+  /** What it runs from: what it fears, or else whatever is nearest. */
+  chaser() {
+    const all = this.creatures(16);
+    return all.find((e) => this.brain.afraidOf(e.name)) || all[0];
+  }
+  gap() {
+    return this.chaser()?.position.distanceTo(this.bot.entity.position) ?? Infinity;
+  }
+  /** Hit while running: is it no further away than when it set off, so that running isn't helping? */
+  caught() {
+    return Date.now() - this.fleeing.since > 1000 && this.gap() < this.fleeing.gap + 2;
+  }
+  /** Whether being hurt should make it stop and think again. */
+  shaken(lost) {
+    if (this.fleeing) return this.caught();
+    // In a fight it takes a few hits. It thinks again when it's in a worse state than before, not at each one.
+    const now = this.bot.health, state = (h) => (h > 13 ? 2 : h > 6 ? 1 : 0);
+    return !this.fighting || state(now) < state(now + lost) || now <= 3;
+  }
+  /** Being hit doesn't stop it while it's getting away, and nor does seeing another monster. */
   async run(seconds = 6) {
     this.stopped = false;
-    this.fleeing = true;
-    const { bot } = this, until = Date.now() + seconds * 1000, threat = () => this.creatures(16).find((e) => this.brain.afraidOf(e.name)) || this.creatures(16)[0];
+    this.fleeing = { since: Date.now(), gap: this.gap() };
+    const { bot } = this, until = Date.now() + seconds * 1000;
     try {
-      for (let turn = 0, mob; (mob = threat()) && !this.stopped && !this.breathless() && bot.isAlive && until - Date.now() > 500; ) {
+      for (let turn = 0, mob; (mob = this.chaser()) && !this.stopped && !this.breathless() && bot.isAlive && until - Date.now() > 500; ) {
         const p = bot.entity.position, was = p.clone(), a = Math.atan2(p.z - mob.position.z, p.x - mob.position.x) + turn;
         await this.walk(new goals.GoalNearXZ(p.x + Math.cos(a) * 18, p.z + Math.sin(a) * 18, 3), (until - Date.now()) / 1000).catch(() => {});
         if (bot.isAlive && bot.entity.position.distanceTo(was) < 3) turn = turn > 0 ? -turn : 1 - turn; // blocked that way: try to the side
         await sleep(50);
       }
     } finally {
-      this.fleeing = false;
+      this.fleeing = null;
     }
   }
   /** Is its head in the water? */

@@ -38,6 +38,7 @@ export class Brain {
     this.achieved = {}; // advancement -> life it first got it
     this.lives = 0;
     Object.assign(this, data);
+    if (this.fear.cat && !this.fear.cat.hurt) delete this.fear.cat; // older versions read "suffocated" as a cat
     for (const [key, f] of Object.entries(this.facts)) if (parse(key).verb === "go") f.achieved = []; // older versions gave walking the credit
   }
   static load(path) {
