@@ -22,6 +22,8 @@ export const parse = (key) => {
 export const actionKey = (verb, target, tool = "") => `${verb}:${target}${tool ? `|${tool}` : ""}`;
 // Names are all it has to go on: a stone_pickaxe is probably a bit like a wooden_pickaxe.
 const family = (name) => name.split("_").at(-1);
+/** What it gets tired of when a step fails. Not finding one thing says nothing about looking for another. */
+export const tiresome = (step) => (step.look ? `${step.key} ${step.look}` : step.key);
 const plain = (name) => name.replaceAll("_", " ");
 
 export class Brain {
@@ -35,6 +37,7 @@ export class Brain {
     this.achieved = {}; // advancement -> life it first got it
     this.lives = 0;
     Object.assign(this, data);
+    for (const [key, f] of Object.entries(this.facts)) if (parse(key).verb === "go") f.achieved = []; // older versions gave walking the credit
   }
   static load(path) {
     return new Brain(fs.existsSync(path) ? JSON.parse(fs.readFileSync(path, "utf8")) : {});
@@ -64,7 +67,8 @@ export class Brain {
       }
     }
     for (const a of achieved) {
-      if (!f.achieved.includes(a)) f.achieved.push(a);
+      // What it earns by digging through something on a walk isn't down to walking, or it would walk for ever to earn it again.
+      if (!key.startsWith("go:") && !f.achieved.includes(a)) f.achieved.push(a);
       if (!(a in this.achieved)) {
         this.achieved[a] = this.lives;
         news++;
@@ -163,7 +167,7 @@ export class Brain {
     const consider = (key, value, why) => {
       const step = world.first(key);
       if (!step) return;
-      const tired = 0.5 ** ((now.failed[key] || 0) + (step.key === key ? 0 : now.failed[step.key] || 0));
+      const tired = 0.5 ** ((now.failed[key] || 0) + (step.key === key ? 0 : now.failed[tiresome(step)] || 0));
       const score = (value * tired * (1 - this.risk(key)) ** 3 * (0.85 + 0.3 * random())) / (world.secs(key) + PATIENCE);
       if (score > (best?.score || 0)) best = { goal: key, score, why, ...step };
     };

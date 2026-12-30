@@ -1,5 +1,5 @@
 // One life, from appearing in a world to dying in it: sense, decide, act, learn.
-import { FEELINGS, parse } from "./brain.mjs";
+import { FEELINGS, parse, tiresome } from "./brain.mjs";
 import { Body } from "./body.mjs";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -120,10 +120,10 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
         const counts = r.reached && (!r.interrupted || over === "died" || Object.keys(r.gains).length || achieved.length), looking = parse(step.key).verb === "go";
         if (counts) found += brain.record(step.key, { ...r, gains: r.own, achieved, died: over === "died", news: (looking ? news : 0) + items.filter((i) => !(i in r.own)).length });
         if (!r.worked) {
-          if (!r.interrupted) for (const k of new Set([step.key, step.goal])) if (k) failed[k] = (failed[k] || 0) + 1;
+          if (!r.interrupted) for (const k of new Set([tiresome(step), step.goal])) if (k) failed[k] = (failed[k] || 0) + 1;
         } else if (step.goal && step.goal !== step.key) failed[step.goal] = Math.max(0, (failed[step.goal] || 0) - 0.1);
         // Went looking and still can't see it: a little less keen each time, or it would look forever.
-        if (step.look && bot.isAlive && !(step.look in body.near()) && !body.creatures().some((e) => e.name === step.look)) failed[step.goal] = (failed[step.goal] || 0) + 0.25;
+        if (step.look && bot.isAlive && !(step.look in body.near()) && !body.creatures().some((e) => e.name === step.look)) for (const k of [tiresome(step), step.goal]) failed[k] = (failed[k] || 0) + 0.25;
         for (const i of items) brain.held[i] ??= life.number;
         life.score += Object.keys(r.gains).filter((i) => !life.items.includes(i)).length + 3 * achieved.length;
         life.items = [...new Set([...life.items, ...Object.keys(r.gains)])];

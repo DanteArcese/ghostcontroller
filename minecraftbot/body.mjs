@@ -393,6 +393,12 @@ export class Body {
       this.heading += 1 + Math.random() * 3; // blocked: try another way
       if (bot.entity.position.distanceTo(p) < 6) throw e;
     }
+    if (bot.entity.position.distanceTo(p) < 1.5) {
+      this.heading += 1 + Math.random() * 3;
+      this.reached = false; // how long a walk that never happened took says nothing about walking
+      await sleep(500);
+      throw new Error("got nowhere");
+    }
     if (Math.random() < 0.15) this.heading += Math.random() - 0.5;
     if (look) this.look();
   }
