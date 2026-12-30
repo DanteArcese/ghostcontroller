@@ -127,10 +127,22 @@ export class Brain {
     const { verb, target } = parse(key), a = this.guesses[verb] || { n: 0, s: 0 }, b = this.guesses[`${verb}:${family(target)}`] || { n: 0, s: 0 };
     return Math.min(1, (b.s + (2 * (a.s + 1)) / (a.n + 2)) / (b.n + 2));
   }
-  /** How keen it is to try a tool on a block that gave nothing by hand, or 0 if hands did fine or it never got through. */
+  /** How much it wants to try tools on a block: more, up to 3, the longer that block took by hand for nothing. */
   hopeless(block) {
     const f = this.facts[actionKey("break", block)];
-    return f?.worked && !Object.keys(f.gains).length ? Math.min(3, f.secs / 3) : 0;
+    return f?.worked && !Object.keys(f.gains).length ? Math.max(0, Math.min(3, (f.secs - 3) / 3)) : 0;
+  }
+  /** Which of those blocks a tool is still to be tried on, and the chance that it does any good. */
+  promise(tool, blocks) {
+    let none = 1, luck = 1;
+    const left = [];
+    for (const b of blocks) {
+      const f = this.facts[actionKey("break", b, tool)];
+      if (!f) left.push(b);
+      else luck *= Object.keys(f.gains).length ? 2 : 0.5; // it goes by how the tool did on the others
+    }
+    for (const b of left) none *= 1 - Math.min(1, luck * this.hopeless(b) * this.hunch(actionKey("break", b)));
+    return { left, chance: 1 - none };
   }
   risk(key) {
     const f = this.facts[key];
@@ -169,25 +181,16 @@ export class Brain {
     for (const b of Object.keys(now.near)) {
       if (!now.liquid?.has(b)) {
         fresh(actionKey("break", b), 2);
-        for (const t of now.tools) fresh(actionKey("break", b, t), 1, this.hopeless(b) || 1);
+        if (!this.hopeless(b)) for (const t of now.tools) fresh(actionKey("break", b, t));
         fresh(actionKey("touch", b));
       }
       if (now.open.has(b)) fresh(actionKey("enter", b));
     }
-    // What gave nothing by hand might with a tool, so a tool it knows how to make is worth making again.
-    // The longer something took by hand, the more likely that seems, and one tool can be tried on all of them.
-    const hopeless = Object.keys(this.facts).filter((key) => key.startsWith("break:") && this.hopeless(parse(key).target)).map((key) => parse(key).target);
-    for (const t of now.kit || []) {
-      if (now.tools.includes(t)) continue;
-      const keys = [];
-      let none = 1; // the chance that it's no use on any of them
-      for (const b of new Set(hopeless)) {
-        const key = actionKey("break", b, t);
-        if (this.facts[key]) continue;
-        keys.push(key);
-        none *= 1 - Math.min(1, this.hunch(key) * this.hopeless(b));
-      }
-      for (const key of keys) consider(key, NEW * (1 - none), "new");
+    // What gave nothing by hand might with a tool, so a tool is worth having, even making again, for all it can be tried on.
+    const hopeless = Object.keys(this.facts).filter((key) => key.startsWith("break:") && !key.includes("|")).map((key) => parse(key).target).filter((b) => this.hopeless(b));
+    for (const t of new Set([...now.tools, ...(now.kit || [])])) {
+      const { left, chance } = this.promise(t, hopeless);
+      for (const b of left) consider(actionKey("break", b, t), NEW * chance, "new");
     }
     for (const r of new Set(world.recipes.map((r) => r.item))) fresh(actionKey("make", r));
     for (const i of held) {

@@ -81,14 +81,24 @@ test("a tool is worth more the more there is to try it on, even when new things 
   const known = (gains, secs = 2) => ({ tries: 2, worked: 2, secs, gains, fed: 0, hurt: 0, deaths: 0, kills: 0, achieved: [] });
   const made = [...new Set(book.map((r) => r.item))].filter((i) => !i.startsWith("stone_"));
   const facts = { "break:oak_log": known({ oak_log: 2 }), "put:crafting_table": known({}), ...Object.fromEntries(made.map((i) => [`make:${i}`, known({ [i]: 4 })])) };
-  const goal = (stones) => {
+  const goal = (stones, now = {}) => {
     const guesses = { break: { n: 552, s: 52 }, go: { n: 1504, s: 50 }, "go:around": { n: 900, s: 45 }, "break:log": { n: 60, s: 3 }, "break:dirt": { n: 60, s: 1 } };
     const all = { ...facts, "break:dirt": known({ dirt: 2 }), ...Object.fromEntries(stones.map((b) => [`break:${b}`, known({}, 8)])) };
-    const brain = new Brain({ held: Object.fromEntries(["oak_log", "dirt", "oak_planks", "stick", "crafting_table", "wooden_pickaxe"].map((i) => [i, 1])), seen: Object.fromEntries(stones.map((b) => [b, { n: 500, y: 40 }])), facts: all, guesses });
+    const brain = new Brain({ held: Object.fromEntries(["oak_log", "dirt", "oak_planks", "stick", "crafting_table", "wooden_pickaxe", "wooden_shovel", "wooden_axe"].map((i) => [i, 1])), seen: Object.fromEntries(stones.map((b) => [b, { n: 500, y: 40 }])), facts: all, guesses });
     for (const verb of ["touch", "click", "eat", "put", "use"]) guesses[verb] = { n: 500, s: 5 };
-    return brain.decide(state({ near: { oak_log: 3 }, kit: ["wooden_pickaxe"] }), book, () => 0.5).goal;
+    return brain.decide(state({ near: { oak_log: 3 }, kit: ["wooden_pickaxe"], ...now }), book, () => 0.5).goal;
   };
-  assert.match(goal(["stone", "andesite", "tuff", "deepslate", "coal_ore", "iron_ore"]), /\|wooden_pickaxe$/);
+  const stones = ["stone", "andesite", "tuff", "deepslate", "coal_ore", "iron_ore"];
+  assert.match(goal(stones), /\|wooden_pickaxe$/);
+  // With one in hand by some stone it gets on with it, rather than going off to make the other tools it has had.
+  assert.equal(goal(stones, { inv: { wooden_pickaxe: 1 }, near: { oak_log: 3, stone: 3 }, tools: ["wooden_pickaxe"], kit: ["wooden_pickaxe", "wooden_shovel", "wooden_axe"] }), "break:stone|wooden_pickaxe");
+});
+
+test("a tool that did nothing for one hard block is less promising for the rest", () => {
+  const f = (gains) => ({ tries: 2, worked: 2, secs: 9, gains });
+  const brain = new Brain({ facts: { "break:stone": f({}), "break:tuff": f({}), "break:stone|wooden_hoe": f({}), "break:stone|wooden_pickaxe": f({ cobblestone: 1 }) } });
+  const chance = (t) => brain.promise(t, ["stone", "tuff"]).chance;
+  assert.ok(chance("wooden_pickaxe") > chance("wooden_hoe"));
 });
 
 test("it doesn't settle for hiding all day, but still hides from real danger", () => {
