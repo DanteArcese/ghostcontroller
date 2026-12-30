@@ -2,6 +2,7 @@
 
 import json
 import os
+import time
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -13,6 +14,11 @@ from .store import Store, Video
 # How a full video's description points to the rest of its series.
 LINK_LINE = "Every season of this run, in order: {url}"
 STUDIO = "https://studio.youtube.com/video/{id}/edit"
+# 409s YouTube sometimes gives an insert that should work, such as the first video added to a new playlist.
+# Seen as alreadyExists on a playlist that was still empty: not a real duplicate, and gone on a retry.
+TRY_AGAIN = ("alreadyExists", "conflict", "SERVICE_UNAVAILABLE", "backendError")
+# Waits between tries, in seconds.
+WAITS = (2, 4, 8, 16)
 
 
 def url(playlist_id: str) -> str:
@@ -87,8 +93,9 @@ class Playlists:
     With dry_run, nothing is made or added on YouTube, and nothing is saved: it only says what would be.
     """
 
-    def __init__(self, yt, cfg: Config, store: Store, dry_run: bool = False):
-        self.yt, self.cfg, self.dry_run = yt, cfg, dry_run
+    def __init__(self, yt, cfg: Config, store: Store, dry_run: bool = False, sleep=time.sleep):
+        self.yt, self.cfg, self.dry_run, self.sleep = yt, cfg, dry_run, sleep
+        self.failed: list[Video] = []  # videos that couldn't be added this run
         self.saved = Saved(store.library)
         self.ids: dict[str, str | None] = {}
         self.items: dict[str, list[str]] = {}  # playlist id -> video ids, in playlist order
@@ -123,6 +130,7 @@ class Playlists:
 
         ordered is every uploaded video of the series in posting order (Shorts by season, then the full video).
         With only, just those video ids are added; the rest only help place them.
+        A video that can't be added is named and skipped, so one refusal stops no other; they're kept in failed.
         """
         pid = self.playlist(series)
         current = self._items(pid) if pid else []
@@ -135,9 +143,20 @@ class Playlists:
             if self.dry_run:
                 print(f'  would add {v.title} to "{title(self.cfg, series)}"')
             else:
-                self._add(pid, v.video_id, position)
-                print(f'  added {v.title} to "{title(self.cfg, series)}"')
-            current.insert(position, v.video_id)
+                try:
+                    new = self._add(pid, v.video_id, position)
+                except GhostError as e:
+                    print(f"  {v.title} was not added: {e}")
+                    self.failed.append(v)
+                    current = self._items(pid)
+                    continue
+                # A retry may have read the playlist again.
+                current = self._items(pid)
+                print(f'  {"added" if new else "already there:"} {v.title} {"to " if new else "in "}"{title(self.cfg, series)}"')
+                if not new:
+                    continue
+            if v.video_id not in current:
+                current.insert(position, v.video_id)
             added += 1
         return added
 
@@ -189,23 +208,46 @@ class Playlists:
             self.items[playlist_id] = out
         return self.items[playlist_id]
 
-    def _add(self, playlist_id: str, video_id: str, position: int) -> None:
+    def _add(self, playlist_id: str, video_id: str, position: int) -> bool:
+        """Add one video at this position. True if added; False if YouTube shows it's already in the playlist.
+
+        A 409 is tried again after a wait. If one keeps coming, the playlist is read again: an insert YouTube
+        answered with an error may have gone through after all, and then the video is there.
+        """
         from googleapiclient.errors import HttpError
 
         from .youtube import _reason, explain
 
         snippet = {"playlistId": playlist_id, "resourceId": {"kind": "youtube#video", "videoId": video_id}, "position": position}
-        try:
-            self.yt.playlistItems().insert(part="snippet", body={"snippet": snippet}).execute()
-        except HttpError as e:
-            if _reason(e)[0] != "manualSortRequired":
-                raise GhostError(f"Could not add https://youtu.be/{video_id} to its playlist. {explain(e)}") from None
-            # The playlist was set to sort by date or popularity in Studio, so YouTube places it.
-            del snippet["position"]
+        for wait in (*WAITS, None):
             try:
                 self.yt.playlistItems().insert(part="snippet", body={"snippet": snippet}).execute()
-            except HttpError as e2:
-                raise GhostError(f"Could not add https://youtu.be/{video_id} to its playlist. {explain(e2)}") from None
+                return True
+            except HttpError as e:
+                reason = _reason(e)[0]
+                if reason == "videoAlreadyInPlaylist":
+                    self._there_after_all(playlist_id, video_id)
+                    return False
+                if reason == "manualSortRequired" and "position" in snippet:
+                    # The playlist was set to sort by date or popularity in Studio, so YouTube places it.
+                    del snippet["position"]
+                    continue
+                if reason not in TRY_AGAIN and e.resp.status != 409:
+                    raise GhostError(f"Could not add https://youtu.be/{video_id} to its playlist. {explain(e)}") from None
+                if self._there_after_all(playlist_id, video_id):
+                    return False
+                if wait is None:
+                    raise GhostError(
+                        f"Could not add https://youtu.be/{video_id} to its playlist. {explain(e)} Run ghost playlists again later."
+                    ) from None
+                self.sleep(wait)
+        return True
+
+    def _there_after_all(self, playlist_id: str, video_id: str) -> bool:
+        """Read the playlist again, so the next video is placed by what's really there. True if this video is in it."""
+        self.items.pop(playlist_id, None)
+        fresh = self._items(playlist_id)
+        return video_id in fresh
 
 
 def _place(current: list[str], wanted: list[str], i: int) -> int:

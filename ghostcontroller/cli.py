@@ -232,10 +232,14 @@ def _add_to_playlist(cfg: Config, store: Store, lists, video: Video) -> None:
     from googleapiclient.errors import HttpError
 
     on_youtube = [v for v in _series_videos(cfg, store, video) if v.status == "uploaded" and v.video_id]
+    before = len(lists.failed)
     try:
         lists.fill(playlists.series_of(video), on_youtube, only={video.video_id})
     except (GhostError, HttpError) as e:
         print(f"  Not added to its playlist: {e} Run ghost playlists to try again.")
+        return
+    if len(lists.failed) > before:
+        print("  Run ghost playlists to try again.")
 
 
 def do_playlists(cfg: Config, store: Store, series: str | None, add_links: bool, dry_run: bool, browser: bool) -> None:
@@ -259,8 +263,9 @@ def do_playlists(cfg: Config, store: Store, series: str | None, add_links: bool,
     for name in dict.fromkeys(playlists.series_of(v) for v in ordered):
         group = [v for v in ordered if playlists.series_of(v) == name]
         print(f'{playlists.title(cfg, name)}: {len(group)} video{"s" if len(group) != 1 else ""} on YouTube')
+        failed = len(lists.failed)
         n = lists.fill(name, group)
-        if not n:
+        if not n and len(lists.failed) == failed:
             print("  every one is already in the playlist")
         added += n
         if add_links:
@@ -269,6 +274,9 @@ def do_playlists(cfg: Config, store: Store, series: str | None, add_links: bool,
     print(f"{added} video{'s' if added != 1 else ''} {would}added to playlists.")
     if add_links:
         print(f"{linked} full video description{'s' if linked != 1 else ''} {would}changed.")
+    if lists.failed:
+        n = len(lists.failed)
+        print(f"{n} video{'s' if n != 1 else ''} couldn't be added (named above). Run ghost playlists again to add them.")
 
 
 def _add_links(yt, lists, series: str, group: list[Video], found: dict[str, dict], dry_run: bool) -> int:

@@ -134,7 +134,7 @@ ghost playlists --add-links --dry-run
 ghost playlists --add-links
 ```
 
-Videos already in a playlist stay where they are, and anything you added to one by hand stays too. Each playlist change costs 50 of the 10,000 daily quota units, so adding 40 videos uses about 2,000.
+Videos already in a playlist stay where they are, and anything you added to one by hand stays too. YouTube sometimes refuses an add for a moment, often the first one into a new playlist, so ghost waits and tries again. A video it still can't add is named and skipped, and running `ghost playlists` again adds it to the same playlist. Each playlist change costs 50 of the 10,000 daily quota units, so adding 40 videos uses about 2,000.
 
 The first `ghost playlists` (or `ghost upload` with videos waiting) opens your browser to sign in again, because making playlists needs the same permission as `ghost sync --reschedule`: "See, edit, and permanently delete your YouTube videos, ratings, comments and captions". Allow all of them. If the daily upload runs before you've done that, it still uploads but leaves the playlists for `ghost playlists`.
 
