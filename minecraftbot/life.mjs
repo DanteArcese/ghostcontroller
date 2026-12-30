@@ -6,7 +6,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // Damage that doesn't come from a mob, as the game names it.
 const CAUSES = { fall: /fell|hit the ground/, lava: /lava/, fire: /burn|flames|fire/, drowning: /drown/, hunger: /starved/, suffocation: /suffocated/, explosion: /blew up|blown up/, cold: /froze/, void: /fell out of the world/ };
 export function causeOf(text, mobs) {
-  const said = text.toLowerCase(), mob = mobs.filter((m) => said.includes(m.replaceAll("_", " "))).sort((a, b) => b.length - a.length)[0];
+  // "GhostBot drowned" is water. "GhostBot was slain by Drowned" is the monster. Whole words only: "suffocated" has a cat in it.
+  const said = text.toLowerCase().replace(/^(\S+) drowned/, "$1 drown"), mob = mobs.filter((m) => new RegExp(`\\b${m.replaceAll("_", " ")}\\b`).test(said)).sort((a, b) => b.length - a.length)[0];
   return mob || Object.keys(CAUSES).find((c) => CAUSES[c].test(said)) || "";
 }
 export function achievementIn(json, name) {
@@ -22,7 +23,7 @@ export function achievementIn(json, name) {
 export async function live({ brain, life, options, tell, save, log, quit }) {
   const body = new Body(options), { bot } = body;
   body.brain = brain;
-  const failed = {};
+  const failed = {}, bored = {};
   life.told ??= []; // firsts already reported
   let over = "", began = Date.now() - life.seconds * 1000, health = 20, achieved = [], wasDark = false, news = 0;
   await new Promise((ok, no) => {
@@ -68,7 +69,7 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
       bot.food > 14 ? "full" : bot.food > 6 ? "hungry" : "starving",
       body.dark() ? "night" : "day",
       feared ? (feared.position.distanceTo(bot.entity.position) < 5 ? "danger close" : "danger near") : "alone",
-      body.under() ? "underwater" : body.sheltered() ? "walled in" : "in the open",
+      body.buried() ? "buried" : body.under() ? "underwater" : body.sheltered() ? "walled in" : "in the open",
     ].join(", ");
   };
   const sense = () => {
@@ -95,12 +96,13 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
       const start = Date.now(), before = bot.health, food = brain.facts;
       const snack = body.items().map((i) => i.name).filter((i) => food[`eat:${i}`]?.fed > 0).sort((a, b) => food[`eat:${b}`].fed - food[`eat:${a}`].fed)[0];
       const threat = body.creatures(16)[0];
-      const choices = FEELINGS.filter((f) => f === "work" || f === "hide" || (f === "swim" && body.under()) || (f === "eat" && snack && bot.food < 20) || ((f === "fight" || f === "run") && threat));
-      const choice = brain.react(s, choices), mobsNear = sense();
+      const choices = FEELINGS.filter((f) => f === "work" || f === "hide" || (f === "swim" && body.under()) || (f === "free" && body.buried()) || (f === "eat" && snack && bot.food < 20) || ((f === "fight" || f === "run") && threat));
+      const choice = brain.react(s, choices, Math.random, bored), mobsNear = sense();
+      brain.tire(bored, choice);
       let found = news;
       news = 0;
       const now = {
-        inv: body.inv(), near: body.near(), mobs: mobsNear, food: bot.food, earned: new Set(life.earned), failed, tools: body.tools(), blocks: body.blockNames,
+        inv: body.inv(), near: body.near(), mobs: mobsNear, food: bot.food, earned: new Set(life.earned), failed, tools: body.tools(), kit: Object.keys(brain.held).filter((i) => bot.registry.itemsByName[i]?.maxDurability), blocks: body.blockNames,
         open: new Set([...body.spots.keys()].filter((b) => bot.registry.blocksByName[b]?.boundingBox === "empty")),
         liquid: new Set(["water", "lava"]), // the crosshair goes straight through these
       };
@@ -116,10 +118,12 @@ export async function live({ brain, life, options, tell, save, log, quit }) {
         if (bot.isAlive && !over) sense(); // going somewhere is judged by what came into view
         // Being interrupted halfway says nothing about the action, unless something came of it.
         const counts = r.reached && (!r.interrupted || over === "died" || Object.keys(r.gains).length || achieved.length), looking = parse(step.key).verb === "go";
-        if (counts) found += brain.record(step.key, { ...r, achieved, died: over === "died", news: looking ? news : 0 });
+        if (counts) found += brain.record(step.key, { ...r, gains: r.own, achieved, died: over === "died", news: (looking ? news : 0) + items.filter((i) => !(i in r.own)).length });
         if (!r.worked) {
           if (!r.interrupted) for (const k of new Set([step.key, step.goal])) if (k) failed[k] = (failed[k] || 0) + 1;
         } else if (step.goal && step.goal !== step.key) failed[step.goal] = Math.max(0, (failed[step.goal] || 0) - 0.1);
+        // Went looking and still can't see it: a little less keen each time, or it would look forever.
+        if (step.look && bot.isAlive && !(step.look in body.near()) && !body.creatures().some((e) => e.name === step.look)) failed[step.goal] = (failed[step.goal] || 0) + 0.25;
         for (const i of items) brain.held[i] ??= life.number;
         life.score += Object.keys(r.gains).filter((i) => !life.items.includes(i)).length + 3 * achieved.length;
         life.items = [...new Set([...life.items, ...Object.keys(r.gains)])];

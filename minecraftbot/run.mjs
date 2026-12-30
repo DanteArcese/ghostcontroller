@@ -57,7 +57,7 @@ for (let played = 0; played < most && !quitting && !won; ) {
     life.name = NAME;
     save();
     await server.start(life.number);
-        const play = () => live({ brain, life, tell, save, log, quit: () => quitting || won, options: { host: "127.0.0.1", port, username: NAME, version: VERSION, auth: "offline" } });
+    const play = () => live({ brain, life, tell, save, log, quit: () => quitting || won, options: { host: "127.0.0.1", port, username: NAME, version: VERSION, auth: "offline" } });
     died = await play();
     // Dropped but not dead: join again, without closing the world on anyone watching.
     for (let i = 0; i < 5 && !died && !quitting && !won && server.running; i++) {

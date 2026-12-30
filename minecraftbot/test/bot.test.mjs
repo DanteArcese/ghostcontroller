@@ -5,7 +5,7 @@ import path from "node:path";
 import test from "node:test";
 import registry from "prismarine-registry";
 import { Brain, notes, parse } from "../brain.mjs";
-import { recipeBook } from "../body.mjs";
+import { recipeBook, wander } from "../body.mjs";
 import { achievementIn, causeOf } from "../life.mjs";
 import { SERIES, spot, write } from "../milestones.mjs";
 import { NAME, VERSION, playerId, properties, rename, tidy, worldName } from "../server.mjs";
@@ -18,12 +18,12 @@ const blocks = new Set(["oak_log", "oak_planks", "crafting_table", "dirt", "ston
 const state = (o = {}) => ({ inv: {}, near: {}, mobs: {}, y: 64, food: 20, earned: new Set(), failed: {}, tools: [], blocks, open: new Set(), ...o });
 
 /** A tiny pretend Minecraft: trees, dirt, and stone that only gives anything with a pickaxe. */
-function pretend(brain, steps, { earned = new Set() } = {}) {
+function pretend(brain, steps, { earned = new Set(), kit = [] } = {}) {
   const inv = {}, near = { oak_log: 3, dirt: 1, stone: 4 }, failed = {};
   for (let i = 0; i < steps; i++) {
     for (const b of Object.keys(near)) brain.saw(b, 60);
     const tools = Object.keys(inv).filter((t) => /_(pickaxe|axe|shovel|sword|hoe)$/.test(t));
-    const step = brain.decide(state({ inv: { ...inv }, near: { ...near }, earned, failed, tools }), book, random), { verb, target, tool } = parse(step.key), gains = {}, achieved = [];
+    const step = brain.decide(state({ inv: { ...inv }, near: { ...near }, earned, failed, tools, kit }), book, random), { verb, target, tool } = parse(step.key), gains = {}, achieved = [];
     let worked = true;
     const give = (i, n) => ((inv[i] = (inv[i] || 0) + n), (gains[i] = n));
     const take = (i, n = 1) => ((inv[i] -= n), inv[i] > 0 || delete inv[i]);
@@ -67,6 +67,54 @@ test("it works out pickaxes by itself, and is much quicker the next life", () =>
   assert.match(notes(brain), /stone with a \w+ pickaxe: gives cobblestone/);
 });
 
+test("it makes a tool again to try it on what gave nothing by hand", () => {
+  const known = (gains, secs = 2) => ({ tries: 2, worked: 2, secs, gains, fed: 0, hurt: 0, deaths: 0, kills: 0, achieved: [] });
+  const brain = new Brain({
+    held: { oak_log: 1, oak_planks: 1, stick: 1, crafting_table: 1, wooden_pickaxe: 3 },
+    facts: { "break:oak_log": known({ oak_log: 2 }), "break:stone": known({}, 8), "make:oak_planks": known({ oak_planks: 8 }), "make:stick": known({ stick: 8 }), "make:crafting_table": known({ crafting_table: 2 }), "make:wooden_pickaxe": known({ wooden_pickaxe: 2 }), "put:crafting_table": known({}) },
+  });
+  const n = pretend(brain, 400, { kit: ["wooden_pickaxe"] });
+  assert.ok(n < 100, `took ${n} steps`);
+});
+
+test("a tool is worth more the more there is to try it on, even when new things have got rare", () => {
+  const known = (gains, secs = 2) => ({ tries: 2, worked: 2, secs, gains, fed: 0, hurt: 0, deaths: 0, kills: 0, achieved: [] });
+  const made = [...new Set(book.map((r) => r.item))].filter((i) => !i.startsWith("stone_"));
+  const facts = { "break:oak_log": known({ oak_log: 2 }), "put:crafting_table": known({}), ...Object.fromEntries(made.map((i) => [`make:${i}`, known({ [i]: 4 })])) };
+  const goal = (stones, now = {}) => {
+    const guesses = { break: { n: 552, s: 52 }, go: { n: 1504, s: 50 }, "go:around": { n: 900, s: 45 }, "break:log": { n: 60, s: 3 }, "break:dirt": { n: 60, s: 1 } };
+    const all = { ...facts, "break:dirt": known({ dirt: 2 }), ...Object.fromEntries(stones.map((b) => [`break:${b}`, known({}, 8)])) };
+    const brain = new Brain({ held: Object.fromEntries(["oak_log", "dirt", "oak_planks", "stick", "crafting_table", "wooden_pickaxe", "wooden_shovel", "wooden_axe"].map((i) => [i, 1])), seen: Object.fromEntries(stones.map((b) => [b, { n: 500, y: 40 }])), facts: all, guesses });
+    for (const verb of ["touch", "click", "eat", "put", "use"]) guesses[verb] = { n: 500, s: 5 };
+    return brain.decide(state({ near: { oak_log: 3 }, kit: ["wooden_pickaxe"], ...now }), book, () => 0.5).goal;
+  };
+  const stones = ["stone", "andesite", "tuff", "deepslate", "coal_ore", "iron_ore"];
+  assert.match(goal(stones), /\|wooden_pickaxe$/);
+  // With one in hand by some stone it gets on with it, rather than going off to make the other tools it has had.
+  assert.equal(goal(stones, { inv: { wooden_pickaxe: 1 }, near: { oak_log: 3, stone: 3 }, tools: ["wooden_pickaxe"], kit: ["wooden_pickaxe", "wooden_shovel", "wooden_axe"] }), "break:stone|wooden_pickaxe");
+});
+
+test("a tool that did nothing for one hard block is less promising for the rest", () => {
+  const f = (gains) => ({ tries: 2, worked: 2, secs: 9, gains });
+  const brain = new Brain({ facts: { "break:stone": f({}), "break:tuff": f({}), "break:stone|wooden_hoe": f({}), "break:stone|wooden_pickaxe": f({ cobblestone: 1 }) } });
+  const chance = (t) => brain.promise(t, ["stone", "tuff"]).chance;
+  assert.ok(chance("wooden_pickaxe") > chance("wooden_hoe"));
+});
+
+test("it doesn't settle for hiding all day, but still hides from real danger", () => {
+  const brain = new Brain({ feelings: { day: { work: { n: 740, v: -0.482 }, hide: { n: 408, v: 0.145 } }, "starving, walled in": { work: { n: 5, v: -0.2 }, hide: { n: 660, v: -0.08 } }, "danger close": { work: { n: 9, v: -7 }, hide: { n: 9, v: 0 } } } });
+  const works = (situation) => {
+    const bored = {};
+    return Array.from({ length: 100 }, () => {
+      const c = brain.react(situation, ["work", "hide"], () => 0.99, bored);
+      brain.tire(bored, c);
+      return c;
+    }).filter((c) => c === "work").length;
+  };
+  for (const calm of ["day", "starving, walled in"]) assert.ok(works(calm) > 50, `worked ${works(calm)} times`);
+  assert.equal(works("danger close"), 0);
+});
+
 test("it learns to avoid what kills it", () => {
   const brain = new Brain();
   for (let i = 0; i < 12; i++) {
@@ -97,9 +145,21 @@ test("its brain survives a restart", () => {
 test("reading what the server says", () => {
   assert.equal(causeOf("GhostController was slain by Zombie Villager", ["zombie", "zombie_villager"]), "zombie_villager");
   assert.equal(causeOf("GhostController hit the ground too hard", ["zombie"]), "fall");
+  assert.equal(causeOf("GhostBot drowned", ["drowned"]), "drowning");
+  assert.equal(causeOf("GhostBot suffocated in a wall", ["cat"]), "suffocation");
+  assert.equal(causeOf("GhostBot was slain by Drowned", ["drowned"]), "drowned");
   const json = { translate: "chat.type.advancement.task", with: ["GhostController", { translate: "chat.square_brackets", with: [{ translate: "advancements.story.mine_stone.title" }] }] };
   assert.equal(achievementIn(json, "GhostController"), "story/mine_stone");
   assert.equal(achievementIn(json, "Dante"), undefined);
+});
+
+test("wandering prefers land in sight, but still crosses a sea", () => {
+  const me = { x: 0, z: 0 }, patch = (x, z) => [0, 1, 2].map((i) => ({ x: x + i, z }));
+  assert.equal(wander(me, 0, patch(10, 0), []), 0); // land ahead
+  assert.equal(wander(me, 0, [], patch(10, 0)), 0); // nothing but sea
+  const back = wander(me, 0, patch(-12, 0), patch(10, 0)); // sea ahead, a beach behind
+  assert.ok(Math.cos(back) < -0.7);
+  assert.equal(wander(me, 0, [], []), 0);
 });
 
 test("the server is hardcore, private and new each life", () => {

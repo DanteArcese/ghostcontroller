@@ -8,6 +8,8 @@ import { LOOK, parse } from "./brain.mjs";
 const { pathfinder, Movements, goals } = pathfinding;
 const SIGHT = 28; // blocks
 const AIR = new Set(["air", "cave_air", "void_air"]);
+const FALLS = /sand$|gravel$|concrete_powder$|anvil$/; // no good as a roof
+const WET = /water|kelp|seagrass/;
 const BUSY = { go: 40, make: 20, cook: 45 }; // seconds before it gives up; 30 for the rest
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -25,6 +27,22 @@ export function recipeBook(registry) {
       if (name(id) && Object.keys(needs).length) out.push({ item: name(id), count: r.result.count, needs, table: Boolean(wide || cells.length > 4) });
     }
   return out;
+}
+
+/**
+ * Which way to wander: straight on, unless that way is mostly water and another way has dry land in sight.
+ * With only water in sight it keeps going, so it can still cross a sea.
+ * from: {x, z}; land, water: [{x, z}], the ground and the water it can see.
+ */
+export function wander(from, heading, land, water) {
+  const count = (list, a) => list.filter((p) => {
+    const x = p.x - from.x, z = p.z - from.z;
+    return Math.hypot(x, z) > 10 && Math.cos(Math.atan2(z, x) - a) > 0.9; // about 25 degrees either side
+  }).length;
+  const dry = (turn) => count(land, heading + turn) - count(water, heading + turn);
+  if (dry(0) >= 0) return heading;
+  const best = [0.8, -0.8, 1.6, -1.6, 2.4, -2.4, Math.PI].reduce((a, b) => (dry(b) > dry(a) ? b : a));
+  return dry(best) > 0 ? heading + best : heading;
 }
 
 export class Body {
@@ -130,6 +148,7 @@ export class Body {
 
   // ---------- moving ----------
   stop() {
+    if (this.freeing && this.bot.isAlive) return; // being hurt is no reason to stop digging itself out
     this.stopped = true;
     try {
       this.bot.pathfinder.setGoal(null);
@@ -217,6 +236,7 @@ export class Body {
     const { bot } = this, { verb, target, tool } = parse(step.key), before = this.inv(), health = bot.health, food = bot.food, start = Date.now();
     this.stopped = false;
     this.reached = false;
+    this.atBlock = null;
     let worked = true, killed = false, problem = "", timer;
     const work = (async () => {
       if (verb === "go") await this.go(step);
@@ -276,12 +296,16 @@ export class Body {
     const after = this.inv(), gains = {};
     for (const [i, n] of Object.entries(after)) if (n > (before[i] || 0)) gains[i] = n - (before[i] || 0);
     if (verb === "make" && !gains[target]) worked = false;
-    return { worked, killed, problem, interrupted, reached: this.reached || worked, secs: (Date.now() - start) / 1000, gains, fed: Math.max(0, bot.food - food), hurt: Math.max(0, health - bot.health) };
+    // What it dug out on the way to a block says nothing about that block.
+    const own = {}, since = this.atBlock || before;
+    for (const i in gains) if (after[i] > (since[i] || 0)) own[i] = Math.min(gains[i], after[i] - (since[i] || 0));
+    return { worked, killed, problem, interrupted, reached: this.reached || worked, secs: (Date.now() - start) / 1000, gains, own, fed: Math.max(0, bot.food - food), hurt: Math.max(0, health - bot.health) };
   }
   async break(name, tool) {
     const block = await this.reach(name);
     await this.hold(tool);
     this.reached = true;
+    this.atBlock = this.inv();
     if (!block.diggable) throw new Error("it won't budge");
     await this.bot.dig(block, true);
     this.check();
@@ -351,6 +375,16 @@ export class Body {
       const dy = (height ?? p.y) - p.y;
       key = dy < -8 ? "go:down" : dy > 8 ? "go:up" : "go:around";
     }
+    if (key === "go:around") {
+      const land = [], water = [];
+      for (const [name, list] of this.look())
+        for (const at of list.values()) {
+          const top = bot.blockAt(at.offset(0, 1, 0), false);
+          if (name === "water") AIR.has(top?.name) && water.push(at);
+          else if (top && !WET.test(top.name) && bot.blockAt(at, false)?.boundingBox === "block") land.push(at); // not the sea floor
+        }
+      this.heading = wander(p, this.heading, land, water);
+    }
     const far = key === "go:around" ? 36 : 9, [x, z] = [p.x + Math.cos(this.heading) * far, p.z + Math.sin(this.heading) * far];
     try {
       if (key === "go:around") await this.walk(new goals.GoalNearXZ(x, z, 4), 35);
@@ -372,7 +406,7 @@ export class Body {
   }
   /** Is its head in the water? */
   under() {
-    return Boolean(this.bot.blockAt(this.bot.entity.position.offset(0, 1.62, 0), false)?.name.match(/water|kelp|seagrass/));
+    return Boolean(this.bot.blockAt(this.bot.entity.position.offset(0, 1.62, 0), false)?.name.match(WET));
   }
   /** Hold the jump button, which goes up in water. */
   async swim() {
@@ -380,6 +414,27 @@ export class Body {
     this.bot.setControlState("jump", true);
     for (let i = 0; i < 8 && !this.stopped && this.bot.isAlive; i++) await sleep(500);
     this.bot.clearControlStates();
+  }
+  /** Is its head inside a solid block? */
+  buried() {
+    const b = this.bot.blockAt(this.bot.entity.position.offset(0, 1.62, 0), false);
+    return b?.boundingBox === "block" && !b.transparent;
+  }
+  /** Dig away whatever its head is in. */
+  async free() {
+    this.stopped = false;
+    this.freeing = true;
+    try {
+      for (let i = 0; i < 4 && this.buried() && this.bot.isAlive; i++) {
+        const block = this.bot.blockAt(this.bot.entity.position.offset(0, 1.62, 0));
+        await this.hold(this.brain.toolFor(block.name, this.tools()));
+        await Promise.race([this.bot.dig(block, true), sleep(6000)]);
+        await sleep(700); // more may fall in
+      }
+    } catch {
+    } finally {
+      this.freeing = false;
+    }
   }
   /** Dig in, pull the ground shut overhead, and wait a while. */
   async hide() {
@@ -394,7 +449,7 @@ export class Body {
           await bot.dig(under, true);
           await sleep(350);
         }
-        const p = bot.entity.position.floored(), lid = this.items().find((i) => this.bot.registry.blocksByName[i.name]?.boundingBox === "block");
+        const p = bot.entity.position.floored(), lid = this.items().find((i) => this.bot.registry.blocksByName[i.name]?.boundingBox === "block" && !FALLS.test(i.name));
         if (lid) {
           await this.hold(lid.name);
           for (const [x, z] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {

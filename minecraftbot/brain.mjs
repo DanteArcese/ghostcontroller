@@ -8,7 +8,7 @@ import fs from "node:fs";
 
 export const LOOK = "go:look"; // walk until a certain thing comes into view
 export const GO = ["go:around", "go:down", "go:up"];
-export const FEELINGS = ["work", "eat", "fight", "run", "hide", "swim"]; // what it can do about a situation
+export const FEELINGS = ["work", "eat", "fight", "run", "hide", "swim", "free"]; // what it can do about a situation
 const NEW = 3; // what finding something new is worth
 const AGAIN = 4; // what repeating a known achievement in a new life is worth
 const PATIENCE = 8; // seconds added to every plan, so tiny jobs don't always win
@@ -98,11 +98,20 @@ export class Brain {
   }
 
   // ---------- staying alive ----------
-  /** What to do about a situation: whatever has felt best in ones like it, or now and then something else. */
-  react(situation, options, random = Math.random) {
+  /**
+   * What to do about a situation: whatever has felt best in ones like it, or now and then something else.
+   * bored: { option: how tired it is of doing that }, which passes and isn't learned.
+   */
+  react(situation, options, random = Math.random, bored = {}) {
+    const feels = (o) => (known[o]?.v || 0) - (bored[o] || 0);
     const known = this.feelings[situation] || {}, calm = situation.includes("alone");
     if (random() < (calm ? 0.01 : 0.12)) return options[Math.floor(random() * options.length)];
-    return options.reduce((best, o) => ((known[o]?.v || 0) > (known[best]?.v || 0) ? o : best));
+    return options.reduce((best, o) => (feels(o) > feels(best) ? o : best));
+  }
+  /** Doing the same thing over and over gets dull. Working is always something different, so that doesn't. */
+  tire(bored, choice) {
+    for (const o in bored) bored[o] *= 0.9;
+    if (choice !== "work") bored[choice] = Math.min(1.5, (bored[choice] || 0) + 0.3);
   }
   /** How it went: a reward, and the situation it led to (null when that was death). */
   feel(situation, option, reward, next) {
@@ -118,6 +127,23 @@ export class Brain {
     const { verb, target } = parse(key), a = this.guesses[verb] || { n: 0, s: 0 }, b = this.guesses[`${verb}:${family(target)}`] || { n: 0, s: 0 };
     return Math.min(1, (b.s + (2 * (a.s + 1)) / (a.n + 2)) / (b.n + 2));
   }
+  /** How much it wants to try tools on a block: more, up to 3, the longer that block took by hand for nothing. */
+  hopeless(block) {
+    const f = this.facts[actionKey("break", block)];
+    return f?.worked && !Object.keys(f.gains).length ? Math.max(0, Math.min(3, (f.secs - 3) / 3)) : 0;
+  }
+  /** Which of those blocks a tool is still to be tried on, and the chance that it does any good. */
+  promise(tool, blocks) {
+    let none = 1, luck = 1;
+    const left = [];
+    for (const b of blocks) {
+      const f = this.facts[actionKey("break", b, tool)];
+      if (!f) left.push(b);
+      else luck *= Object.keys(f.gains).length ? 2 : 0.5; // it goes by how the tool did on the others
+    }
+    for (const b of left) none *= 1 - Math.min(1, luck * this.hopeless(b) * this.hunch(actionKey("break", b)));
+    return { left, chance: 1 - none };
+  }
   risk(key) {
     const f = this.facts[key];
     return f ? f.deaths / (f.tries + 2) : 0;
@@ -129,7 +155,7 @@ export class Brain {
 
   /**
    * Picks a goal and the first step towards it.
-   * now: { inv, near: {block: secs}, mobs: {mob: secs}, y, food, earned: Set, failed: {action: n}, tools: [items], blocks: Set, open: Set, liquid: Set }
+   * now: { inv, near: {block: secs}, mobs: {mob: secs}, y, food, earned: Set, failed: {action: n}, tools: [items], kit: [tools it has ever held], blocks: Set, open: Set, liquid: Set }
    */
   decide(now, book, random = Math.random) {
     const world = new Plan(this, now, this.recipes(book));
@@ -155,10 +181,16 @@ export class Brain {
     for (const b of Object.keys(now.near)) {
       if (!now.liquid?.has(b)) {
         fresh(actionKey("break", b), 2);
-        for (const t of now.tools) fresh(actionKey("break", b, t));
+        if (!this.hopeless(b)) for (const t of now.tools) fresh(actionKey("break", b, t));
         fresh(actionKey("touch", b));
       }
       if (now.open.has(b)) fresh(actionKey("enter", b));
+    }
+    // What gave nothing by hand might with a tool, so a tool is worth having, even making again, for all it can be tried on.
+    const hopeless = Object.keys(this.facts).filter((key) => key.startsWith("break:") && !key.includes("|")).map((key) => parse(key).target).filter((b) => this.hopeless(b));
+    for (const t of new Set([...now.tools, ...(now.kit || [])])) {
+      const { left, chance } = this.promise(t, hopeless);
+      for (const b of left) consider(actionKey("break", b, t), NEW * chance, "new");
     }
     for (const r of new Set(world.recipes.map((r) => r.item))) fresh(actionKey("make", r));
     for (const i of held) {
