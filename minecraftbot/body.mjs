@@ -9,7 +9,7 @@ const { pathfinder, Movements, goals } = pathfinding;
 const SIGHT = 28; // blocks
 const AIR = new Set(["air", "cave_air", "void_air"]);
 const FALLS = /sand$|gravel$|concrete_powder$|anvil$/; // no good as a roof
-const WET = /water|kelp|seagrass/;
+const WET = /water|kelp|seagrass|bubble_column/;
 const BUSY = { go: 40, make: 20, cook: 45 }; // seconds before it gives up; 30 for the rest
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -454,13 +454,14 @@ export class Body {
   /** Swim round whatever is overhead to where it can breathe. Shut in, it digs upwards. */
   async surface(until) {
     const { bot } = this, go = () => this.under() && bot.isAlive && Date.now() < until;
-    const what = (x, y, z) => {
+    // Bubble columns can drag it down, so it only goes through one when there's no other way.
+    const what = (bubbles) => (x, y, z) => {
       const block = bot.blockAt(new Vec3(x, y, z), false);
-      return !block ? "solid" : WET.test(block.name) || block.name === "bubble_column" ? "water" : block.boundingBox === "empty" ? "air" : "solid";
+      return !block || (block.name === "bubble_column" && !bubbles) ? "solid" : WET.test(block.name) ? "water" : block.boundingBox === "empty" ? "air" : "solid";
     };
     const head = () => bot.entity.position.offset(0, 1.62, 0);
     while (go()) {
-      const h = head().floored(), path = wayUp([h.x, h.y, h.z], what);
+      const h = head().floored(), at = [h.x, h.y, h.z], path = wayUp(at, what(false)) || wayUp(at, what(true));
       if (!path) {
         bot.setControlState("jump", true);
         const roof = bot.blockAt(head().offset(0, 1, 0), false);
@@ -472,9 +473,9 @@ export class Body {
         const late = Date.now() + 1500;
         for (;;) {
           const p = head(), side = Math.hypot(x + 0.5 - p.x, z + 0.5 - p.z);
-          if (!go() || (side < 0.35 && p.y >= y && p.y < y + 1.2)) break;
+          if (!go() || (side < 0.18 && p.y >= y && p.y < y + 1.2)) break;
           if (side > 0.1) await bot.lookAt(new Vec3(x + 0.5, p.y, z + 0.5), true);
-          bot.setControlState("forward", side > 0.2);
+          bot.setControlState("forward", side > 0.1);
           bot.setControlState("jump", p.y < y + 0.3);
           await sleep(50);
           if (Date.now() > late) break;
