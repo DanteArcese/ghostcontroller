@@ -4,7 +4,7 @@ import json
 import os
 import time
 from collections.abc import Callable
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 from .config import Config, GhostError
@@ -18,6 +18,10 @@ SCOPES = [
 ]
 # Only `ghost sync --reschedule` asks for this: changing the publish time of a video already up.
 EDIT_SCOPE = "https://www.googleapis.com/auth/youtube.force-ssl"
+# Only `ghost stats` asks for this: reading watch time and the other Analytics numbers.
+ANALYTICS_SCOPE = "https://www.googleapis.com/auth/yt-analytics.readonly"
+# Read from Analytics, by video. engagedViews is newer than the rest, so a run can go on without it.
+WATCH_METRICS = ("engagedViews", "averageViewDuration", "averageViewPercentage")
 # Status fields to send back when changing a publish time. YouTube resets any that are left out.
 KEEP_STATUS = ("privacyStatus", "embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids", "containsSyntheticMedia")
 CHUNK = 8 * 1024 * 1024
@@ -29,14 +33,31 @@ def connect(cfg: Config, browser: bool = True, edit: bool = False):
     With browser=False, a missing or expired sign-in stops with an error instead, for runs nobody is watching.
     With edit=True, the sign-in must also allow changing videos already on the channel.
     """
+    from googleapiclient.discovery import build
+
+    creds = _sign_in(cfg, browser, [EDIT_SCOPE] if edit else [], "permission to change videos on the channel")
+    return build("youtube", "v3", credentials=creds, cache_discovery=False)
+
+
+def connect_analytics(cfg: Config, browser: bool = True):
+    """Sign in like connect(), also allowing Analytics to be read. Returns the YouTube and Analytics clients."""
+    from googleapiclient.discovery import build
+
+    creds = _sign_in(cfg, browser, [ANALYTICS_SCOPE], "read-only permission to see the channel's Analytics")
+    return (
+        build("youtube", "v3", credentials=creds, cache_discovery=False),
+        build("youtubeAnalytics", "v2", credentials=creds, cache_discovery=False),
+    )
+
+
+def _sign_in(cfg: Config, browser: bool, extra: list[str], why: str):
     from google.auth.exceptions import RefreshError
     from google.auth.transport.requests import Request
     from google.oauth2.credentials import Credentials
     from google_auth_oauthlib.flow import InstalledAppFlow
-    from googleapiclient.discovery import build
 
     check_client_file(cfg.client_secret)
-    needed = SCOPES + ([EDIT_SCOPE] if edit else [])
+    needed = SCOPES + extra
     creds, had = None, []
     if cfg.token.exists():
         try:
@@ -47,7 +68,7 @@ def connect(cfg: Config, browser: bool = True, edit: bool = False):
             creds = None
     if creds and not creds.has_scopes(needed):
         if browser:
-            print("This needs permission to change videos on the channel, so you need to sign in again.")
+            print(f"This needs {why}, so you need to sign in again.")
         creds = None
     if creds and not creds.valid and creds.refresh_token:
         try:
@@ -62,7 +83,7 @@ def connect(cfg: Config, browser: bool = True, edit: bool = False):
         flow = InstalledAppFlow.from_client_secrets_file(str(cfg.client_secret), sorted({*needed, *had}))
         creds = flow.run_local_server(port=0)
     _write_private(cfg.token, creds.to_json())
-    return build("youtube", "v3", credentials=creds, cache_discovery=False)
+    return creds
 
 
 def check_client_file(path: Path) -> None:
@@ -205,12 +226,12 @@ def set_thumbnail(yt, store: Store, video: Video, wait: float = 600, sleep=time.
     return True
 
 
-def fetch(yt, video_ids: list[str]) -> dict[str, dict]:
-    """Status and snippet of each video still on the channel, by id."""
+def fetch(yt, video_ids: list[str], part: str = "status,snippet") -> dict[str, dict]:
+    """Status and snippet (or the given parts) of each video still on the channel, by id."""
     out = {}
     for i in range(0, len(video_ids), 50):
         batch = video_ids[i : i + 50]
-        items = yt.videos().list(part="status,snippet", id=",".join(batch)).execute().get("items", [])
+        items = yt.videos().list(part=part, id=",".join(batch)).execute().get("items", [])
         out.update({item["id"]: item for item in items})
     return out
 
@@ -241,13 +262,77 @@ def _find_recent(yt, playlist: str, title: str) -> str:
     return next((i["snippet"]["resourceId"]["videoId"] for i in items if i["snippet"]["title"] == title), "")
 
 
-def explain(e) -> str:
-    """Turn a YouTube error into something to act on."""
+def watch_numbers(ya, video_ids: list[str], start: date, end: date) -> dict[str, dict]:
+    """Analytics numbers for each video from start to end (inclusive dates, Pacific time), by id.
+
+    Videos with no Analytics data yet (YouTube adds it a day or two late) are left out.
+    """
+    from googleapiclient.errors import HttpError
+
+    out, metrics = {}, list(WATCH_METRICS)
+    i = 0
+    while i < len(video_ids):
+        batch = video_ids[i : i + 200]
+        try:
+            response = (
+                ya.reports()
+                .query(
+                    ids="channel==MINE",
+                    startDate=start.isoformat(),
+                    endDate=end.isoformat(),
+                    metrics=",".join(metrics),
+                    dimensions="video",
+                    filters="video==" + ",".join(batch),
+                    maxResults=200,
+                    sort="video",
+                )
+                .execute()
+            )
+        except HttpError as e:
+            if e.resp.status == 400 and "engagedViews" in metrics:
+                # An older Analytics version without engaged views: carry on with the rest.
+                metrics.remove("engagedViews")
+                continue
+            raise GhostError(explain_analytics(e)) from None
+        names = [h["name"] for h in response.get("columnHeaders", [])]
+        for row in response.get("rows", []):
+            numbers = dict(zip(names, row))
+            out[numbers.pop("video")] = numbers
+        i += 200
+    return out
+
+
+def explain_analytics(e) -> str:
+    """Turn a YouTube Analytics error into something to act on."""
+    reason, message = _reason(e)
+    if reason in ("accessNotConfigured", "SERVICE_DISABLED") or "has not been used" in message or "is disabled" in message:
+        return (
+            "The YouTube Analytics API is not turned on in your Google Cloud project. Turn it on "
+            "(README, \"See how videos are doing\"), wait a few minutes, then run ghost stats again."
+        )
+    if reason in ("insufficientPermissions", "forbidden", "ACCESS_TOKEN_SCOPE_INSUFFICIENT"):
+        return "The saved sign-in can't read Analytics. Run ghost stats again and allow the Analytics permission."
+    return explain(e)
+
+
+def _reason(e) -> tuple[str, str]:
     try:
         error = json.loads(e.content)["error"]
-        reason, message = error["errors"][0]["reason"], error["message"]
-    except (ValueError, KeyError, IndexError, TypeError):
-        reason, message = "", str(e)
+    except (ValueError, KeyError, TypeError):
+        return "", str(e)
+    if not isinstance(error, dict):
+        return "", str(e)
+    message = str(error.get("message", "")) or str(e)
+    for key in ("errors", "details"):
+        for item in error.get(key) or []:
+            if isinstance(item, dict) and item.get("reason"):
+                return item["reason"], message
+    return "", message
+
+
+def explain(e) -> str:
+    """Turn a YouTube error into something to act on."""
+    reason, message = _reason(e)
     hints = {
         "quotaExceeded": "Today's YouTube API quota is used up. It resets at midnight Pacific time.",
         "uploadLimitExceeded": "YouTube's daily upload limit for this channel is reached. Try again tomorrow.",

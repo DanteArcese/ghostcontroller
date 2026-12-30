@@ -4,7 +4,7 @@ import argparse
 import copy
 import dataclasses
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -29,6 +29,10 @@ def main(argv: list[str] | None = None) -> int:
     sync.add_argument("--no-browser", action="store_true", help="stop instead of opening a browser if the sign-in has expired")
     sub.add_parser("auth", help="sign in to YouTube and check the channel")
     sub.add_parser("status", help="list every video")
+    stats = sub.add_parser("stats", help="show views, likes and how much of each public video people watched")
+    stats.add_argument("--limit", type=int, metavar="N", help="show only the N videos that went public most recently")
+    stats.add_argument("--since", type=date.fromisoformat, metavar="YYYY-MM-DD", help="show only videos that went public on or after this day")
+    stats.add_argument("--no-browser", action="store_true", help="stop instead of opening a browser if the sign-in has expired")
     check = sub.add_parser("check", help="check season reports without making anything")
     check.add_argument("--folder", type=Path, help="read reports from this folder instead of the ones in ghost.toml")
     for c in (make, run):
@@ -56,6 +60,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Signed in to {cfg.handle}. You're ready to upload.")
         if args.command == "status":
             do_status(cfg, store)
+        if args.command == "stats":
+            do_stats(cfg, store, args.limit, args.since, not args.no_browser)
         if args.command == "check":
             code = do_check(cfg, args.folder)
         return code
@@ -251,6 +257,90 @@ def do_status(cfg: Config, store: Store) -> None:
         else:
             state = {"ready": "ready to upload", "uploading": "upload interrupted; run ghost upload"}[v.status]
         print(f"{v.title}\n  {state}")
+
+
+
+def do_stats(cfg: Config, store: Store, limit: int | None, since: date | None, browser: bool, today: date | None = None) -> None:
+    """Print how each public video is doing, newest first, as plain text to read or paste."""
+    uploaded = [v for v in store.videos.values() if v.status == "uploaded" and v.video_id and not v.sample]
+    if not uploaded:
+        print("No videos are on YouTube yet.")
+        return
+    yt, ya = youtube.connect_analytics(cfg, browser=browser)
+    youtube.check_channel(yt, cfg.handle)
+    found = youtube.fetch(yt, [v.video_id for v in uploaded], part="statistics,status,snippet")
+    now = datetime.now(timezone.utc)
+    public, waiting, gone = [], 0, 0
+    for v in uploaded:
+        item = found.get(v.video_id)
+        when = youtube.published_at(item) if item else None
+        if not item:
+            gone += 1
+        elif item["status"].get("privacyStatus") == "public" and when and when <= now:
+            if since is None or when.astimezone(ZoneInfo(cfg.timezone)).date() >= since:
+                public.append((when, v, item))
+        else:
+            waiting += 1
+    public.sort(key=lambda p: p[0], reverse=True)
+    public = public[:limit] if limit is not None else public
+
+    pacific = ZoneInfo("America/Los_Angeles")  # Analytics counts days in Pacific time.
+    today = today or now.astimezone(pacific).date()
+    watch = {}
+    if public:
+        start = min(when for when, _, _ in public).astimezone(pacific).date()
+        watch = youtube.watch_numbers(ya, [v.video_id for _, v, _ in public], start, today)
+    print(stats_text(cfg, public, watch, today))
+    notes = []
+    if waiting:
+        notes.append(f"{waiting} video{'s' if waiting != 1 else ''} not public yet")
+    if gone:
+        notes.append(f"{gone} no longer on the channel")
+    if notes:
+        print(f"\nNot shown: {', '.join(notes)}.")
+
+
+def stats_text(cfg: Config, public: list, watch: dict[str, dict], today: date) -> str:
+    """The stats report. public holds (went public, video, YouTube's item) for each video, in the order to show."""
+    lines = [f"{cfg.channel_name} stats, {today:%b %d %Y}"]
+    if not public:
+        return "\n".join([*lines, "", "No videos match."])
+    lines.append("Views, likes and comments are live. Watch numbers come from Analytics, which runs a day or two behind.")
+    totals = {"viewCount": 0, "likeCount": 0, "commentCount": 0}
+    for when, v, item in public:
+        counts = item.get("statistics", {})
+        for k in totals:
+            totals[k] += int(counts.get(k, 0))
+        kind = "Short" if v.kind == "short" else "Full video"
+        lines += ["", v.title, f"  {kind}, public since {when.astimezone(ZoneInfo(cfg.timezone)):%a %b %d %Y}  {v.url}"]
+        lines.append(
+            f"  {_count(counts, 'viewCount')} views, {_count(counts, 'likeCount')} likes, {_count(counts, 'commentCount')} comments"
+        )
+        w = watch.get(v.video_id)
+        if not w:
+            lines.append("  Watch numbers: not in Analytics yet")
+            continue
+        watched = f"  Average watched: {_duration(w.get('averageViewDuration', 0))} ({w.get('averageViewPercentage', 0):.0f}%)"
+        if "engagedViews" in w:
+            watched += f", {int(w['engagedViews']):,} engaged views"
+        lines.append(watched)
+    n = len(public)
+    lines += [
+        "",
+        f"Total for {n} video{'s' if n != 1 else ''}: {totals['viewCount']:,} views, {totals['likeCount']:,} likes, "
+        f"{totals['commentCount']:,} comments",
+    ]
+    return "\n".join(lines)
+
+
+def _count(counts: dict, key: str) -> str:
+    # A channel can hide like counts; YouTube then leaves the field out.
+    return f"{int(counts[key]):,}" if key in counts else "hidden"
+
+
+def _duration(seconds: float) -> str:
+    seconds = round(seconds)
+    return f"{seconds // 60}:{seconds % 60:02d}"
 
 
 if __name__ == "__main__":

@@ -114,6 +114,36 @@ Videos are kept in queue order, and full videos still come after their series' S
 
 The first `--reschedule` opens your browser to sign in again, because changing a video that's already up needs one more permission than uploading. Allow all three permissions.
 
+### See how videos are doing
+
+`ghost stats` lists every public video, newest first, with its views, likes and comments, and how long people watched on average:
+
+```sh
+ghost stats                    # every public video
+ghost stats --limit 3          # the 3 that went public most recently
+ghost stats --since 2027-01-04 # videos that went public on or after Jan 4
+```
+
+Each video looks like this:
+
+```
+<the video's title>
+  Short, public since Mon Jan 04 2027  https://youtu.be/...
+  1,200 views, 40 likes, 3 comments
+  Average watched: 0:31 (87%), 900 engaged views
+```
+
+It ends with totals, and a count of videos that aren't public yet. Views, likes and comments are live. The watch numbers come from YouTube Analytics, which runs a day or two behind, so a video that just went public shows "not in Analytics yet". On a Short, the average can be over 100% because the video loops. Engaged views leave out plays that stopped at the first frame, like the views count Shorts used before March 2025.
+
+Before the first run, turn on the Analytics API once:
+
+1. In [Google Cloud Console](https://console.cloud.google.com/), open the same project as in part 2.
+2. Search for **YouTube Analytics API** and click **Enable**.
+
+The first `ghost stats` opens your browser to sign in again, because reading Analytics needs one more permission. It's read-only. Allow all the permissions, as before. Uploads keep working with the new sign-in.
+
+The Analytics API doesn't give the Shorts "Viewed vs. swiped away" number, so that one is only in each Short's Analytics in YouTube Studio.
+
 ## Good to know
 
 - **Nothing uploads twice.** `library/videos.json` records what's been posted. If an upload is interrupted, the next run checks the channel first. Keep that file.
