@@ -269,11 +269,11 @@ test("it can plan its way out of deep water, but not over a bank that is too hig
     }
   }
   // Water from 0 up to its surface at 5, with a bank from x = 1 on.
-  const moves = (bank) => {
+  const moves = (bank, floor = -9) => {
     const m = {
       getNeighbors: () => [],
       getBlock: (n, dx, dy, dz) => {
-        const [x, y] = [n.x + dx, n.y + dy], rock = x >= 1 && y <= bank, wet = !rock && y <= 5;
+        const [x, y] = [n.x + dx, n.y + dy], rock = y <= floor || (x >= 1 && y <= bank), wet = !rock && y <= 5;
         return { liquid: wet, physical: rock, safe: !rock, height: rock ? y + 1 : y };
       },
     };
@@ -282,6 +282,7 @@ test("it can plan its way out of deep water, but not over a bank that is too hig
   };
   assert.deepEqual(moves(5)(3), [[0, 4, 0]]); // up first
   assert.deepEqual(moves(5)(5), [[1, 6, 0]]); // then out
+  assert.deepEqual(moves(5, 3)(4), [[0, 5, 0]]); // up from the bottom too
   assert.deepEqual(moves(6)(5), []);
   assert.deepEqual(moves(5)(6), []); // no swimming in the air
 });
