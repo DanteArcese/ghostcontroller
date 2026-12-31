@@ -6,9 +6,21 @@ import { createRequire } from "node:module";
 const items = createRequire(import.meta.url)("prismarine-item");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/** A table opens at once or not at all, and waiting on for it has drowned the bot. */
+async function open(bot, table) {
+  let moved = 0; // how often the server put it back in the meantime, for finding out why it didn't open
+  const count = () => moved++;
+  bot._client.on("position", count);
+  try {
+    return await Promise.race([bot.openBlock(table), sleep(3000).then(() => Promise.reject(new Error(`the table didn't open (put back ${moved} times)`)))]);
+  } finally {
+    bot._client.off("position", count);
+  }
+}
+
 export async function craftLikeAPlayer(bot, recipe, table) {
   const Item = items(bot.registry), size = table ? 3 : 2, grid = Array.from({ length: size * size }, (_, i) => i + 1);
-  const window = table ? await bot.openBlock(table) : bot.inventory;
+  const window = table ? await open(bot, table) : bot.inventory;
   const click = async (slot, button = 0, mode = 0) => {
     const event = `setWindowItems:${window.id}`;
     let heard, timer;
