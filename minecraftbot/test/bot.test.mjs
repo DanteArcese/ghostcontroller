@@ -303,4 +303,6 @@ test("food that comes from a monster that keeps killing it is worth less", () =>
   brain.regret("hit:zombie");
   assert.equal(brain.risk("hit:zombie|stone_sword"), 0.2);
   assert.equal(brain.risk("eat:rotten_flesh"), 0);
+  brain.regret("hit:creeper|bow"); // the first time ever
+  assert.ok(brain.risk("hit:creeper") > 0.3);
 });
