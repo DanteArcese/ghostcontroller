@@ -48,6 +48,17 @@ export function wander(from, heading, land, water) {
 }
 
 /**
+ * What would come down if it cut a step beside it: the sand from 3 blocks up, or from 4 with a lid under it that has to go first,
+ * or it would come down on its head one step later. at(h): the block h above the floor it stands on now.
+ */
+export function overhead(at) {
+  const falls = [], lid = at(3)?.boundingBox === "block" && !FALLS.test(at(3).name) && FALLS.test(at(4)?.name) ? at(3) : null;
+  let h = lid ? 4 : 3;
+  while (FALLS.test(at(h)?.name)) falls.push(at(h++));
+  return { lid, falls, top: at(h) };
+}
+
+/**
  * Pathfinder only plans a way out of water when its feet reach the bottom: afloat it finds every bank too high, and it never
  * swims up. This adds both, the way the game allows them: up through the water, and out onto a bank level with the surface.
  */
@@ -642,9 +653,11 @@ export class Body {
         };
         const ways = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dz]) => {
           const [x, z] = [p.x + dx, p.z + dz], step = at(x, y, z), dig = [at(p.x, y + 2, p.z), at(x, y + 1, z), at(x, y + 2, z)].filter(solid);
-          const above = [at(p.x, y + 3, p.z), at(x, y + 3, z)]; // nothing that would pour or fall in on it
-          if (!solid(step) || dig.some(bad) || above.some((b) => bad(b) || WET.test(b.name) || FALLS.test(b.name))) return null;
-          return { dx, dz, dig, secs: dig.reduce((n, b) => n + secs(b), 0) + (last && last.dx === -dx && last.dz === -dz ? 3 : 0) };
+          const above = [at(p.x, y + 3, p.z)], sand = overhead((h) => at(x, y + h, z)); // nothing that would pour or fall in on it
+          if (sand.lid) dig.push(sand.lid);
+          for (const b of sand.falls) above.push(...[[1, 0], [-1, 0], [0, 1], [0, -1]].map(([i, k]) => bot.blockAt(b.position.offset(i, 0, k), false)));
+          if (!solid(step) || dig.some(bad) || FALLS.test(above[0]?.name) || [...above, sand.top].some((b) => bad(b) || WET.test(b.name)) || sand.falls.length > (slips < 2 ? 0 : 8)) return null; // sand is for when there's nothing else
+          return { dx, dz, dig, falls: sand.falls.length, secs: [...dig, ...sand.falls].reduce((n, b) => n + secs(b), sand.falls.length / 2) + (last && last.dx === -dx && last.dz === -dz ? 3 : 0) };
         }).filter((w) => w && w.secs < 60).sort((a, b) => a.secs - b.secs);
         const [way] = ways;
         if (!way) {
@@ -660,6 +673,14 @@ export class Body {
           await this.hold(this.brain.toolFor(b.name, this.tools())).catch(() => {});
           bot.setControlState("jump", hold); // stay at the surface
           await Promise.race([bot.dig(b, true), sleep(Math.max(1000, until - Date.now()))]).catch(() => {});
+        }
+        // From beside it, dig what falls until no more comes. Only then is it safe to stand there.
+        for (let i = 0; way.falls && i < way.falls + 4 && going(); i++) {
+          await sleep(600);
+          const b = [2, 1].map((h) => at(p.x + way.dx, y + h, p.z + way.dz)).find(solid);
+          if (!b) break;
+          await this.hold(this.brain.toolFor(b.name, this.tools())).catch(() => {});
+          await bot.dig(b, true).catch(() => {});
         }
         const to = new Vec3(p.x + way.dx + 0.5, y + 1, p.z + way.dz + 0.5);
         for (let i = 0; i < 12 && going() && !(bot.entity.position.y >= y + 0.9 && bot.entity.onGround && bot.entity.position.xzDistanceTo(to) < 0.45); i++) {
