@@ -39,6 +39,7 @@ export class Brain {
     this.achieved = {}; // advancement -> life it first got it
     this.lives = 0;
     Object.assign(this, data);
+    Object.defineProperty(this, "recent", { value: [], writable: true, enumerable: false }); // its choices of the last minute
     if (this.fear.cat && !this.fear.cat.hurt) delete this.fear.cat; // older versions read "suffocated" as a cat
     // Older versions called a fuel that burnt out just as the item was done "it won't light". What really won't light takes 4 seconds.
     for (const [key, f] of Object.entries(this.facts)) if (parse(key).verb === "cook" && !f.worked && f.secs > 8) delete this.facts[key];
@@ -146,13 +147,21 @@ export class Brain {
     if (!["work", "swim", "free"].includes(choice)) bored[choice] = Math.min(1.5, (bored[choice] || 0) + 0.3);
   }
   /** How it went: a reward, and the situation it led to (null when that was death). */
-  feel(situation, option, reward, next, foe = "") {
-    const after = next ? Math.max(0, ...Object.values(this.feelings[next] || {}).map((o) => o.v)) : 0;
+  feel(situation, option, reward, next, foe = "", at = Date.now()) {
+    // Where it ended up counts too, at its best there. A place where everything goes badly is worse than one it doesn't know.
+    const then = Object.values(this.feelings[next] || {}).map((o) => o.v), after = then.length ? Math.max(...then) : 0;
+    const now = [];
+    let surprise = 0;
     for (const [book, key] of [[this.feelings, situation], ...(foe ? [[this.foes, foe]] : [])]) {
-      const e = ((book[key] ??= {})[option] ??= { n: 0, v: 0 });
+      const e = ((book[key] ??= {})[option] ??= { n: 0, v: 0 }), wrong = reward + AHEAD * after - e.v;
       e.n++;
-      e.v += Math.max(LEARN, 1 / e.n) * (reward + AHEAD * after - e.v);
+      e.v += Math.max(LEARN, 1 / e.n) * wrong;
+      if (book === this.feelings) surprise = wrong;
+      now.push(e);
     }
+    // What it chose in the minute before had a part in this too: less, the longer ago.
+    if (surprise < -5) for (const { es, t } of this.recent) for (const e of es) if (!now.includes(e)) e.v += LEARN * surprise * 0.5 ** ((at - t) / 20000);
+    this.recent = next ? [...this.recent.filter(({ t }) => at - t < 60000), { es: now, t: at }] : [];
   }
 
   // ---------- deciding ----------
