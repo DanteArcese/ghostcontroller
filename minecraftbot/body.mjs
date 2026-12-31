@@ -346,10 +346,10 @@ export class Body {
           const gone = () => bot.food > food || (this.inv()[target] || 0) < before[target], until = Date.now() + 2600;
           if (this.reached) {
             bot.activateItem();
-            while (!gone() && Date.now() < until && !this.stopped) await sleep(50);
+            while (!gone() && Date.now() < until && bot.isAlive) await sleep(50); // being hit doesn't stop a bite, in the game either
             worked = gone();
             if (!worked) bot.deactivateItem();
-            this.reached = worked || !this.stopped; // cut short, it says nothing about the food
+            this.reached = worked || bot.isAlive; // cut short, it says nothing about the food
             await sleep(100);
           } else [worked, problem] = [false, "too full"];
         } else {
