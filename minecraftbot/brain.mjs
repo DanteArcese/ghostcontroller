@@ -26,6 +26,7 @@ const family = (name) => name.split("_").at(-1);
 export const tiresome = (step) => (step.look ? `${step.key} ${step.look}` : step.key);
 const plain = (name) => name.replaceAll("_", " ");
 
+const blank = () => ({ tries: 0, worked: 0, secs: 0, gains: {}, fed: 0, hurt: 0, deaths: 0, kills: 0, achieved: [] });
 export class Brain {
   constructor(data = {}) {
     this.facts = {}; // action -> what came of it
@@ -66,7 +67,7 @@ export class Brain {
   // ---------- learning ----------
   /** One finished try of an action. Returns how much was new. */
   record(key, { secs = 1, gains = {}, fed = 0, hurt = 0, died = false, killed = false, achieved = [], news = 0, worked = true } = {}) {
-    const f = (this.facts[key] ??= { tries: 0, worked: 0, secs: 0, gains: {}, fed: 0, hurt: 0, deaths: 0, kills: 0, achieved: [] });
+    const f = (this.facts[key] ??= blank());
     f.tries++;
     if (fed > 0 && !f.fed) news++;
     f.worked += worked ? 1 : 0;
@@ -116,7 +117,10 @@ export class Brain {
   }
   /** Killed by what it had just attacked: attacking it is what went wrong, even if it was running by then. */
   regret(key) {
-    if (this.facts[key]) this.facts[key].deaths++;
+    const f = (this.facts[key] ??= blank()); // it may never have finished an attack with this in its hand
+    f.deaths++;
+    f.tries = Math.max(f.tries, f.deaths);
+    f.secs ||= 4; // a guess, until one is timed
   }
   afraidOf(mob) {
     return (this.fear[mob]?.times || 0) + (this.fear[mob]?.deaths || 0) > 0;
