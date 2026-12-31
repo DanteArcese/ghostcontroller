@@ -1,0 +1,100 @@
+{
+  "format": 1,
+  "channel": "Ghost Controller",
+  "made_at": "2026-12-31T15:00:05.669138Z",
+  "analytics_through": "2026-12-31",
+  "videos": [
+    {
+      "video_id": "7f_8NEE_LCE",
+      "url": "https://youtu.be/7f_8NEE_LCE",
+      "title": "AI Won the Championship, Then Got Fired | Football GM Season 6",
+      "kind": "short",
+      "series": "football_gm/chargers-insane",
+      "public_since": "2026-12-30T23:00:31Z",
+      "views": 12,
+      "likes": 0,
+      "comments": 0,
+      "average_view_seconds": null,
+      "average_view_percent": null,
+      "engaged_views": null
+    },
+    {
+      "video_id": "lYx9KvfR93k",
+      "url": "https://youtu.be/lYx9KvfR93k",
+      "title": "AI Got a 37-Year-Old MVP for Three Fourth-Round Picks | Football GM Season 5",
+      "kind": "short",
+      "series": "football_gm/chargers-insane",
+      "public_since": "2026-12-30T20:00:36Z",
+      "views": 178,
+      "likes": 1,
+      "comments": 0,
+      "average_view_seconds": null,
+      "average_view_percent": null,
+      "engaged_views": null
+    },
+    {
+      "video_id": "a8OUgoks11s",
+      "url": "https://youtu.be/a8OUgoks11s",
+      "title": "AI Gave Away O.J. Simpson for Nothing and Won the Title Anyway | Football GM Season 4",
+      "kind": "short",
+      "series": "football_gm/chargers-insane",
+      "public_since": "2026-12-30T17:00:00Z",
+      "views": 17,
+      "likes": 0,
+      "comments": 0,
+      "average_view_seconds": null,
+      "average_view_percent": null,
+      "engaged_views": null
+    },
+    {
+      "video_id": "qLtIUlHb-Ms",
+      "url": "https://youtu.be/qLtIUlHb-Ms",
+      "title": "AI Sold Its MVP, Then Had to Face Him in the Playoffs | Football GM Season 3",
+      "kind": "short",
+      "series": "football_gm/chargers-insane",
+      "public_since": "2026-12-29T23:00:26Z",
+      "views": 45,
+      "likes": 1,
+      "comments": 0,
+      "average_view_seconds": null,
+      "average_view_percent": null,
+      "engaged_views": null
+    },
+    {
+      "video_id": "zbletvUGCvk",
+      "url": "https://youtu.be/zbletvUGCvk",
+      "title": "AI Built a Perfect 17-0 Team, Then Traded the MVP | Football GM Season 2",
+      "kind": "short",
+      "series": "football_gm/chargers-insane",
+      "public_since": "2026-12-29T20:00:11Z",
+      "views": 639,
+      "likes": 2,
+      "comments": 0,
+      "average_view_seconds": null,
+      "average_view_percent": null,
+      "engaged_views": null
+    },
+    {
+      "video_id": "LrfAiirpWXs",
+      "url": "https://youtu.be/LrfAiirpWXs",
+      "title": "AI Went 12-2 and Still Missed the Playoffs | Football GM Season 1",
+      "kind": "short",
+      "series": "football_gm/chargers-insane",
+      "public_since": "2026-12-29T17:00:10Z",
+      "views": 404,
+      "likes": 0,
+      "comments": 0,
+      "average_view_seconds": null,
+      "average_view_percent": null,
+      "engaged_views": null
+    }
+  ],
+  "totals": {
+    "videos": 6,
+    "views": 1295,
+    "likes": 4,
+    "comments": 0
+  },
+  "not_public_yet": 75,
+  "no_longer_on_channel": 0
+}
