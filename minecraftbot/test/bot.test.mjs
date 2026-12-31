@@ -306,3 +306,17 @@ test("food that comes from a monster that keeps killing it is worth less", () =>
   brain.regret("hit:creeper|bow"); // the first time ever
   assert.ok(brain.risk("hit:creeper") > 0.3);
 });
+test("a death also counts against what it chose in the minute before", () => {
+  const brain = new Brain({ feelings: { night: { work: { n: 50, v: 0.5 }, hide: { n: 50, v: 0.4 } }, day: { work: { n: 50, v: 0.5 } } } });
+  brain.feel("day", "work", 0.05, "night", "", 0);
+  brain.feel("night", "work", 0.05, "danger close", "", 90000);
+  brain.feel("danger close", "run", -10, null, "", 100000);
+  const { night, day } = brain.feelings;
+  assert.ok(night.work.v < night.hide.v, "working at night led to it");
+  assert.ok(day.work.v > 0.4, "what it did long before didn't");
+  for (let i = 0; i < 20; i++) brain.feel("day", "work", 0.05, "day", "", 200000 + i * 2000);
+  const calm = day.work.v;
+  brain.feel("danger close", "run", -10, null, "", 241000);
+  assert.ok(day.work.v > calm - 0.3, "one death doesn't spoil ordinary work");
+  assert.equal(JSON.stringify(brain).includes("recent"), false);
+});
