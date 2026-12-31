@@ -151,7 +151,8 @@ export class Body {
     });
     if (still.length) this.spots.set(name, still);
     else this.spots.delete(name);
-    return still.filter((p) => !(this.gaveUp.get(`${p}`) > Date.now())).reduce((best, p) => (!best || p.distanceTo(here) < best.distanceTo(here) ? p : best), null);
+    // Climbing out, it leaves things far below alone, or it walks back down the steps it cut.
+    return still.filter((p) => !(this.gaveUp.get(`${p}`) > Date.now()) && !(this.rising != null && p.y < here.y - 8)).reduce((best, p) => (!best || p.distanceTo(here) < best.distanceTo(here) ? p : best), null);
   }
   near() {
     const out = {}, here = this.bot.entity.position;
@@ -343,7 +344,7 @@ export class Body {
         if (verb === "eat") {
           if (food === 20 && !/^(potion|milk_bucket|(enchanted_)?golden_apple)$/.test(target)) (this.reached = false), await sleep(300); // full: the game won't let it bite
           // Mineflayer calls a bite finished when anything in its hands changes, such as picking up dirt. This waits for the food to go.
-          const gone = () => bot.food > food || (this.inv()[target] || 0) < before[target], until = Date.now() + 2600;
+          const gone = () => bot.isAlive && (bot.food > food || (this.inv()[target] || 0) < before[target]), until = Date.now() + 2600;
           if (this.reached) {
             bot.activateItem();
             while (!gone() && Date.now() < until && bot.isAlive) await sleep(50); // being hit doesn't stop a bite, in the game either
@@ -633,7 +634,8 @@ export class Body {
         if (!way.dig.length && last && !WET.test(at(p.x, p.y, p.z)?.name) && !this.underground()) break; // it can walk from here
         const hold = Boolean(bot.entity.isInWater);
         for (const b of way.dig) {
-          if (!going()) return;
+          // A block it has no time to finish waits for the next go: half a dig is lost.
+          if (!going() || (secs(b) < seconds && secs(b) * 1000 > until - Date.now())) return;
           await this.hold(this.brain.toolFor(b.name, this.tools())).catch(() => {});
           bot.setControlState("jump", hold); // stay at the surface
           await Promise.race([bot.dig(b, true), sleep(Math.max(1000, until - Date.now()))]).catch(() => {});
