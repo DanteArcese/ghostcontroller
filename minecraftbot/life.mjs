@@ -156,12 +156,12 @@ export async function live({ brain, life, options, tell, save, log, quit, frozen
       else if (choice === "fight") step = { key: `hit:${threat.name}${brain.weapon(now) ? `|${brain.weapon(now)}` : ""}` };
       if (step) {
         const r = await body.act(step);
-        if (parse(step.key).verb === "hit") fought = { key: step.key, at: Date.now(), counted: over === "died" };
         const again = step.goal && step.goal !== step.key ? ` (for ${step.goal})` : "";
         const items = Object.keys(r.gains).filter((i) => !(i in brain.held));
         if (bot.isAlive && !over) sense(); // going somewhere is judged by what came into view
         // Being interrupted halfway says nothing about the action, unless something came of it.
         const counts = r.reached && (!r.interrupted || over === "died" || Object.keys(r.gains).length || achieved.length), looking = parse(step.key).verb === "go";
+        if (parse(step.key).verb === "hit") fought = { key: step.key, at: Date.now(), counted: over === "died" && counts };
         const mine = during(achieved, when, r.since), stray = achieved.filter((a) => !mine.includes(a) && !(a in brain.achieved)).length;
         if (counts) found += brain.record(step.key, { ...r, gains: r.own, achieved: mine, died: over === "died", news: (looking ? news : 0) + stray + items.filter((i) => !(i in r.own)).length });
         // It did what earned something once, and this time it earned nothing: a little less keen, or it would do it all day.
