@@ -5,7 +5,7 @@ import path from "node:path";
 import test from "node:test";
 import registry from "prismarine-registry";
 import { Brain, notes, parse, tiresome } from "../brain.mjs";
-import { recipeBook, wander, wayUp, outOfWater } from "../body.mjs";
+import { recipeBook, wander, wayUp, outOfWater, overhead } from "../body.mjs";
 import { achievementIn, causeOf, during, within } from "../life.mjs";
 import { SERIES, spot, write } from "../milestones.mjs";
 import { NAME, VERSION, playerId, properties, rename, tidy, worldName } from "../server.mjs";
@@ -248,6 +248,18 @@ test("an achievement earned on the way isn't credited to the action", () => {
   const when = { a: 100, b: 300 };
   assert.deepEqual(during(["a", "b"], when, 200), ["b"]);
   assert.deepEqual(during(["a", "b"], when, null), []); // never got there
+});
+
+test("it knows what sand would come down, and what is on top of it", () => {
+  // From 3 blocks above the floor up. Only sand and gravel fall.
+  const look = (...names) => {
+    const r = overhead((h) => names[h - 3] && { name: names[h - 3], boundingBox: names[h - 3] === "air" ? "empty" : "block" });
+    return [r.lid?.name ?? null, r.falls.length, r.top?.name];
+  };
+  assert.deepEqual(look("stone", "stone"), [null, 0, "stone"]);
+  assert.deepEqual(look("sand", "gravel", "air"), [null, 2, "air"]);
+  assert.deepEqual(look("sandstone", "sand", "sand", "lava"), ["sandstone", 2, "lava"]); // the lid has to go first
+  assert.deepEqual(look("sand"), [null, 1, undefined]); // can't see that far
 });
 
 test("it can plan its way out of deep water, but not over a bank that is too high", () => {
