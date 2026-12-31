@@ -1,9 +1,23 @@
 {
   "format": 1,
   "channel": "Ghost Controller",
-  "made_at": "2026-12-31T15:00:05.669138Z",
+  "made_at": "2026-12-31T19:20:19.369283Z",
   "analytics_through": "2026-12-31",
   "videos": [
+    {
+      "video_id": "osARcIZCTnM",
+      "url": "https://youtu.be/osARcIZCTnM",
+      "title": "AI Got Fired, So It Took Over the Bears | Football GM Season 7",
+      "kind": "short",
+      "series": "football_gm/chargers-insane",
+      "public_since": "2026-12-31T17:00:18Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "average_view_seconds": null,
+      "average_view_percent": null,
+      "engaged_views": null
+    },
     {
       "video_id": "7f_8NEE_LCE",
       "url": "https://youtu.be/7f_8NEE_LCE",
@@ -11,7 +25,7 @@
       "kind": "short",
       "series": "football_gm/chargers-insane",
       "public_since": "2026-12-30T23:00:31Z",
-      "views": 12,
+      "views": 13,
       "likes": 0,
       "comments": 0,
       "average_view_seconds": null,
@@ -25,7 +39,7 @@
       "kind": "short",
       "series": "football_gm/chargers-insane",
       "public_since": "2026-12-30T20:00:36Z",
-      "views": 178,
+      "views": 176,
       "likes": 1,
       "comments": 0,
       "average_view_seconds": null,
@@ -39,7 +53,7 @@
       "kind": "short",
       "series": "football_gm/chargers-insane",
       "public_since": "2026-12-30T17:00:00Z",
-      "views": 17,
+      "views": 18,
       "likes": 0,
       "comments": 0,
       "average_view_seconds": null,
@@ -53,7 +67,7 @@
       "kind": "short",
       "series": "football_gm/chargers-insane",
       "public_since": "2026-12-29T23:00:26Z",
-      "views": 45,
+      "views": 46,
       "likes": 1,
       "comments": 0,
       "average_view_seconds": null,
@@ -81,7 +95,7 @@
       "kind": "short",
       "series": "football_gm/chargers-insane",
       "public_since": "2026-12-29T17:00:10Z",
-      "views": 404,
+      "views": 401,
       "likes": 0,
       "comments": 0,
       "average_view_seconds": null,
@@ -90,11 +104,11 @@
     }
   ],
   "totals": {
-    "videos": 6,
-    "views": 1295,
+    "videos": 7,
+    "views": 1293,
     "likes": 4,
     "comments": 0
   },
-  "not_public_yet": 75,
+  "not_public_yet": 74,
   "no_longer_on_channel": 0
 }
