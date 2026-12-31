@@ -341,16 +341,17 @@ export class Body {
         await this.hold(target);
         this.reached = true;
         if (verb === "eat") {
-          const bite = Date.now();
-          let chewed;
-          try {
-            await Promise.race([bot.consume(), sleep(2600)]);
-          } finally {
-            chewed = Date.now() - bite;
-            this.reached = food < 20 && chewed > 1500; // on a full stomach, or cut short, it says nothing about the food
-          }
-          await sleep(300);
-          worked = bot.food > food || (this.inv()[target] || 0) < before[target];
+          if (food === 20 && !/^(potion|milk_bucket|(enchanted_)?golden_apple)$/.test(target)) (this.reached = false), await sleep(300); // full: the game won't let it bite
+          // Mineflayer calls a bite finished when anything in its hands changes, such as picking up dirt. This waits for the food to go.
+          const gone = () => bot.food > food || (this.inv()[target] || 0) < before[target], until = Date.now() + 2600;
+          if (this.reached) {
+            bot.activateItem();
+            while (!gone() && Date.now() < until && !this.stopped) await sleep(50);
+            worked = gone();
+            if (!worked) bot.deactivateItem();
+            this.reached = worked || !this.stopped; // cut short, it says nothing about the food
+            await sleep(100);
+          } else [worked, problem] = [false, "too full"];
         } else {
           bot.activateItem(); // wears it, throws it, or does nothing
           await sleep(900);
