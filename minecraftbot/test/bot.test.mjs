@@ -314,5 +314,9 @@ test("a death also counts against what it chose in the minute before", () => {
   const { night, day } = brain.feelings;
   assert.ok(night.work.v < night.hide.v, "working at night led to it");
   assert.ok(day.work.v > 0.4, "what it did long before didn't");
+  for (let i = 0; i < 20; i++) brain.feel("day", "work", 0.05, "day", "", 200000 + i * 2000);
+  const calm = day.work.v;
+  brain.feel("danger close", "run", -10, null, "", 241000);
+  assert.ok(day.work.v > calm - 0.3, "one death doesn't spoil ordinary work");
   assert.equal(JSON.stringify(brain).includes("recent"), false);
 });

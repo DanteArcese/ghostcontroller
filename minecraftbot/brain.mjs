@@ -159,8 +159,13 @@ export class Brain {
       if (book === this.feelings) surprise = wrong;
       now.push(e);
     }
-    // What it chose in the minute before had a part in this too: less, the longer ago.
-    if (surprise < -5) for (const { es, t } of this.recent) for (const e of es) if (!now.includes(e)) e.v += LEARN * surprise * 0.5 ** ((at - t) / 20000);
+    // What it chose in the minute before had a part in this too: less, the longer ago, and once each, however often it chose
+    // it. What it has done hundreds of times without harm isn't written off for one bad end.
+    if (surprise < -5) {
+      const blame = new Map();
+      for (const { es, t } of this.recent) for (const e of es) if (!now.includes(e)) blame.set(e, 0.5 ** ((at - t) / 20000));
+      for (const [e, share] of blame) e.v += Math.max(0.02, Math.min(LEARN, 1 / e.n)) * share * surprise;
+    }
     this.recent = next ? [...this.recent.filter(({ t }) => at - t < 60000), { es: now, t: at }] : [];
   }
 
