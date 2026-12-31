@@ -5,7 +5,7 @@ import path from "node:path";
 import test from "node:test";
 import registry from "prismarine-registry";
 import { Brain, notes, parse, tiresome } from "../brain.mjs";
-import { recipeBook, wander, wayUp } from "../body.mjs";
+import { recipeBook, wander, wayUp, outOfWater } from "../body.mjs";
 import { achievementIn, causeOf, during, within } from "../life.mjs";
 import { SERIES, spot, write } from "../milestones.mjs";
 import { NAME, VERSION, playerId, properties, rename, tidy, worldName } from "../server.mjs";
@@ -248,6 +248,30 @@ test("an achievement earned on the way isn't credited to the action", () => {
   const when = { a: 100, b: 300 };
   assert.deepEqual(during(["a", "b"], when, 200), ["b"]);
   assert.deepEqual(during(["a", "b"], when, null), []); // never got there
+});
+
+test("it can plan its way out of deep water, but not over a bank that is too high", () => {
+  class Node {
+    constructor(x, y, z, remainingBlocks, cost) {
+      Object.assign(this, { x, y, z, remainingBlocks, cost });
+    }
+  }
+  // Water from 0 up to its surface at 5, with a bank from x = 1 on.
+  const moves = (bank) => {
+    const m = {
+      getNeighbors: () => [],
+      getBlock: (n, dx, dy, dz) => {
+        const [x, y] = [n.x + dx, n.y + dy], rock = x >= 1 && y <= bank, wet = !rock && y <= 5;
+        return { liquid: wet, physical: rock, safe: !rock, height: rock ? y + 1 : y };
+      },
+    };
+    outOfWater(m);
+    return (y) => m.getNeighbors(new Node(0, y, 0, 0, 0)).map((n) => [n.x, n.y, n.z]);
+  };
+  assert.deepEqual(moves(5)(3), [[0, 4, 0]]); // up first
+  assert.deepEqual(moves(5)(5), [[1, 6, 0]]); // then out
+  assert.deepEqual(moves(6)(5), []);
+  assert.deepEqual(moves(5)(6), []); // no swimming in the air
 });
 
 test("it swims round a ledge to get to air", () => {

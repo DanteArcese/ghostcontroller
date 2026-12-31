@@ -48,6 +48,26 @@ export function wander(from, heading, land, water) {
 }
 
 /**
+ * Pathfinder only plans a way out of water when its feet reach the bottom: afloat it finds every bank too high, and it never
+ * swims up. This adds both, the way the game allows them: up through the water, and out onto a bank level with the surface.
+ */
+export function outOfWater(moves) {
+  const plain = moves.getNeighbors.bind(moves);
+  moves.getNeighbors = (node) => {
+    const list = plain(node), at = (x, y, z) => moves.getBlock(node, x, y, z);
+    const add = (x, z, cost) => list.push(new node.constructor(node.x + x, node.y + 1, node.z + z, node.remainingBlocks, cost));
+    if (!at(0, 0, 0).liquid || at(0, -1, 0).physical) return list;
+    if (at(0, 1, 0).liquid) add(0, 0, 1);
+    else if (at(0, 2, 0).safe)
+      for (const [x, z] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const bank = at(x, 0, z);
+        if (bank.physical && bank.height <= node.y + 1 && at(x, 1, z).safe && at(x, 2, z).safe) add(x, z, 2);
+      }
+    return list;
+  };
+}
+
+/**
  * The shortest swim to somewhere it can breathe: the spots its head goes through, or null if it's shut in.
  * what(x, y, z): "water", "air" or "solid". Its body, a block below its head, has to fit too.
  */
@@ -88,6 +108,7 @@ export class Body {
     digLikeAPlayer(bot);
     const moves = (this.moves = new Movements(bot));
     moves.allowParkour = false;
+    outOfWater(moves);
     bot.pathfinder.setMovements(moves);
     bot.pathfinder.thinkTimeout = 4000;
     // It walks through things with the tool it believes in, not the one the game data says is right.
