@@ -1,5 +1,6 @@
 // The bot's eyes and hands. It can walk, look, and press the same buttons a player can.
 // It has no opinion about any of it: what is worth doing is up to brain.mjs.
+import AABB from "prismarine-physics/lib/aabb.js";
 import mineflayer from "mineflayer";
 import pathfinding from "mineflayer-pathfinder";
 import { Vec3 } from "vec3";
@@ -45,6 +46,24 @@ export function wander(from, heading, land, water) {
   if (dry(0) >= 0) return heading;
   const best = [0.8, -0.8, 1.6, -1.6, 2.4, -2.4, Math.PI].reduce((a, b) => (dry(b) > dry(a) ? b : a));
   return dry(best) > 0 ? heading + best : heading;
+}
+
+/**
+ * Against a wall, rounding can put it a hair inside (at 16 or 128, for one). Mineflayer then no longer sees that wall at all and walks
+ * into it, until the server puts it back. So boxes may overlap by the millimetre that it is wider here than on the server, and still touch.
+ */
+const HAIR = { X: 0.001001, Y: 1e-6, Z: 0.001001 };
+export function touching(Box = AABB) {
+  const beside = (p, q, s) => p[`max${s}`] > q[`min${s}`] + HAIR[s] && p[`min${s}`] < q[`max${s}`] - HAIR[s];
+  for (const [a, b, c] of ["XYZ", "YXZ", "ZXY"]) {
+    Box.prototype[`computeOffset${a}`] = function (other, by) {
+      if (!beside(other, this, b) || !beside(other, this, c)) return by;
+      const ahead = this[`min${a}`] - other[`max${a}`], behind = this[`max${a}`] - other[`min${a}`];
+      if (by > 0 && ahead >= -HAIR[a]) return Math.min(ahead, by);
+      if (by < 0 && behind <= HAIR[a]) return Math.max(behind, by);
+      return by;
+    };
+  }
 }
 
 /**
@@ -141,6 +160,7 @@ export class Body {
     bot.physics.playerHalfWidth = 0.301;
     digLikeAPlayer(bot);
     straighten(bot);
+    touching();
     const moves = (this.moves = new Movements(bot));
     moves.allowParkour = false;
     outOfWater(moves);
