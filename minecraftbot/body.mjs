@@ -48,6 +48,29 @@ export function wander(from, heading, land, water) {
 }
 
 /**
+ * The game moves every bamboo stalk and dripstone spike off the middle of its block, by an amount that depends on where it
+ * stands. Mineflayer puts them all where the one at 0, 0 would be, so it walks into stalks it thinks are elsewhere and the
+ * server puts it back. This puts them where they are.
+ */
+const LEANS = { bamboo: 0.25, pointed_dripstone: 0.125 }; // how far at most
+export function lean(x, z, most) {
+  let n = BigInt.asIntN(64, BigInt(Math.imul(x, 3129871)) ^ (BigInt(z) * 116129781n));
+  n = BigInt.asIntN(64, n * n * 42317861n + n * 11n) >> 16n;
+  return [n & 15n, (n >> 8n) & 15n].map((v) => Math.max(-most, Math.min(most, (Number(v) / 15 - 0.5) * 0.5)));
+}
+export function straighten(bot) {
+  const blockAt = bot.blockAt;
+  bot.blockAt = (...args) => {
+    const b = blockAt(...args), most = LEANS[b?.name];
+    if (most) {
+      const [dx, dz] = lean(b.position.x, b.position.z, most).map((v) => v + most); // the one at 0, 0 leans all the way back
+      b.shapes = b.shapes.map(([x1, y1, z1, x2, y2, z2]) => [x1 + dx, y1, z1 + dz, x2 + dx, y2, z2 + dz]);
+    }
+    return b;
+  };
+}
+
+/**
  * What would come down if it cut a step beside it: the sand from 3 blocks up, or from 4 with a lid under it that has to go first,
  * or it would come down on its head one step later. at(h): the block h above the floor it stands on now.
  */
@@ -117,6 +140,7 @@ export class Body {
     // Against a wall, rounding puts it a hair inside the block, and the server keeps pushing it back ("moved wrongly").
     bot.physics.playerHalfWidth = 0.301;
     digLikeAPlayer(bot);
+    straighten(bot);
     const moves = (this.moves = new Movements(bot));
     moves.allowParkour = false;
     outOfWater(moves);
@@ -378,9 +402,11 @@ export class Body {
           // Mineflayer calls a bite finished when anything in its hands changes, such as picking up dirt. This waits for the food to go.
           const gone = () => bot.isAlive && (bot.food > food || (this.inv()[target] || 0) < before[target]), until = Date.now() + 2600;
           if (this.reached) {
+            const began = Date.now();
             bot.activateItem();
             while (!gone() && Date.now() < until && bot.isAlive) await sleep(50); // being hit doesn't stop a bite, in the game either
-            worked = gone();
+            // Even the quickest bite takes 0.8 s. If it went faster, it was put down or thrown, like a boat.
+            worked = gone() && (bot.food > food || Date.now() - began > 700);
             if (!worked) bot.deactivateItem();
             this.reached = worked || bot.isAlive; // cut short, it says nothing about the food
             await sleep(100);
