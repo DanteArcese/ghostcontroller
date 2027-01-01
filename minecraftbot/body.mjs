@@ -163,6 +163,8 @@ export class Body {
     touching();
     const moves = (this.moves = new Movements(bot));
     moves.allowParkour = false;
+    // These stand in water. Pathfinder takes them for air, and plans to walk there.
+    for (const weed of ["kelp", "kelp_plant", "seagrass", "tall_seagrass"]) moves.liquids.add(bot.registry.blocksByName[weed].id);
     outOfWater(moves);
     bot.pathfinder.setMovements(moves);
     bot.pathfinder.thinkTimeout = 4000;
