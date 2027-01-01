@@ -3,9 +3,10 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
+import AABB from "prismarine-physics/lib/aabb.js";
 import registry from "prismarine-registry";
 import { Brain, notes, parse, tiresome } from "../brain.mjs";
-import { Body, recipeBook, wander, wayUp, outOfWater, overhead, lean } from "../body.mjs";
+import { Body, recipeBook, wander, wayUp, outOfWater, overhead, lean, touching } from "../body.mjs";
 import { achievementIn, causeOf, during, within } from "../life.mjs";
 import { SERIES, spot, write } from "../milestones.mjs";
 import { NAME, VERSION, playerId, properties, rename, tidy, worldName } from "../server.mjs";
@@ -248,6 +249,19 @@ test("an achievement earned on the way isn't credited to the action", () => {
   const when = { a: 100, b: 300 };
   assert.deepEqual(during(["a", "b"], when, 200), ["b"]);
   assert.deepEqual(during(["a", "b"], when, null), []); // never got there
+});
+
+test("it can't slip into a wall because of rounding", () => {
+  touching();
+  const wall = new AABB(0, 0, 15, 1, 2, 16), at = (z) => new AABB(0.2, 0, z - 0.301, 0.802, 1.8, z + 0.301);
+  assert.ok(at(16.301).minZ < 16); // a hair inside
+  assert.ok(Math.abs(wall.computeOffsetZ(at(16.301), -0.1)) < 1e-9);
+  assert.equal(wall.computeOffsetZ(at(16.301), 0.1), 0.1); // free to leave
+  assert.equal(wall.computeOffsetZ(at(17), -0.1), -0.1);
+  assert.equal(wall.computeOffsetY(at(16.301), -0.1), -0.1); // and the wall is no floor
+  const on = (z) => new AABB(0.2, 2, z - 0.301, 0.802, 3.8, z + 0.301); // on top of it, at its edge
+  assert.equal(wall.computeOffsetY(on(16.2998), -0.1), 0); // the server sees 0.2 mm of it on the block, so it stands
+  assert.equal(wall.computeOffsetY(on(16.3002), -0.1), -0.1); // and here it falls
 });
 
 test("bamboo leans the way the game makes it lean", () => {
