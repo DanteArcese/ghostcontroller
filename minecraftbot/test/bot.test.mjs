@@ -5,7 +5,7 @@ import path from "node:path";
 import test from "node:test";
 import registry from "prismarine-registry";
 import { Brain, notes, parse, tiresome } from "../brain.mjs";
-import { recipeBook, wander, wayUp, outOfWater, overhead } from "../body.mjs";
+import { Body, recipeBook, wander, wayUp, outOfWater, overhead, lean } from "../body.mjs";
 import { achievementIn, causeOf, during, within } from "../life.mjs";
 import { SERIES, spot, write } from "../milestones.mjs";
 import { NAME, VERSION, playerId, properties, rename, tidy, worldName } from "../server.mjs";
@@ -248,6 +248,27 @@ test("an achievement earned on the way isn't credited to the action", () => {
   const when = { a: 100, b: 300 };
   assert.deepEqual(during(["a", "b"], when, 200), ["b"]);
   assert.deepEqual(during(["a", "b"], when, null), []); // never got there
+});
+
+test("bamboo leans the way the game makes it lean", () => {
+  assert.deepEqual(lean(0, 0, 0.25), [-0.25, -0.25]);
+  const all = [];
+  for (let x = -20; x < 20; x++) for (let z = -20; z < 20; z++) all.push(lean(x, z, 0.25));
+  assert.ok(all.flat().every((v) => v >= -0.25 && v <= 0.25));
+  assert.ok(new Set(all.map(String)).size > 200); // all over the place
+  assert.ok(lean(7, -9, 0.125).every((v) => Math.abs(v) <= 0.125));
+});
+
+test("a boat that's put down wasn't a meal, but a bite is", async () => {
+  const eat = async (ms, fed) => {
+    const have = { thing: 1 }, bot = { isAlive: true, food: 10, health: 20, activateItem: () => setTimeout(() => ((have.thing = 0), (bot.food += fed)), ms), deactivateItem() {} };
+    const body = Object.assign(Object.create(Body.prototype), { bot, inv: () => ({ ...have }), hold: async () => {} });
+    const r = await body.act({ key: "eat:thing" });
+    return [r.worked, r.reached];
+  };
+  assert.deepEqual(await eat(60, 0), [false, true]);
+  assert.deepEqual(await eat(850, 0), [true, true]);
+  assert.deepEqual(await eat(1600, 5), [true, true]);
 });
 
 test("it knows what sand would come down, and what is on top of it", () => {
